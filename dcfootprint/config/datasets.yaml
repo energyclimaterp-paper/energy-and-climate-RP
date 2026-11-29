@@ -1,72 +1,78 @@
-# Dataset registry — path, native granularity, join key, role. Mirrors DATA.md
-# PART D/E/F (the on-disk reality + granularity + join keys). Paths relative to repo root.
-# `granularity` and `join_key` are ENFORCED by pandera schemas (validation/schemas.py).
-
-_root: "../data"        # repo-root/data
+# Registry of every input the code reads: where it lives (repo-relative), its role, and the module that reads
+# it. Documentation for readers: the pipeline itself takes its paths from parameters.yaml and the io/
+# modules. tests/test_audit_generalization.py keeps the two in step (every data path in parameters.yaml must
+# be listed here, and every module named here must exist). Sources and licences: docs/data_sources.md;
+# download instructions: data/README.md.
+#
+# role: core = feeds headline numbers · scenario = 2030/2050 siting only · validation, cross_check, context =
+# feeds no headline · optional = an optional method or a rebuild-only input.
 
 facilities:
-  india:
-    path: "../datasets/india_dc_facilities/India_DC_Facilities_v0.xlsx"
-    granularity: facility            # point; NEEDS geocoding (no lat/lon yet)
-    join_key: [state, city]          # + operator for CEA match; alias resolver required
-    role: PRIMARY
-    caveat: "~77% of current operational MW; 40 uncosted; no coords"
-  atlas:
-    path: "../data/atlas/datacenters.parquet"
-    granularity: facility            # coords CITY-CENTROID (not siting-precise)
-    join_key: [latitude, longitude, name, city]
-    role: coords_gapfiller
+  india_list:             {path: datasets/india_dc_facilities/India_DC_Facilities_v0.xlsx, role: core, used_by: io/facilities.py}
+  india_site_geocodes:    {path: datasets/india_dc_facilities/geocodes.csv, role: core, used_by: io/facilities.py,
+                           note: "researched site coordinates; empty in this release, so every India facility sits at its ATLAS city centroid"}
+  global_datacenter_atlas: {path: data/atlas/datacenters.parquet, role: core, used_by: io/facilities.py,
+                           note: "city-centroid coordinates for the India list"}
+  compute_atlas:          {path: data/compute_atlas/facilities_v1.34.0.json, role: core, used_by: io/us_facilities.py}
+  eu_eed_table:           {path: dcfootprint/config/eu_member_state_2023.csv, role: core, used_by: account/eu.py,
+                           note: "rebuilt from the EED report by experiments/extract_eu_tables.py"}
+  eu_eed_report:          {path: data/eu_eed/EU_DC_assessment_first_technical_report_2025-07.pdf, role: optional,
+                           used_by: experiments/extract_eu_tables.py}
+  epoch_ai:               {path: data/epoch/data_centers.csv, role: cross_check, used_by: experiments/epoch_crosscheck.py}
 
-carbon:
-  ember:                              # PRIMARY sub-national monthly
-    path: "../data/ember"            # india/us/europe *_monthly_full_release_long_format.csv
-    granularity: {IN: state_month, US: state_month, EU: country_month}
-    variables: [CO2 intensity, Total generation, + fuel mix]
-    join_key: [zone_id, date]        # zone_id = ISO|state (IN/US) or ISO3 (EU)
-    role: PRIMARY
-  cea:                               # India national anchor/calibration
-    path: "../data/cea/CEA_Database_V22.xlsx"
-    granularity: all_india_annual    # GEF (Results sheet); plant-level Data sheet
-    role: anchor
-  egrid:                             # US cross-check
-    path: "../data/egrid/egrid2023_data_rev2.xlsx"
-    granularity: subregion_annual    # SRL23 (27 subregions) — NOT states
-    role: cross_check
+electricity:
+  ember_india:            {path: data/ember/india_monthly_full_release_long_format.csv, role: core, used_by: io/ember.py}
+  ember_europe:           {path: data/ember/europe_monthly_full_release_long_format.csv, role: core, used_by: io/ember.py}
+  ember_us:               {path: data/ember/release_us_subnational_generation_monthly.csv, role: context, used_by: io/ember.py,
+                           note: "US state names and the Ember-basis sensitivity; the retired us_monthly_full_release_long_format.csv is read if present"}
+  electricity_maps:       {path: data/em/, role: core, used_by: io/electricitymaps.py,
+                           note: "India consumption CI from the API (key in data/electricitymaps.key, never versioned), cached as ci_<zone>_<year>.parquet"}
+  gem:                    {path: data/gem/Global-Integrated-Power-March-2026-II.xlsx, role: core, used_by: io/gem.py}
+  egrid:                  {path: data/egrid/egrid2023_data_rev2.xlsx, role: core, used_by: io/us_grid.py}
+  egrid_subregions:       {path: data/egrid/subregions/eGRID2023_Subregions.shp, role: core, used_by: io/us_grid.py}
+  eia923:                 {path: "data/eia/f923_{year}/EIA923_Schedules_2_3_4_5_M_12_{year}_Final*.xlsx", role: core, used_by: io/us_grid.py}
+  eia_cooling:            {path: "data/eia/Cooling_Boiler_Generator_Data_Summary_{year}.xlsx", role: core, used_by: io/us_grid.py}
+  eia860:                 {path: data/eia/eia860_2024/2___Plant_Y2024.xlsx, role: core, used_by: io/us_grid.py,
+                           note: "locations of plants missing from eGRID"}
+  cea_database:           {path: data/cea/CEA_Database_V22.xlsx, role: cross_check, used_by: io/cea.py,
+                           note: "India national factor; base year of the India 2030/2050 path"}
 
-water_physical:
-  macknick:
-    path: "../data/macknick/Macknick2012_ERL.pdf"   # tables -> config/parameters.yaml ewif_coeff
-    granularity: per_generation_tech
-    role: PRIMARY_coeff
-  # scope-1 WUE/PUE: fleet-average provider values -> parameters.yaml (not a file)
+future_carbon:
+  cea_nep:                {path: dcfootprint/config/parameters.yaml, role: scenario, used_by: project/carbon_future.py,
+                           note: "two values, siting.carbon_future.India"}
+  nrel_cambium:           {path: data/carbon_future/Cambium22_LRMER_states.xlsx, role: scenario, used_by: project/carbon_future.py}
+  eu_reference_2020:      {path: data/carbon_future/ref2020_energy-transport-ghg.xlsx, role: scenario, used_by: project/carbon_future.py}
 
-water_scarcity:
-  aware:                             # PRIMARY WEIGHT
-    path: "../data/aware/AWARE20_Native_CFs_geospatial.gpkg"
-    granularity: basin_monthly       # 11,661 basins; CF_Jan..CF_Dec + Basin_ID + geom
-    join_key: spatial                # facility lat/lon -> point-in-polygon -> Basin_ID
-    role: PRIMARY
-  aqueduct:                          # CROSS-CHECK only
-    path: "../data/aqueduct"
-    granularity: basin_static
-    join_key: pfaf_id                # ⚠️ DIFFERENT key from AWARE (0 overlap); NO geometry on disk
-    role: cross_check
-    caveat: "not spatially joinable without the Aqueduct GDB (not on disk); AWARE covers the weight"
+water:
+  aware_basins:           {path: data/aware/AWARE20_Native_CFs_geospatial.gpkg, role: core, used_by: geo/join.py}
+  aware_intermediate:     {path: data/aware/AWARE20_Intermediate_Variables.xlsx, role: core, used_by: io/aware.py,
+                           note: "water remaining after human and environmental use: the routing and siting basin budgets"}
+  aware_countries:        {path: data/aware/AWARE20_Countries_and_Regions.xlsx, role: core, used_by: account/eu.py}
+  aqueduct:               {path: data/aqueduct/Aq40_Y2023D07M05.gdb, role: scenario, used_by: project/scarcity_future.py}
+  macknick_2012:          {path: dcfootprint/config/parameters.yaml, role: core, used_by: settings.py,
+                           note: "EWIF per fuel, water_grid.ewif_coeff_L_per_MWh"}
+  cgwb:                   {path: data/cgwb/, role: core, used_by: decisions/equity.py,
+                           note: "the national table and every <State>_Groundwater_Availability_Utiliz*.csv district table on disk"}
+  g3p:                    {path: data/g3p/G3P_v1.12_tws_rivbas.csv, role: context, used_by: project/recharge.py}
+  natural_earth_coastline: {path: data/natural_earth/ne_10m_coastline.shp, role: optional, used_by: geo/locate.py,
+                           note: "levers.coastal_seawater_siting.method: coastline_distance"}
 
-geo:
-  gadm:                              # facility -> state polygons
-    path: "../data/gadm"            # gadm41_IND.gpkg (ADM_1=41 states), gadm41_USA.gpkg
-    role: join_layer
+climate:
+  nasa_power:             {path: data/climate/, role: core, used_by: account/wue.py,
+                           note: "monthly wet-bulb (T2MWET) from the API, no key; cached as nasa_power_t2mwet_<year>.parquet for facilities and siting cells"}
 
-context:
-  cgwb: {path: "../data/cgwb", granularity: state_district, role: context}   # India groundwater
-  g3p:  {path: "../data/g3p",  granularity: basin_monthly,  role: context}   # TWS anomaly
-  gem:  {path: "../data/gem",  granularity: plant,          role: context}   # fossil-share
+boundaries:
+  gadm_india:             {path: data/gadm/gadm41_IND.gpkg, role: core, used_by: io/gem.py}
+  gadm_usa:               {path: data/gadm/gadm41_USA.gpkg, role: core, used_by: io/us_facilities.py}
 
-inference:
-  mlperf: {path: "../data/mlperf/SOURCES.md", role: reference_factor}         # scalar, no bulk data
+policy_and_places:
+  policy_sources:         {path: dcfootprint/config/policy_sources.csv, role: core, used_by: policy/registry.py}
+  legal_constraints:      {path: dcfootprint/config/legal_constraints.csv, role: core, used_by: policy/registry.py}
+  place_name_crosswalk:   {path: dcfootprint/config/place_name_crosswalk.csv, role: core, used_by: geo/locate.py}
 
-policy:                              # ⚠️ analysis-only; source data NOT yet retrieved (DATA.md F4)
-  analysis: {path: "config/policy_sources.csv + config/legal_constraints.csv", role: reg_gap_frame}
-  eu_reg_2024_1364: {status: to_retrieve, role: eu_rule_text}
-  us_tracker: {status: to_retrieve, source: "datacenterbans.com", role: us_patchwork_structured}
+validation:
+  operator_reports:       {path: dcfootprint/config/reported_footprints.csv, role: validation, used_by: validation/reported.py}
+  lbnl_2024:              {path: dcfootprint/src/dcfootprint/regions.py, role: validation, used_by: regions.py,
+                           note: "US 2023 datacenter electricity, 176 TWh (a constant)"}
+  ceew_jll:               {path: dcfootprint/src/dcfootprint/account/calibrate.py, role: validation, used_by: account/calibrate.py,
+                           note: "India operational capacity, 1.5-1.8 GW (constants)"}

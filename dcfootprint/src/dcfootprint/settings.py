@@ -48,9 +48,19 @@ class ByType(_M):
         return v
 
 
+class FacilityType(_M):
+    """How a facility's type (hyperscale / colocation / ...) is inferred. The operator registry and
+    the fallback live here, not in code, so the rule is the same for any inventory."""
+    hyperscale_operators: list[str] = ["microsoft", "google", "aws", "amazon", "meta", "facebook", "oracle"]
+    hyperscale_min_mw: float | None = Field(default=None, gt=0)
+    default_type: str = "colocation"
+
+
 class Energy(_M):
     utilisation: ByType
     pue: ByType
+    facility_type: FacilityType = FacilityType()
+    count_from_operational_date: bool = False     # account = the fleet at the inventory snapshot (false)
 
     @model_validator(mode="after")
     def _ranges(self):
@@ -62,6 +72,8 @@ class Energy(_M):
                 raise ValueError(f"PUE band for {t} must be >= 1")
         if any(v < 1 for v in self.pue.by_operator.values()):
             raise ValueError("operator PUE must be >= 1")
+        if self.facility_type.default_type not in self.utilisation.by_facility_type:
+            raise ValueError("energy.facility_type.default_type must be an energy facility type")
         return self
 
 
@@ -80,6 +92,8 @@ class WaterOnsite(_M):
 class WaterGrid(_M):
     ewif_coeff_L_per_MWh: dict[str, float]
     hydro_multiplier_band: tuple[float, float]
+    hydro_multiplier: float = 1.0             # point estimate of the share of reservoir evaporation charged to power
+    ewif_band: tuple[float, float] = (0.8, 1.2)  # Monte-Carlo multiplier on the non-hydro coefficients
 
     @field_validator("ewif_coeff_L_per_MWh")
     @classmethod
@@ -88,6 +102,16 @@ class WaterGrid(_M):
         if missing or any(c < 0 for c in v.values()):
             raise ValueError(f"EWIF needs every Ember fuel, >= 0 (missing {sorted(missing)})")
         return v
+
+    @model_validator(mode="after")
+    def _bands(self):
+        lo, hi = self.hydro_multiplier_band
+        if not (0 <= lo <= self.hydro_multiplier <= hi):
+            raise ValueError(f"hydro_multiplier {self.hydro_multiplier} must lie in hydro_multiplier_band {self.hydro_multiplier_band}")
+        lo, hi = self.ewif_band
+        if not (0 < lo <= 1 <= hi):
+            raise ValueError(f"ewif_band {self.ewif_band} must bracket 1 and be > 0")
+        return self
 
 
 class Override(_M):
@@ -104,6 +128,12 @@ class Grid(_M):
     gem_type_to_fuel: dict[str, str]
     gem_state_overrides: dict[str, Override] = {}
     gem_state_ambiguous: dict[str, str] = {}
+    # consumption basis requested but the Electricity Maps data cannot be reached: True = fall back to
+    # generation CI with the basis recorded in the label; False = fail (a headline must not change basis silently)
+    allow_generation_fallback: bool = True
+    # share of a state's renewable-SUPPLY mandate credited against the CHARGED carbon intensity of a facility
+    # (siting and routing both apply it): 1.0 = full credit (round 7); 0.0 = no credit
+    re_supply_carbon_credit: float = Field(default=1.0, ge=0, le=1)
 
 
 class Inference(_M):
@@ -114,6 +144,7 @@ class Levers(_M):
     coastal_seawater_siting: dict
     zero_liquid_discharge: dict
     efficiency_standard: dict
+    mandatory_disclosure: dict = {}
 
     @model_validator(mode="after")
     def _vals(self):
@@ -124,10 +155,20 @@ class Levers(_M):
         n, rec = float(z["cycles_of_concentration"]), float(z["blowdown_recovery"])
         if n <= 1 or not 0 <= rec <= 1 or z.get("applies_to") != "scope1":
             raise ValueError("ZLD: cycles_of_concentration > 1, blowdown_recovery in [0,1], applies_to: scope1")
-        if float(self.efficiency_standard["pue_cap"]) < 1 or float(self.efficiency_standard["wue_cap"]) < 0:
-            raise ValueError("efficiency caps: pue_cap >= 1, wue_cap >= 0")
-        if float(self.coastal_seawater_siting["new_wue"]) < 0:
+        e = self.efficiency_standard
+        if float(e["pue_cap"]) < 1 or float(e["wue_cap"]) < 0 or float(e.get("dry_cooling_pue_penalty", 0.0)) < 0:
+            raise ValueError("efficiency standard: pue_cap >= 1, wue_cap >= 0, dry_cooling_pue_penalty >= 0")
+        c = self.coastal_seawater_siting
+        if float(c["new_wue"]) < 0:
             raise ValueError("coastal new_wue >= 0")
+        method = c.get("method", "place_list")
+        if method not in ("place_list", "coastline_distance"):
+            raise ValueError("coastal_seawater_siting.method: place_list | coastline_distance")
+        if method == "coastline_distance" and not float(c.get("max_coast_km", 0)) > 0:
+            raise ValueError("coastline_distance needs max_coast_km > 0")
+        share = float(self.mandatory_disclosure.get("baseline_measured_share", 0.30))
+        if not 0 < share < 1:
+            raise ValueError("mandatory_disclosure.baseline_measured_share must be in (0, 1)")
         return self
 
 
@@ -151,6 +192,33 @@ class Siting(_M):
     weight_samples: int = Field(ge=10)
     small_grid_twh: float = Field(ge=0)
     aqueduct_gdb_path: str = "data/aqueduct/Aq40_Y2023D07M05.gdb"
+    decision_rule: Literal["minimax_regret", "expected_value"] = "minimax_regret"
+
+
+class Scorecard(_M):
+    """Q2 harm gate: a facility is flagged when its scarcity-weighted water is at or above this quantile of
+    its region AND its basin factor is at or above that quantile. Relative (within-region) thresholds."""
+    harm_scarcity_quantile: float = Field(default=0.75, gt=0, lt=1)
+    harm_cf_quantile: float = Field(default=0.60, gt=0, lt=1)
+    verdict_pctile_bins: tuple[float, float] = (50.0, 75.0)
+
+    @model_validator(mode="after")
+    def _bins(self):
+        lo, hi = self.verdict_pctile_bins
+        if not 0 < lo < hi < 100:
+            raise ValueError("verdict_pctile_bins must satisfy 0 < lo < hi < 100")
+        return self
+
+
+class Equity(_M):
+    """Groundwater overlay: how a facility is placed in a CGWB assessment unit (decisions/equity.py).
+    district_polygon = a facility whose geocode_method is in point_geocodes (a researched site) is placed by
+    its point in a GADM district; any other facility (a city-centroid geocode) by its city's district(s).
+    name = every facility by its city. District names reach CGWB through the place-name crosswalk
+    (config/place_name_crosswalk.csv) and, failing an exact match, a fuzzy match at fuzzy_min_ratio."""
+    location_method: Literal["district_polygon", "name"] = "district_polygon"
+    point_geocodes: list[str] = ["site_address", "site_campus", "site_locality"]
+    fuzzy_min_ratio: float = Field(default=0.85, gt=0, le=1)
 
 
 class Uncertainty(_M):
@@ -159,12 +227,20 @@ class Uncertainty(_M):
     sobol_n_samples: int = Field(default=32768, ge=1000)
     routing_n_samples: int = Field(default=1000, ge=10)
     ci_zone_band: tuple[float, float] = (1.0, 1.0)
+    # structural routing parameters drawn in the routing Monte Carlo, as ABSOLUTE bands; empty = held fixed
+    routing_structural_bands: dict[str, tuple[float, float]] = {}
 
     @model_validator(mode="after")
     def _ci_band(self):
         lo, hi = self.ci_zone_band
         if not (0 < lo <= 1 <= hi):
             raise ValueError(f"ci_zone_band {self.ci_zone_band} must bracket 1 and be > 0")
+        bad = set(self.routing_structural_bands) - {"flexible_share", "max_util", "lambda"}
+        if bad:
+            raise ValueError(f"routing_structural_bands: unknown keys {sorted(bad)}")
+        for k, (lo, hi) in self.routing_structural_bands.items():
+            if not 0 <= lo <= hi or (k in ("flexible_share", "max_util") and not 0 < lo <= hi <= 1):
+                raise ValueError(f"routing_structural_bands.{k} {(lo, hi)} invalid")
         return self
 
 
@@ -178,6 +254,8 @@ class Parameters(_M):
     routing: Routing
     siting: Siting
     uncertainty: Uncertainty
+    scorecard: Scorecard = Scorecard()
+    equity: Equity = Equity()
 
     @model_validator(mode="after")
     def _cross(self):
@@ -220,10 +298,55 @@ def data_path(rel: str) -> Path:
     return path
 
 
+def ewif_coefficients(region: str | None = None, params_: dict | None = None) -> dict[str, float]:
+    """Scope-2 water coefficients (L per MWh generated) for a region: the global water_grid table, with
+    any region_config.<region>.ewif_coeff_L_per_MWh entries overriding it fuel by fuel, and the hydro
+    coefficient scaled by water_grid.hydro_multiplier (the share of reservoir evaporation charged to
+    power). One function, so the account, siting and the US plant build read the same table."""
+    p = params() if params_ is None else params_
+    wg = p["water_grid"]
+    table = {k: float(v) for k, v in wg["ewif_coeff_L_per_MWh"].items()}
+    if region is not None:
+        over = (p.get("region_config", {}).get(region) or {}).get("ewif_coeff_L_per_MWh") or {}
+        unknown = set(over) - set(table)
+        if unknown:
+            raise ValueError(f"region_config.{region}.ewif_coeff_L_per_MWh: unknown fuels {sorted(unknown)}")
+        table.update({k: float(v) for k, v in over.items()})
+    table["Hydro"] = table["Hydro"] * float(wg.get("hydro_multiplier", 1.0))
+    return table
+
+
+SECRET_FILES = frozenset({"electricitymaps.key"})       # never read into a manifest
+
+
+def data_fingerprints(root: Path | str | None = None) -> dict:
+    """{path: {bytes, sha256}} for every file under data/ (the raw inputs and their caches, which git
+    does not track), secrets excluded. Ember, GEM, Compute Atlas and the other sources are revised in
+    place; with this in the manifest a rerun on a different download shows up instead of passing silently."""
+    import hashlib
+    import os
+    root = _repo_root() if root is None else Path(root)
+    base, out = root / "data", {}
+    if not base.exists():
+        return out
+    for dirpath, _, files in os.walk(base, followlinks=True):          # data/<source> may be links
+        for name in files:
+            if name in SECRET_FILES:
+                continue
+            p = Path(dirpath) / name
+            h = hashlib.sha256()
+            with open(p, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1 << 20), b""):
+                    h.update(chunk)
+            out[p.relative_to(root).as_posix()] = {"bytes": p.stat().st_size, "sha256": h.hexdigest()}
+    return dict(sorted(out.items()))
+
+
 def write_run_manifest(outdir: Path | str, extra: dict | None = None) -> Path:
     """Write run_manifest.json into a results folder: the exact parameters.yaml used (verbatim text
-    and its SHA-256), the git commit and whether the tree was dirty, and package versions. Without
-    it a results folder cannot be tied to the configuration that produced it once defaults change."""
+    and its SHA-256), the git commit and whether the tree was dirty, package versions, and the size and
+    SHA-256 of every raw input under data/ (data_fingerprints). Without it a results folder cannot be
+    tied to the configuration and the data that produced it."""
     import hashlib
     import json
     import platform
@@ -248,7 +371,7 @@ def write_run_manifest(outdir: Path | str, extra: dict | None = None) -> Path:
     manifest = {"git_commit": git("rev-parse", "HEAD"), "git_dirty": bool(git("status", "--porcelain")),
                 "python": platform.python_version(), "packages": versions,
                 "parameters_sha256": hashlib.sha256(cfg.encode("utf-8")).hexdigest(),
-                "parameters_yaml": cfg, **(extra or {})}
+                "parameters_yaml": cfg, "data_files": data_fingerprints(root), **(extra or {})}
     out = Path(outdir) / "run_manifest.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

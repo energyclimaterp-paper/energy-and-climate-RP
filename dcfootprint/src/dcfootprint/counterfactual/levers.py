@@ -10,11 +10,13 @@ water saved per year. Scope matters: a scope-1 saving is weighted by the facilit
 CF, a scope-2 saving by the generation-basin CF (cf_grid_eff).
 
 Levers (parameters from config/parameters.yaml):
-  coastal_seawater_siting : WUE -> ~0.1 for coastal facilities (scope-1 only)
+  coastal_seawater_siting : WUE -> ~0.1 for coastal facilities (scope-1 only); "coastal" by
+                            levers.coastal_seawater_siting.method (coastal_mask)
   zero_liquid_discharge   : W_onsite -> W_onsite*(1 - f_zld), f_zld = blowdown_recovery / cycles
                             (zld_saving_fraction; ~18%). ZLD reuses blowdown, never evaporation,
                             and cannot touch power-plant water (scope-1 only)
-  efficiency_standard     : PUE<=1.3 (carbon + scope-2 water down) & WUE<=0.7 (scope-1 down)
+  efficiency_standard     : PUE<=1.3 (carbon + scope-2 water down) & WUE<=0.7 (scope-1 down); a facility
+                            moved to the WUE cap (dry/air cooling) pays dry_cooling_pue_penalty on PUE
   mandatory_disclosure    : transparency lever — reveals the currently-unreported footprint
 """
 from __future__ import annotations
@@ -25,9 +27,26 @@ import pandas as pd
 from dcfootprint.io.facilities import _repo_root
 from dcfootprint.settings import params as _cfg_params
 
-# coastal DC hubs (seawater/WSAC eligible) — city-level proxy, flagged
-COASTAL = {"mumbai", "navi mumbai", "chennai", "visakhapatnam", "kolkata", "kochi", "mangalore", "surat"}
-_BASELINE_DISCLOSURE = 0.30   # <1/3 of operators measure water (Mytton / water-governance)
+
+def coastal_mask(a: pd.DataFrame, cfg: dict) -> np.ndarray:
+    """Rows whose facility can use seawater cooling, by cfg['method']:
+      coastline_distance  the facility's coordinates lie within cfg['max_coast_km'] of the coastline in
+                          cfg['coastline_path'] (any facility list, any region)
+      place_list          its city is in cfg['places'] (the round-7 rule; specific to one list)"""
+    method = cfg.get("method", "place_list")
+    if method == "coastline_distance":
+        from dcfootprint.geo.locate import attach_coordinates, coast_distance_km
+        fac = attach_coordinates(a[["facility_id"] + [c for c in ("region", "latitude", "longitude") if c in a.columns]]
+                                 .drop_duplicates("facility_id"))
+        if not {"latitude", "longitude"} <= set(fac.columns):
+            raise ValueError("coastal_seawater_siting.method = coastline_distance needs facility coordinates "
+                             "(a region with a facility spine, or latitude/longitude columns)")
+        km = coast_distance_km(fac["latitude"], fac["longitude"], cfg["coastline_path"])
+        near = dict(zip(fac["facility_id"], np.nan_to_num(km, nan=np.inf) <= float(cfg["max_coast_km"])))
+        return a["facility_id"].map(near).fillna(False).to_numpy(bool)
+    from dcfootprint.geo.locate import norm_name
+    places = set(norm_name(pd.Series([str(p) for p in cfg.get("places", [])])))
+    return norm_name(a["city"]).isin(places).to_numpy()
 
 
 def zld_saving_fraction(params: dict | None = None, cycles: float | None = None,
@@ -66,12 +85,15 @@ def _backout(acct: pd.DataFrame) -> pd.DataFrame:
 
 def lever_deltas(a: pd.DataFrame, lv: dict) -> dict[str, pd.DataFrame]:
     """Per facility-month savings for each reduction lever:
-    {lever: DataFrame[d_onsite_l, d_grid_l, d_carbon_t]} (all >= 0, same index as `a`)."""
+    {lever: DataFrame[d_onsite_l, d_grid_l, d_carbon_t]} (same index as `a`). Savings are >= 0, except
+    the efficiency standard with a dry-cooling PUE penalty, whose grid energy (and so carbon and
+    power-plant water) can rise: a negative entry is a cost."""
     zero = np.zeros(len(a))
     out = {}
 
-    new_wue = float(lv["coastal_seawater_siting"]["new_wue"])
-    coastal = a["city"].fillna("").str.lower().isin(COASTAL).values
+    cs = lv["coastal_seawater_siting"]
+    new_wue = float(cs["new_wue"])
+    coastal = coastal_mask(a, cs)
     d = np.where(coastal & (a["wue_l_per_kwh"] > new_wue), (a["wue_l_per_kwh"] - new_wue) * a["e_it_mwh"] * 1000.0, 0.0)
     out["coastal_seawater_siting"] = pd.DataFrame({"d_onsite_l": d, "d_grid_l": zero, "d_carbon_t": zero}, index=a.index)
 
@@ -80,12 +102,17 @@ def lever_deltas(a: pd.DataFrame, lv: dict) -> dict[str, pd.DataFrame]:
     out["zero_liquid_discharge"] = pd.DataFrame(
         {"d_onsite_l": a["water_onsite_l"].values * rec, "d_grid_l": zero, "d_carbon_t": zero}, index=a.index)
 
-    pue_cap, wue_cap = float(lv["efficiency_standard"]["pue_cap"]), float(lv["efficiency_standard"]["wue_cap"])
-    d_egrid = a["e_it_mwh"] * (a["pue"] - np.minimum(a["pue"], pue_cap))          # MWh grid avoided
-    d_on = np.where(a["wue_l_per_kwh"] > wue_cap, (a["wue_l_per_kwh"] - wue_cap) * a["e_it_mwh"] * 1000.0, 0.0)
+    es = lv["efficiency_standard"]
+    pue_cap, wue_cap = float(es["pue_cap"]), float(es["wue_cap"])
+    penalty = float(es.get("dry_cooling_pue_penalty", 0.0))
+    pue, wue, e_it = a["pue"].to_numpy(float), a["wue_l_per_kwh"].to_numpy(float), a["e_it_mwh"].to_numpy(float)
+    to_dry = wue > wue_cap                                     # reaching the WUE cap = dry/air cooling
+    new_pue = np.minimum(pue, pue_cap) + np.where(to_dry, penalty, 0.0)
+    d_egrid = e_it * (pue - new_pue)                           # MWh grid avoided (< 0 = added by dry cooling)
+    d_on = np.where(to_dry, (wue - wue_cap) * e_it * 1000.0, 0.0)
     out["efficiency_standard"] = pd.DataFrame(
-        {"d_onsite_l": d_on, "d_grid_l": (d_egrid * a["ewif_l_per_mwh"]).values,
-         "d_carbon_t": (d_egrid * a["ef_tco2_per_mwh"]).values}, index=a.index)
+        {"d_onsite_l": d_on, "d_grid_l": d_egrid * a["ewif_l_per_mwh"].to_numpy(float),
+         "d_carbon_t": d_egrid * a["ef_tco2_per_mwh"].to_numpy(float)}, index=a.index)
     return out
 
 
@@ -98,15 +125,19 @@ def rank_lever_savings(account: pd.DataFrame | None = None) -> pd.DataFrame:
     params = _cfg_params()
     lv = params["levers"]
     a = _backout(_load_account() if account is None else account)
+    cs = lv["coastal_seawater_siting"]
+    n_coastal = int(a.loc[coastal_mask(a, cs), "facility_id"].nunique())
+    es = lv["efficiency_standard"]
+    share_measured = float(lv.get("mandatory_disclosure", {}).get("baseline_measured_share", 0.30))
     notes = {
-        "coastal_seawater_siting": f"WUE->{lv['coastal_seawater_siting']['new_wue']} at coastal hubs (scope-1); "
-                                   f"{int(a['city'].fillna('').str.lower().isin(COASTAL).sum() / 12)} facilities eligible",
+        "coastal_seawater_siting": f"WUE->{cs['new_wue']} for coastal facilities (scope-1; coastal by "
+                                   f"{cs.get('method', 'place_list')}); {n_coastal} facilities eligible",
         "zero_liquid_discharge": (f"reuse {float(lv['zero_liquid_discharge']['blowdown_recovery']):.0%} of cooling-tower "
                                   f"blowdown at {lv['zero_liquid_discharge']['cycles_of_concentration']} cycles = "
                                   f"{zld_saving_fraction(params):.1%} of ON-SITE (scope-1) make-up water, all facilities; "
                                   "upper bound (blowdown is returned water under a consumptive reading)"),
-        "efficiency_standard": f"PUE<={lv['efficiency_standard']['pue_cap']}, WUE<={lv['efficiency_standard']['wue_cap']} "
-                               "(water+carbon; liquid-cooling tradeoff bounded by caps)",
+        "efficiency_standard": f"PUE<={es['pue_cap']}, WUE<={es['wue_cap']} (water+carbon); dry-cooling PUE "
+                               f"penalty {float(es.get('dry_cooling_pue_penalty', 0.0)):g} on facilities moved to the WUE cap",
     }
     rows = []
     for name, d in lever_deltas(a, lv).items():
@@ -117,11 +148,11 @@ def rank_lever_savings(account: pd.DataFrame | None = None) -> pd.DataFrame:
                      "carbon_saved_tco2_yr": float(d["d_carbon_t"].sum()),
                      "note": notes[name]})
 
-    revealed = float((a["water_phys_l"].sum() / 1000.0) * (1 - _BASELINE_DISCLOSURE))
+    revealed = float((a["water_phys_l"].sum() / 1000.0) * (1 - share_measured))
     rows.append({"lever": "mandatory_disclosure", "type": "transparency",
                  "water_phys_saved_m3_yr": 0.0, "water_onsite_saved_m3_yr": 0.0,
                  "water_scarcity_saved_m3eq_yr": 0.0, "carbon_saved_tco2_yr": 0.0,
-                 "note": f"reveals ~{revealed:,.0f} m3/yr currently unreported (baseline disclosure ~{_BASELINE_DISCLOSURE:.0%})"})
+                 "note": f"reveals ~{revealed:,.0f} m3/yr currently unreported (baseline disclosure ~{share_measured:.0%})"})
 
     out = pd.DataFrame(rows)
     base_scarcity = float(a["water_scarcity_l_eq"].sum() / 1000.0)

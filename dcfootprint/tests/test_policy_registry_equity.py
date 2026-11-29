@@ -75,16 +75,30 @@ def test_cgwb_categories(stage, expected):
     assert categorise(stage) == expected
 
 
-def test_city_names_normalise_to_cgwb_keys():
-    from dcfootprint.decisions.equity import _CITY_ALIASES, _norm
-    got = _norm(pd.Series(["Bengaluru (Urban)", "Navi-Mumbai", "Chennai District"])).replace(_CITY_ALIASES)
-    assert list(got) == ["bangalore", "thane", "chennai"]
+def test_place_names_canonicalise_through_the_crosswalk():
+    # renames and spelling variants resolve one name to the CGWB name; which district(s) a CITY lies in is
+    # a separate question (city_districts): Mumbai spans two districts and gets both, as CGWB assesses it;
+    # a city without a city_to_district row keeps its own name (Navi Mumbai: no sourced row, so unmapped)
+    from dcfootprint.geo.locate import canonical_names, city_districts
+    names = pd.Series(["Bengaluru (Urban)", "Bangalore", "Bengaluru", "Belgaum", "Chennai District",
+                       "Mumbai Suburban", "Navi-Mumbai"])
+    states = pd.Series(["Karnataka", "Karnataka", "Karnataka", "Karnataka", "Tamil Nadu", "Maharashtra", "Maharashtra"])
+    assert list(canonical_names(names, states)) == ["bengaluru urban", "bengaluru urban", "bengaluru",
+                                                    "belagavi", "chennai", "mumbai sub", "navi mumbai"]
+    cities = pd.Series(["Bengaluru", "Mumbai", "Chennai", "Navi Mumbai", "Bangalore"])
+    cstates = pd.Series(["Karnataka", "Maharashtra", "Tamil Nadu", "Maharashtra", "Karnataka"])
+    assert list(city_districts(cities, cstates)) == [("bengaluru urban",), ("mumbai", "mumbai sub"), ("chennai",),
+                                                     ("navi mumbai",), ("bengaluru urban",)]
 
 
 def test_equity_overlay_shares_on_a_synthetic_account(monkeypatch):
     from dcfootprint.decisions import equity
-    monkeypatch.setattr(equity, "load_cgwb_stage",
-                        lambda: ({"bangalore": 187.0, "chennai": 95.0}, {"maharashtra": 60.0, "telangana": 75.0}))
+    from dcfootprint.geo import locate
+    units = pd.DataFrame({"state_norm": ["karnataka", "tamil nadu"], "district_norm": ["bengaluru urban", "chennai"],
+                          "district": ["Bengaluru (Urban)", "Chennai"], "stage_pct": [187.0, 95.0]})
+    monkeypatch.setattr(equity, "load_cgwb_stage", lambda: (units, {"maharashtra": 60.0, "telangana": 75.0}))
+    monkeypatch.setattr(locate, "facility_coordinates",          # synthetic ids: no coordinates -> placed by name
+                        lambda region: pd.DataFrame(columns=["facility_id", "latitude", "longitude"]))
     acct = pd.DataFrame({  # litres; 3 facilities x 2 months
         "facility_id": ["f1", "f1", "f2", "f2", "f3", "f3"], "operator": ["A", "A", "B", "B", "C", "C"],
         "city": ["Bengaluru", "Bengaluru", "Chennai", "Chennai", "Pune", "Pune"],
@@ -92,7 +106,8 @@ def test_equity_overlay_shares_on_a_synthetic_account(monkeypatch):
         "water_scarcity_l_eq": [300e3, 300e3, 100e3, 100e3, 100e3, 100e3]})
     df, s = equity.equity_overlay(acct)
     by = df.set_index("facility_id")
-    assert by.loc["f1", "gw_category"] == "over-exploited" and by.loc["f1", "gw_stage_source"] == "city"
+    assert by.loc["f1", "gw_category"] == "over-exploited" and by.loc["f1", "gw_stage_source"] == "district_name"
+    assert by.loc["f1", "gw_unit"] == "Bengaluru (Urban)" and by.loc["f1", "gw_match"] == "exact"
     assert by.loc["f2", "gw_category"] == "critical"
     assert by.loc["f3", "gw_category"] == "safe" and by.loc["f3", "gw_stage_source"] == "state"   # state fallback
     assert s["total_scarcity_m3eq_yr"] == 1000.0                                                    # m3-eq

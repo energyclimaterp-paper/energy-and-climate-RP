@@ -14,6 +14,7 @@ None is needed to produce the account. Run them from the repository root, for ex
 | `gadm_gem_state_check.py` | checks GEM power-plant state labels against GADM boundaries |
 | `robustness_round6.py` | validation against operator reports, US on eGRID + EIA, routing Monte Carlo, forecast value for routing, climate WUE, location sensitivity → `results/round6_robustness/` |
 | `robustness_round7.py` | round-7 fixes (capacity basis, ZLD physics, cold-weather WUE, siting carbon basis, Sobol, groundwater scope, status-quo baseline) and consistency checks → `results/round7_fixes/` |
+| `audit_ablations.py` | one factor at a time on the frozen round-7 accounts (utilisation, WUE, cooling technology, carbon basis, renewable-mandate credit, decision rule, dry-cooling penalty, routing structure, US capacity basis and facility type, AWARE cap, hydro and EWIF, Q2 cut-offs, ZLD physics, routing MC bands, geocode radius, groundwater placement): what each factor moves → `results/audit_ablations/` |
 | `epoch_crosscheck.py` | US coverage of the Epoch AI frontier datacenter list (`us/epoch_crosscheck.md`) |
 
 ## Paper tables and inputs

@@ -1,35 +1,43 @@
 """L7 / Q2 extension — C7 groundwater-equity overlay (distributional diagnostic).
 
-Overlays each India facility's scarcity-weighted water burden on the local CGWB
-groundwater **stage of extraction** (city/district where available, else state), to
-show how much of the burden lands on already over-exploited aquifers. Diagnostic, never
-prescriptive. Standalone from the committed account — no pipeline re-run.
+Overlays each India facility's on-site scarcity-weighted water on the CGWB groundwater stage of
+extraction of the assessment unit it sits in, to show how much of the burden lands on already
+over-exploited aquifers. Diagnostic, never prescriptive. Standalone from the committed account.
+
+Placing a facility (equity.location_method, geo/locate.py). The placement is never finer than the geocode:
+  district            a facility with a SITE geocode (geocode_method in equity.point_geocodes, i.e. researched
+                      coordinates) is placed by its point: the GADM district it falls in
+  district_name       a facility known only to its city (a city-centroid geocode, or no coordinates) is
+                      placed by its city: the district(s) the city lies in (locate.city_districts). A city
+                      spanning several districts (Mumbai: Mumbai City + Mumbai Suburb, as CGWB assesses it)
+                      takes CGWB's own aggregate over them, total extraction / extractable resource
+  state               otherwise (no district table for the state, or a district that does not match), the
+                      state's stage. Delhi is assessed as a whole (CGWB's Delhi figure is the NCT's).
+District names pass through the place-name crosswalk (renames, spelling variants) and match a CGWB
+district of the facility's state exactly, or by a fuzzy match at equity.fuzzy_min_ratio or above (gw_match
+records which). Every CGWB district table on disk is used (data/cgwb/<State>_Groundwater_Availability_
+Utiliz*.csv); the national table gives the state stages. Nothing here is specific to this study's facilities.
 
 CGWB "Stage of GW extraction (%)": >100 = over-exploited (drawing beyond recharge),
 90-100 critical, 70-90 semi-critical, <70 safe (CGWB/CGWA categories).
+
+Caveats (state them with the result): the stage is ANNUAL (no dry-season figure); a district is a coarse
+unit; and the overlay places a facility OVER a stressed aquifer — it does not show that the facility
+DRAWS from it (many datacenters use municipal or tanker water).
 """
 from __future__ import annotations
+
+import difflib
+import glob
+import os
 
 import numpy as np
 import pandas as pd
 
+from dcfootprint.geo.locate import canonical_names, city_districts, norm_name
 from dcfootprint.io.facilities import _repo_root
 
-# account city -> CGWB district key AFTER _norm() (which strips "urban"/"rural"/parens)
-_CITY_ALIASES = {
-    "bengaluru": "bangalore",
-    "new delhi": "delhi", "gurugram": "gurgaon",
-    "greater noida": "gautam buddha nagar", "noida": "gautam buddha nagar",
-    "navi mumbai": "thane",
-}
-
-
-def _norm(s: pd.Series) -> pd.Series:
-    return (s.fillna("").astype(str).str.lower()
-            .str.replace(r"\(.*?\)", "", regex=True)
-            .str.replace(r"[^a-z0-9\s]", " ", regex=True)
-            .str.replace(r"\b(urban|rural|district|total)\b", " ", regex=True)
-            .str.replace(r"\s+", " ", regex=True).str.strip())
+_norm = norm_name        # kept for callers that import the old name
 
 
 def categorise(stage: float) -> str:
@@ -44,39 +52,140 @@ def categorise(stage: float) -> str:
     return "safe"
 
 
-def load_cgwb_stage() -> tuple[dict, dict]:
+def _column(t: pd.DataFrame, key: str):
+    """The numeric column of `t` whose name contains `key` (case-insensitive), else NaN."""
+    col = next((c for c in t.columns if key in c.lower()), None)
+    return pd.to_numeric(t[col], errors="coerce") if col else np.nan
+
+
+def load_cgwb_stage() -> tuple[pd.DataFrame, dict]:
+    """(units, state_map). units = [state_norm, district_norm, district, stage_pct, extraction, resource],
+    one row per CGWB district from every district table on disk (extraction = total annual extraction,
+    resource = annual extractable resource, both ham: what CGWB aggregates a stage from); state_map =
+    {state_norm: stage %} from the national table. A missing national table raises FileNotFoundError
+    (the caller degrades)."""
     root = _repo_root() / "data" / "cgwb"
-    city = pd.read_csv(root / "Major_Cities_Groundwater_Availability_Utilizatio.csv")
     state = pd.read_csv(root / "India_Groundwater_Availability_Utilization_and_E.csv")
-    cs = next(c for c in city.columns if "Stage of GW" in c)
     ss = next(c for c in state.columns if "Stage of GW" in c)
-    cn = next(c for c in city.columns if "District" in c or "City" in c)
     sn = next(c for c in state.columns if "State" in c)
-    city_map = dict(zip(_norm(city[cn]), pd.to_numeric(city[cs], errors="coerce")))
-    state_map = dict(zip(_norm(state[sn]), pd.to_numeric(state[ss], errors="coerce")))
-    return {k: v for k, v in city_map.items() if k}, {k: v for k, v in state_map.items() if k}
+    state_map = {k: v for k, v in zip(norm_name(state[sn]), pd.to_numeric(state[ss], errors="coerce")) if k}
+    frames = []
+    for f in sorted(glob.glob(str(root / "*_Groundwater_Availability_Utiliz*.csv"))):
+        b = os.path.basename(f)
+        if b.startswith(("India_", "Major_Cities_")):
+            continue
+        st = b.split("_Groundwater")[0].replace("_", " ")
+        t = pd.read_csv(f)
+        sc = next(c for c in t.columns if "Stage of GW" in c)
+        dn = next(c for c in t.columns if "District" in c)
+        frames.append(pd.DataFrame({"state_norm": norm_name(pd.Series([st])).iloc[0],
+                                    "district": t[dn].astype(str),
+                                    "stage_pct": pd.to_numeric(t[sc], errors="coerce"),
+                                    "extraction": _column(t, "total annual extraction"),
+                                    "resource": _column(t, "annual extractable")}))
+    cols = ["state_norm", "district_norm", "district", "stage_pct", "extraction", "resource"]
+    if not frames:
+        return pd.DataFrame(columns=cols), state_map
+    units = pd.concat(frames, ignore_index=True)
+    units["district_norm"] = norm_name(units["district"])
+    units = units[units["district_norm"].ne("") & ~units["district_norm"].str.startswith("total")]
+    return units[cols].reset_index(drop=True), state_map
+
+
+def _match_row(state_norm: str, name: str, by_state: dict, min_ratio: float) -> tuple[pd.Series | None, str]:
+    """(CGWB unit row, how) for `name` among the CGWB districts of the state: exact, else the best fuzzy
+    match at min_ratio or above. how = 'exact' | 'fuzzy:<ratio>'; (None, '') when nothing matches."""
+    u = by_state.get(state_norm)
+    if u is None or not name:
+        return None, ""
+    hit = u[u["district_norm"] == name]
+    if len(hit):
+        return hit.iloc[0], "exact"
+    best = difflib.get_close_matches(name, u["district_norm"].tolist(), n=1, cutoff=min_ratio)
+    if best:
+        return (u[u["district_norm"] == best[0]].iloc[0],
+                f"fuzzy:{difflib.SequenceMatcher(None, name, best[0]).ratio():.2f}")
+    return None, ""
+
+
+def _place(state_norm: str, names: tuple[str, ...], by_state: dict, min_ratio: float) -> tuple[float, str, str]:
+    """(stage %, unit, how) of a facility in the CGWB district(s) `names`. One district: its stage. Several
+    (a city spanning districts): CGWB's aggregate, total extraction / extractable resource over them. Every
+    district must match (and carry volumes, for an aggregate); otherwise (NaN, '', '') and the caller falls
+    back to the state."""
+    hits = [_match_row(state_norm, n, by_state, min_ratio) for n in names]
+    if not hits or any(r is None for r, _ in hits):
+        return np.nan, "", ""
+    rows = pd.DataFrame([r for r, _ in hits]).drop_duplicates("district")
+    how = "+".join(h for _, h in hits)
+    if len(rows) == 1:
+        return float(rows["stage_pct"].iloc[0]), str(rows["district"].iloc[0]), how
+    vol = rows.reindex(columns=["extraction", "resource"]).astype(float)
+    if vol.isna().any().any() or vol["resource"].sum() <= 0:
+        return np.nan, "", ""
+    return float(vol["extraction"].sum() / vol["resource"].sum() * 100), " + ".join(rows["district"]), how
+
+
+def _point_districts(frame: pd.DataFrame, point_geocodes: set[str]) -> pd.Series:
+    """The GADM district each row's facility sits in, for rows whose point is a site geocode
+    (geocode_method in `point_geocodes`; a frame's own coordinates without a geocode_method count as one);
+    NaN for every other row. Coordinates come from the frame, else from the India facility spine."""
+    from dcfootprint.geo import locate
+    from dcfootprint.settings import params
+    none = pd.Series(np.nan, index=frame.index, dtype=object)
+    if not (_repo_root() / params()["grid"]["gadm_path"]).exists():
+        print("[equity] GADM districts not on disk; placing facilities by name")
+        return none
+    located = locate.attach_coordinates(frame, region="India")
+    if not {"latitude", "longitude"} <= set(located.columns):
+        return none
+    located = located.set_axis(frame.index)                 # a left merge on a unique key keeps row order
+    if "geocode_method" in located.columns:
+        gm = located["geocode_method"]
+        site = gm.isna() | gm.astype(str).isin(point_geocodes)
+        located = located.assign(latitude=located["latitude"].where(site),
+                                 longitude=located["longitude"].where(site))
+    return locate.gadm_district(located)["gadm_district"]
 
 
 def attach_gw_stage(df: pd.DataFrame) -> pd.DataFrame:
-    """Add gw_stage_pct / gw_stage_source / gw_category by matching each row's city
-    (alias-normalised, CGWB major-cities) else its state to the CGWB stage of extraction.
-    India only. Shared with the Q2 scorecard so Q2 carries the groundwater dimension.
-    Without the CGWB files (data/cgwb/ is not in git) the columns are added empty (category
-    "unknown") and a message is printed, so Q2 still runs -- the same fallback idea as the
-    consumption-carbon basis when the Electricity Maps cache is absent."""
+    """Add gw_stage_pct / gw_stage_source / gw_unit / gw_match / gw_category to each row (India only),
+    placing it as described in the module docstring. Shared with the Q2 scorecard. Without the CGWB files
+    (data/cgwb/ is not in git) the columns are added empty (category "unknown") and a message is printed,
+    so Q2 still runs."""
     try:
-        city_map, state_map = load_cgwb_stage()
+        units, state_map = load_cgwb_stage()
     except FileNotFoundError as exc:
         print(f"[equity] CGWB files not found ({exc.filename}); groundwater columns left empty")
-        return df.assign(gw_stage_pct=np.nan, gw_stage_source="", gw_category="unknown")
+        return df.assign(gw_stage_pct=np.nan, gw_stage_source="", gw_unit="", gw_match="", gw_category="unknown")
+    from dcfootprint.settings import params
+    cfg = params().get("equity", {})
+    min_ratio = float(cfg.get("fuzzy_min_ratio", 0.85))
+    point_geocodes = set(cfg.get("point_geocodes", ["site_address", "site_campus", "site_locality"]))
     out = df.copy()
-    cnorm = _norm(out["city"]).replace(_CITY_ALIASES)
-    snorm = _norm(out["state"])
-    out["gw_stage_pct"] = [city_map.get(c, np.nan) for c in cnorm]
-    out["gw_stage_source"] = np.where(out["gw_stage_pct"].notna(), "city", "")
-    miss = out["gw_stage_pct"].isna()
-    out.loc[miss, "gw_stage_pct"] = [state_map.get(s, np.nan) for s in snorm[miss]]
-    out.loc[miss & out["gw_stage_pct"].notna(), "gw_stage_source"] = "state"
+    state = out["state"] if "state" in out.columns else pd.Series("", index=out.index)
+    city = out["city"] if "city" in out.columns else pd.Series("", index=out.index)
+    snorm = norm_name(state)
+    gadm = (_point_districts(out, point_geocodes) if cfg.get("location_method", "district_polygon") == "district_polygon"
+            else pd.Series(np.nan, index=out.index, dtype=object))
+    by_point = gadm.notna()
+    point_names = canonical_names(gadm.fillna("").astype(str), state)
+    city_names = city_districts(city.fillna("").astype(str), state)
+    by_state = {s: g for s, g in units.groupby("state_norm")}
+
+    rows = []
+    for i in out.index:
+        names = (point_names[i],) if by_point[i] else city_names[i]
+        stage, unit, how = _place(snorm[i], names, by_state, min_ratio)
+        if pd.notna(stage):
+            rows.append((stage, "district" if by_point[i] else "district_name", unit, how))
+            continue
+        sv = state_map.get(snorm[i], np.nan)
+        rows.append((sv, "state", str(state[i]), "state") if pd.notna(sv) else (np.nan, "", "", ""))
+    out["gw_stage_pct"] = [r[0] for r in rows]
+    out["gw_stage_source"] = [r[1] for r in rows]
+    out["gw_unit"] = [r[2] for r in rows]
+    out["gw_match"] = [r[3] for r in rows]
     out["gw_category"] = out["gw_stage_pct"].map(categorise)
     return out
 
@@ -103,7 +212,8 @@ def equity_overlay(account: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     has_onsite = "water_scarcity_onsite_l_eq" in account.columns
     if has_onsite:
         agg["scarcity_onsite_m3eq_yr"] = ("water_scarcity_onsite_l_eq", lambda s: s.sum() / 1000.0)
-    ann = account.groupby(["facility_id", "operator", "city", "state"], as_index=False).agg(**agg)
+    keys = [k for k in ("facility_id", "operator", "city", "state") if k in account.columns]
+    ann = account.groupby(keys, as_index=False).agg(**agg)
     ann = attach_gw_stage(ann)
 
     summary = {"total_scarcity_m3eq_yr": round(float(ann["scarcity_m3eq_yr"].sum()), 0),
@@ -131,5 +241,6 @@ if __name__ == "__main__":
     for k, v in s.items():
         print(f"  {k}: {v}")
     print("\ntop 10 facilities by burden x local groundwater stress:")
-    print(df.head(10)[["operator", "city", "state", "scarcity_m3eq_yr", "gw_stage_pct", "gw_stage_source", "gw_category"]].to_string(index=False))
+    print(df.head(10)[["operator", "city", "state", "scarcity_m3eq_yr", "gw_stage_pct", "gw_stage_source",
+                       "gw_unit", "gw_match", "gw_category"]].to_string(index=False))
     print(f"\nwrote {out}")

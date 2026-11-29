@@ -92,13 +92,16 @@ def _ci_forecast(account: pd.DataFrame) -> np.ndarray:
 
 
 def prepare(account: pd.DataFrame, legal: bool = True, budget_alpha: float | None = None,
-            A_basin: pd.DataFrame | None = None) -> dict:
+            A_basin: pd.DataFrame | None = None, overrides: dict | None = None) -> dict:
     """Facility x month arrays (facilities sorted by id) + incidence + budgets. `A_basin` is the
-    L4 facility x basin incidence from the pipeline (built here from the account if omitted)."""
+    L4 facility x basin incidence from the pipeline (built here from the account if omitted).
+    `overrides` replaces routing.* parameters for this problem only (e.g. {"flexible_share": 0.2}); they
+    travel with the problem as P["rp_overrides"], and every routine reads config + those overrides (_rp)."""
     from dcfootprint.geo.incidence import build_incidence
     from dcfootprint.policy.gap import region_effects
     from dcfootprint.project.recharge import basin_budgets
-    rp = _params()
+    rp = {**_params(), **(overrides or {})}
+    re_credit = float(_cfg_params()["grid"].get("re_supply_carbon_credit", 1.0))
     a = account.sort_values(["facility_id", "month"]).reset_index(drop=True).copy()
     a["ci_hat"] = _ci_forecast(a)
     a["u_carbon"] = a["carbon_tco2"] / a["e_it_mwh"]                        # tCO2 / MWh-IT
@@ -113,8 +116,8 @@ def prepare(account: pd.DataFrame, legal: bool = True, budget_alpha: float | Non
             m = a["state"] == st
             if "zld_mandate" in eff:
                 a.loc[m, ["u_onsite", "u_s1"]] *= (1 - eff["zld_mandate"])
-            if "re_share_min" in eff:
-                a.loc[m, ["u_carbon", "u_carbon_hat"]] *= (1 - eff["re_share_min"])
+            if "re_share_min" in eff:                    # credited share: grid.re_supply_carbon_credit
+                a.loc[m, ["u_carbon", "u_carbon_hat"]] *= (1 - eff["re_share_min"] * re_credit)
             if "ban_new_above_mw" in eff:
                 a.loc[m & (a["capacity_mw"] >= eff["ban_new_above_mw"]), "banned"] = True
     a["u_scarcity"] = a["u_s1"] + a["u_s2"]
@@ -161,11 +164,16 @@ def prepare(account: pd.DataFrame, legal: bool = True, budget_alpha: float | Non
         fixed_peak = np.maximum(fixed_peak, Dfix)
     return {"a": a, "A": A_basin, "arr": arr, "R": R, "R_bar": R_bar, "F": F, "B": B,
             "zones": zones, "zone_idx": zone_idx, "ci_true": ci_true, "ci_hat": ci_hat,
-            "norms": (c_mean, s_mean, w_mean),
+            "norms": (c_mean, s_mean, w_mean), "rp_overrides": dict(overrides or {}),
             "fixed_only_peak_queue_m3": float(fixed_peak.max() / 1000.0),
             "budgets": bud, "fixed_w": fixed_w, "alpha": alpha,
             "n_unstabilisable": int((fixed_w.sum(axis=1) > R.sum(axis=1)).sum()),
             "overdraft_basin_months": int((R <= 0).sum())}
+
+
+def _rp(P: dict) -> dict:
+    """The routing parameters of problem P: config routing.* with P's overrides on top."""
+    return {**_params(), **P.get("rp_overrides", {})}
 
 
 def _lp_month(cost, head, pool):
@@ -194,7 +202,7 @@ def _agents(P: dict, perfect_foresight: bool):
 
 
 def simulate(P: dict, policy: str, seed: int = 0, V: float | None = None, solver: str | None = None) -> dict:
-    rp, arr, A = _params(), P["arr"], P["A"].values
+    rp, arr, A = _rp(P), P["arr"], P["A"].values
     V = float(rp["V"]) if V is None else V
     solver = rp.get("solver", "price_decomposition") if solver is None else solver
     if solver == "price_decomposition" and policy not in ("static", "status_quo"):
@@ -229,7 +237,7 @@ def simulate(P: dict, policy: str, seed: int = 0, V: float | None = None, solver
 def _simulate_agents(P: dict, policy: str, seed: int, V: float) -> dict:
     """Same controller as simulate(), solved by price decomposition (routing/agents.py)."""
     from dcfootprint.routing.agents import run_month
-    rp, arr, A = _params(), P["arr"], P["A"].values
+    rp, arr, A = _rp(P), P["arr"], P["A"].values
     flex, lam = float(rp["flexible_share"]), float(rp["lambda"])
     pools = _pools(P, seed, float(rp["demand_noise"]), flex)
     grids, basins, facs = _agents(P, perfect_foresight=(policy == "lyapunov_pf"))
@@ -251,7 +259,7 @@ def _simulate_agents(P: dict, policy: str, seed: int, V: float) -> dict:
 
 def oracle(P: dict, qcap: np.ndarray, seed: int = 0) -> dict:
     """Offline LP over all 12 months, perfect foresight, D_b(t) <= qcap_b."""
-    rp, arr, A = _params(), P["arr"], P["A"].values
+    rp, arr, A = _rp(P), P["arr"], P["A"].values
     flex = float(rp["flexible_share"])
     pools = _pools(P, seed, float(rp["demand_noise"]), flex)
     F, B, T = P["F"], P["B"], 12
@@ -309,15 +317,17 @@ def _score(P, policy, X, Dhist, pools):
             "penalty": float((X * arr["cost_true"]).sum() / arr["e_it_mwh"].sum()),   # per MWh-IT, normalised
             "peak_basin_queue_m3": float(Dhist.max() / 1000.0),
             "end_backlog_m3": float(Dhist[:, -1].sum() / 1000.0),
-            "unserved_mwh": _unserved(pools.sum() + (1 - _params()["flexible_share"]) * arr["e_it_mwh"].sum(), X.sum()),
+            "unserved_mwh": _unserved(pools.sum() + (1 - float(_rp(P)["flexible_share"]))
+                                      * arr["e_it_mwh"].sum(), X.sum()),
             "_qpeak_by_basin": Dhist.max(axis=1)}
 
 
 def compare(account: pd.DataFrame, seeds: int | None = None, legal: bool = True,
-            budget_alpha: float | None = None, A_basin: pd.DataFrame | None = None) -> pd.DataFrame:
-    rp = _params()
+            budget_alpha: float | None = None, A_basin: pd.DataFrame | None = None,
+            overrides: dict | None = None) -> pd.DataFrame:
+    P = prepare(account, legal=legal, budget_alpha=budget_alpha, A_basin=A_basin, overrides=overrides)
+    rp = _rp(P)
     seeds = int(rp["seeds"]) if seeds is None else seeds
-    P = prepare(account, legal=legal, budget_alpha=budget_alpha, A_basin=A_basin)
     runs = []
     for s in range(seeds):
         for pol in ["status_quo", "static", "greedy", "lyapunov", "lyapunov_pf"]:

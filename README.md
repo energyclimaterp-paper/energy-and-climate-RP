@@ -64,11 +64,11 @@ Two later rounds revise the numbers above; `round5_final/` itself is frozen.
 │   ├── config/                       # Assumptions, parameters, legal limits, policy sources
 │   ├── src/dcfootprint/              # Pipeline implementation, layers L0-L9
 │   ├── tests/                        # pytest suite
-│   ├── experiments/                  # Checks and forecasting benchmark
-│   ├── workflow/
-│   │   └── Snakefile                 # Optional Snakemake wrapper
+│   ├── experiments/                  # Checks, robustness runs, ablations, forecasting benchmark
 │   └── results/
 │       ├── round5_final/             # Frozen canonical snapshot used in the paper
+│       ├── round7_fixes/             # Round-7 bug fixes and consistency checks
+│       ├── audit_ablations/          # One-factor ablations on the round-7 accounts
 │       └── generation_basis_check/   # India generation-carbon-basis sensitivity
 ├── runs/
 │   ├── forecast_benchmark_2026-09-28/

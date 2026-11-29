@@ -1,12 +1,19 @@
 """L2 — energy. E_IT = capacity_MW * utilisation * hours(month); E_grid = E_IT * PUE.
 Utilisation & PUE from parameters.yaml (by facility type; PUE by operator where
-disclosed). Facility type is inferred from the operator (hyperscaler vs colocation).
+disclosed). Facility type comes from the config registry (energy.facility_type): an operator
+in hyperscale_operators, or (optionally) a facility at or above hyperscale_min_mw, is
+hyperscale; otherwise the region's default type.
 
 Capacity must be IT capacity. Rows whose `capacity_basis` is listed in
 energy.facility_power_capacity_bases (the India list's `operational_total`: total facility
 power, see its Notes & Method sheet) are converted with the facility's PUE,
 C_IT = C_recorded / PUE, the same rule the US inventory applies (io/us_facilities.py).
 `capacity_mw` is then the IT capacity and `capacity_recorded_mw` the stated figure.
+
+The account covers the fleet operational at the inventory snapshot, evaluated on the account year's grid
+and climate. With energy.count_from_operational_date (a sensitivity), a facility with a first operational
+month (`operational_from`, US only) counts from that month, and one not yet operating in the account year
+is left out (operating_flag).
 Pure + vectorised; the caller validates the assembled account.
 """
 from __future__ import annotations
@@ -27,14 +34,28 @@ def facility_power_mask(basis: pd.Series, params: dict) -> np.ndarray:
     bases = {str(b) for b in params["energy"].get("facility_power_capacity_bases", [])}
     return basis.astype("string").fillna("").isin(bases).to_numpy()
 
-_HYPERSCALERS = ("microsoft", "google", "aws", "amazon", "meta", "facebook", "oracle")
-
-
-def infer_facility_type(operator: str, operator_family: str) -> str:
+def infer_facility_type(operator: str, operator_family: str = "", capacity_mw: float | None = None,
+                        params: dict | None = None, default: str | None = None) -> str:
+    """hyperscale if the operator (or its family) names an operator in
+    energy.facility_type.hyperscale_operators, or if the stated capacity is at least
+    energy.facility_type.hyperscale_min_mw (when set); else `default` (the region's fallback,
+    region_config.<R>.default_facility_type) or energy.facility_type.default_type."""
+    if params is None:
+        from dcfootprint.settings import params as _p
+        params = _p()
+    cfg = params["energy"].get("facility_type", {})
     text = f"{operator} {operator_family}".lower()
-    if any(h in text for h in _HYPERSCALERS):
+    if any(str(h).lower() in text for h in cfg.get("hyperscale_operators", [])):
         return "hyperscale"
-    return "colocation"   # India market is colocation-dominant (fallback for 'unknown')
+    mn = cfg.get("hyperscale_min_mw")
+    if mn is not None and capacity_mw is not None and pd.notna(capacity_mw) and float(capacity_mw) >= float(mn):
+        return "hyperscale"
+    return default or cfg.get("default_type", "colocation")
+
+
+def region_default_type(params: dict, region: str | None) -> str | None:
+    """region_config.<region>.default_facility_type, if set."""
+    return (params.get("region_config", {}).get(region) or {}).get("default_facility_type") if region else None
 
 
 def month_hours(year: int) -> pd.DataFrame:
@@ -51,7 +72,9 @@ def energy_account(fac: pd.DataFrame, params: dict, year: int) -> pd.DataFrame:
 
     f = fac.copy()
     fam = f["operator_family"] if "operator_family" in f.columns else pd.Series([""] * len(f), index=f.index)
-    f["facility_type"] = [infer_facility_type(o, of) for o, of in zip(f["operator"].fillna(""), fam.fillna(""))]
+    reg = f["region"] if "region" in f.columns else pd.Series([None] * len(f), index=f.index)
+    f["facility_type"] = [infer_facility_type(o, of, c, params, region_default_type(params, r))
+                          for o, of, c, r in zip(f["operator"].fillna(""), fam.fillna(""), f["capacity_mw"], reg)]
     f["utilisation"] = f["facility_type"].map(lambda t: util_cfg.get(t, util_cfg["unknown"])["default"])
     f["pue"] = f["facility_type"].map(lambda t: pue_cfg.get(t, pue_cfg["unknown"])["default"])
 
@@ -67,8 +90,19 @@ def energy_account(fac: pd.DataFrame, params: dict, year: int) -> pd.DataFrame:
     hrs = month_hours(year)
     fm = f.merge(hrs, how="cross")
     fm["e_it_mwh"] = fm["capacity_mw"] * fm["utilisation"] * fm["hours"]
+    if params["energy"].get("count_from_operational_date", False) and "operational_from" in fm.columns:
+        op_from = pd.to_datetime(fm["operational_from"])
+        fm = fm[~(op_from > pd.Timestamp(year=year, month=12, day=1))].copy()     # not yet operating that year
+        fm["e_it_mwh"] = fm["e_it_mwh"] * operating_flag(pd.to_datetime(fm["operational_from"]), fm["month"], year)
     fm["e_grid_mwh"] = fm["e_it_mwh"] * fm["pue"]
     return fm
+
+
+def operating_flag(op_from: pd.Series, month, year: int) -> np.ndarray:
+    """1.0 where a facility operates in (year, month), else 0.0: from the first day of its operational
+    month on; a facility without an operational date (NaT) operates in every month."""
+    start = pd.to_datetime(pd.DataFrame({"year": year, "month": np.asarray(month), "day": 1})).to_numpy()
+    return (op_from.isna().to_numpy() | (op_from.to_numpy() <= start)).astype(float)
 
 
 def correct_capacity_basis(account: pd.DataFrame, basis_by_facility: pd.Series, params: dict) -> pd.DataFrame:

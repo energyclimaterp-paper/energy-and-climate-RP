@@ -191,7 +191,7 @@ def _write_report(account, cal, fc, rech, levers_df, gap_overlay, routing, scard
                  f"winner **{bt['winner']}**; skill vs seasonal naive {bt['skill_vs_naive']}. "
                  f"Bands = empirical backtest error quantiles. earlier cached benchmark reused: "
                  f"{'yes — its Nexus rows are Chronos-2 in the Nexus slot, labelled as such' if fc.get('core_benchmark') else 'n/a'}.")
-    if rech is not None: L.append(f"## L3 Recharge (R-hat)\n- monsoon-peaked seasonal recharge (peak month {int(rech.loc[rech['recharge_mult'].idxmax(),'month'])}); shapes the Q3 basin budgets.")
+    if rech is not None: L.append(f"## L3 Recharge (R-hat)\n- monsoon-peaked seasonal recharge profile from G3P (peak month {int(rech.loc[rech['recharge_mult'].idxmax(),'month'])}); context only: the Q1 and Q3 basin budgets come from AWARE's water remaining (project/recharge.basin_budgets).")
     if gap_overlay:
         rc = gap_overlay.get("rag_corpus", {})
         rc_line = (f" Evidence: RAG corpus of {rc['n_documents']} cited policy docs "

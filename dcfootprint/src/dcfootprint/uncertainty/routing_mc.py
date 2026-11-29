@@ -70,9 +70,13 @@ def ci_groups(account: pd.DataFrame) -> dict[str, str]:
     return {str(zone): label[key[zone]] for zone in z.index}
 
 
+STRUCTURAL = "rs_"          # draw-key prefix of a structural routing parameter (absolute value, not a multiplier)
+
+
 def _ranges(account: pd.DataFrame) -> dict:
     b = _bands()
-    ci_band = tuple(_cfg_params()["uncertainty"].get("ci_zone_band", (1.0, 1.0)))
+    unc = _cfg_params()["uncertainty"]
+    ci_band = tuple(unc.get("ci_zone_band", (1.0, 1.0)))
     r = {}
     for t in sorted(account["facility_type"].astype(str).unique()):
         r[f"util_{t}"] = b["util"].get(t, b["util"]["unknown"])
@@ -80,12 +84,21 @@ def _ranges(account: pd.DataFrame) -> dict:
     r.update({"wue": b["wue"], "ewif": b["ewif"], "hydro": b["hydro"]})
     for g in sorted(set(ci_groups(account).values())):
         r[f"ci_{g}"] = ci_band
+    for k, band in (unc.get("routing_structural_bands") or {}).items():   # flexible_share, max_util, lambda
+        r[STRUCTURAL + k] = tuple(band)
     return r
 
 
-def _one_run(account: pd.DataFrame, A_basin, seed: int, legal: bool) -> dict:
+def _modes(ranges: dict) -> dict:
+    """Mode of each draw: 1.0 for a multiplier; the configured routing value for a structural parameter."""
+    rp = _cfg_params()["routing"]
+    return {k: (min(max(float(rp[k[len(STRUCTURAL):]]), lo), hi) if k.startswith(STRUCTURAL) else 1.0)
+            for k, (lo, hi) in ranges.items()}
+
+
+def _one_run(account: pd.DataFrame, A_basin, seed: int, legal: bool, overrides: dict | None = None) -> dict:
     from dcfootprint.routing import lyapunov
-    P = lyapunov.prepare(account, legal=legal, A_basin=A_basin)
+    P = lyapunov.prepare(account, legal=legal, A_basin=A_basin, overrides=overrides)
     out = {}
     for pol in ("static", "greedy", "lyapunov", "lyapunov_pf"):
         out[pol] = lyapunov.simulate(P, pol, seed=seed)
@@ -110,13 +123,15 @@ def routing_monte_carlo(account: pd.DataFrame, n: int | None = None, seed: int =
     base = account.sort_values(["facility_id", "month"]).reset_index(drop=True).copy()
     base["ci_hat"] = lyapunov._ci_forecast(base)            # base-run forecast, rescaled per draw
     ranges = _ranges(base)
+    modes = _modes(ranges)
     rng = np.random.default_rng(seed)
-    draws = {k: _draw(rng, lo, 1.0, hi, n, dist) for k, (lo, hi) in ranges.items()}
+    draws = {k: _draw(rng, lo, modes[k], hi, n, dist) for k, (lo, hi) in ranges.items()}
 
     rows = []
     for i in range(n):
         x = {k: float(v[i]) for k, v in draws.items()}
-        rows.append({**x, **_one_run(scale_account(base, x), A_basin, seed=i, legal=legal)})
+        over = {k[len(STRUCTURAL):]: v for k, v in x.items() if k.startswith(STRUCTURAL)}
+        rows.append({**x, **_one_run(scale_account(base, x), A_basin, seed=i, legal=legal, overrides=over or None)})
     df = pd.DataFrame(rows)
     return df, summarise(df, list(ranges), dist, legal)
 

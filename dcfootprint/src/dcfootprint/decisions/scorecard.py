@@ -1,15 +1,21 @@
 """L7 / Q2 — existing-DC environmental scorecard.
 
 Per facility: annual carbon, physical water, scarcity-weighted water, each as a
-RELATIVE PERCENTILE within India (robust to the util/PUE scalar, red-team R1) plus
-the absolute value. A harm flag fires when scarcity-weighted water is in the top
-quartile AND the facility's basin is high-scarcity. Flagged facilities get the lever
-that saves the most scarcity-weighted water AT THAT FACILITY (counterfactual/levers.py),
-and every facility carries its jurisdiction's legal obligations (policy/gap.py).
+RELATIVE PERCENTILE within its region (robust to the util/PUE scalar, red-team R1) plus
+the absolute value. A harm flag fires when scarcity-weighted water is at or above the
+scorecard.harm_scarcity_quantile of the region AND the facility's mean basin factor is at or
+above scorecard.harm_cf_quantile (both relative, within-region thresholds; config). Facilities with
+identical inputs tie exactly in every percentile and threshold (decisions/ranking.py). Flagged
+facilities get the lever that saves the most scarcity-weighted water AT THAT FACILITY
+(counterfactual/levers.py), and every facility carries its jurisdiction's legal obligations
+(policy/gap.py).
 """
 from __future__ import annotations
 
 import pandas as pd
+
+from dcfootprint.decisions.ranking import pct_rank, snap_ties
+from dcfootprint.settings import params as _cfg_params
 
 
 def scorecard(account: pd.DataFrame) -> pd.DataFrame:
@@ -31,12 +37,16 @@ def scorecard(account: pd.DataFrame) -> pd.DataFrame:
                       ("scarcity_m3eq_yr", "scarcity_pctile"),
                       ("carbon_per_mw", "carbon_intensity_pctile"),
                       ("scarcity_per_mw", "scarcity_intensity_pctile")]:
-        ann[name] = (ann[col].rank(pct=True) * 100).round(0)
+        ann[name] = pct_rank(ann[col])                  # ties within floating-point noise share one rank
 
-    top_q = ann["scarcity_m3eq_yr"].quantile(0.75)
-    high_cf = ann["mean_cf"].quantile(0.60)
-    ann["harm_flag"] = (ann["scarcity_m3eq_yr"] >= top_q) & (ann["mean_cf"] >= high_cf)
-    ann["verdict"] = pd.cut(ann["scarcity_pctile"], [-1, 50, 75, 101],
+    sc = _cfg_params().get("scorecard", {})
+    scarcity = pd.Series(snap_ties(ann["scarcity_m3eq_yr"]), index=ann.index)
+    cf = pd.Series(snap_ties(ann["mean_cf"]), index=ann.index)
+    top_q = scarcity.quantile(float(sc.get("harm_scarcity_quantile", 0.75)))
+    high_cf = cf.quantile(float(sc.get("harm_cf_quantile", 0.60)))
+    ann["harm_flag"] = (scarcity >= top_q) & (cf >= high_cf)
+    lo, hi = sc.get("verdict_pctile_bins", (50, 75))
+    ann["verdict"] = pd.cut(ann["scarcity_pctile"], [-1, float(lo), float(hi), 101],
                             labels=["better than peers", "typical", "worse than peers"])
 
     lev = facility_lever_savings(account)

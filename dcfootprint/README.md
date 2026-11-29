@@ -8,29 +8,29 @@ with decision analyses on top. Start with the [repository README](../README.md) 
 dcfootprint/
 ├── pyproject.toml
 ├── config/
-│   ├── parameters.yaml           every numeric assumption, with its source and Monte Carlo band
-│   ├── datasets.yaml             dataset registry: path, granularity, join key, role
+│   ├── parameters.yaml           every numeric assumption and modelling choice, with its source and band
+│   ├── datasets.yaml             registry of every input: path, role, the module that reads it
 │   ├── eu_member_state_2023.csv  EU per-country energy and water (from the EED report)
 │   ├── legal_constraints.csv     the 7 legal rules applied in siting and routing, with links
-│   └── policy_sources.csv        the 15 collected policy documents, with links
+│   ├── policy_sources.csv        the 15 collected policy documents, with links
+│   └── place_name_crosswalk.csv  place-name gazetteer (renames, spellings, city→district), each row sourced
 ├── src/dcfootprint/
 │   ├── io/              L0  ingest (Ember, GEM, AWARE, Electricity Maps, CEA, facility lists)
-│   ├── geo/             L1  facility and power-plant linkage to grid zones and basins; L4 incidence
+│   ├── geo/             L1  linkage to grid zones, basins and districts; coastline distance; L4 incidence
 │   ├── account/         L2  energy, carbon, water account; L2.5 calibration; EU account; seasonality
 │   ├── project/         L3  carbon forecasts, 2030/2050 water and carbon scenarios, basin budgets
 │   ├── policy/          L5  policy registry and four-axis gap matrix
 │   ├── routing/         L6  Lyapunov controller, oracle, price decomposition
 │   ├── counterfactual/  L7  mitigation levers
-│   ├── decisions/       L7  harm scorecard, groundwater overlay, siting
+│   ├── decisions/       L7  harm scorecard, groundwater overlay, siting, ranking with exact ties
 │   ├── uncertainty/     L8  Monte Carlo and Sobol
 │   ├── viz/             L9  figures and maps
-│   ├── validation/          pandera data contracts
+│   ├── validation/     L2.5 data contracts, validation against reported figures, diagnostics
 │   ├── settings.py          loads and validates parameters.yaml
 │   ├── pipeline.py          India: all layers
 │   └── regions.py           US and EU
 ├── tests/               pytest suite
-├── experiments/         checks and the forecasting benchmark (see experiments/README.md)
-├── workflow/Snakefile   optional Snakemake wrapper around pipeline.py
+├── experiments/         checks, robustness runs, ablations and the forecasting benchmark (see experiments/README.md)
 └── results/             canonical snapshot and sensitivity runs (see results/README.md)
 ```
 
