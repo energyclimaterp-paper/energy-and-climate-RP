@@ -32,6 +32,22 @@ energy:
       meta: 1.08
       aws: 1.14
       google: 1.09
+  # Facility type (sets utilisation and PUE). Inferred from the operator, not from code: an operator in
+  # this registry is hyperscale; optionally, any single facility at or above hyperscale_min_mw of stated
+  # capacity is too; everything else takes default_type (region_config.<R>.default_facility_type overrides).
+  # NOT in the registry by default: AI-training campus operators (xAI, Crusoe, CoreWeave, Lambda, Nebius).
+  # The round-7 README flags xAI Colossus and Crusoe Abilene as typed colocation although they are
+  # hyperscale training campuses; adding them changes the US account (quantified in
+  # experiments/audit_ablations.py, facility-type ablation) and is the authors' call.
+  facility_type:
+    hyperscale_operators: [microsoft, google, aws, amazon, meta, facebook, oracle]
+    hyperscale_min_mw: null
+    default_type: colocation
+  # What the account year means. false (the definition used throughout): the fleet operational at the
+  # inventory snapshot (India list and Compute Atlas, 2026), evaluated on the account year's grid and
+  # climate. true (a sensitivity): a facility counts only from its first operational month (US: Compute
+  # Atlas status history, e.g. Colossus Sep 2024, Project Rainier Oct 2025; the India list has no dates).
+  count_from_operational_date: false
 
 water_onsite:             # scope-1 WUE (L per kWh IT), fleet-average -> wide band
   wue_default:
@@ -67,10 +83,18 @@ water_grid:               # scope-2 EWIF = sum(fuel_share * macknick_coeff)
     Other Fossil: 1800   # default
     Other Renewables: 500
   note: "US coefficients applied to IN/EU -> representativeness caveat + sensitivity"
+  # Region-specific coefficients: region_config.<R>.ewif_coeff_L_per_MWh overrides this table fuel by
+  # fuel (settings.ewif_coefficients). None is set: India and the EU use the US Macknick table above.
   # Hydro's 17,000 L/MWh is reservoir evaporation attributed wholly to power; run-of-river
-  # and multi-purpose reservoirs argue for far less. The MC samples a multiplier on the hydro
-  # coefficient over this band (0 = no evaporation attributed to power, 1 = full Macknick).
+  # and multi-purpose reservoirs argue for far less (Grubert 2016 allocates multi-purpose reservoir
+  # evaporation across uses). hydro_multiplier = the point estimate (share charged to power; 1.0 = full
+  # Macknick, the round-7 value); the MC samples the band (0 = no evaporation attributed to power).
+  hydro_multiplier: 1.0
   hydro_multiplier_band: [0.0, 1.0]
+  # Monte-Carlo multiplier on the non-hydro coefficients. ASSUMPTION (+-20%), not sourced: Macknick et al.
+  # 2012 report per-technology min-max ranges that would source a per-fuel band; the cooling-type structural
+  # uncertainty (once-through vs recirculating) is larger and is tested separately (audit ablations).
+  ewif_band: [0.8, 1.2]
 
 # Grid zone used for carbon CI, scope-2 EWIF and scope-2 scarcity (generation basins).
 # state    = Ember state-month generation mix (generation-based, NOT consumption; R2 caveat)
@@ -82,6 +106,16 @@ grid:
   # Electricity Maps regional flow-traced (import-adjusted) CI, which removes R2. Falls back to
   # generation if the EM key/cache is absent. US/EU unaffected (EM covers India zones only).
   carbon_basis: consumption
+  # If Electricity Maps cannot be reached (no key, no cache, no network): true = fall back to Ember
+  # generation CI and record the basis in the results label; false = fail. Only data-access errors fall
+  # back; any other error propagates (account/build.charged_ci).
+  allow_generation_fallback: true
+  # A state's renewable-SUPPLY mandate (config/legal_constraints.csv re_share_min) cuts a facility's charged
+  # carbon by re_share_min x this credit, in siting (a new facility) and routing (existing ones) alike.
+  # 1.0 = round-7 behaviour (the whole mandate credited against the CHARGED intensity). India's charged CI
+  # is already consumption-based, so full credit double-counts unless the supply is hourly-matched; 0.0
+  # removes the cut. ASSUMPTION; the audit ablations show the siting #1 depends on it.
+  re_supply_carbon_credit: 1.0
   account_year: 2024
   gem_path: "data/gem/Global-Integrated-Power-March-2026-II.xlsx"
   gadm_path: "data/gadm/gadm41_IND.gpkg"     # GADM 4.1, layer ADM_ADM_1, field NAME_1
@@ -114,15 +148,18 @@ inference:
 
 scarcity:
   method: "AWARE2.0 native monthly basin CF (data/aware gpkg); SEPARATE column, never blended"
-  # ⚠️ R3: scarcity-weighting is RIGOROUS only for scope-1 (on-site water, at the DC's own
-  # basin). Scope-2 (grid) water is consumed at the POWER PLANTS (pooled grid, other basins)
-  # -> it is NOT basin-localisable; weight scope-2 at the grid-region average, flagged coarse.
-  # => the defensible scarcity story leads with SCOPE-1; scope-2 scarcity is a bounded add-on.
-  scope1_weighting: basin_of_facility        # rigorous
-  scope2_weighting: grid_region_average      # coarse, flagged
-  # ⚠️ R9: AWARE CF=100 is the CAP (max scarcity / arid-undefined), not a plain value.
+  # R3 (resolved): scope-1 (on-site) water is weighted at the facility's own basin. Scope-2 (power-plant)
+  # water is weighted at the basins where the zone's plants sit (geo/generation_basins.py, methodology
+  # eq. 6): capacity-weighted within a fuel for India and the EU, EIA plant generation for the US.
+  # The two keys below DESCRIBE the implemented methods; no module branches on them.
+  scope1_weighting: basin_of_facility
+  scope2_weighting: generation_basins
+  # R9: AWARE CF = 100 is the CAP (maximum scarcity / arid-undefined), not a measured value. The account
+  # multiplies it as given; validation/diagnostics.scarcity_cap_diagnostics counts the facility-months
+  # and the share of scarcity-weighted water at the cap (reported with every account; India round 7:
+  # 373 of 852 facility-months). Alternative treatments are tested in the audit ablations.
   cap: 100
-  cap_semantics: "100 = capped max scarcity; io/aware.py flags capped & no-data basins"
+  cap_semantics: "100 = capped max scarcity; counted and reported by validation/diagnostics.scarcity_cap_diagnostics"
   drought_caveat: "AWARE = 12-month CLIMATOLOGY (no year) -> misses drought-year events (R10)"
 
 # ⚠️ R12: define the finding metric explicitly (rankings differ by metric).
@@ -133,16 +170,27 @@ outputs:
   absolutes_reported_as: calibrated_range         # never point estimates (R1)
 
 # ---------------------------------------------------------------------------
-# COUNTERFACTUAL LEVERS (L3 / G6) — each = a parameter transform on the account.
+# COUNTERFACTUAL LEVERS (L7) — each = a parameter transform on the account.
 # Values from engineering/industry lit (DATA.md E5). Verify exact values at build.
 levers:
   mandatory_disclosure:
     type: coverage
     effect: "raises measured-coverage; models the *revealed* footprint vs current opacity"
+    # share of the footprint operators already measure; drives the "revealed" volume. Source as recorded by
+    # the authors: "fewer than a third of operators measure water (Mytton / water-governance)" — the exact
+    # reference must be verified before submission.
+    baseline_measured_share: 0.30
   coastal_seawater_siting:
     type: wue_override
-    new_wue: 0.1          # seawater/WSAC: near-zero freshwater (periodic salt flush)
+    new_wue: 0.1          # seawater/WSAC: near-zero freshwater (periodic salt flush) — ASSUMPTION, uncited
     applies_to: "new/relocatable load in coastal zones"
+    # Eligibility. coastline_distance (general): a facility is coastal if its coordinates lie within
+    # max_coast_km of the coastline in coastline_path (Natural Earth 1:10m). place_list: its city is in
+    # `places` (the round-7 rule, kept so round 7 reproduces; not reusable on another facility list).
+    method: place_list
+    max_coast_km: 25
+    coastline_path: "data/natural_earth/ne_10m_coastline.shp"
+    places: [mumbai, navi mumbai, chennai, visakhapatnam, kolkata, kochi, mangalore, surat]
   zero_liquid_discharge:
     # ZLD treats and reuses cooling-tower BLOWDOWN; it does not touch evaporation. Tower mass balance:
     # make-up M = E + B with blowdown B = E / (N - 1) at N cycles of concentration (drift neglected), so
@@ -162,16 +210,21 @@ levers:
     applies_to: scope1        # on-site cooling water only; power-plant (scope-2) water is untouched
   efficiency_standard:
     type: pue_wue_cap
-    pue_cap: 1.3
+    pue_cap: 1.3          # ASSUMPTION, uncited (cf. Germany EnEfG: 1.2 for new facilities from 2026)
     wue_cap: 0.7          # NREL-efficient
     tradeoff: "liquid/mechanical cooling: water down BUT PUE/energy/carbon up -> model both"
+    # The tradeoff above: reaching wue_cap means dry/air cooling, which raises PUE. A facility moved to the
+    # WUE cap gets PUE = min(PUE, pue_cap) + dry_cooling_pue_penalty. 0.0 = no penalty (round 7: both caps
+    # applied as free, independent reductions); a positive value models the tradeoff (audit ablations).
+    dry_cooling_pue_penalty: 0.0
 
 regions:
   tiering: {India: deep, US: solid, EU: light}
   # ⚠️ R2: a DC consumes the POOLED regional/national grid, not its state's generation mix.
   # -> carbon must be CONSUMPTION-based at the grid region, NOT state generation-CI.
   carbon_working_source:
-    India: ember_state_monthly        # set by grid.zone; generation-based -> R2 caveat stated in results
+    India: electricitymaps_regional_consumption_monthly   # grid.carbon_basis: consumption (R2 resolved); Ember state generation = the generation-basis rerun
+    India_generation_basis: ember_state_monthly
     India_pooled_alternative: ember_national_monthly   # grid.zone: national
     India_crosscheck: cea_national_annual              # only if data/cea/ is present
     US: egrid_eia_subregion_monthly   # region_config.US.grid_source: eia_egrid (io/us_grid.py); ember_macknick = round-5 sensitivity
@@ -205,10 +258,13 @@ routing:
 # ---------------------------------------------------------------------------
 # Q1 SITING (L7).
 siting:
-  new_facility_mw: 50       # size S of the hypothetical new facility
-  new_facility_type: colocation
+  new_facility_mw: 50       # size S of the hypothetical new facility (ASSUMPTION; a global scale, cancels in ranks)
+  new_facility_type: colocation   # ASSUMPTION; sets util/PUE, so it fixes the carbon-vs-water balance (tested in ablations)
   weight_samples: 500
-  small_grid_twh: 10        # states generating < this (TWh/yr) are flagged: their own-generation CI is not what a DC would draw
+  small_grid_twh: 10        # ASSUMPTION: states generating < this (TWh/yr) are flagged: their own-generation CI is not what a DC would draw
+  # Decision rule over the sampled weightings. minimax_regret (round 7): lowest worst-case regret, the
+  # robust-decision choice (Savage 1951; Wald). expected_value: lowest mean score. Compared in the ablations.
+  decision_rule: minimax_regret
   # candidate cells = (state x AWARE basin) cells holding >=1 operating GEM plant,
   # plus every cell that already holds a datacenter
   # 2030/2050 scenarios: Aqueduct 4.0 0-5 water-stress scores (baseline bws_score vs future ws_x_s,
@@ -253,6 +309,32 @@ uncertainty:
   # moves routing carbon); set [1.0, 1.0] to switch it off.
   routing_n_samples: 1000
   ci_zone_band: [0.9, 1.1]
+  # Structural routing parameters drawn per routing-MC draw as ABSOLUTE bands, e.g.
+  #   {flexible_share: [0.1, 0.5], max_util: [0.8, 0.95], lambda: [0.5, 2.0]}
+  # Empty = held at their routing.* values (round 7). They set the size of the routing result, so the
+  # audit ablations sweep them one at a time as well.
+  routing_structural_bands: {}
+
+# ---------------------------------------------------------------------------
+# Q2 SCORECARD (L7) — harm gate (relative: within the region's own facilities)
+scorecard:
+  harm_scarcity_quantile: 0.75   # ASSUMPTION: top quarter of scarcity-weighted water
+  harm_cf_quantile: 0.60         # ASSUMPTION: basin factor in the top 40%
+  verdict_pctile_bins: [50, 75]  # "better than peers" < 50 <= "typical" < 75 <= "worse than peers"
+
+# ---------------------------------------------------------------------------
+# GROUNDWATER EQUITY (C7, decisions/equity.py) — placing a facility in a CGWB assessment unit
+equity:
+  # The placement is never finer than the geocode. district_polygon: a facility with a researched SITE
+  # geocode (geocode_method in point_geocodes) -> the GADM district its point falls in; a facility known only
+  # to its city (atlas_city_centroid, i.e. every India facility in this release) -> its city's district(s)
+  # (crosswalk city_to_district rows; a city spanning several districts takes CGWB's aggregate, total
+  # extraction / extractable resource). District names reach CGWB through the place-name crosswalk
+  # (config/place_name_crosswalk.csv) and a fuzzy match within the state; else the state value.
+  # name: every facility by its city. Every CGWB district table on disk is used.
+  location_method: district_polygon
+  point_geocodes: [site_address, site_campus, site_locality]   # io/facilities.load_site_geocodes precisions
+  fuzzy_min_ratio: 0.85     # difflib ratio for a fuzzy district-name match within one state
 
 # ---------------------------------------------------------------------------
 # REGIONS (L0/L1 inputs per region; the India block mirrors grid.* above)
@@ -268,6 +350,11 @@ region_config:
     gem_countries: [United States]
     gadm_path: "data/gadm/gadm41_USA.gpkg"
     compute_atlas_path: "data/compute_atlas/facilities_v1.34.0.json"   # pinned release v1.34.0 (CC BY 4.0)
+    # Compute Atlas does not say whether a capacity is IT or facility power. Records whose notes state it
+    # are classified (io/us_facilities.classify_basis); the rest ("unspecified", 192 of 235 in v1.34.0) are
+    # read as: it (round 7; the dataset's demonstrated preference in 26 of 28 records that state an IT
+    # figure) | facility (divide by PUE). The choice moves US energy and carbon (audit ablations).
+    unspecified_capacity_basis: it
     # US grid carbon + power-plant water source (io/us_grid.py):
     #   eia_egrid       zone = eGRID subregion; carbon = EIA-923 monthly plant generation x eGRID plant
     #                   CO2 rates; water = EIA reported cooling-water consumption per plant (Macknick

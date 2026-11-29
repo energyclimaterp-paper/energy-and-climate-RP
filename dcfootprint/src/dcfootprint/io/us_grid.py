@@ -203,7 +203,8 @@ def plant_month(year: int) -> pd.DataFrame:
 
 @lru_cache(maxsize=4)
 def _plant_month(year: int) -> pd.DataFrame:
-    coeff = _cfg_params()["water_grid"]["ewif_coeff_L_per_MWh"]
+    from dcfootprint.settings import ewif_coefficients
+    coeff = ewif_coefficients("US")                 # region overrides + hydro_multiplier (settings)
     g = eia923_generation(year).copy()
     g["gen"] = g["netgen_mwh"].clip(lower=0)
     eg = egrid_plants()

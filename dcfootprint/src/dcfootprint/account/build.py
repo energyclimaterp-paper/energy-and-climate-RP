@@ -51,7 +51,8 @@ def grid_tables(zone: str, year: int, region: str = "India") -> dict:
     cf = gj.basin_monthly_cf(basins)
     plants = gb.plant_basins(gem.region_plants(region), basins)
     fuel_cf = gb.fuel_basin_cf(plants, cf, params["grid"]["gem_type_to_fuel"], zone)
-    gw = gb.zone_month_grid_water(shares, fuel_cf, params["water_grid"]["ewif_coeff_L_per_MWh"], zone)
+    from dcfootprint.settings import ewif_coefficients
+    gw = gb.zone_month_grid_water(shares, fuel_cf, ewif_coefficients(region, params), zone)
     from dcfootprint.validation import schemas
     schemas.GridWater.validate(gw)
     schemas.GemPlants.validate(plants)
@@ -69,8 +70,11 @@ def charged_ci(ci: pd.DataFrame, region: str, year: int, params: dict | None = N
         try:                                           # R2: consumption-based India carbon (Electricity Maps)
             from dcfootprint.io import electricitymaps as em
             return em.apply_consumption_ci(ci, year), carbon_basis
-        except (OSError, ValueError) as exc:           # no EM key (HTTP 401), no network or no cache
-            # falls back to generation, flagged in the basis label: a code error must not do this silently
+        except OSError as exc:                         # data access only: no EM key (HTTP 401), no network, no cache
+            # any other error (a parsing or code error) propagates: it must not switch the basis
+            if not params["grid"].get("allow_generation_fallback", True):
+                raise RuntimeError("India consumption CI unavailable and grid.allow_generation_fallback is false: "
+                                   "add the Electricity Maps key or its cache (data/README.md)") from exc
             print(f"[account] WARNING: India consumption CI unavailable ({exc!r}); using Ember generation CI")
             return ci, f"generation (consumption unavailable: {type(exc).__name__})"
     if carbon_basis == "consumption":                  # consumption CI exists for India's grids only

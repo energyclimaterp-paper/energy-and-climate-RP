@@ -129,10 +129,16 @@ def india_equity(a: pd.DataFrame) -> dict:
     return out
 
 
-def india_siting(a: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+def india_siting(a: pd.DataFrame, credit: float | None = None, rule: str | None = None,
+                 facility_type: str | None = None) -> tuple[pd.DataFrame, dict]:
     """Re-score the frozen round-5 India candidate cells with the fixes: carbon at the consumption CI
     the account charges, ZLD at 18.4% (Rajasthan), and basin pressure against the corrected existing
-    on-site load. Same criteria and minimax regret as decisions/siting.py."""
+    on-site load. Same criteria and minimax regret as decisions/siting.py.
+
+    The audit factors (None = the config, i.e. round 7): `credit` = grid.re_supply_carbon_credit, the share
+    of a renewable-supply mandate credited against carbon; `rule` = siting.decision_rule; `facility_type` =
+    siting.new_facility_type. The round-5 cells were scored for the configured type, so another type
+    rescales them exactly: on-site water with utilisation, grid water and carbon with utilisation x PUE."""
     from dcfootprint.account.energy import month_hours
     from dcfootprint.counterfactual.levers import zld_saving_fraction
     from dcfootprint.decisions.siting import CRITERIA, _minimax
@@ -141,20 +147,28 @@ def india_siting(a: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     from dcfootprint.settings import params
     p = params()
     sc = p["siting"]
-    t = sc["new_facility_type"]
+    credit = float(p["grid"].get("re_supply_carbon_credit", 1.0)) if credit is None else float(credit)
+    rule = sc.get("decision_rule", "minimax_regret") if rule is None else rule
+    t0 = sc["new_facility_type"]                                   # the type the round-5 cells were scored for
+    t = t0 if facility_type is None else facility_type
     S, yr = float(sc["new_facility_mw"]), int(p["region_config"]["India"]["account_year"])
+    util0 = p["energy"]["utilisation"]["by_facility_type"][t0]["default"]
+    pue0 = p["energy"]["pue"]["by_facility_type"][t0]["default"]
     util = p["energy"]["utilisation"]["by_facility_type"][t]["default"]
     pue = p["energy"]["pue"]["by_facility_type"][t]["default"]
+    k_grid = (util * pue) / (util0 * pue0)                         # grid energy of type t / of the scored type
     wue = float(p["water_onsite"]["wue_default"]["default"])
     zld_old, zld_new = 0.92, zld_saving_fraction(p)
-    e_it = month_hours(yr).assign(e=lambda d: S * util * d["hours"]).set_index("month")["e"]
+    hours = month_hours(yr).set_index("month")["hours"]
+    e_it0, e_it = S * util0 * hours, S * util * hours
 
     cells = pd.read_csv(R5 / "q1_siting.csv")
     cf = pd.read_parquet(R5 / "outputs" / "interim" / "basin_cf_monthly.parquet").pivot(index="basin_id", columns="month", values="cf")
-    s1 = (cf.reindex(cells["basin_id"]).to_numpy() * (e_it.to_numpy() * 1000 * wue)).sum(axis=1)       # L
+    s1_0 = (cf.reindex(cells["basin_id"]).to_numpy() * (e_it0.to_numpy() * 1000 * wue)).sum(axis=1)   # L, scored type
+    s1 = s1_0 * util / util0
     zld = np.where(cells["legal_flags"].fillna("").str.contains("zld"), 1.0, 0.0)
     re = cells["legal_flags"].fillna("").str.extract(r"re>=(\d+)%")[0].astype(float).fillna(0).to_numpy() / 100
-    s2_pue = cells["new_scarcity_m3eq"].to_numpy() * 1000 - s1 * (1 - zld * zld_old)
+    s2_pue = (cells["new_scarcity_m3eq"].to_numpy() * 1000 - s1_0 * (1 - zld * zld_old)) * k_grid
     cells["new_scarcity_m3eq"] = (s1 * (1 - zld * zld_new) + s2_pue) / 1000
 
     # consumption CI per regional grid and month, as the account charges it
@@ -166,7 +180,8 @@ def india_siting(a: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
                        for z, ok in zip(zone, have)])
     cells["ci_mean_generation_r5"] = cells["ci_mean"]
     cells["ci_mean"] = np.where(have, [zci.loc[z].mean() if ok else np.nan for z, ok in zip(zone, have)], cells["ci_mean"])
-    cells["new_carbon_tco2"] = np.where(have, c_cons * pue * (1 - re), cells["new_carbon_tco2"])
+    cells["new_carbon_tco2"] = np.where(have, c_cons * pue * (1 - re * credit),
+                                        cells["new_carbon_tco2"] * k_grid * (1 - re * credit) / (1 - re))
     cells["carbon_basis"] = np.where(have, "consumption (Electricity Maps regional)", "generation (zone not in account)")
 
     # basin pressure: peak-queue rise from the new facility, against the corrected existing load
@@ -190,12 +205,12 @@ def india_siting(a: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     n_w = int(sc["weight_samples"])
     # without legal effects: undo the renewable-share cut on carbon and the ZLD cut on water
     nl = cells[keep].copy()
-    nl["new_carbon_tco2"] = nl["new_carbon_tco2"] / (1 - re)
+    nl["new_carbon_tco2"] = nl["new_carbon_tco2"] / (1 - re * credit)
     nl["new_scarcity_m3eq"] = nl["new_scarcity_m3eq"] + s1 * zld * zld_new / 1000
     nl["basin_pressure_m3"] = [(peak(b, 1.0) - peak(b, 0.0)) / 1000 for b in nl["basin_id"]]
-    nl = _minimax(nl, n_w, 0).reset_index(drop=True)
+    nl = _minimax(nl, n_w, 0, rule=rule).reset_index(drop=True)
     nl["rank_nolegal"] = np.arange(1, len(nl) + 1)
-    r = _minimax(cells[keep], n_w, 0).reset_index(drop=True)
+    r = _minimax(cells[keep], n_w, 0, rule=rule).reset_index(drop=True)
     r.insert(0, "rank", np.arange(1, len(r) + 1))
     r = r.merge(old, on=["state", "basin_id"], how="left").merge(nl[["state", "basin_id", "rank_nolegal"]],
                                                                  on=["state", "basin_id"], how="left")
@@ -217,7 +232,7 @@ def _scorecard(a: pd.DataFrame, out: Path, gw: pd.DataFrame | None = None) -> di
     from dcfootprint.decisions.scorecard import scorecard
     sc = scorecard(a)
     if gw is not None:                                       # CGWB matches from round 5 (data/cgwb is not in git)
-        sc = sc.drop(columns=[c for c in gw.columns if c != "facility_id" and c in sc.columns]).merge(gw, on="facility_id", how="left")
+        sc = sc.drop(columns=[c for c in sc.columns if c.startswith("gw_")]).merge(gw, on="facility_id", how="left")
     sc.to_csv(out / "q2_scorecard.csv", index=False)
     f = sc[sc["harm_flag"]]
     key = "state" if "state" in f.columns else "facility_id"

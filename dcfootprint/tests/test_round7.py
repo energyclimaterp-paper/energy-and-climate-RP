@@ -134,7 +134,12 @@ def test_account_sobol_first_order_sums_to_at_most_one():
 # ---------------------------------------------------------------- groundwater scope
 def test_aquifer_shares_count_onsite_water_only(monkeypatch):
     from dcfootprint.decisions import equity
-    monkeypatch.setattr(equity, "load_cgwb_stage", lambda: ({"bangalore": 187.0}, {"maharashtra": 60.0}))
+    from dcfootprint.geo import locate
+    units = pd.DataFrame({"state_norm": ["karnataka"], "district_norm": ["bengaluru urban"],
+                          "district": ["Bengaluru (Urban)"], "stage_pct": [187.0]})
+    monkeypatch.setattr(equity, "load_cgwb_stage", lambda: (units, {"maharashtra": 60.0}))
+    monkeypatch.setattr(locate, "facility_coordinates",          # synthetic ids: no coordinates -> placed by name
+                        lambda region: pd.DataFrame(columns=["facility_id", "latitude", "longitude"]))
     acct = pd.DataFrame({"facility_id": ["f1", "f2"], "operator": ["A", "B"], "city": ["Bengaluru", "Pune"],
                          "state": ["Karnataka", "Maharashtra"],
                          "water_scarcity_l_eq": [900e3, 100e3],             # f1 mostly power-plant water

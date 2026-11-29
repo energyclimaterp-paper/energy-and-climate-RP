@@ -12,21 +12,32 @@ lives in [`dcfootprint/config/parameters.yaml`](../dcfootprint/config/parameters
   electricity and carbon, river basin for water), and the facility is the join key.
 - Regional data are applied to facilities but never forecast at the facility level.
 - Every hand-over between stages is checked by a data contract (`validation/schemas.py`, pandera).
-- The pipeline is deterministic: two clean runs give identical outputs.
+- The pipeline is deterministic: two clean runs give identical outputs. Every results folder carries a
+  `run_manifest.json` with the git commit, the exact `parameters.yaml`, package versions and the size and
+  SHA-256 of every raw input under `data/`, so a rerun on a different download of a living dataset is visible. Ranks and percentiles treat values equal
+  up to floating-point noise as exact ties (tied entries share the average rank, and a stable sort with explicit
+  keys orders them), so they do not change with the platform or library version (`decisions/ranking.py`).
+- **The method, not the dataset, is the reproducible artifact.** Nothing in the code refers to a particular
+  facility, city, operator or country. Location rules take coordinates and a polygon or line layer (zone, basin,
+  district, coastline); names are used only through a sourced gazetteer of official renames and spelling
+  variants (`config/place_name_crosswalk.csv`, `geo/locate.py`). Lists that encode a judgement (which operators
+  run hyperscale sites, which places can use seawater cooling) are config entries.
+- **A placement is never finer than its geocode.** A facility geocoded to a city centroid is placed by its city;
+  only a researched site coordinate places it in a sub-city unit.
 
 ## Layers
 
 | Layer | Step | Module |
 |---|---|---|
 | L0 | Ingest: facilities, Ember, GEM, AWARE, Electricity Maps, CEA | `io/` |
-| L1 | Spatial linkage: facility and power plant → grid zone (state or country) and AWARE basin | `geo/join.py`, `geo/generation_basins.py` |
+| L1 | Spatial linkage: facility and power plant → grid zone (state or country) and AWARE basin; districts, coastline distance and the place-name gazetteer | `geo/join.py`, `geo/generation_basins.py`, `geo/locate.py` |
 | L2 | Monthly account: energy, carbon, physical and scarcity-weighted water | `account/` |
-| L2.5 | Calibration against independent totals | `account/calibrate.py` |
+| L2.5 | Calibration against independent totals; validation against reported figures; diagnostics (share resting on capped AWARE factors) | `account/calibrate.py`, `validation/reported.py`, `validation/diagnostics.py` |
 | L3 | Forecasts and 2030/2050 scenarios | `project/` |
 | L4 | Incidence matrices, basin budgets | `geo/incidence.py`, `project/recharge.py` |
 | L5 | Policy registry and regulatory gap | `policy/` |
 | L6 | Routing bound | `routing/` |
-| L7 | Levers, harm scorecard, siting | `counterfactual/levers.py`, `decisions/` |
+| L7 | Levers, harm scorecard, groundwater overlay, siting; ranking with deterministic ties | `counterfactual/levers.py`, `decisions/` (`ranking.py`) |
 | L8 | Uncertainty: Monte Carlo and Sobol | `uncertainty/monte_carlo.py` |
 | L9 | Reports and figures | `viz/figures.py`, `pipeline.py`, `regions.py` |
 
@@ -53,6 +64,14 @@ intensity, $s_{z,m,k}$ the share of fuel $k$ in the zone's generation, $\mathrm{
 MWh generated with fuel $k$ (Macknick et al., 2012), $CF_{b,m}$ the AWARE 2.0 scarcity factor of the facility's
 basin, and $\overline{CF}^{gen}_{z,m,k}$ the capacity-weighted factor of the basins that hold the zone's plants
 of fuel $k$. Physical water ($W^{on} + W^{off}$) and scarcity-weighted water (m³-eq) are reported separately.
+
+**What the account year means.** The account covers the fleet operational at the inventory snapshot (the India
+list and Compute Atlas, both 2026), evaluated on the account year's (2024) grid and climate: an annualised
+footprint of today's fleet, not a record of 2024. With `energy.count_from_operational_date` (a sensitivity), a
+facility whose Compute Atlas status history dates its start (a proposed or under-construction entry before the
+first operational one) counts only from that month, and one not yet operating in 2024 is left out; a history
+with operational entries alone (an expansion, an acquisition, a listing date) gives no start date. The India
+list has no dates.
 
 **Capacity basis.** $C_f$ is IT capacity.
 The India list states each MW figure on its own basis (`capacity_basis`): IT, critical IT or total facility power.
@@ -81,6 +100,15 @@ replace equations (1), (2) and (4). IT energy uses the EU-average PUE of 1.36.
 | EWIF hydro / solar / wind (L/MWh) | 17,000 / 100 / 0 | hydro multiplier 0–1 |
 | Inference share of operational load | 0.85 | 0.80–0.90 (scoping only) |
 | EU PUE | 1.36 | measured |
+| Hyperscale operators (facility type) | Microsoft, Google, AWS/Amazon, Meta/Facebook, Oracle; no size rule | ablation: + AI-campus operators; ≥ 100 MW |
+| US capacity stated without a basis | read as IT capacity | ablation: read as facility power (÷ PUE) |
+| Renewable-supply mandate credited against carbon | 1 (full share) | ablation: 0–1 |
+| Account year: count a facility from its first operational month | off (the fleet at the inventory snapshot) | ablation: on (US) |
+| Dry-cooling PUE penalty (efficiency standard) | 0 | ablation: 0–0.2 |
+| Routing: flexible share / max utilisation / λ | 0.3 / 0.9 / 1.0 | ablation: 0.1–0.5 / 0.8–1.0 / 0–2 |
+
+Every row marked "ablation" is a config entry whose default reproduces round 7; its effect is reported by
+`experiments/audit_ablations.py` (one factor at a time, on the frozen round-7 accounts).
 
 ## Calibration and uncertainty (Section 4.6)
 
@@ -91,6 +119,40 @@ replace equations (1), (2) and (4). IT energy uses the EU-average PUE of 1.36.
 - Sobol indices of total scarcity-weighted water: first order $S_i = \mathrm{Var}[\mathrm{E}(Y \mid X_i)] / \mathrm{Var}(Y)$ and total $S_{T,i}$, from a Saltelli design with $2^{15}$ base samples (Saltelli et al. 2010 for $S_i$, Jansen 1999 for $S_{T,i}$) and bootstrap 90% intervals (`uncertainty/monte_carlo.sobol_saltelli`).
   The round-5 indices came from 40 quantile bins of the Monte Carlo sample; that estimator is biased upward by the noise of the bin means, so the India indices summed to 1.026.
   The routing Monte Carlo, which has a single sample, keeps the binned estimator with the ANOVA bias correction.
+
+## Sensitivity of the conclusions: one-factor ablations
+
+`experiments/audit_ablations.py` changes one factor at a time away from its round-7 default, on the frozen
+round-7 accounts, and re-runs every output that factor can move
+([`results/audit_ablations/`](../dcfootprint/results/audit_ablations/)). What each factor does:
+
+| Factor (default → tested) | Moves | Does not move |
+|---|---|---|
+| Utilisation, all facilities (0.45 → 0.21–0.65) | every absolute total in proportion; the routing carbon sign: Lyapunov +1.3 % at 0.45, −0.3 % at 0.30, −0.8 % at 0.21 (more headroom lets load reach sites that are better on both) | Q2 flags, facility ranks and lever shares (identical) |
+| WUE level (1.9 → 0.7–2.5 L/kWh) | on-site water and its lever savings | Q2 flags (Jaccard ≥ 0.94) |
+| Cooling technology: a random 25–50 % of facilities air-cooled | on-site scarcity (−22 to −43 %) | Q2 flags (mean Jaccard 0.92–0.98, minimum 0.83), the top lever (all draws) |
+| India carbon basis (consumption → Ember generation) | India carbon −1 % (0.597 → 0.591 t/MWh); routing carbon +1.3 → +1.7 % | the cross-region ordering (India ≈ 1.9× US, 2.5× EU) |
+| Renewable-supply mandate credited against carbon (1 → 0.5, 0) | **the siting top 10: all Gujarat at 1; Rajasthan 6 + Karnataka 4 at 0.5 or 0** (the default #1 falls to rank 26 / 55; Spearman 0.88 / 0.67) | — |
+| Siting decision rule (minimax regret → expected score); new facility type (colocation → hyperscale); new facility's WUE (climate → round-7 constant 1.9) | little (Spearman 0.97; 0.9997; 0.998) | the top 10 |
+| Dry-cooling PUE penalty (0 → 0.2) | the efficiency standard's carbon saving (India 18.8 → 6.3 %, US 12.7 → 1.8 %) | its rank as the top water lever |
+| Routing flexible share (0.3 → 0.1–0.5) | scarcity saving almost linearly (−8 % to −34 %), and the carbon sign (−0.2 % at 0.1, +2.7 % at 0.5) | — |
+| Routing λ (1 → 0–2), max utilisation (0.9 → 0.8–1.0) | λ = 0 removes most of the water saving (Lyapunov −3.6 %, greedy +10 %); max utilisation moves results by < 1.5 pp | — |
+| US capacity stated without a basis (IT → facility power) | US carbon −27 %, scarcity −32 % | lever shares; Q2 flags (Jaccard 0.89) |
+| US facility type (+ AI-campus operators; + ≥ 100 MW rule) | US totals +1 to +4 % | Q2 flags |
+| Account year, US (fleet at the inventory snapshot → count from the first operational month) | 8 facilities (1,161 MW) left out, 2 part-year: US carbon −23.5 %, water −13 %, scarcity −4 % (the late sites sit on carbon-heavy grids) | lever shares; Q2 flags (Jaccard 0.86) |
+| AWARE cap (as given → capped on-site months at 0) | India scarcity −32 %, US −18 % | Q2 flags (Jaccard 0.94 / 0.93) |
+| Hydro evaporation multiplier (1 → 0); EWIF (±20 %) | scarcity −16 % India, −34 % US, −41 % EU; ±8–10 % | Q2 flags (Jaccard ≥ 0.91) |
+| Q2 cut-offs (0.75 / 0.60 → 0.70–0.80 / 0.50–0.70) | the count of flags (India 12–18, US 38–65) | facility ranks |
+| ZLD cycles of concentration (5 → 3–7) | ZLD saving 31–13 % of on-site water | — |
+| Routing MC grid-CI band (±10 % → 0–20 %); flexible share drawn 0.1–0.5 | share of draws with carbon up 0.98 → 0.91 (±20 %), 0.88 with the flexible share drawn (then its first-order index is 0.60). The MC utilisation band (0.30–0.65) excludes 0.21, where the carbon change is negative (row 1) | the scarcity saving (median −20 to −22 %) |
+| Geocode: AWARE basins within 10 / 25 km of each city centroid | total scarcity range −6.8 / −7.9 % to 0 | — |
+
+Two diagnostics bound how the scarcity weighting should be read. **AWARE caps its factor at 100**, and in India
+the factor of a datacenter basin is either low (408 of 852 facility-months at ≤ 10, the wet season) or at the cap
+(373); 89 % of India's scarcity-weighted water rests on capped factors (95 % of on-site, 86 % of power-plant
+water; in the US capped on-site months carry 18 % of the total, scope 2 not computed; EU none;
+`validation/diagnostics.py`). And the **71 India facilities sit in 8 AWARE
+basins**, every one geocoded to a city centroid.
 
 ## Regulatory gap (Section 4.7)
 
@@ -115,21 +177,34 @@ Legal limits applied in siting and routing:
 
 ## Decision analyses (Section 4.8)
 
-- **Levers** (`counterfactual/levers.py`): zero liquid discharge, an efficiency standard (PUE ≤ 1.3, WUE ≤ 0.7 L/kWh) and coastal seawater cooling (WUE 0.1 L/kWh, coastal Indian cities).
+- **Levers** (`counterfactual/levers.py`): zero liquid discharge, an efficiency standard (PUE ≤ 1.3, WUE ≤ 0.7 L/kWh) and coastal seawater cooling (WUE 0.1 L/kWh).
   Each lever changes parameters, recomputes the account and compares it with the baseline.
+  Coastal eligibility is a config choice (`levers.coastal_seawater_siting.method`): `place_list` (the round-7 rule: a list of coastal Indian cities, so the lever is zero by construction in the US and EU) or `coastline_distance` (the facility's coordinates within `max_coast_km` of a coastline layer, for any region).
+  A facility moved to the WUE cap of the efficiency standard switches to dry or air cooling, which raises PUE; `dry_cooling_pue_penalty` charges that (0 in round 7; swept in the ablations).
   Zero liquid discharge reuses cooling-tower blowdown and leaves evaporation untouched.
   With make-up $M = E + B$ and blowdown $B = E/(N-1)$ at $N$ cycles of concentration, $B/M = 1/N$, so ZLD saves $r/N$ of on-site water for a blowdown recovery $r$ (0.92 / 5 = 18.4%; `levers.zld_saving_fraction`).
   Round 5 removed 92% of all on-site water, which treated evaporation as recoverable.
   Under a strictly consumptive reading the discharged blowdown is returned water, so 18.4% is an upper bound.
 - **Harm scorecard** (`decisions/scorecard.py`, `decisions/equity.py`): a facility is flagged when its
-  scarcity-weighted water is in the top quarter of its region and its basin factor is in the top 40%. Each flagged
-  facility gets the lever that saves the most water within its state's rules. India adds the CGWB
-  groundwater-extraction stage.
+  scarcity-weighted water is in the top quarter of its region and its basin factor is in the top 40% (both
+  cut-offs in `scorecard:`). Each flagged facility gets the lever that saves the most water within its state's
+  rules. India adds the CGWB groundwater-extraction stage of the assessment unit the facility sits in. A facility
+  with a researched site coordinate is placed in its GADM district by point-in-polygon; a facility known only to
+  its city (every India facility in this release is geocoded to an ATLAS city centroid) is placed by its city:
+  the district(s) the city lies in, and for a city that spans several districts CGWB's own aggregate over them
+  (total extraction / extractable resource; Mumbai = Mumbai City + Mumbai Suburb, as CGWB assesses it). District
+  names reach the CGWB tables through the place-name gazetteer; a state without a CGWB district table on disk
+  takes the state value (Uttar Pradesh, West Bengal, Odisha in this release; Delhi is assessed as the NCT).
 - **Siting** (`decisions/siting.py`): a hypothetical 50 MW colocation facility is scored in every state × basin
-  cell on four criteria (scarcity-weighted water, carbon at the intensity the account charges, rise in peak basin deficit, fossil share), rescaled to
+  cell on four criteria (scarcity-weighted water, carbon at the intensity the account charges, rise in peak basin deficit, fossil share).
+  Its on-site water follows the account's WUE model: the cooling-tower WUE at the cell's monthly wet-bulb
+  temperature, read at the mean location of the cell's power plants (round 7 used a constant 1.9 L/kWh). The criteria are rescaled to
   [0, 1]. 500 Dirichlet weight vectors give scores $S_c(\mathbf{w})$, and cells are ranked by minimax regret
-  $R_c = \max_{\mathbf{w}} [S_c(\mathbf{w}) - \min_{c'} S_{c'}(\mathbf{w})]$. The 2030/2050 version adds the
-  Aqueduct 4.0 water-stress score (seven scenarios) and official grid-carbon paths.
+  $R_c = \max_{\mathbf{w}} [S_c(\mathbf{w}) - \min_{c'} S_{c'}(\mathbf{w})]$ (Savage 1951; `siting.decision_rule`,
+  with the expected score as the alternative). A state's renewable-supply mandate reduces the new facility's
+  carbon by the mandated share times `grid.re_supply_carbon_credit` (1 in round 7; the same credit applies in
+  routing). The 2030/2050 version adds the Aqueduct 4.0 water-stress score (seven scenarios) and official
+  grid-carbon paths.
 - **Routing** (`routing/lyapunov.py`, `routing/agents.py`): 30% of each facility's monthly IT energy can move,
   sites are capped at 90% utilisation, and demand is perturbed by 5% Gaussian noise over 10 seeds. Basin budgets
   come from AWARE (water remaining after human and environmental use), and a queue tracks each basin's overdraft.

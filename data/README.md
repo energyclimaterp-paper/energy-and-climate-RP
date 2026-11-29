@@ -22,6 +22,8 @@ data/
 ├── cea/            CEA_Database_V22.xlsx                     (India national anchor)
 ├── cgwb/           India_Groundwater_Availability_Utilization_and_E.csv
 │                   Major_Cities_Groundwater_Availability_Utilizatio.csv
+│                   <State>_Groundwater_Availability_Utiliz*.csv      (district tables; every one on disk is used,
+│                                                                     a state without one takes its state value)
 ├── gadm/           gadm41_IND.gpkg, gadm41_USA.gpkg
 ├── compute_atlas/  facilities_v1.34.0.json                   (US facilities)
 ├── atlas/          datacenters.parquet                       (Global Datacenter Atlas, coordinates)
@@ -33,9 +35,15 @@ data/
 ├── eia/            f923_{2023,2024}/EIA923_Schedules_2_3_4_5_M_12_{year}_Final*.xlsx   (unzipped f923_{year}.zip)
 │                   Cooling_Boiler_Generator_Data_Summary_{2023,2024}.xlsx
 │                   eia860_2024/2___Plant_Y2024.xlsx           (unzipped eia8602024.zip)
-├── climate/        nasa_power_t2mwet_<year>.parquet          (written on first run: wet-bulb per facility)
+├── climate/        nasa_power_t2mwet_<year>.parquet          (written on first run from the NASA POWER API, no key:
+│                                                             wet-bulb per facility and per siting cell)
+├── natural_earth/  ne_10m_coastline.shp (+ .shx .dbf .prj)   (optional: coastal lever with
+│                                                             levers.coastal_seawater_siting.method: coastline_distance)
 └── electricitymaps.key                                       (your API key; never commit it)
 ```
+
+Every results folder's `run_manifest.json` lists the size and SHA-256 of each file in this folder at run time
+(the key file excluded), so it is clear which download a result came from.
 
 The India facility list is not here: it is part of this release, in
 [`datasets/india_dc_facilities/`](../datasets/india_dc_facilities/).

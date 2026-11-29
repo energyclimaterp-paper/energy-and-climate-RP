@@ -7,7 +7,9 @@ tool can point to unoccupied regions, not only "least bad among where we already
 A hypothetical facility of size S (parameters.yaml siting.*) is scored per cell on four
 criteria, all lower-is-better:
   new_scarcity_m3eq   its scarcity-weighted water: scope-1 x CF(basin, m) +
-                      scope-2 x generation-basin CF of the state's grid (sewif)
+                      scope-2 x generation-basin CF of the state's grid (sewif); its scope-1 WUE follows
+                      the account's WUE model (cell_wue: climate = the cooling-tower WUE at the cell's
+                      monthly wet-bulb, at the mean location of the cell's plants)
   new_carbon_tco2     its carbon at the state's 2024 monthly CI
   basin_pressure_m3   the rise in the basin's peak water queue that the new facility causes
                       (Delta D_b), with the Q3 budget: water left after human use and
@@ -18,7 +20,8 @@ PUE mandates change the new facility's footprint. Ranked with AND without legal 
 
 Weights are Dirichlet-sampled; cells are ranked by MINIMAX REGRET (worst-case gap to the
 best cell across weightings), with mean rank and a p10-p90 rank band as the stability
-check. Output = regions with reasons, not plots (land, fibre and interconnection queues
+check; cells with identical criteria share a rank in every weighting and are ordered by state and
+basin (decisions/ranking.py), so the ranking is the same on every platform. Output = regions with reasons, not plots (land, fibre and interconnection queues
 are not in the data).
 
 2030/2050 scenarios (a separate table; the headline ranking is unchanged): a fifth criterion,
@@ -38,6 +41,7 @@ import numpy as np
 import pandas as pd
 
 from dcfootprint.account.energy import month_hours
+from dcfootprint.decisions.ranking import average_ranks, snap_ties
 from dcfootprint.io.facilities import _repo_root
 from dcfootprint.settings import params as _cfg_params
 
@@ -60,6 +64,22 @@ def candidate_cells(account: pd.DataFrame, g: dict) -> pd.DataFrame:
     return cells.astype({"basin_id": "int64", "n_plants": int, "n_existing_dc": int})
 
 
+def cell_wue(cells: pd.DataFrame, plants: pd.DataFrame, cfg: dict, year: int) -> pd.DataFrame:
+    """[state, basin_id, month, wue_l_per_kwh] of the new facility in each cell, by the account's own WUE model
+    (water_onsite.wue_model, through account/wue.facility_month_wue): climate = the cooling-tower WUE at the
+    cell's monthly wet-bulb temperature, read at the mean location of the cell's operating plants (NASA POWER,
+    cached with the facilities' points); constant = the default. No operator is assumed, so no disclosed
+    operator WUE applies; a cell without a located plant takes the default."""
+    from dcfootprint.account.wue import facility_month_wue
+    p = plants.dropna(subset=["state", "basin_id", "latitude", "longitude"]).astype({"basin_id": "int64"})
+    loc = p.groupby(["state", "basin_id"], as_index=False)[["latitude", "longitude"]].mean()
+    f = cells[["state", "basin_id"]].drop_duplicates().merge(loc, on=["state", "basin_id"], how="left")
+    f["facility_id"] = f["state"].astype(str) + "|" + f["basin_id"].astype(str)
+    f["operator"] = ""
+    w = facility_month_wue(f, cfg, year)
+    return f[["facility_id", "state", "basin_id"]].merge(w, on="facility_id")[["state", "basin_id", "month", "wue_l_per_kwh"]]
+
+
 def score_cells(account: pd.DataFrame, legal: bool = True) -> pd.DataFrame:
     from dcfootprint.account.build import charged_ci, grid_tables
     from dcfootprint.io.gem import state_fossil_share
@@ -80,20 +100,21 @@ def score_cells(account: pd.DataFrame, legal: bool = True) -> pd.DataFrame:
     S = float(sc["new_facility_mw"])
     util = cfg["energy"]["utilisation"]["by_facility_type"][t]["default"]
     pue0 = cfg["energy"]["pue"]["by_facility_type"][t]["default"]
-    wue = float(cfg["water_onsite"]["wue_default"]["default"])
     hrs = month_hours(year)
     e_it = hrs.assign(e_it_mwh=S * util * hrs["hours"])[["month", "e_it_mwh"]]          # MWh-IT per month
 
     cf = g["basin_cf"][g["basin_cf"]["basin_id"].isin(cells["basin_id"])]
-    s1 = (cf.merge(e_it, on="month").assign(v=lambda d: d["e_it_mwh"] * 1000 * wue * d["cf"])
-          .groupby("basin_id")["v"].sum().rename("s1_l"))                              # before legal
+    cw = cell_wue(cells, g["plants"], cfg, year)                    # the account's WUE model, per cell-month
+    s1 = (cw.merge(cf, on=["basin_id", "month"]).merge(e_it, on="month")
+          .assign(s1_l=lambda d: d["e_it_mwh"] * 1000 * d["wue_l_per_kwh"] * d["cf"])
+          .groupby(["state", "basin_id"], as_index=False)["s1_l"].sum())               # before legal
     cfm = cf.groupby("basin_id")["cf"].mean().rename("cf_mean")
     zone = (g["grid_water"].merge(g["ci"], on=["zone_id", "month"]).merge(e_it, on="month")
             .assign(s2=lambda d: d["e_it_mwh"] * d["sewif_l_eq_per_mwh"],
                     c=lambda d: d["e_it_mwh"] * d["ci_gco2_per_kwh"] / 1000)
             .groupby("zone_id").agg(s2_per_pue=("s2", "sum"), c_per_pue=("c", "sum"),
                                     ci_mean=("ci_gco2_per_kwh", "mean")))
-    cells = (cells.merge(s1, left_on="basin_id", right_index=True, how="left")
+    cells = (cells.merge(s1, on=["state", "basin_id"], how="left")
              .merge(cfm, left_on="basin_id", right_index=True, how="left")
              .merge(zone, left_on="state", right_index=True, how="left")
              .merge(state_fossil_share(g["plants"])[["state", "fossil_share"]], on="state", how="left")
@@ -117,7 +138,9 @@ def score_cells(account: pd.DataFrame, legal: bool = True) -> pd.DataFrame:
                 pue[i] = min(pue0, eff["pue_cap_new"]); flags.append("pue_cap")
             cells.iloc[i, cells.columns.get_loc("legal_flags")] = ",".join(flags)
     cells["new_scarcity_m3eq"] = (cells["s1_l"] * (1 - zld) + cells["s2_per_pue"] * pue) / 1000.0
-    cells["new_carbon_tco2"] = cells["c_per_pue"] * pue * (1 - re)
+    # a renewable-SUPPLY mandate cuts the charged carbon by re_share_min x the credit (grid.re_supply_carbon_credit)
+    credit = float(gcfg.get("re_supply_carbon_credit", 1.0))
+    cells["new_carbon_tco2"] = cells["c_per_pue"] * pue * (1 - re * credit)
 
     # marginal basin pressure: Delta D_b = rise in the peak queue D(t+1) = (D + W - R)^+ over a
     # steady year (one spin-up year), with vs without the new facility's scope-1 draw
@@ -125,8 +148,9 @@ def score_cells(account: pd.DataFrame, legal: bool = True) -> pd.DataFrame:
     exist_m = (account.dropna(subset=["basin_id"]).pipe(lambda d: d.assign(basin_id=d["basin_id"].astype("int64")))
                .groupby(["basin_id", "month"])["water_onsite_l"].sum())
     bud = basin_budgets(cells["basin_id"].unique(), 1.0).set_index(["basin_id", "month"])["budget_l"]
-    new_m = (e_it.set_index("month")["e_it_mwh"] * 1000 * wue)                        # L per month
-    def peak(bid, extra):
+    e_m = e_it.set_index("month")["e_it_mwh"]
+    w_cell = cw.set_index(["state", "basin_id", "month"])["wue_l_per_kwh"]
+    def peak(bid, new_m, extra):
         D, pk = 0.0, 0.0
         for yr in range(2):
             for m in range(1, 13):
@@ -134,8 +158,9 @@ def score_cells(account: pd.DataFrame, legal: bool = True) -> pd.DataFrame:
                 if yr == 1:
                     pk = max(pk, D)
         return pk
-    for bid, z in zip(cells["basin_id"], zld):
-        cyc.append((peak(bid, 1 - z) - peak(bid, 0.0)) / 1000.0)
+    for st, bid, z in zip(cells["state"], cells["basin_id"], zld):
+        new_m = e_m * 1000 * w_cell.loc[(st, bid)]                                   # L per month, this cell
+        cyc.append((peak(bid, new_m, 1 - z) - peak(bid, new_m, 0.0)) / 1000.0)
     cells["basin_pressure_m3"] = cyc
     cells["overdraft_months"] = [int(sum(bud.get((b, m), 0.0) <= 0 for m in range(1, 13))) for b in cells["basin_id"]]
 
@@ -151,20 +176,32 @@ def score_cells(account: pd.DataFrame, legal: bool = True) -> pd.DataFrame:
     return cells.drop(columns=["s1_l", "s2_per_pue", "c_per_pue"]).reset_index(drop=True)
 
 
-def _minimax(cells: pd.DataFrame, n: int, seed: int) -> pd.DataFrame:
+def _order(c: pd.DataFrame, rule: str) -> pd.DataFrame:
+    """minimax_regret: lowest worst-case regret first (Savage 1951), then the lower mean rank;
+    expected_value: lowest mean score, then the lower mean rank. Cells still tied (identical criteria)
+    are ordered by state and basin_id, with a stable sort, so the order is the same on every platform."""
+    keys = ["mean_score", "mean_rank"] if rule == "expected_value" else ["max_regret", "mean_rank"]
+    cols = {f"_k{i}": snap_ties(c[k]) for i, k in enumerate(keys)}
+    cols.update({k: c[k].to_numpy() for k in ("state", "basin_id") if k in c.columns})
+    pos = pd.DataFrame(cols).sort_values(list(cols), kind="mergesort").index          # positions
+    return c.iloc[pos]
+
+
+def _minimax(cells: pd.DataFrame, n: int, seed: int, rule: str = "minimax_regret") -> pd.DataFrame:
     c = cells[~cells["excluded"]].copy()
     X = c[CRITERIA].values.astype(float)
     rng_ = X.max(0) - X.min(0)
     Xn = np.where(rng_ > 0, (X - X.min(0)) / np.where(rng_ > 0, rng_, 1), 0.0)
     W = np.random.default_rng(seed).dirichlet(np.ones(len(CRITERIA)), n)             # n x k
-    S = Xn @ W.T                                                                       # cells x n
+    S = snap_ties(Xn @ W.T)                                                            # cells x n; noise ties exact
     regret = S - S.min(axis=0, keepdims=True)
-    ranks = S.argsort(axis=0).argsort(axis=0) + 1
+    ranks = average_ranks(S)                                                           # tied cells share a rank
     c["max_regret"] = regret.max(axis=1)
+    c["mean_score"] = S.mean(axis=1)
     c["mean_rank"] = ranks.mean(axis=1)
     c["rank_p10"] = np.percentile(ranks, 10, axis=1)
     c["rank_p90"] = np.percentile(ranks, 90, axis=1)
-    return c.sort_values(["max_regret", "mean_rank"])
+    return _order(c, rule)
 
 
 def _with_ws(cells: pd.DataFrame, region: str) -> pd.DataFrame:
@@ -185,7 +222,7 @@ def _with_ws(cells: pd.DataFrame, region: str) -> pd.DataFrame:
     return out
 
 
-def _minimax_scenarios(cells: pd.DataFrame, n: int, seed: int) -> pd.DataFrame:
+def _minimax_scenarios(cells: pd.DataFrame, n: int, seed: int, rule: str = "minimax_regret") -> pd.DataFrame:
     """Minimax regret over weights x scenarios. Criteria = the four baseline criteria plus the basin's
     Aqueduct score under the scenario; carbon takes the scenario year's value (account year x path
     factor). Score and carbon are min-max scaled over ALL scenarios jointly, so a basin that worsens
@@ -204,23 +241,25 @@ def _minimax_scenarios(cells: pd.DataFrame, n: int, seed: int) -> pd.DataFrame:
     cspan = C.max() - C.min()
     Cn = (C - C.min()) / cspan if cspan > 0 else np.zeros_like(C)
     W = np.random.default_rng(seed).dirichlet(np.ones(len(CRITERIA) + 1), n)         # n x (k+1)
-    regret_s, ranks = [], []
+    regret_s, ranks, means = [], [], []
     for j in range(len(SCENARIOS)):
         Xj = Xn.copy()
         Xj[:, ic] = Cn[:, j]
-        S = np.hstack([Xj, WSn[:, [j]]]) @ W.T                                        # cells x n
+        S = snap_ties(np.hstack([Xj, WSn[:, [j]]]) @ W.T)                             # cells x n
         regret_s.append((S - S.min(axis=0, keepdims=True)).max(axis=1))
-        ranks.append(S.argsort(axis=0).argsort(axis=0) + 1)
+        ranks.append(average_ranks(S))
+        means.append(S.mean(axis=1))
     R = np.column_stack(regret_s)                                                     # cells x scenarios
     ranks = np.hstack(ranks)
     c["max_regret"] = R.max(axis=1)
+    c["mean_score"] = np.column_stack(means).mean(axis=1)                             # over weights x scenarios
     c["worst_scenario"] = np.array(SCENARIOS)[R.argmax(axis=1)]
     for j, s in enumerate(SCENARIOS):
         c[f"max_regret_{s}"] = R[:, j]
     c["mean_rank"] = ranks.mean(axis=1)
     c["rank_p10"] = np.percentile(ranks, 10, axis=1)
     c["rank_p90"] = np.percentile(ranks, 90, axis=1)
-    return c.sort_values(["max_regret", "mean_rank"])
+    return _order(c, rule)
 
 
 def _rank(legal_cells: pd.DataFrame, nolegal_cells: pd.DataFrame, n: int, seed: int, minimax=_minimax) -> pd.DataFrame:
@@ -242,19 +281,22 @@ def rank_sites(account: pd.DataFrame, n_weight_samples: int | None = None, seed:
         'scenarios': headline-grid cells ranked by minimax regret over weights x Aqueduct
         2030/2050 water scenarios, with the headline rank alongside (rank_headline);
         'scenario_unscored': headline cells dropped for lacking an Aqueduct score}."""
+    from functools import partial
     n = int(_cfg()["siting"]["weight_samples"]) if n_weight_samples is None else n_weight_samples
+    rule = _cfg()["siting"].get("decision_rule", "minimax_regret")
+    base_rule, scen_rule = partial(_minimax, rule=rule), partial(_minimax_scenarios, rule=rule)
     lc, nc = score_cells(account, legal=True), score_cells(account, legal=False)
     big = lambda d: d[~d["small_grid"]]
     small = lambda d: d[d["small_grid"]]
-    headline = _rank(big(lc), big(nc), n, seed)
+    headline = _rank(big(lc), big(nc), n, seed, minimax=base_rule)
     region = str(account["region"].iloc[0])
     lw, nw = _with_ws(big(lc), region), _with_ws(big(nc), region)
-    scen = _rank(lw, nw, n, seed, minimax=_minimax_scenarios)
+    scen = _rank(lw, nw, n, seed, minimax=scen_rule)
     scen = scen.merge(headline[["state", "basin_id", "rank"]].rename(columns={"rank": "rank_headline"}),
                       on=["state", "basin_id"], how="left")
     unscored = big(lc).merge(lw[["state", "basin_id"]], on=["state", "basin_id"], how="left", indicator=True)
     return {"headline": headline,
-            "small_grids": _rank(small(lc), small(nc), n, seed),
+            "small_grids": _rank(small(lc), small(nc), n, seed, minimax=base_rule),
             "scenarios": scen,
             "scenario_unscored": unscored[unscored["_merge"] == "left_only"].drop(columns="_merge")}
 
