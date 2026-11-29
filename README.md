@@ -105,7 +105,8 @@ python3.11 -m venv .venv
 
 ### 2. Run the Tests
 
-The test suite does not require the raw input datasets.
+The default checks run without raw inputs; tests that need external data are skipped with a reason.
+GitHub Actions runs the offline suite and Ruff on Python 3.11 and 3.12.
 
 **Windows (PowerShell):**
 
@@ -142,6 +143,8 @@ PYTHONPATH=dcfootprint/src .venv/bin/python -m dcfootprint.regions US EU
 On Windows, use `.venv\Scripts\python` instead of `.venv/bin/python`. If `PYTHONPATH` is not set in your shell, use the equivalent environment-variable syntax for your platform.
 
 Fresh runs write results to `dcfootprint/results/`. The frozen `round5_final/` snapshot is not overwritten.
+A failed stage leaves an exit status of 1, even if other stages produced artifacts. Do not use a partial run
+for paper tables; check the stage summary and start from a clean checkout to avoid mixing in older outputs.
 
 ### 5. Generate the Figures
 
@@ -168,7 +171,8 @@ The project includes the following checks and supporting records:
 
 - **Load shifting:** The routing analysis is a diagnostic bound based on stylised demand, not a deployable scheduler.
 - **Coverage:** Absolute totals are lower bounds because facility and reporting coverage is partial in every region.
-- **Carbon accounting:** India uses a consumption-based, life-cycle carbon basis from Electricity Maps. The United States and EU use a generation-based, direct-emissions basis from Ember. Cross-region comparisons should therefore be interpreted with care. See `cross_region_summary.md`.
+- **Carbon accounting:** India uses consumption-based life-cycle CI from Electricity Maps when available, with the generation-basis sensitivity reported separately. Round 5 used Ember for the US; rounds 6 and 7 use eGRID plant output rates and EIA monthly generation. The EU is a separate country-tier account in CO₂e. Compare like with like.
+- **Forecasting and routing:** India's consumption-basis routing transfers a forecast's relative error onto the observed CI for the evaluation month. It is a retrospective sensitivity, not a forward-only test. See the [code review and rerun checklist](docs/review_followups.md).
 - **Policy review:** The policy registry reflects English-language sources accessible in September 2026.
 - **EU load shifting:** The analysis was not run because site-level locations were unavailable.
 

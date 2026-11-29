@@ -217,18 +217,34 @@ class LeverSavings(pa.DataFrameModel):
 
 
 class RoutingComparison(pa.DataFrameModel):
-    policy: Series[str] = pa.Field(isin=["static", "greedy", "lyapunov", "oracle", "lyapunov_pf"])
+    policy: Series[str] = pa.Field(isin=["status_quo", "static", "greedy", "lyapunov", "oracle", "lyapunov_pf"])
     legal: Series[bool]
-    carbon_tco2: Series[float] = pa.Field(gt=0)
-    scarcity_m3eq: Series[float] = pa.Field(gt=0)
+    carbon_tco2: Series[float] = pa.Field(ge=0)
+    scarcity_m3eq: Series[float] = pa.Field(ge=0)
     peak_basin_queue_m3: Series[float] = pa.Field(ge=0)
     unserved_mwh: Series[float] = pa.Field(ge=0)
-    penalty_gap_pct_vs_oracle: Series[float]
+    penalty: Series[float] = pa.Field(ge=0)
+    penalty_gap_pct_vs_oracle: Series[float] = pa.Field(nullable=True)
 
     @pa.dataframe_check
     def oracle_bounds_lyapunov(cls, df: pd.DataFrame) -> bool:
         """The offline oracle is a lower bound on lyapunov's penalty (same queue peaks)."""
-        return bool((df.loc[df["policy"] == "lyapunov", "penalty_gap_pct_vs_oracle"] >= -1e-6).all())
+        if (df.loc[df["policy"] == "lyapunov", "penalty_gap_pct_vs_oracle"] < -1e-6).any():
+            return False
+        # Check absolute objectives, which remain defined when the oracle is zero.
+        if "seeds" in df.columns:
+            keys = ["legal", "seeds"]
+        else:
+            keys = ["legal"]
+        for _, group in df.groupby(keys):
+            lyap = group.loc[group["policy"] == "lyapunov", "penalty"]
+            oracle = group.loc[group["policy"] == "oracle", "penalty"]
+            if len(lyap) != 1 or len(oracle) != 1:
+                return False
+            bound, actual = oracle.iloc[0], lyap.iloc[0]
+            if actual < bound - 1e-8 * max(1.0, abs(bound)):
+                return False
+        return True
 
     class Config:
         strict = False

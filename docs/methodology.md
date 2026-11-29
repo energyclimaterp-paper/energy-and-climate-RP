@@ -211,17 +211,27 @@ Legal limits applied in siting and routing:
   A Lyapunov drift-plus-penalty controller is compared with a static allocation, a greedy rule, a version with
   perfect carbon knowledge and an offline full-year oracle.
   Results are also reported against a status-quo baseline in which no load moves (each facility serves its own share of the pool).
-  In the US the basin queue never binds, so the Lyapunov controller coincides with the greedy rule (`results/round7_fixes/routing_queue_diagnostics.json`). Each month's linear programme is solved by price
-  decomposition among grid, basin and facility agents, which matches the centralised HiGHS solution to within
-  1.7 × 10⁻¹⁴ in 56 tests. **The routing analysis is a diagnostic bound on stylised demand, not a deployable
+  In the US, the saved Round 7 outcomes for Lyapunov and greedy coincide. That does not imply zero
+  basin overdraft: the saved Lyapunov run has a positive peak backlog. Each month's linear programme is solved
+  by price decomposition among grid, basin and facility agents. The central HiGHS solver can choose a different
+  allocation at tied forecast costs even when both attain the same monthly objective. **The routing analysis is a diagnostic bound on stylised demand, not a deployable
   router.** It is not run for the EU (no site locations).
 
 ## Forecasting (Section 4.9)
 
-The routing controllers use a one-month-ahead forecast of each state's carbon intensity, chosen by a rule fixed
+The generation-based state CI forecast uses a one-month-ahead method chosen by a rule fixed
 before any comparison (lowest mean error over 2022–2023 among seasonal naive, bottom-up SARIMA(1,1,1)(1,0,1,12)
 and MinT reconciliation, provided it beats seasonal naive). A separate benchmark
 ([`runs/forecast_benchmark_2026-09-28/`](../runs/forecast_benchmark_2026-09-28/)) compares seasonal naive, two
 SARIMA specifications, Chronos-2, TimesFM 2.5, xLSTM (5 seeds) and the LLM multi-agent forecaster
 ([`runs/nexus_llm_2026-09-28/`](../runs/nexus_llm_2026-09-28/)) on 66 account-zone series, with a 12-month
 holdout and rolling origins in December 2022, 2023 and 2024 (189 windows).
+
+
+The routing replay on India's consumption basis multiplies that month's realized charged CI by the ratio
+of the Ember forecast to that month's realized Ember CI. Missing forecast inputs can also fall back to the
+charged observation. This tests routing in a retrospective error-transfer scenario; it does not show
+how a forecaster performs using only information available at the decision date. The US eGRID/EIA path
+uses the prior year's same subregion-month as its forecast when available, with a realized-CI fallback
+for gaps. A chronological rerun should use publication dates, a past-only fallback, and separate coverage
+reporting. The offline oracle and explicit perfect-CI policy should remain labeled comparators.

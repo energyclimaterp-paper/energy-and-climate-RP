@@ -10,6 +10,9 @@ Forecasts: the benchmark's rolling window with origin December of (account year 
 1-12 = the account year's months (issued once, before the year starts). The benchmark forecasts
 Ember generation CI; each forecast's relative error (mean / actual) is carried onto the CI the
 account charges, exactly as routing/lyapunov._ci_forecast does for the pipeline's own forecast.
+That transfer uses both realized series for the target month and fills missing ratios with
+perfect foresight. This is a retrospective error-transfer diagnostic, not a live forecast
+comparison or an estimate of the operational value of the forecasting models.
 Rows:  perfect     ratio 1 (the lyapunov_pf reference)
        pipeline    the pre-registered one-step method of project/hierarchy.py (the default)
        <model>     each benchmark model with a forecast for the account year (xLSTM: mean of seeds)
