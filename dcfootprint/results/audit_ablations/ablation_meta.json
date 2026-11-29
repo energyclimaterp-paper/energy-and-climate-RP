@@ -1,0 +1,10 @@
+{
+  "not_run": {
+    "routing.US": "US routing needs EIA-923 plant generation (data/eia), not on disk here",
+    "account rebuilds": "factors are applied to the frozen accounts by exact rescaling; a clean-commit rebuild of the accounts (GEM, EIA, NASA POWER, EM key) is not part of this run"
+  },
+  "draws": {
+    "cooling_heterogeneity": 40,
+    "routing_mc": 200
+  }
+}

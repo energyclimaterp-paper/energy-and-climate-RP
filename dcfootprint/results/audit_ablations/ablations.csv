@@ -1,0 +1,910 @@
+ablation,risk,region,factor,setting,is_default,output,value,default_value,change,change_pct
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,carbon_mt,1.5363011052395998,3.292073796942,-1.7557726917024004,-53.33333333333334
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,water_phys_mm3,9.876709283270065,21.164377035578717,-11.287667752308652,-53.33333333333334
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,scarcity_mm3eq,326.013400054434,698.6001429737871,-372.5867429193531,-53.333333333333336
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,offsite_share_of_scarcity_pct,66.00781315414967,66.00781315414967,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,q2_n_flagged,16,16,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,lever_efficiency_standard_scarcity_saved_pct,29.997825708785737,29.99782570878574,-3.552713678800501e-15,-1.1102230246251565e-14
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,lever_efficiency_standard_carbon_saved_pct,18.75,18.75,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,lever_coastal_seawater_siting_scarcity_saved_pct,15.158283378382505,15.158283378382503,1.7763568394002505e-15,2.220446049250313e-14
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,lever_zero_liquid_discharge_scarcity_saved_pct,6.2545623796364636,6.254562379636462,1.7763568394002505e-15,2.220446049250313e-14
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,routing_greedy_carbon_change_pct,-1.32,0.74,-2.06,-278.37837837837844
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,routing_greedy_scarcity_change_pct,-25.16,-22.95,-2.210000000000001,9.629629629629633
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,routing_lyapunov_carbon_change_pct,-0.79,1.3,-2.09,-160.76923076923077
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,routing_lyapunov_scarcity_change_pct,-25.33,-22.64,-2.6899999999999977,11.881625441696109
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,routing_lyapunov_pf_carbon_change_pct,-0.79,1.01,-1.8,-178.21782178217822
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,routing_lyapunov_pf_scarcity_change_pct,-25.4,-22.5,-2.8999999999999986,12.888888888888882
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,routing_oracle_carbon_change_pct,-1.32,0.67,-1.9900000000000002,-297.0149253731343
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,routing_oracle_scarcity_change_pct,-25.23,-22.86,-2.370000000000001,10.367454068241466
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,routing_lyapunov_equals_greedy,False,False,0.0,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,routing_peak_queue_lyapunov_over_greedy,1.0,0.9431307728210009,0.056869227178999116,6.029834760761488
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,carbon_mt,2.1947158646280003,3.292073796942,-1.097357932314,-33.33333333333333
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,water_phys_mm3,14.10958469038581,21.164377035578717,-7.054792345192906,-33.333333333333336
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,scarcity_mm3eq,465.7334286491914,698.6001429737871,-232.8667143245957,-33.333333333333336
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,offsite_share_of_scarcity_pct,66.00781315414969,66.00781315414967,1.4210854715202004e-14,2.220446049250313e-14
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,q2_n_flagged,16,16,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,lever_efficiency_standard_scarcity_saved_pct,29.99782570878573,29.99782570878574,-1.0658141036401503e-14,-3.3306690738754696e-14
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,lever_efficiency_standard_carbon_saved_pct,18.75,18.75,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,lever_coastal_seawater_siting_scarcity_saved_pct,15.158283378382505,15.158283378382503,1.7763568394002505e-15,2.220446049250313e-14
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,lever_zero_liquid_discharge_scarcity_saved_pct,6.2545623796364636,6.254562379636462,1.7763568394002505e-15,2.220446049250313e-14
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,routing_greedy_carbon_change_pct,-0.85,0.74,-1.5899999999999999,-214.86486486486487
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,routing_greedy_scarcity_change_pct,-25.01,-22.95,-2.0600000000000023,8.976034858387806
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,routing_lyapunov_carbon_change_pct,-0.31,1.3,-1.61,-123.84615384615385
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,routing_lyapunov_scarcity_change_pct,-25.17,-22.64,-2.530000000000001,11.174911660777397
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,routing_lyapunov_pf_carbon_change_pct,-0.33,1.01,-1.34,-132.67326732673268
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,routing_lyapunov_pf_scarcity_change_pct,-25.18,-22.5,-2.6799999999999997,11.911111111111117
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,routing_oracle_carbon_change_pct,-0.87,0.67,-1.54,-229.8507462686567
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,routing_oracle_scarcity_change_pct,-25.02,-22.86,-2.16,9.4488188976378
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,routing_lyapunov_equals_greedy,False,False,0.0,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,routing_peak_queue_lyapunov_over_greedy,1.0,0.9431307728210009,0.056869227178999116,6.029834760761488
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,carbon_mt,3.292073796942,3.292073796942,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,water_phys_mm3,21.164377035578717,21.164377035578717,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,scarcity_mm3eq,698.6001429737871,698.6001429737871,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,offsite_share_of_scarcity_pct,66.00781315414967,66.00781315414967,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,q2_n_flagged,16,16,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,lever_efficiency_standard_scarcity_saved_pct,29.99782570878574,29.99782570878574,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,lever_efficiency_standard_carbon_saved_pct,18.75,18.75,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,lever_coastal_seawater_siting_scarcity_saved_pct,15.158283378382503,15.158283378382503,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,lever_zero_liquid_discharge_scarcity_saved_pct,6.254562379636462,6.254562379636462,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,routing_greedy_carbon_change_pct,0.74,0.74,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,routing_greedy_scarcity_change_pct,-22.95,-22.95,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,routing_lyapunov_carbon_change_pct,1.3,1.3,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,routing_lyapunov_scarcity_change_pct,-22.64,-22.64,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,routing_lyapunov_pf_carbon_change_pct,1.01,1.01,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,routing_lyapunov_pf_scarcity_change_pct,-22.5,-22.5,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,routing_oracle_carbon_change_pct,0.67,0.67,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,routing_oracle_scarcity_change_pct,-22.86,-22.86,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,routing_lyapunov_equals_greedy,False,False,0.0,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,routing_peak_queue_lyapunov_over_greedy,0.9431307728210009,0.9431307728210009,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,carbon_mt,4.755217706694,3.292073796942,1.463143909752,44.44444444444444
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,water_phys_mm3,30.570766829169255,21.164377035578717,9.406389793590538,44.44444444444444
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,scarcity_mm3eq,1009.0890954065816,698.6001429737871,310.48895243279446,44.444444444444464
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,offsite_share_of_scarcity_pct,66.00781315414966,66.00781315414967,-1.4210854715202004e-14,-2.220446049250313e-14
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,q2_n_flagged,16,16,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,lever_efficiency_standard_scarcity_saved_pct,29.997825708785726,29.99782570878574,-1.4210854715202004e-14,-4.440892098500626e-14
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,lever_efficiency_standard_carbon_saved_pct,18.75,18.75,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,lever_coastal_seawater_siting_scarcity_saved_pct,15.1582833783825,15.158283378382503,-3.552713678800501e-15,-2.220446049250313e-14
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,lever_zero_liquid_discharge_scarcity_saved_pct,6.254562379636462,6.254562379636462,0.0,0.0
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,routing_greedy_carbon_change_pct,1.63,0.74,0.8899999999999999,120.27027027027026
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,routing_greedy_scarcity_change_pct,-20.18,-22.95,2.7699999999999996,-12.069716775599126
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,routing_lyapunov_carbon_change_pct,1.82,1.3,0.52,39.99999999999999
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,routing_lyapunov_scarcity_change_pct,-19.04,-22.64,3.6000000000000014,-15.901060070671381
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,routing_lyapunov_pf_carbon_change_pct,1.59,1.01,0.5800000000000001,57.425742574257434
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,routing_lyapunov_pf_scarcity_change_pct,-18.96,-22.5,3.539999999999999,-15.733333333333333
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,routing_oracle_carbon_change_pct,1.61,0.67,0.9400000000000001,140.2985074626866
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,routing_oracle_scarcity_change_pct,-20.33,-22.86,2.530000000000001,-11.067366579177607
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,routing_lyapunov_equals_greedy,False,False,0.0,
+uniform_scalars,R1,India,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,routing_peak_queue_lyapunov_over_greedy,0.9047138716471168,0.9431307728210009,-0.03841690117388408,-4.073337683487432
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,carbon_mt,3.292073796942,3.292073796942,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,water_phys_mm3,17.918192604810653,21.164377035578717,-3.2461844307680643,-15.337963528579246
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,scarcity_mm3eq,548.6194276653489,698.6001429737871,-149.98071530843822,-21.46874958685283
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,offsite_share_of_scarcity_pct,84.05292518187014,66.00781315414967,18.045112027720464,27.337842545365444
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,q2_n_flagged,17,16,1.0,6.25
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,q2_jaccard_vs_default,0.941,1.0,-0.05900000000000005,-5.900000000000006
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,q2_spearman_scarcity_vs_default,0.9891,1.0,-0.01090000000000002,-1.090000000000002
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,lever_efficiency_standard_scarcity_saved_pct,15.759923471600654,29.99782570878574,-14.237902237185086,-47.463114078348354
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,lever_efficiency_standard_carbon_saved_pct,18.75,18.75,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,lever_coastal_seawater_siting_scarcity_saved_pct,6.270928207631688,15.158283378382503,-8.887355170750816,-58.63035377360228
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,lever_zero_liquid_discharge_scarcity_saved_pct,2.9342617665358945,6.254562379636462,-3.3203006131005672,-53.08605800960219
+uniform_scalars,R1,India,WUE level (all facilities),0.70 L/kWh,False,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,carbon_mt,3.292073796942,3.292073796942,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,water_phys_mm3,21.164377035578717,21.164377035578717,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,scarcity_mm3eq,698.6001429737871,698.6001429737871,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,offsite_share_of_scarcity_pct,66.00781315414967,66.00781315414967,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,q2_n_flagged,16,16,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,lever_efficiency_standard_scarcity_saved_pct,29.99782570878574,29.99782570878574,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,lever_efficiency_standard_carbon_saved_pct,18.75,18.75,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,lever_coastal_seawater_siting_scarcity_saved_pct,15.158283378382503,15.158283378382503,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,lever_zero_liquid_discharge_scarcity_saved_pct,6.254562379636462,6.254562379636462,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),1.90 L/kWh,True,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,carbon_mt,3.292073796942,3.292073796942,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,water_phys_mm3,22.787469250962747,21.164377035578717,1.6230922153840304,7.668981764289606
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,scarcity_mm3eq,773.5905006280063,698.6001429737871,74.99035765421922,10.734374793426426
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,offsite_share_of_scarcity_pct,59.609144204124874,66.00781315414967,-6.398668950024799,-9.693805391010047
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,q2_n_flagged,16,16,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,q2_spearman_scarcity_vs_default,0.9986,1.0,-0.0013999999999999568,-0.13999999999999568
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,lever_efficiency_standard_scarcity_saved_pct,36.7837002540517,29.99782570878574,6.785874545265962,22.621221321645724
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,lever_efficiency_standard_carbon_saved_pct,18.75,18.75,0.0,0.0
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,lever_coastal_seawater_siting_scarcity_saved_pct,18.309676591767232,15.158283378382503,3.151393213384729,20.789908294490566
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,lever_zero_liquid_discharge_scarcity_saved_pct,7.431917466441023,6.254562379636462,1.1773550868045612,18.823940274986818
+uniform_scalars,R1,India,WUE level (all facilities),2.50 L/kWh,False,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,carbon_mt,7.559916271588763,16.19982058197592,-8.639904310387157,-53.333333333333336
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,water_phys_mm3,88.23408039282515,189.07302941319676,-100.83894902037162,-53.33333333333334
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,scarcity_mm3eq,1049.737607868725,2249.437731147268,-1199.700123278543,-53.33333333333334
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,offsite_share_of_scarcity_pct,76.65480195615714,76.65480195615714,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,carbon_intensity_t_per_mwh,0.3122566054695052,0.31225660546950523,-5.551115123125783e-17,-2.220446049250313e-14
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,q2_n_flagged,53,53,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,lever_efficiency_standard_scarcity_saved_pct,21.811662022769784,21.81166202276978,3.552713678800501e-15,2.220446049250313e-14
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,lever_efficiency_standard_carbon_saved_pct,12.742029389499377,12.742029389499375,1.7763568394002505e-15,2.220446049250313e-14
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,lever_zero_liquid_discharge_scarcity_saved_pct,4.295516440067086,4.295516440067085,8.881784197001252e-16,2.220446049250313e-14
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,lever_coastal_seawater_siting_scarcity_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.21 (x0.47),False,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,carbon_mt,10.799880387983947,16.19982058197592,-5.399940193991974,-33.333333333333336
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,water_phys_mm3,126.0486862754645,189.07302941319676,-63.02434313773226,-33.333333333333336
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,scarcity_mm3eq,1499.6251540981787,2249.437731147268,-749.8125770490894,-33.333333333333336
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,offsite_share_of_scarcity_pct,76.65480195615714,76.65480195615714,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,carbon_intensity_t_per_mwh,0.3122566054695052,0.31225660546950523,-5.551115123125783e-17,-2.220446049250313e-14
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,q2_n_flagged,53,53,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,lever_efficiency_standard_scarcity_saved_pct,21.811662022769777,21.81166202276978,-3.552713678800501e-15,-1.1102230246251565e-14
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,lever_efficiency_standard_carbon_saved_pct,12.742029389499374,12.742029389499375,-1.7763568394002505e-15,-1.1102230246251565e-14
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,lever_zero_liquid_discharge_scarcity_saved_pct,4.295516440067085,4.295516440067085,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,lever_coastal_seawater_siting_scarcity_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.30 (x0.67),False,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,water_phys_mm3,189.07302941319676,189.07302941319676,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,scarcity_mm3eq,2249.437731147268,2249.437731147268,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,offsite_share_of_scarcity_pct,76.65480195615714,76.65480195615714,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,q2_n_flagged,53,53,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,lever_efficiency_standard_scarcity_saved_pct,21.81166202276978,21.81166202276978,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,lever_efficiency_standard_carbon_saved_pct,12.742029389499375,12.742029389499375,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,lever_zero_liquid_discharge_scarcity_saved_pct,4.295516440067085,4.295516440067085,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,lever_coastal_seawater_siting_scarcity_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.45 (x1.00),True,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,carbon_mt,23.39974084063189,16.19982058197592,7.199920258655968,44.444444444444464
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,water_phys_mm3,273.10548693017313,189.07302941319676,84.03245751697636,44.444444444444464
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,scarcity_mm3eq,3249.1878338793877,2249.437731147268,999.7501027321196,44.444444444444464
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,offsite_share_of_scarcity_pct,76.65480195615713,76.65480195615714,-1.4210854715202004e-14,-2.220446049250313e-14
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,carbon_intensity_t_per_mwh,0.3122566054695052,0.31225660546950523,-5.551115123125783e-17,-2.220446049250313e-14
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,q2_n_flagged,53,53,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,lever_efficiency_standard_scarcity_saved_pct,21.81166202276978,21.81166202276978,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,lever_efficiency_standard_carbon_saved_pct,12.742029389499377,12.742029389499375,1.7763568394002505e-15,2.220446049250313e-14
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,lever_zero_liquid_discharge_scarcity_saved_pct,4.295516440067085,4.295516440067085,0.0,0.0
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,lever_coastal_seawater_siting_scarcity_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,utilisation (colocation; hyperscale scaled alike),0.65 (x1.44),False,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,water_phys_mm3,165.7820657551771,189.07302941319676,-23.290963658019677,-12.31850133797774
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,scarcity_mm3eq,1917.7730828045806,2249.437731147268,-331.66464834268754,-14.744335606637593
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,offsite_share_of_scarcity_pct,89.9116821170713,76.65480195615714,13.25688016091415,17.294259227877795
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,q2_n_flagged,53,53,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,q2_jaccard_vs_default,0.963,1.0,-0.03700000000000003,-3.7000000000000033
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,q2_spearman_scarcity_vs_default,0.9986,1.0,-0.0013999999999999568,-0.13999999999999568
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,lever_efficiency_standard_scarcity_saved_pct,13.894424713257376,21.81166202276978,-7.917237309512405,-36.29818443568119
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,lever_efficiency_standard_carbon_saved_pct,12.742029389499375,12.742029389499375,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,lever_zero_liquid_discharge_scarcity_saved_pct,1.8562504904588824,4.295516440067085,-2.4392659496082025,-56.786325547623974
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,lever_coastal_seawater_siting_scarcity_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,WUE level (all facilities),0.70 L/kWh,False,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,water_phys_mm3,189.07302941319676,189.07302941319676,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,scarcity_mm3eq,2249.437731147268,2249.437731147268,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,offsite_share_of_scarcity_pct,76.65480195615714,76.65480195615714,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,q2_n_flagged,53,53,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,lever_efficiency_standard_scarcity_saved_pct,21.81166202276978,21.81166202276978,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,lever_efficiency_standard_carbon_saved_pct,12.742029389499375,12.742029389499375,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,lever_zero_liquid_discharge_scarcity_saved_pct,4.295516440067085,4.295516440067085,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,lever_coastal_seawater_siting_scarcity_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,WUE level (all facilities),1.90 L/kWh,True,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,water_phys_mm3,200.7185112422066,189.07302941319676,11.645481829009839,6.159250668988858
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,scarcity_mm3eq,2415.270055318612,2249.437731147268,165.83232417134377,7.3721678033187965
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,offsite_share_of_scarcity_pct,71.3916869933847,76.65480195615714,-5.263114962772448,-6.865995121587687
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,q2_n_flagged,54,53,1.0,1.8867924528301883
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,q2_jaccard_vs_default,0.981,1.0,-0.019000000000000017,-1.9000000000000017
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,q2_spearman_scarcity_vs_default,0.9997,1.0,-0.00029999999999996696,-0.029999999999996696
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,top_lever,efficiency_standard,efficiency_standard,,
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,lever_efficiency_standard_scarcity_saved_pct,27.0589193903832,21.81166202276978,5.247257367613418,24.057118444874416
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,lever_efficiency_standard_carbon_saved_pct,12.742029389499375,12.742029389499375,0.0,0.0
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,lever_zero_liquid_discharge_scarcity_saved_pct,5.263929593217216,4.295516440067085,0.9684131531501308,22.544743261068902
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,lever_coastal_seawater_siting_scarcity_saved_pct,0.0,0.0,0.0,
+uniform_scalars,R1,US,WUE level (all facilities),2.50 L/kWh,False,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.00,True,q2_jaccard_mean,1.0,1.0,0.0,0.0
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.00,True,q2_jaccard_min,1.0,1.0,0.0,0.0
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.00,True,q2_spearman_scarcity_mean,1.0,1.0,0.0,0.0
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.00,True,onsite_scarcity_change_pct_mean,0.0,0.0,0.0,
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.00,True,share_draws_top_lever_changed,0.0,0.0,0.0,
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.25,False,q2_jaccard_mean,0.9241499999999998,1.0,-0.0758500000000002,-7.5850000000000195
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.25,False,q2_jaccard_min,0.833,1.0,-0.16700000000000004,-16.700000000000003
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.25,False,q2_spearman_scarcity_mean,0.9757349999999999,1.0,-0.024265000000000092,-2.426500000000009
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.25,False,onsite_scarcity_change_pct_mean,-21.844198512056533,0.0,-21.844198512056533,
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.25,False,share_draws_top_lever_changed,0.0,0.0,0.0,
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.50,False,q2_jaccard_mean,0.9448749999999999,1.0,-0.05512500000000009,-5.512500000000009
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.50,False,q2_jaccard_min,0.833,1.0,-0.16700000000000004,-16.700000000000003
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.50,False,q2_spearman_scarcity_mean,0.964095,1.0,-0.035904999999999965,-3.5904999999999965
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.50,False,onsite_scarcity_change_pct_mean,-43.38935160287634,0.0,-43.38935160287634,
+cooling_heterogeneity,R2,India,share of facilities air-cooled (random),0.50,False,share_draws_top_lever_changed,0.0,0.0,0.0,
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.00,True,q2_jaccard_mean,1.0,1.0,0.0,0.0
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.00,True,q2_jaccard_min,1.0,1.0,0.0,0.0
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.00,True,q2_spearman_scarcity_mean,1.0,1.0,0.0,0.0
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.00,True,onsite_scarcity_change_pct_mean,0.0,0.0,0.0,
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.00,True,share_draws_top_lever_changed,0.0,0.0,0.0,
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.25,False,q2_jaccard_mean,0.9751000000000001,1.0,-0.024899999999999922,-2.489999999999992
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.25,False,q2_jaccard_min,0.911,1.0,-0.08899999999999997,-8.899999999999997
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.25,False,q2_spearman_scarcity_mean,0.9981375,1.0,-0.0018624999999999892,-0.18624999999999892
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.25,False,onsite_scarcity_change_pct_mean,-20.660612820788934,0.0,-20.660612820788934,
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.25,False,share_draws_top_lever_changed,0.0,0.0,0.0,
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.50,False,q2_jaccard_mean,0.9522999999999999,1.0,-0.047700000000000076,-4.770000000000008
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.50,False,q2_jaccard_min,0.927,1.0,-0.07299999999999995,-7.299999999999995
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.50,False,q2_spearman_scarcity_mean,0.997015,1.0,-0.0029850000000000154,-0.29850000000000154
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.50,False,onsite_scarcity_change_pct_mean,-41.092266305561864,0.0,-41.092266305561864,
+cooling_heterogeneity,R2,US,share of facilities air-cooled (random),0.50,False,share_draws_top_lever_changed,0.0,0.0,0.0,
+carbon_basis,R3,India,India carbon basis,consumption (Electricity Maps),True,carbon_mt,3.292073796942,3.292073796942,0.0,0.0
+carbon_basis,R3,India,India carbon basis,consumption (Electricity Maps),True,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+carbon_basis,R3,India,India carbon basis,consumption (Electricity Maps),True,routing_greedy_carbon_change_pct,0.74,0.74,0.0,0.0
+carbon_basis,R3,India,India carbon basis,consumption (Electricity Maps),True,routing_greedy_scarcity_change_pct,-22.95,-22.95,0.0,0.0
+carbon_basis,R3,India,India carbon basis,consumption (Electricity Maps),True,routing_lyapunov_carbon_change_pct,1.3,1.3,0.0,0.0
+carbon_basis,R3,India,India carbon basis,consumption (Electricity Maps),True,routing_lyapunov_scarcity_change_pct,-22.64,-22.64,0.0,0.0
+carbon_basis,R3,India,India carbon basis,consumption (Electricity Maps),True,routing_lyapunov_pf_carbon_change_pct,1.01,1.01,0.0,0.0
+carbon_basis,R3,India,India carbon basis,consumption (Electricity Maps),True,routing_lyapunov_pf_scarcity_change_pct,-22.5,-22.5,0.0,0.0
+carbon_basis,R3,India,India carbon basis,consumption (Electricity Maps),True,routing_oracle_carbon_change_pct,0.67,0.67,0.0,0.0
+carbon_basis,R3,India,India carbon basis,consumption (Electricity Maps),True,routing_oracle_scarcity_change_pct,-22.86,-22.86,0.0,0.0
+carbon_basis,R3,India,India carbon basis,consumption (Electricity Maps),True,routing_lyapunov_equals_greedy,False,False,0.0,
+carbon_basis,R3,India,India carbon basis,consumption (Electricity Maps),True,routing_peak_queue_lyapunov_over_greedy,0.9431307728210009,0.9431307728210009,0.0,0.0
+carbon_basis,R3,India,India carbon basis,generation (Ember state),False,carbon_mt,3.2591576955997446,3.292073796942,-0.032916101342255644,-0.9998591578606608
+carbon_basis,R3,India,India carbon basis,generation (Ember state),False,carbon_intensity_t_per_mwh,0.5912427396698166,0.5972140389300885,-0.005971299260271956,-0.9998591578606497
+carbon_basis,R3,India,India carbon basis,generation (Ember state),False,routing_greedy_carbon_change_pct,0.74,0.74,0.0,0.0
+carbon_basis,R3,India,India carbon basis,generation (Ember state),False,routing_greedy_scarcity_change_pct,-21.96,-22.95,0.9899999999999984,-4.313725490196074
+carbon_basis,R3,India,India carbon basis,generation (Ember state),False,routing_lyapunov_carbon_change_pct,1.72,1.3,0.41999999999999993,32.30769230769231
+carbon_basis,R3,India,India carbon basis,generation (Ember state),False,routing_lyapunov_scarcity_change_pct,-21.67,-22.64,0.9699999999999989,-4.284452296819785
+carbon_basis,R3,India,India carbon basis,generation (Ember state),False,routing_lyapunov_pf_carbon_change_pct,1.44,1.01,0.42999999999999994,42.574257425742566
+carbon_basis,R3,India,India carbon basis,generation (Ember state),False,routing_lyapunov_pf_scarcity_change_pct,-21.48,-22.5,1.0199999999999996,-4.533333333333333
+carbon_basis,R3,India,India carbon basis,generation (Ember state),False,routing_oracle_carbon_change_pct,1.34,0.67,0.67,100.0
+carbon_basis,R3,India,India carbon basis,generation (Ember state),False,routing_oracle_scarcity_change_pct,-22.06,-22.86,0.8000000000000007,-3.4995625546806686
+carbon_basis,R3,India,India carbon basis,generation (Ember state),False,routing_lyapunov_equals_greedy,False,False,0.0,
+carbon_basis,R3,India,India carbon basis,generation (Ember state),False,routing_peak_queue_lyapunov_over_greedy,0.8732327399934597,0.9431307728210009,-0.06989803282754115,-7.411276870806471
+carbon_basis,R3,US,own basis (reference),generation,True,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+carbon_basis,R3,EU,own basis (reference),generation,True,carbon_intensity_t_per_mwh,0.23772052665147408,0.23772052665147408,0.0,0.0
+siting,R5,India,RE-mandate carbon credit,1.0,True,top10_states,"{""Gujarat"": 10}","{""Gujarat"": 10}",,
+siting,R5,India,RE-mandate carbon credit,1.0,True,top10_gujarat,10,10,0.0,0.0
+siting,R5,India,RE-mandate carbon credit,1.0,True,top1,Gujarat 45051,Gujarat 45051,,
+siting,R5,India,RE-mandate carbon credit,1.0,True,rank_of_default_top1,1,1,0.0,0.0
+siting,R5,India,RE-mandate carbon credit,1.0,True,spearman_vs_default,1.0,1.0,0.0,0.0
+siting,R5,India,RE-mandate carbon credit,0.5,False,top10_states,"{""Rajasthan"": 6, ""Karnataka"": 4}","{""Gujarat"": 10}",,
+siting,R5,India,RE-mandate carbon credit,0.5,False,top10_gujarat,0,10,-10.0,-100.0
+siting,R5,India,RE-mandate carbon credit,0.5,False,top1,Rajasthan 44474,Gujarat 45051,,
+siting,R5,India,RE-mandate carbon credit,0.5,False,rank_of_default_top1,26,1,25.0,2500.0
+siting,R5,India,RE-mandate carbon credit,0.5,False,spearman_vs_default,0.8752,1.0,-0.12480000000000002,-12.480000000000002
+siting,R5,India,RE-mandate carbon credit,0.0,False,top10_states,"{""Rajasthan"": 6, ""Karnataka"": 4}","{""Gujarat"": 10}",,
+siting,R5,India,RE-mandate carbon credit,0.0,False,top10_gujarat,0,10,-10.0,-100.0
+siting,R5,India,RE-mandate carbon credit,0.0,False,top1,Rajasthan 44474,Gujarat 45051,,
+siting,R5,India,RE-mandate carbon credit,0.0,False,rank_of_default_top1,55,1,54.0,5400.0
+siting,R5,India,RE-mandate carbon credit,0.0,False,spearman_vs_default,0.6737,1.0,-0.32630000000000003,-32.63
+siting,R5,India,decision rule,minimax_regret,True,top10_states,"{""Gujarat"": 10}","{""Gujarat"": 10}",,
+siting,R5,India,decision rule,minimax_regret,True,top10_gujarat,10,10,0.0,0.0
+siting,R5,India,decision rule,minimax_regret,True,top1,Gujarat 45051,Gujarat 45051,,
+siting,R5,India,decision rule,minimax_regret,True,rank_of_default_top1,1,1,0.0,0.0
+siting,R5,India,decision rule,minimax_regret,True,spearman_vs_default,1.0,1.0,0.0,0.0
+siting,R5,India,decision rule,expected_value,False,top10_states,"{""Gujarat"": 10}","{""Gujarat"": 10}",,
+siting,R5,India,decision rule,expected_value,False,top10_gujarat,10,10,0.0,0.0
+siting,R5,India,decision rule,expected_value,False,top1,Gujarat 45051,Gujarat 45051,,
+siting,R5,India,decision rule,expected_value,False,rank_of_default_top1,1,1,0.0,0.0
+siting,R5,India,decision rule,expected_value,False,spearman_vs_default,0.9709,1.0,-0.029100000000000015,-2.9100000000000015
+siting,R5,India,new facility type,colocation,True,top10_states,"{""Gujarat"": 10}","{""Gujarat"": 10}",,
+siting,R5,India,new facility type,colocation,True,top10_gujarat,10,10,0.0,0.0
+siting,R5,India,new facility type,colocation,True,top1,Gujarat 45051,Gujarat 45051,,
+siting,R5,India,new facility type,colocation,True,rank_of_default_top1,1,1,0.0,0.0
+siting,R5,India,new facility type,colocation,True,spearman_vs_default,1.0,1.0,0.0,0.0
+siting,R5,India,new facility type,hyperscale,False,top10_states,"{""Gujarat"": 10}","{""Gujarat"": 10}",,
+siting,R5,India,new facility type,hyperscale,False,top10_gujarat,10,10,0.0,0.0
+siting,R5,India,new facility type,hyperscale,False,top1,Gujarat 45051,Gujarat 45051,,
+siting,R5,India,new facility type,hyperscale,False,rank_of_default_top1,1,1,0.0,0.0
+siting,R5,India,new facility type,hyperscale,False,spearman_vs_default,0.9997,1.0,-0.00029999999999996696,-0.029999999999996696
+siting,R5,India,new facility's WUE,climate,True,top10_states,"{""Gujarat"": 10}","{""Gujarat"": 10}",,
+siting,R5,India,new facility's WUE,climate,True,top10_gujarat,10,10,0.0,0.0
+siting,R5,India,new facility's WUE,climate,True,top1,Gujarat 45051,Gujarat 45051,,
+siting,R5,India,new facility's WUE,climate,True,rank_of_default_top1,1,1,0.0,0.0
+siting,R5,India,new facility's WUE,climate,True,spearman_vs_default,1.0,1.0,0.0,0.0
+siting,R5,India,new facility's WUE,constant,False,top10_states,"{""Gujarat"": 10}","{""Gujarat"": 10}",,
+siting,R5,India,new facility's WUE,constant,False,top10_gujarat,10,10,0.0,0.0
+siting,R5,India,new facility's WUE,constant,False,top1,Gujarat 45051,Gujarat 45051,,
+siting,R5,India,new facility's WUE,constant,False,rank_of_default_top1,1,1,0.0,0.0
+siting,R5,India,new facility's WUE,constant,False,spearman_vs_default,0.9984,1.0,-0.0016000000000000458,-0.16000000000000458
+efficiency_penalty,R6,India,dry-cooling PUE penalty,0.0,True,top_lever,efficiency_standard,efficiency_standard,,
+efficiency_penalty,R6,India,dry-cooling PUE penalty,0.0,True,lever_efficiency_standard_scarcity_saved_pct,29.99782570878574,29.99782570878574,0.0,0.0
+efficiency_penalty,R6,India,dry-cooling PUE penalty,0.0,True,lever_efficiency_standard_carbon_saved_pct,18.75,18.75,0.0,0.0
+efficiency_penalty,R6,US,dry-cooling PUE penalty,0.0,True,top_lever,efficiency_standard,efficiency_standard,,
+efficiency_penalty,R6,US,dry-cooling PUE penalty,0.0,True,lever_efficiency_standard_scarcity_saved_pct,21.81166202276978,21.81166202276978,0.0,0.0
+efficiency_penalty,R6,US,dry-cooling PUE penalty,0.0,True,lever_efficiency_standard_carbon_saved_pct,12.742029389499375,12.742029389499375,0.0,0.0
+efficiency_penalty,R6,EU,dry-cooling PUE penalty,0.0,True,top_lever,efficiency_standard,efficiency_standard,,
+efficiency_penalty,R6,EU,dry-cooling PUE penalty,0.0,True,lever_efficiency_standard_scarcity_saved_pct,6.905440806725442,6.905440806725442,0.0,0.0
+efficiency_penalty,R6,EU,dry-cooling PUE penalty,0.0,True,lever_efficiency_standard_carbon_saved_pct,4.411764705882356,4.411764705882356,0.0,0.0
+efficiency_penalty,R6,India,dry-cooling PUE penalty,0.05,False,top_lever,efficiency_standard,efficiency_standard,,
+efficiency_penalty,R6,India,dry-cooling PUE penalty,0.05,False,lever_efficiency_standard_scarcity_saved_pct,27.935081547718564,29.99782570878574,-2.062744161067176,-6.876312240400284
+efficiency_penalty,R6,India,dry-cooling PUE penalty,0.05,False,lever_efficiency_standard_carbon_saved_pct,15.624999999999998,18.75,-3.1250000000000018,-16.666666666666675
+efficiency_penalty,R6,US,dry-cooling PUE penalty,0.05,False,top_lever,efficiency_standard,efficiency_standard,,
+efficiency_penalty,R6,US,dry-cooling PUE penalty,0.05,False,lever_efficiency_standard_scarcity_saved_pct,19.658281698999435,21.81166202276978,-2.153380323770346,-9.872609989657711
+efficiency_penalty,R6,US,dry-cooling PUE penalty,0.05,False,lever_efficiency_standard_carbon_saved_pct,10.010751415941103,12.742029389499375,-2.7312779735582726,-21.435188148358076
+efficiency_penalty,R6,EU,dry-cooling PUE penalty,0.05,False,top_lever,efficiency_standard,efficiency_standard,,
+efficiency_penalty,R6,EU,dry-cooling PUE penalty,0.05,False,lever_efficiency_standard_scarcity_saved_pct,6.740563103074181,6.905440806725442,-0.16487770365126053,-2.387649221331112
+efficiency_penalty,R6,EU,dry-cooling PUE penalty,0.05,False,lever_efficiency_standard_carbon_saved_pct,4.037962885320551,4.411764705882356,-0.37380182056180455,-8.472841266067565
+efficiency_penalty,R6,India,dry-cooling PUE penalty,0.1,False,top_lever,efficiency_standard,efficiency_standard,,
+efficiency_penalty,R6,India,dry-cooling PUE penalty,0.1,False,lever_efficiency_standard_scarcity_saved_pct,25.872337386651385,29.99782570878574,-4.1254883221343555,-13.752624480800568
+efficiency_penalty,R6,India,dry-cooling PUE penalty,0.1,False,lever_efficiency_standard_carbon_saved_pct,12.499999999999996,18.75,-6.2500000000000036,-33.33333333333335
+efficiency_penalty,R6,US,dry-cooling PUE penalty,0.1,False,top_lever,efficiency_standard,efficiency_standard,,
+efficiency_penalty,R6,US,dry-cooling PUE penalty,0.1,False,lever_efficiency_standard_scarcity_saved_pct,17.504901375229085,21.81166202276978,-4.306760647540695,-19.745219979315433
+efficiency_penalty,R6,US,dry-cooling PUE penalty,0.1,False,lever_efficiency_standard_carbon_saved_pct,7.279473442382827,12.742029389499375,-5.462555947116549,-42.870376296716174
+efficiency_penalty,R6,EU,dry-cooling PUE penalty,0.1,False,top_lever,efficiency_standard,efficiency_standard,,
+efficiency_penalty,R6,EU,dry-cooling PUE penalty,0.1,False,lever_efficiency_standard_scarcity_saved_pct,6.57568539942292,6.905440806725442,-0.32975540730252195,-4.775298442662224
+efficiency_penalty,R6,EU,dry-cooling PUE penalty,0.1,False,lever_efficiency_standard_carbon_saved_pct,3.6641610647587455,4.411764705882356,-0.7476036411236104,-16.94568253213515
+efficiency_penalty,R6,India,dry-cooling PUE penalty,0.2,False,top_lever,efficiency_standard,efficiency_standard,,
+efficiency_penalty,R6,India,dry-cooling PUE penalty,0.2,False,lever_efficiency_standard_scarcity_saved_pct,21.74684906451703,29.99782570878574,-8.250976644268711,-27.505248961601147
+efficiency_penalty,R6,India,dry-cooling PUE penalty,0.2,False,lever_efficiency_standard_carbon_saved_pct,6.250000000000004,18.75,-12.499999999999996,-66.66666666666664
+efficiency_penalty,R6,US,dry-cooling PUE penalty,0.2,False,top_lever,efficiency_standard,efficiency_standard,,
+efficiency_penalty,R6,US,dry-cooling PUE penalty,0.2,False,lever_efficiency_standard_scarcity_saved_pct,13.198140727688397,21.81166202276978,-8.613521295081384,-39.49043995863083
+efficiency_penalty,R6,US,dry-cooling PUE penalty,0.2,False,lever_efficiency_standard_carbon_saved_pct,1.8169174952662885,12.742029389499375,-10.925111894233087,-85.74075259343226
+efficiency_penalty,R6,EU,dry-cooling PUE penalty,0.2,False,top_lever,efficiency_standard,efficiency_standard,,
+efficiency_penalty,R6,EU,dry-cooling PUE penalty,0.2,False,lever_efficiency_standard_scarcity_saved_pct,6.2459299921203995,6.905440806725442,-0.6595108146050421,-9.550596885324424
+efficiency_penalty,R6,EU,dry-cooling PUE penalty,0.2,False,lever_efficiency_standard_carbon_saved_pct,2.9165574236351377,4.411764705882356,-1.4952072822472182,-33.89136506427025
+routing_structural,R7,India,flexible_share,0.1,False,routing_greedy_carbon_change_pct,-0.41,0.74,-1.15,-155.4054054054054
+routing_structural,R7,India,flexible_share,0.1,False,routing_greedy_scarcity_change_pct,-8.37,-22.95,14.58,-63.52941176470588
+routing_structural,R7,India,flexible_share,0.1,False,routing_lyapunov_carbon_change_pct,-0.23,1.3,-1.53,-117.6923076923077
+routing_structural,R7,India,flexible_share,0.1,False,routing_lyapunov_scarcity_change_pct,-8.43,-22.64,14.21,-62.765017667844525
+routing_structural,R7,India,flexible_share,0.1,False,routing_lyapunov_pf_carbon_change_pct,-0.23,1.01,-1.24,-122.77227722772277
+routing_structural,R7,India,flexible_share,0.1,False,routing_lyapunov_pf_scarcity_change_pct,-8.45,-22.5,14.05,-62.44444444444445
+routing_structural,R7,India,flexible_share,0.1,False,routing_oracle_carbon_change_pct,-0.41,0.67,-1.08,-161.19402985074623
+routing_structural,R7,India,flexible_share,0.1,False,routing_oracle_scarcity_change_pct,-8.39,-22.86,14.469999999999999,-63.29833770778652
+routing_structural,R7,India,flexible_share,0.1,False,routing_lyapunov_equals_greedy,False,False,0.0,
+routing_structural,R7,India,flexible_share,0.1,False,routing_peak_queue_lyapunov_over_greedy,1.0,0.9431307728210009,0.056869227178999116,6.029834760761488
+routing_structural,R7,India,flexible_share,0.2,False,routing_greedy_carbon_change_pct,-0.11,0.74,-0.85,-114.86486486486487
+routing_structural,R7,India,flexible_share,0.2,False,routing_greedy_scarcity_change_pct,-16.22,-22.95,6.73,-29.324618736383446
+routing_structural,R7,India,flexible_share,0.2,False,routing_lyapunov_carbon_change_pct,0.39,1.3,-0.91,-70.0
+routing_structural,R7,India,flexible_share,0.2,False,routing_lyapunov_scarcity_change_pct,-16.43,-22.64,6.210000000000001,-27.429328621908134
+routing_structural,R7,India,flexible_share,0.2,False,routing_lyapunov_pf_carbon_change_pct,0.26,1.01,-0.75,-74.25742574257426
+routing_structural,R7,India,flexible_share,0.2,False,routing_lyapunov_pf_scarcity_change_pct,-16.37,-22.5,6.129999999999999,-27.244444444444436
+routing_structural,R7,India,flexible_share,0.2,False,routing_oracle_carbon_change_pct,-0.08,0.67,-0.75,-111.94029850746267
+routing_structural,R7,India,flexible_share,0.2,False,routing_oracle_scarcity_change_pct,-16.28,-22.86,6.579999999999998,-28.783902012248465
+routing_structural,R7,India,flexible_share,0.2,False,routing_lyapunov_equals_greedy,False,False,0.0,
+routing_structural,R7,India,flexible_share,0.2,False,routing_peak_queue_lyapunov_over_greedy,1.0,0.9431307728210009,0.056869227178999116,6.029834760761488
+routing_structural,R7,India,flexible_share,0.3,True,routing_greedy_carbon_change_pct,0.74,0.74,0.0,0.0
+routing_structural,R7,India,flexible_share,0.3,True,routing_greedy_scarcity_change_pct,-22.95,-22.95,0.0,0.0
+routing_structural,R7,India,flexible_share,0.3,True,routing_lyapunov_carbon_change_pct,1.3,1.3,0.0,0.0
+routing_structural,R7,India,flexible_share,0.3,True,routing_lyapunov_scarcity_change_pct,-22.64,-22.64,0.0,0.0
+routing_structural,R7,India,flexible_share,0.3,True,routing_lyapunov_pf_carbon_change_pct,1.01,1.01,0.0,0.0
+routing_structural,R7,India,flexible_share,0.3,True,routing_lyapunov_pf_scarcity_change_pct,-22.5,-22.5,0.0,0.0
+routing_structural,R7,India,flexible_share,0.3,True,routing_oracle_carbon_change_pct,0.67,0.67,0.0,0.0
+routing_structural,R7,India,flexible_share,0.3,True,routing_oracle_scarcity_change_pct,-22.86,-22.86,0.0,0.0
+routing_structural,R7,India,flexible_share,0.3,True,routing_lyapunov_equals_greedy,False,False,0.0,
+routing_structural,R7,India,flexible_share,0.3,True,routing_peak_queue_lyapunov_over_greedy,0.9431307728210009,0.9431307728210009,0.0,0.0
+routing_structural,R7,India,flexible_share,0.5,False,routing_greedy_carbon_change_pct,2.17,0.74,1.43,193.24324324324326
+routing_structural,R7,India,flexible_share,0.5,False,routing_greedy_scarcity_change_pct,-35.44,-22.95,-12.489999999999998,54.422657952069706
+routing_structural,R7,India,flexible_share,0.5,False,routing_lyapunov_carbon_change_pct,2.67,1.3,1.3699999999999999,105.38461538461536
+routing_structural,R7,India,flexible_share,0.5,False,routing_lyapunov_scarcity_change_pct,-33.73,-22.64,-11.089999999999996,48.984098939929325
+routing_structural,R7,India,flexible_share,0.5,False,routing_lyapunov_pf_carbon_change_pct,2.06,1.01,1.05,103.96039603960396
+routing_structural,R7,India,flexible_share,0.5,False,routing_lyapunov_pf_scarcity_change_pct,-33.59,-22.5,-11.090000000000003,49.28888888888889
+routing_structural,R7,India,flexible_share,0.5,False,routing_oracle_carbon_change_pct,1.92,0.67,1.25,186.56716417910445
+routing_structural,R7,India,flexible_share,0.5,False,routing_oracle_scarcity_change_pct,-35.47,-22.86,-12.61,55.16185476815399
+routing_structural,R7,India,flexible_share,0.5,False,routing_lyapunov_equals_greedy,False,False,0.0,
+routing_structural,R7,India,flexible_share,0.5,False,routing_peak_queue_lyapunov_over_greedy,0.840872781436699,0.9431307728210009,-0.10225799138430192,-10.842397929444903
+routing_structural,R7,India,max_util,0.8,False,routing_greedy_carbon_change_pct,1.05,0.74,0.31000000000000005,41.89189189189191
+routing_structural,R7,India,max_util,0.8,False,routing_greedy_scarcity_change_pct,-22.01,-22.95,0.9399999999999977,-4.095860566448795
+routing_structural,R7,India,max_util,0.8,False,routing_lyapunov_carbon_change_pct,1.53,1.3,0.22999999999999998,17.692307692307697
+routing_structural,R7,India,max_util,0.8,False,routing_lyapunov_scarcity_change_pct,-21.3,-22.64,1.3399999999999999,-5.918727915194344
+routing_structural,R7,India,max_util,0.8,False,routing_lyapunov_pf_carbon_change_pct,1.18,1.01,0.16999999999999993,16.831683168316825
+routing_structural,R7,India,max_util,0.8,False,routing_lyapunov_pf_scarcity_change_pct,-21.13,-22.5,1.370000000000001,-6.088888888888889
+routing_structural,R7,India,max_util,0.8,False,routing_oracle_carbon_change_pct,0.97,0.67,0.29999999999999993,44.776119402985074
+routing_structural,R7,India,max_util,0.8,False,routing_oracle_scarcity_change_pct,-21.91,-22.86,0.9499999999999993,-4.155730533683288
+routing_structural,R7,India,max_util,0.8,False,routing_lyapunov_equals_greedy,False,False,0.0,
+routing_structural,R7,India,max_util,0.8,False,routing_peak_queue_lyapunov_over_greedy,0.8698210872551257,0.9431307728210009,-0.07330968556587514,-7.773013846913123
+routing_structural,R7,India,max_util,0.9,True,routing_greedy_carbon_change_pct,0.74,0.74,0.0,0.0
+routing_structural,R7,India,max_util,0.9,True,routing_greedy_scarcity_change_pct,-22.95,-22.95,0.0,0.0
+routing_structural,R7,India,max_util,0.9,True,routing_lyapunov_carbon_change_pct,1.3,1.3,0.0,0.0
+routing_structural,R7,India,max_util,0.9,True,routing_lyapunov_scarcity_change_pct,-22.64,-22.64,0.0,0.0
+routing_structural,R7,India,max_util,0.9,True,routing_lyapunov_pf_carbon_change_pct,1.01,1.01,0.0,0.0
+routing_structural,R7,India,max_util,0.9,True,routing_lyapunov_pf_scarcity_change_pct,-22.5,-22.5,0.0,0.0
+routing_structural,R7,India,max_util,0.9,True,routing_oracle_carbon_change_pct,0.67,0.67,0.0,0.0
+routing_structural,R7,India,max_util,0.9,True,routing_oracle_scarcity_change_pct,-22.86,-22.86,0.0,0.0
+routing_structural,R7,India,max_util,0.9,True,routing_lyapunov_equals_greedy,False,False,0.0,
+routing_structural,R7,India,max_util,0.9,True,routing_peak_queue_lyapunov_over_greedy,0.9431307728210009,0.9431307728210009,0.0,0.0
+routing_structural,R7,India,max_util,1.0,False,routing_greedy_carbon_change_pct,0.43,0.74,-0.31,-41.891891891891895
+routing_structural,R7,India,max_util,1.0,False,routing_greedy_scarcity_change_pct,-23.76,-22.95,-0.8100000000000023,3.529411764705892
+routing_structural,R7,India,max_util,1.0,False,routing_lyapunov_carbon_change_pct,1.07,1.3,-0.22999999999999998,-17.692307692307686
+routing_structural,R7,India,max_util,1.0,False,routing_lyapunov_scarcity_change_pct,-23.92,-22.64,-1.2800000000000011,5.653710247349819
+routing_structural,R7,India,max_util,1.0,False,routing_lyapunov_pf_carbon_change_pct,0.82,1.01,-0.19000000000000006,-18.811881188118818
+routing_structural,R7,India,max_util,1.0,False,routing_lyapunov_pf_scarcity_change_pct,-23.8,-22.5,-1.3000000000000007,5.777777777777771
+routing_structural,R7,India,max_util,1.0,False,routing_oracle_carbon_change_pct,0.38,0.67,-0.29000000000000004,-43.28358208955224
+routing_structural,R7,India,max_util,1.0,False,routing_oracle_scarcity_change_pct,-23.77,-22.86,-0.9100000000000001,3.9807524059492616
+routing_structural,R7,India,max_util,1.0,False,routing_lyapunov_equals_greedy,False,False,0.0,
+routing_structural,R7,India,max_util,1.0,False,routing_peak_queue_lyapunov_over_greedy,0.9934663724942285,0.9431307728210009,0.05033559967322765,5.337075315936168
+routing_structural,R7,India,lambda,0.0,False,routing_greedy_carbon_change_pct,-3.13,0.74,-3.87,-522.972972972973
+routing_structural,R7,India,lambda,0.0,False,routing_greedy_scarcity_change_pct,10.16,-22.95,33.11,-144.27015250544662
+routing_structural,R7,India,lambda,0.0,False,routing_lyapunov_carbon_change_pct,-1.08,1.3,-2.38,-183.0769230769231
+routing_structural,R7,India,lambda,0.0,False,routing_lyapunov_scarcity_change_pct,-3.57,-22.64,19.07,-84.23144876325088
+routing_structural,R7,India,lambda,0.0,False,routing_lyapunov_pf_carbon_change_pct,-1.14,1.01,-2.15,-212.87128712871288
+routing_structural,R7,India,lambda,0.0,False,routing_lyapunov_pf_scarcity_change_pct,-1.78,-22.5,20.72,-92.08888888888889
+routing_structural,R7,India,lambda,0.0,False,routing_oracle_carbon_change_pct,-2.13,0.67,-2.8,-417.910447761194
+routing_structural,R7,India,lambda,0.0,False,routing_oracle_scarcity_change_pct,2.01,-22.86,24.869999999999997,-108.79265091863518
+routing_structural,R7,India,lambda,0.0,False,routing_lyapunov_equals_greedy,False,False,0.0,
+routing_structural,R7,India,lambda,0.0,False,routing_peak_queue_lyapunov_over_greedy,0.5927149659976292,0.9431307728210009,-0.3504158068233717,-37.15453009504102
+routing_structural,R7,India,lambda,0.5,False,routing_greedy_carbon_change_pct,-0.19,0.74,-0.9299999999999999,-125.67567567567568
+routing_structural,R7,India,lambda,0.5,False,routing_greedy_scarcity_change_pct,-21.53,-22.95,1.4199999999999982,-6.187363834422655
+routing_structural,R7,India,lambda,0.5,False,routing_lyapunov_carbon_change_pct,0.8,1.3,-0.5,-38.46153846153846
+routing_structural,R7,India,lambda,0.5,False,routing_lyapunov_scarcity_change_pct,-21.9,-22.64,0.740000000000002,-3.2685512367491287
+routing_structural,R7,India,lambda,0.5,False,routing_lyapunov_pf_carbon_change_pct,0.75,1.01,-0.26,-25.742574257425744
+routing_structural,R7,India,lambda,0.5,False,routing_lyapunov_pf_scarcity_change_pct,-22.16,-22.5,0.33999999999999986,-1.5111111111111075
+routing_structural,R7,India,lambda,0.5,False,routing_oracle_carbon_change_pct,0.36,0.67,-0.31000000000000005,-46.26865671641791
+routing_structural,R7,India,lambda,0.5,False,routing_oracle_scarcity_change_pct,-22.44,-22.86,0.41999999999999815,-1.8372703412073421
+routing_structural,R7,India,lambda,0.5,False,routing_lyapunov_equals_greedy,False,False,0.0,
+routing_structural,R7,India,lambda,0.5,False,routing_peak_queue_lyapunov_over_greedy,0.8473785201155876,0.9431307728210009,-0.09575225270541332,-10.152595532325648
+routing_structural,R7,India,lambda,1.0,True,routing_greedy_carbon_change_pct,0.74,0.74,0.0,0.0
+routing_structural,R7,India,lambda,1.0,True,routing_greedy_scarcity_change_pct,-22.95,-22.95,0.0,0.0
+routing_structural,R7,India,lambda,1.0,True,routing_lyapunov_carbon_change_pct,1.3,1.3,0.0,0.0
+routing_structural,R7,India,lambda,1.0,True,routing_lyapunov_scarcity_change_pct,-22.64,-22.64,0.0,0.0
+routing_structural,R7,India,lambda,1.0,True,routing_lyapunov_pf_carbon_change_pct,1.01,1.01,0.0,0.0
+routing_structural,R7,India,lambda,1.0,True,routing_lyapunov_pf_scarcity_change_pct,-22.5,-22.5,0.0,0.0
+routing_structural,R7,India,lambda,1.0,True,routing_oracle_carbon_change_pct,0.67,0.67,0.0,0.0
+routing_structural,R7,India,lambda,1.0,True,routing_oracle_scarcity_change_pct,-22.86,-22.86,0.0,0.0
+routing_structural,R7,India,lambda,1.0,True,routing_lyapunov_equals_greedy,False,False,0.0,
+routing_structural,R7,India,lambda,1.0,True,routing_peak_queue_lyapunov_over_greedy,0.9431307728210009,0.9431307728210009,0.0,0.0
+routing_structural,R7,India,lambda,2.0,False,routing_greedy_carbon_change_pct,1.67,0.74,0.9299999999999999,125.67567567567566
+routing_structural,R7,India,lambda,2.0,False,routing_greedy_scarcity_change_pct,-23.61,-22.95,-0.6600000000000001,2.875816993464042
+routing_structural,R7,India,lambda,2.0,False,routing_lyapunov_carbon_change_pct,1.88,1.3,0.5799999999999998,44.61538461538461
+routing_structural,R7,India,lambda,2.0,False,routing_lyapunov_scarcity_change_pct,-23.03,-22.64,-0.39000000000000057,1.7226148409894115
+routing_structural,R7,India,lambda,2.0,False,routing_lyapunov_pf_carbon_change_pct,1.74,1.01,0.73,72.27722772277228
+routing_structural,R7,India,lambda,2.0,False,routing_lyapunov_pf_scarcity_change_pct,-22.97,-22.5,-0.46999999999999886,2.0888888888888735
+routing_structural,R7,India,lambda,2.0,False,routing_oracle_carbon_change_pct,1.76,0.67,1.0899999999999999,162.6865671641791
+routing_structural,R7,India,lambda,2.0,False,routing_oracle_scarcity_change_pct,-23.56,-22.86,-0.6999999999999993,3.062117235345574
+routing_structural,R7,India,lambda,2.0,False,routing_lyapunov_equals_greedy,False,False,0.0,
+routing_structural,R7,India,lambda,2.0,False,routing_peak_queue_lyapunov_over_greedy,0.9493489281556606,0.9431307728210009,0.006218155334659747,0.6593099826507132
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,water_phys_mm3,189.07302941319676,189.07302941319676,0.0,0.0
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,scarcity_mm3eq,2249.437731147268,2249.437731147268,0.0,0.0
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,offsite_share_of_scarcity_pct,76.65480195615714,76.65480195615714,0.0,0.0
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,q2_n_flagged,53,53,0.0,0.0
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,top_lever,efficiency_standard,efficiency_standard,,
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,lever_efficiency_standard_scarcity_saved_pct,21.81166202276978,21.81166202276978,0.0,0.0
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,lever_efficiency_standard_carbon_saved_pct,12.742029389499375,12.742029389499375,0.0,0.0
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,lever_zero_liquid_discharge_scarcity_saved_pct,4.295516440067085,4.295516440067085,0.0,0.0
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,lever_coastal_seawater_siting_scarcity_saved_pct,0.0,0.0,0.0,
+us_inputs,R11,US,unspecified capacity basis,it (round 7),True,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,carbon_mt,11.777715715923767,16.19982058197592,-4.422104866052154,-27.29724593970029
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,water_phys_mm3,137.55054433071115,189.07302941319676,-51.522485082485616,-27.250044727367918
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,scarcity_mm3eq,1538.2129572283516,2249.437731147268,-711.2247739189165,-31.61789117657302
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,offsite_share_of_scarcity_pct,77.9272243383226,76.65480195615714,1.272422382165459,1.6599382552618502
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,carbon_intensity_t_per_mwh,0.3159131196102981,0.31225660546950523,0.003656514140792877,1.1709965703671887
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,q2_n_flagged,53,53,0.0,0.0
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,q2_jaccard_vs_default,0.893,1.0,-0.10699999999999998,-10.7
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,q2_spearman_scarcity_vs_default,0.9973,1.0,-0.0027000000000000357,-0.27000000000000357
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,top_lever,efficiency_standard,efficiency_standard,,
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,lever_efficiency_standard_scarcity_saved_pct,20.552940617381825,21.81166202276978,-1.2587214053879556,-5.770864247180896
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,lever_efficiency_standard_carbon_saved_pct,11.362145353556471,12.742029389499375,-1.3798840359429043,-10.829389838639504
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,lever_zero_liquid_discharge_scarcity_saved_pct,4.061390721748644,4.295516440067085,-0.23412571831844087,-5.450467285716742
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,lever_coastal_seawater_siting_scarcity_saved_pct,0.0,0.0,0.0,
+us_inputs,R11,US,unspecified capacity basis,facility (divide by PUE),False,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,water_phys_mm3,189.07302941319676,189.07302941319676,0.0,0.0
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,scarcity_mm3eq,2249.437731147268,2249.437731147268,0.0,0.0
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,offsite_share_of_scarcity_pct,76.65480195615714,76.65480195615714,0.0,0.0
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,q2_n_flagged,53,53,0.0,0.0
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,top_lever,efficiency_standard,efficiency_standard,,
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,lever_efficiency_standard_scarcity_saved_pct,21.81166202276978,21.81166202276978,0.0,0.0
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,lever_efficiency_standard_carbon_saved_pct,12.742029389499375,12.742029389499375,0.0,0.0
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,lever_zero_liquid_discharge_scarcity_saved_pct,4.295516440067085,4.295516440067085,0.0,0.0
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,lever_coastal_seawater_siting_scarcity_saved_pct,0.0,0.0,0.0,
+us_inputs,R11,US,account year,fleet at the inventory snapshot (round 7),True,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+us_inputs,R11,US,account year,count from the first operational month,False,carbon_mt,12.38609254128879,16.19982058197592,-3.8137280406871312,-23.54179184509193
+us_inputs,R11,US,account year,count from the first operational month,False,water_phys_mm3,164.34407683826197,189.07302941319676,-24.728952574934794,-13.079048160217809
+us_inputs,R11,US,account year,count from the first operational month,False,scarcity_mm3eq,2158.4344837139024,2249.437731147268,-91.00324743336569,-4.045599759143004
+us_inputs,R11,US,account year,count from the first operational month,False,offsite_share_of_scarcity_pct,76.81115201524472,76.65480195615714,0.15635005908757194,0.20396642493054618
+us_inputs,R11,US,account year,count from the first operational month,False,carbon_intensity_t_per_mwh,0.29792512704534463,0.31225660546950523,-0.014331478424160604,-4.58964780028015
+us_inputs,R11,US,account year,count from the first operational month,False,q2_n_flagged,53,53,0.0,0.0
+us_inputs,R11,US,account year,count from the first operational month,False,q2_jaccard_vs_default,0.86,1.0,-0.14,-14.000000000000002
+us_inputs,R11,US,account year,count from the first operational month,False,q2_spearman_scarcity_vs_default,0.999,1.0,-0.0010000000000000009,-0.10000000000000009
+us_inputs,R11,US,account year,count from the first operational month,False,top_lever,efficiency_standard,efficiency_standard,,
+us_inputs,R11,US,account year,count from the first operational month,False,lever_efficiency_standard_scarcity_saved_pct,21.86716794596021,21.81166202276978,0.055505923190430906,0.2544781921363315
+us_inputs,R11,US,account year,count from the first operational month,False,lever_efficiency_standard_carbon_saved_pct,15.09974011416844,12.742029389499375,2.357710724669065,18.503416156079822
+us_inputs,R11,US,account year,count from the first operational month,False,lever_zero_liquid_discharge_scarcity_saved_pct,4.26674802919497,4.295516440067085,-0.028768410872115346,-0.6697311318325738
+us_inputs,R11,US,account year,count from the first operational month,False,lever_zero_liquid_discharge_carbon_saved_pct,0.0,0.0,0.0,
+us_inputs,R11,US,account year,count from the first operational month,False,lever_coastal_seawater_siting_scarcity_saved_pct,0.0,0.0,0.0,
+us_inputs,R11,US,account year,count from the first operational month,False,lever_coastal_seawater_siting_carbon_saved_pct,0.0,0.0,0.0,
+us_inputs,R11,US,account year,count from the first operational month,False,n_facilities_not_yet_operating,8,,,
+us_inputs,R11,US,account year,count from the first operational month,False,it_mw_not_yet_operating,1161.0,,,
+us_inputs,R11,US,account year,count from the first operational month,False,n_facilities_part_year,2,,,
+us_inputs,R11,US,facility-type registry,operator list (round 7),True,n_switched_to_hyperscale,0,0,0.0,
+us_inputs,R11,US,facility-type registry,operator list (round 7),True,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+us_inputs,R11,US,facility-type registry,operator list (round 7),True,water_phys_mm3,189.07302941319676,189.07302941319676,0.0,0.0
+us_inputs,R11,US,facility-type registry,operator list (round 7),True,scarcity_mm3eq,2249.437731147268,2249.437731147268,0.0,0.0
+us_inputs,R11,US,facility-type registry,operator list (round 7),True,offsite_share_of_scarcity_pct,76.65480195615714,76.65480195615714,0.0,0.0
+us_inputs,R11,US,facility-type registry,operator list (round 7),True,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+us_inputs,R11,US,facility-type registry,operator list (round 7),True,q2_n_flagged,53,53,0.0,0.0
+us_inputs,R11,US,facility-type registry,operator list (round 7),True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+us_inputs,R11,US,facility-type registry,operator list (round 7),True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+us_inputs,R11,US,facility-type registry,+ AI-campus operators,False,n_switched_to_hyperscale,3,0,3.0,
+us_inputs,R11,US,facility-type registry,+ AI-campus operators,False,carbon_mt,16.36394389406483,16.19982058197592,0.16412331208890762,1.0131180852182675
+us_inputs,R11,US,facility-type registry,+ AI-campus operators,False,water_phys_mm3,191.057971922029,189.07302941319676,1.9849425088322334,1.0498284789706158
+us_inputs,R11,US,facility-type registry,+ AI-campus operators,False,scarcity_mm3eq,2256.058491048031,2249.437731147268,6.620759900763005,0.29432954773931375
+us_inputs,R11,US,facility-type registry,+ AI-campus operators,False,offsite_share_of_scarcity_pct,76.52712023286783,76.65480195615714,-0.1276817232893137,-0.16656715565235292
+us_inputs,R11,US,facility-type registry,+ AI-campus operators,False,carbon_intensity_t_per_mwh,0.3125623836557777,0.31225660546950523,0.0003057781862724762,0.09792528994310157
+us_inputs,R11,US,facility-type registry,+ AI-campus operators,False,q2_n_flagged,53,53,0.0,0.0
+us_inputs,R11,US,facility-type registry,+ AI-campus operators,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+us_inputs,R11,US,facility-type registry,+ AI-campus operators,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+us_inputs,R11,US,facility-type registry,+ size rule >= 100 MW,False,n_switched_to_hyperscale,11,0,11.0,
+us_inputs,R11,US,facility-type registry,+ size rule >= 100 MW,False,carbon_mt,16.88674203760222,16.19982058197592,0.686921455626301,4.240302861073508
+us_inputs,R11,US,facility-type registry,+ size rule >= 100 MW,False,water_phys_mm3,201.4031926652418,189.07302941319676,12.330163252045026,6.5213760472938365
+us_inputs,R11,US,facility-type registry,+ size rule >= 100 MW,False,scarcity_mm3eq,2438.7787221264516,2249.437731147268,189.34099097918352,8.417258604558707
+us_inputs,R11,US,facility-type registry,+ size rule >= 100 MW,False,offsite_share_of_scarcity_pct,74.0011259862869,76.65480195615714,-2.6536759698702497,-3.4618522286288367
+us_inputs,R11,US,facility-type registry,+ size rule >= 100 MW,False,carbon_intensity_t_per_mwh,0.31190398384758156,0.31225660546950523,-0.00035262162192367663,-0.11292687352233433
+us_inputs,R11,US,facility-type registry,+ size rule >= 100 MW,False,q2_n_flagged,53,53,0.0,0.0
+us_inputs,R11,US,facility-type registry,+ size rule >= 100 MW,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+us_inputs,R11,US,facility-type registry,+ size rule >= 100 MW,False,q2_spearman_scarcity_vs_default,0.9999,1.0,-9.999999999998899e-05,-0.009999999999998899
+aware_cap,R12,India,AWARE cap,100 as given (round 7),True,facility_months,852,852,0.0,0.0
+aware_cap,R12,India,AWARE cap,100 as given (round 7),True,facility_months_at_cap,373,373,0.0,0.0
+aware_cap,R12,India,AWARE cap,100 as given (round 7),True,share_facility_months_at_cap,0.438,0.438,0.0,0.0
+aware_cap,R12,India,AWARE cap,100 as given (round 7),True,facilities_with_a_capped_month,66,66,0.0,0.0
+aware_cap,R12,India,AWARE cap,100 as given (round 7),True,share_onsite_scarcity_at_cap,0.946,0.946,0.0,0.0
+aware_cap,R12,India,AWARE cap,100 as given (round 7),True,share_total_scarcity_from_capped_onsite,0.322,0.322,0.0,0.0
+aware_cap,R12,India,AWARE cap,100 as given (round 7),True,share_grid_scarcity_from_capped_generation_basins,0.861,0.861,0.0,0.0
+aware_cap,R12,India,AWARE cap,100 as given (round 7),True,share_total_scarcity_resting_on_the_cap,0.89,0.89,0.0,0.0
+aware_cap,R12,India,AWARE cap,100 as given (round 7),True,scarcity_mm3eq,698.6001429737871,698.6001429737871,0.0,0.0
+aware_cap,R12,India,AWARE cap,100 as given (round 7),True,q2_n_flagged,16,16,0.0,0.0
+aware_cap,R12,India,AWARE cap,capped scope-1 months set to 0 (lower bound),False,scarcity_mm3eq,473.84526259110487,698.6001429737871,-224.75488038268224,-32.172177839235786
+aware_cap,R12,India,AWARE cap,capped scope-1 months set to 0 (lower bound),False,q2_n_flagged,17,16,1.0,6.25
+aware_cap,R12,India,AWARE cap,capped scope-1 months set to 0 (lower bound),False,q2_jaccard_vs_default,0.941,,,
+aware_cap,R12,India,AWARE cap,capped scope-1 months set to 0 (lower bound),False,q2_spearman_scarcity_vs_default,0.9616,,,
+aware_cap,R12,US,AWARE cap,100 as given (round 7),True,facility_months,2820,2820,0.0,0.0
+aware_cap,R12,US,AWARE cap,100 as given (round 7),True,facility_months_at_cap,346,346,0.0,0.0
+aware_cap,R12,US,AWARE cap,100 as given (round 7),True,share_facility_months_at_cap,0.123,0.123,0.0,0.0
+aware_cap,R12,US,AWARE cap,100 as given (round 7),True,facilities_with_a_capped_month,69,69,0.0,0.0
+aware_cap,R12,US,AWARE cap,100 as given (round 7),True,share_onsite_scarcity_at_cap,0.776,0.776,0.0,0.0
+aware_cap,R12,US,AWARE cap,100 as given (round 7),True,share_total_scarcity_from_capped_onsite,0.181,0.181,0.0,0.0
+aware_cap,R12,US,AWARE cap,100 as given (round 7),True,scarcity_mm3eq,2249.437731147268,2249.437731147268,0.0,0.0
+aware_cap,R12,US,AWARE cap,100 as given (round 7),True,q2_n_flagged,53,53,0.0,0.0
+aware_cap,R12,US,AWARE cap,capped scope-1 months set to 0 (lower bound),False,scarcity_mm3eq,1841.8998767132014,2249.437731147268,-407.53785443406673,-18.117320999422038
+aware_cap,R12,US,AWARE cap,capped scope-1 months set to 0 (lower bound),False,q2_n_flagged,53,53,0.0,0.0
+aware_cap,R12,US,AWARE cap,capped scope-1 months set to 0 (lower bound),False,q2_jaccard_vs_default,0.927,,,
+aware_cap,R12,US,AWARE cap,capped scope-1 months set to 0 (lower bound),False,q2_spearman_scarcity_vs_default,0.9984,,,
+aware_cap,R12,EU,AWARE cap,100 as given (round 7),True,facility_months,252,252,0.0,0.0
+aware_cap,R12,EU,AWARE cap,100 as given (round 7),True,facility_months_at_cap,0,0,0.0,
+aware_cap,R12,EU,AWARE cap,100 as given (round 7),True,share_facility_months_at_cap,0.0,0.0,0.0,
+aware_cap,R12,EU,AWARE cap,100 as given (round 7),True,facilities_with_a_capped_month,0,0,0.0,
+aware_cap,R12,EU,AWARE cap,100 as given (round 7),True,share_onsite_scarcity_at_cap,0.0,0.0,0.0,
+aware_cap,R12,EU,AWARE cap,100 as given (round 7),True,share_total_scarcity_from_capped_onsite,0.0,0.0,0.0,
+aware_cap,R12,EU,AWARE cap,100 as given (round 7),True,scarcity_mm3eq,136.8247005296715,136.8247005296715,0.0,0.0
+aware_cap,R12,EU,AWARE cap,100 as given (round 7),True,q2_n_flagged,4,4,0.0,0.0
+aware_cap,R12,EU,AWARE cap,capped scope-1 months set to 0 (lower bound),False,scarcity_mm3eq,136.8247005296715,136.8247005296715,0.0,0.0
+aware_cap,R12,EU,AWARE cap,capped scope-1 months set to 0 (lower bound),False,q2_n_flagged,4,4,0.0,0.0
+aware_cap,R12,EU,AWARE cap,capped scope-1 months set to 0 (lower bound),False,q2_jaccard_vs_default,1.0,,,
+aware_cap,R12,EU,AWARE cap,capped scope-1 months set to 0 (lower bound),False,q2_spearman_scarcity_vs_default,1.0,,,
+grid_water,-,India,hydro multiplier,0.0,False,carbon_mt,3.292073796942,3.292073796942,0.0,0.0
+grid_water,-,India,hydro multiplier,0.0,False,water_phys_mm3,16.345678421841388,21.164377035578717,-4.818698613737329,-22.76796810809398
+grid_water,-,India,hydro multiplier,0.0,False,scarcity_mm3eq,583.9136086362963,698.6001429737871,-114.6865343374908,-16.41662050759043
+grid_water,-,India,hydro multiplier,0.0,False,offsite_share_of_scarcity_pct,59.33140409937927,66.00781315414967,-6.676409054770403,-10.114573920482439
+grid_water,-,India,hydro multiplier,0.0,False,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+grid_water,-,India,hydro multiplier,0.0,False,q2_n_flagged,16,16,0.0,0.0
+grid_water,-,India,hydro multiplier,0.0,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,India,hydro multiplier,0.0,False,q2_spearman_scarcity_vs_default,0.9697,1.0,-0.030299999999999994,-3.0299999999999994
+grid_water,-,India,hydro multiplier,0.5,False,carbon_mt,3.292073796942,3.292073796942,0.0,0.0
+grid_water,-,India,hydro multiplier,0.5,False,water_phys_mm3,18.755027728710047,21.164377035578717,-2.4093493068686698,-11.383984054047014
+grid_water,-,India,hydro multiplier,0.5,False,scarcity_mm3eq,641.2568758050418,698.6001429737871,-57.34326716874534,-8.208310253795204
+grid_water,-,India,hydro multiplier,0.5,False,offsite_share_of_scarcity_pct,62.96812168962629,66.00781315414967,-3.0396914645233863,-4.605047977312504
+grid_water,-,India,hydro multiplier,0.5,False,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+grid_water,-,India,hydro multiplier,0.5,False,q2_n_flagged,16,16,0.0,0.0
+grid_water,-,India,hydro multiplier,0.5,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,India,hydro multiplier,0.5,False,q2_spearman_scarcity_vs_default,0.9951,1.0,-0.0049000000000000155,-0.49000000000000155
+grid_water,-,India,hydro multiplier,1.0,True,carbon_mt,3.292073796942,3.292073796942,0.0,0.0
+grid_water,-,India,hydro multiplier,1.0,True,water_phys_mm3,21.164377035578717,21.164377035578717,0.0,0.0
+grid_water,-,India,hydro multiplier,1.0,True,scarcity_mm3eq,698.6001429737871,698.6001429737871,0.0,0.0
+grid_water,-,India,hydro multiplier,1.0,True,offsite_share_of_scarcity_pct,66.00781315414967,66.00781315414967,0.0,0.0
+grid_water,-,India,hydro multiplier,1.0,True,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+grid_water,-,India,hydro multiplier,1.0,True,q2_n_flagged,16,16,0.0,0.0
+grid_water,-,India,hydro multiplier,1.0,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,India,hydro multiplier,1.0,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,India,EWIF scale,0.8,False,carbon_mt,3.292073796942,3.292073796942,0.0,0.0
+grid_water,-,India,EWIF scale,0.8,False,water_phys_mm3,18.92319975428699,21.164377035578717,-2.2411772812917263,-10.589384594331118
+grid_water,-,India,EWIF scale,0.8,False,scarcity_mm3eq,629.3113144275335,698.6001429737871,-69.28882854625363,-9.918238529311818
+grid_water,-,India,EWIF scale,0.8,False,offsite_share_of_scarcity_pct,62.26518410509645,66.00781315414967,-3.742629049053221,-5.6699788558559945
+grid_water,-,India,EWIF scale,0.8,False,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+grid_water,-,India,EWIF scale,0.8,False,q2_n_flagged,16,16,0.0,0.0
+grid_water,-,India,EWIF scale,0.8,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,India,EWIF scale,0.8,False,q2_spearman_scarcity_vs_default,0.9984,1.0,-0.0016000000000000458,-0.16000000000000458
+grid_water,-,India,EWIF scale,1.0,True,carbon_mt,3.292073796942,3.292073796942,0.0,0.0
+grid_water,-,India,EWIF scale,1.0,True,water_phys_mm3,21.164377035578717,21.164377035578717,0.0,0.0
+grid_water,-,India,EWIF scale,1.0,True,scarcity_mm3eq,698.6001429737871,698.6001429737871,0.0,0.0
+grid_water,-,India,EWIF scale,1.0,True,offsite_share_of_scarcity_pct,66.00781315414967,66.00781315414967,0.0,0.0
+grid_water,-,India,EWIF scale,1.0,True,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+grid_water,-,India,EWIF scale,1.0,True,q2_n_flagged,16,16,0.0,0.0
+grid_water,-,India,EWIF scale,1.0,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,India,EWIF scale,1.0,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,India,EWIF scale,1.2,False,carbon_mt,3.292073796942,3.292073796942,0.0,0.0
+grid_water,-,India,EWIF scale,1.2,False,water_phys_mm3,23.405554316870436,21.164377035578717,2.2411772812917192,10.589384594331097
+grid_water,-,India,EWIF scale,1.2,False,scarcity_mm3eq,767.8889715200409,698.6001429737871,69.28882854625374,9.91823852931184
+grid_water,-,India,EWIF scale,1.2,False,offsite_share_of_scarcity_pct,69.07502585498071,66.00781315414967,3.0672127008310355,4.646741884431305
+grid_water,-,India,EWIF scale,1.2,False,carbon_intensity_t_per_mwh,0.5972140389300885,0.5972140389300885,0.0,0.0
+grid_water,-,India,EWIF scale,1.2,False,q2_n_flagged,16,16,0.0,0.0
+grid_water,-,India,EWIF scale,1.2,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,India,EWIF scale,1.2,False,q2_spearman_scarcity_vs_default,0.9992,1.0,-0.0008000000000000229,-0.08000000000000229
+grid_water,-,US,hydro multiplier,0.0,False,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+grid_water,-,US,hydro multiplier,0.0,False,water_phys_mm3,81.48979257264246,189.07302941319676,-107.5832368405543,-56.900361291320856
+grid_water,-,US,hydro multiplier,0.0,False,scarcity_mm3eq,1474.4388382128657,2249.437731147268,-774.9988929344024,-34.45300495333712
+grid_water,-,US,hydro multiplier,0.0,False,offsite_share_of_scarcity_pct,64.38403007304389,76.65480195615714,-12.270771883113255,-16.007831955696062
+grid_water,-,US,hydro multiplier,0.0,False,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+grid_water,-,US,hydro multiplier,0.0,False,q2_n_flagged,54,53,1.0,1.8867924528301883
+grid_water,-,US,hydro multiplier,0.0,False,q2_jaccard_vs_default,0.911,1.0,-0.08899999999999997,-8.899999999999997
+grid_water,-,US,hydro multiplier,0.0,False,q2_spearman_scarcity_vs_default,0.989,1.0,-0.01100000000000001,-1.100000000000001
+grid_water,-,US,hydro multiplier,0.5,False,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+grid_water,-,US,hydro multiplier,0.5,False,water_phys_mm3,135.2814109929196,189.07302941319676,-53.79161842027716,-28.450180645660428
+grid_water,-,US,hydro multiplier,0.5,False,scarcity_mm3eq,1861.9382846800672,2249.437731147268,-387.49944646720087,-17.22650247666855
+grid_water,-,US,hydro multiplier,0.5,False,offsite_share_of_scarcity_pct,71.79628897853142,76.65480195615714,-4.858512977625722,-6.33817171741512
+grid_water,-,US,hydro multiplier,0.5,False,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+grid_water,-,US,hydro multiplier,0.5,False,q2_n_flagged,53,53,0.0,0.0
+grid_water,-,US,hydro multiplier,0.5,False,q2_jaccard_vs_default,0.963,1.0,-0.03700000000000003,-3.7000000000000033
+grid_water,-,US,hydro multiplier,0.5,False,q2_spearman_scarcity_vs_default,0.9984,1.0,-0.0016000000000000458,-0.16000000000000458
+grid_water,-,US,hydro multiplier,1.0,True,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+grid_water,-,US,hydro multiplier,1.0,True,water_phys_mm3,189.07302941319676,189.07302941319676,0.0,0.0
+grid_water,-,US,hydro multiplier,1.0,True,scarcity_mm3eq,2249.437731147268,2249.437731147268,0.0,0.0
+grid_water,-,US,hydro multiplier,1.0,True,offsite_share_of_scarcity_pct,76.65480195615714,76.65480195615714,0.0,0.0
+grid_water,-,US,hydro multiplier,1.0,True,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+grid_water,-,US,hydro multiplier,1.0,True,q2_n_flagged,53,53,0.0,0.0
+grid_water,-,US,hydro multiplier,1.0,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,US,hydro multiplier,1.0,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,US,EWIF scale,0.8,False,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+grid_water,-,US,EWIF scale,0.8,False,water_phys_mm3,180.15054272370782,189.07302941319676,-8.922486689488949,-4.719068984709562
+grid_water,-,US,EWIF scale,0.8,False,scarcity_mm3eq,2059.577102146546,2249.437731147268,-189.86062900072193,-8.440359400564002
+grid_water,-,US,EWIF scale,0.8,False,offsite_share_of_scarcity_pct,74.50274172003832,76.65480195615714,-2.152060236118828,-2.807469566420251
+grid_water,-,US,EWIF scale,0.8,False,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+grid_water,-,US,EWIF scale,0.8,False,q2_n_flagged,53,53,0.0,0.0
+grid_water,-,US,EWIF scale,0.8,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,US,EWIF scale,0.8,False,q2_spearman_scarcity_vs_default,0.9997,1.0,-0.00029999999999996696,-0.029999999999996696
+grid_water,-,US,EWIF scale,1.0,True,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+grid_water,-,US,EWIF scale,1.0,True,water_phys_mm3,189.07302941319676,189.07302941319676,0.0,0.0
+grid_water,-,US,EWIF scale,1.0,True,scarcity_mm3eq,2249.437731147268,2249.437731147268,0.0,0.0
+grid_water,-,US,EWIF scale,1.0,True,offsite_share_of_scarcity_pct,76.65480195615714,76.65480195615714,0.0,0.0
+grid_water,-,US,EWIF scale,1.0,True,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+grid_water,-,US,EWIF scale,1.0,True,q2_n_flagged,53,53,0.0,0.0
+grid_water,-,US,EWIF scale,1.0,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,US,EWIF scale,1.0,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,US,EWIF scale,1.2,False,carbon_mt,16.19982058197592,16.19982058197592,0.0,0.0
+grid_water,-,US,EWIF scale,1.2,False,water_phys_mm3,197.99551610268566,189.07302941319676,8.922486689488892,4.719068984709529
+grid_water,-,US,EWIF scale,1.2,False,scarcity_mm3eq,2439.29836014799,2249.437731147268,189.86062900072193,8.440359400564002
+grid_water,-,US,EWIF scale,1.2,False,offsite_share_of_scarcity_pct,78.47185478461127,76.65480195615714,1.8170528284541234,2.3704357484262806
+grid_water,-,US,EWIF scale,1.2,False,carbon_intensity_t_per_mwh,0.31225660546950523,0.31225660546950523,0.0,0.0
+grid_water,-,US,EWIF scale,1.2,False,q2_n_flagged,53,53,0.0,0.0
+grid_water,-,US,EWIF scale,1.2,False,q2_jaccard_vs_default,0.963,1.0,-0.03700000000000003,-3.7000000000000033
+grid_water,-,US,EWIF scale,1.2,False,q2_spearman_scarcity_vs_default,0.9998,1.0,-0.00019999999999997797,-0.019999999999997797
+grid_water,-,EU,hydro multiplier,0.0,False,carbon_mt,3.349009156671233,3.349009156671233,0.0,0.0
+grid_water,-,EU,hydro multiplier,0.0,False,water_phys_mm3,21.487779367023865,37.94658873555773,-16.458809368533867,-43.37362044117339
+grid_water,-,EU,hydro multiplier,0.0,False,scarcity_mm3eq,80.99577422673553,136.8247005296715,-55.82892630293597,-40.80325123081781
+grid_water,-,EU,hydro multiplier,0.0,False,offsite_share_of_scarcity_pct,69.96281509310282,82.21896311332935,-12.256148020226533,-14.906716840168421
+grid_water,-,EU,hydro multiplier,0.0,False,carbon_intensity_t_per_mwh,0.23772052665147408,0.23772052665147408,0.0,0.0
+grid_water,-,EU,hydro multiplier,0.0,False,q2_n_flagged,4,4,0.0,0.0
+grid_water,-,EU,hydro multiplier,0.0,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,EU,hydro multiplier,0.0,False,q2_spearman_scarcity_vs_default,0.9169,1.0,-0.08309999999999995,-8.309999999999995
+grid_water,-,EU,hydro multiplier,0.5,False,carbon_mt,3.349009156671233,3.349009156671233,0.0,0.0
+grid_water,-,EU,hydro multiplier,0.5,False,water_phys_mm3,29.7171840512908,37.94658873555773,-8.229404684266932,-21.686810220586693
+grid_water,-,EU,hydro multiplier,0.5,False,scarcity_mm3eq,108.91023737820352,136.8247005296715,-27.914463151467984,-20.401625615408904
+grid_water,-,EU,hydro multiplier,0.5,False,offsite_share_of_scarcity_pct,77.66155775900776,82.21896311332935,-4.557405354321588,-5.543010008578841
+grid_water,-,EU,hydro multiplier,0.5,False,carbon_intensity_t_per_mwh,0.23772052665147408,0.23772052665147408,0.0,0.0
+grid_water,-,EU,hydro multiplier,0.5,False,q2_n_flagged,4,4,0.0,0.0
+grid_water,-,EU,hydro multiplier,0.5,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,EU,hydro multiplier,0.5,False,q2_spearman_scarcity_vs_default,0.9844,1.0,-0.015599999999999947,-1.5599999999999947
+grid_water,-,EU,hydro multiplier,1.0,True,carbon_mt,3.349009156671233,3.349009156671233,0.0,0.0
+grid_water,-,EU,hydro multiplier,1.0,True,water_phys_mm3,37.94658873555773,37.94658873555773,0.0,0.0
+grid_water,-,EU,hydro multiplier,1.0,True,scarcity_mm3eq,136.8247005296715,136.8247005296715,0.0,0.0
+grid_water,-,EU,hydro multiplier,1.0,True,offsite_share_of_scarcity_pct,82.21896311332935,82.21896311332935,0.0,0.0
+grid_water,-,EU,hydro multiplier,1.0,True,carbon_intensity_t_per_mwh,0.23772052665147408,0.23772052665147408,0.0,0.0
+grid_water,-,EU,hydro multiplier,1.0,True,q2_n_flagged,4,4,0.0,0.0
+grid_water,-,EU,hydro multiplier,1.0,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,EU,hydro multiplier,1.0,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,EU,EWIF scale,0.8,False,carbon_mt,3.349009156671233,3.349009156671233,0.0,0.0
+grid_water,-,EU,EWIF scale,0.8,False,water_phys_mm3,34.89371106215296,37.94658873555773,-3.0528776734047725,-8.04519661748695
+grid_water,-,EU,EWIF scale,0.8,False,scarcity_mm3eq,125.4913157785759,136.8247005296715,-11.333384751095608,-8.283142376502317
+grid_water,-,EU,EWIF scale,0.8,False,offsite_share_of_scarcity_pct,80.61312026229388,82.21896311332935,-1.6058428510354759,-1.953129533903275
+grid_water,-,EU,EWIF scale,0.8,False,carbon_intensity_t_per_mwh,0.23772052665147408,0.23772052665147408,0.0,0.0
+grid_water,-,EU,EWIF scale,0.8,False,q2_n_flagged,4,4,0.0,0.0
+grid_water,-,EU,EWIF scale,0.8,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,EU,EWIF scale,0.8,False,q2_spearman_scarcity_vs_default,0.9974,1.0,-0.0026000000000000467,-0.26000000000000467
+grid_water,-,EU,EWIF scale,1.0,True,carbon_mt,3.349009156671233,3.349009156671233,0.0,0.0
+grid_water,-,EU,EWIF scale,1.0,True,water_phys_mm3,37.94658873555773,37.94658873555773,0.0,0.0
+grid_water,-,EU,EWIF scale,1.0,True,scarcity_mm3eq,136.8247005296715,136.8247005296715,0.0,0.0
+grid_water,-,EU,EWIF scale,1.0,True,offsite_share_of_scarcity_pct,82.21896311332935,82.21896311332935,0.0,0.0
+grid_water,-,EU,EWIF scale,1.0,True,carbon_intensity_t_per_mwh,0.23772052665147408,0.23772052665147408,0.0,0.0
+grid_water,-,EU,EWIF scale,1.0,True,q2_n_flagged,4,4,0.0,0.0
+grid_water,-,EU,EWIF scale,1.0,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,EU,EWIF scale,1.0,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,EU,EWIF scale,1.2,False,carbon_mt,3.349009156671233,3.349009156671233,0.0,0.0
+grid_water,-,EU,EWIF scale,1.2,False,water_phys_mm3,40.99946640896251,37.94658873555773,3.0528776734047796,8.045196617486972
+grid_water,-,EU,EWIF scale,1.2,False,scarcity_mm3eq,148.1580852807671,136.8247005296715,11.333384751095593,8.283142376502294
+grid_water,-,EU,EWIF scale,1.2,False,offsite_share_of_scarcity_pct,83.57912737252703,82.21896311332935,1.3601642591976741,1.654319402353499
+grid_water,-,EU,EWIF scale,1.2,False,carbon_intensity_t_per_mwh,0.23772052665147408,0.23772052665147408,0.0,0.0
+grid_water,-,EU,EWIF scale,1.2,False,q2_n_flagged,4,4,0.0,0.0
+grid_water,-,EU,EWIF scale,1.2,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+grid_water,-,EU,EWIF scale,1.2,False,q2_spearman_scarcity_vs_default,0.9987,1.0,-0.0012999999999999678,-0.12999999999999678
+q2_thresholds,-,India,harm_scarcity_quantile,0.7,False,q2_n_flagged,18,16,2.0,12.5
+q2_thresholds,-,India,harm_scarcity_quantile,0.7,False,q2_jaccard_vs_default,0.889,1.0,-0.11099999999999999,-11.099999999999998
+q2_thresholds,-,India,harm_scarcity_quantile,0.7,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,India,harm_scarcity_quantile,0.75,True,q2_n_flagged,16,16,0.0,0.0
+q2_thresholds,-,India,harm_scarcity_quantile,0.75,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,India,harm_scarcity_quantile,0.75,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,India,harm_scarcity_quantile,0.8,False,q2_n_flagged,15,16,-1.0,-6.25
+q2_thresholds,-,India,harm_scarcity_quantile,0.8,False,q2_jaccard_vs_default,0.938,1.0,-0.062000000000000055,-6.2000000000000055
+q2_thresholds,-,India,harm_scarcity_quantile,0.8,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,US,harm_scarcity_quantile,0.7,False,q2_n_flagged,65,53,12.0,22.64150943396226
+q2_thresholds,-,US,harm_scarcity_quantile,0.7,False,q2_jaccard_vs_default,0.815,1.0,-0.18500000000000005,-18.500000000000007
+q2_thresholds,-,US,harm_scarcity_quantile,0.7,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,US,harm_scarcity_quantile,0.75,True,q2_n_flagged,53,53,0.0,0.0
+q2_thresholds,-,US,harm_scarcity_quantile,0.75,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,US,harm_scarcity_quantile,0.75,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,US,harm_scarcity_quantile,0.8,False,q2_n_flagged,43,53,-10.0,-18.867924528301884
+q2_thresholds,-,US,harm_scarcity_quantile,0.8,False,q2_jaccard_vs_default,0.811,1.0,-0.18899999999999995,-18.899999999999995
+q2_thresholds,-,US,harm_scarcity_quantile,0.8,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,EU,harm_scarcity_quantile,0.7,False,q2_n_flagged,4,4,0.0,0.0
+q2_thresholds,-,EU,harm_scarcity_quantile,0.7,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,EU,harm_scarcity_quantile,0.7,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,EU,harm_scarcity_quantile,0.75,True,q2_n_flagged,4,4,0.0,0.0
+q2_thresholds,-,EU,harm_scarcity_quantile,0.75,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,EU,harm_scarcity_quantile,0.75,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,EU,harm_scarcity_quantile,0.8,False,q2_n_flagged,4,4,0.0,0.0
+q2_thresholds,-,EU,harm_scarcity_quantile,0.8,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,EU,harm_scarcity_quantile,0.8,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,India,harm_cf_quantile,0.5,False,q2_n_flagged,16,16,0.0,0.0
+q2_thresholds,-,India,harm_cf_quantile,0.5,False,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,India,harm_cf_quantile,0.5,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,India,harm_cf_quantile,0.6,True,q2_n_flagged,16,16,0.0,0.0
+q2_thresholds,-,India,harm_cf_quantile,0.6,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,India,harm_cf_quantile,0.6,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,India,harm_cf_quantile,0.7,False,q2_n_flagged,12,16,-4.0,-25.0
+q2_thresholds,-,India,harm_cf_quantile,0.7,False,q2_jaccard_vs_default,0.75,1.0,-0.25,-25.0
+q2_thresholds,-,India,harm_cf_quantile,0.7,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,US,harm_cf_quantile,0.5,False,q2_n_flagged,54,53,1.0,1.8867924528301883
+q2_thresholds,-,US,harm_cf_quantile,0.5,False,q2_jaccard_vs_default,0.981,1.0,-0.019000000000000017,-1.9000000000000017
+q2_thresholds,-,US,harm_cf_quantile,0.5,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,US,harm_cf_quantile,0.6,True,q2_n_flagged,53,53,0.0,0.0
+q2_thresholds,-,US,harm_cf_quantile,0.6,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,US,harm_cf_quantile,0.6,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,US,harm_cf_quantile,0.7,False,q2_n_flagged,38,53,-15.0,-28.301886792452834
+q2_thresholds,-,US,harm_cf_quantile,0.7,False,q2_jaccard_vs_default,0.717,1.0,-0.28300000000000003,-28.300000000000004
+q2_thresholds,-,US,harm_cf_quantile,0.7,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,EU,harm_cf_quantile,0.5,False,q2_n_flagged,5,4,1.0,25.0
+q2_thresholds,-,EU,harm_cf_quantile,0.5,False,q2_jaccard_vs_default,0.8,1.0,-0.19999999999999996,-19.999999999999996
+q2_thresholds,-,EU,harm_cf_quantile,0.5,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,EU,harm_cf_quantile,0.6,True,q2_n_flagged,4,4,0.0,0.0
+q2_thresholds,-,EU,harm_cf_quantile,0.6,True,q2_jaccard_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,EU,harm_cf_quantile,0.6,True,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+q2_thresholds,-,EU,harm_cf_quantile,0.7,False,q2_n_flagged,3,4,-1.0,-25.0
+q2_thresholds,-,EU,harm_cf_quantile,0.7,False,q2_jaccard_vs_default,0.75,1.0,-0.25,-25.0
+q2_thresholds,-,EU,harm_cf_quantile,0.7,False,q2_spearman_scarcity_vs_default,1.0,1.0,0.0,0.0
+zld_physics,-,India,cycles_of_concentration,3,False,zld_saving_fraction,0.3066666666666667,0.184,0.1226666666666667,66.6666666666667
+zld_physics,-,India,cycles_of_concentration,3,False,lever_zero_liquid_discharge_scarcity_saved_pct,10.424270632727437,6.254562379636462,4.169708253090975,66.66666666666667
+zld_physics,-,US,cycles_of_concentration,3,False,zld_saving_fraction,0.3066666666666667,0.184,0.1226666666666667,66.6666666666667
+zld_physics,-,US,cycles_of_concentration,3,False,lever_zero_liquid_discharge_scarcity_saved_pct,7.159194066778477,4.295516440067085,2.863677626711392,66.66666666666671
+zld_physics,-,EU,cycles_of_concentration,3,False,zld_saving_fraction,0.3066666666666667,0.184,0.1226666666666667,66.6666666666667
+zld_physics,-,EU,cycles_of_concentration,3,False,lever_zero_liquid_discharge_scarcity_saved_pct,5.452851311912332,3.2717107871473985,2.181140524764934,66.66666666666671
+zld_physics,-,India,cycles_of_concentration,5,True,zld_saving_fraction,0.184,0.184,0.0,0.0
+zld_physics,-,India,cycles_of_concentration,5,True,lever_zero_liquid_discharge_scarcity_saved_pct,6.254562379636462,6.254562379636462,0.0,0.0
+zld_physics,-,US,cycles_of_concentration,5,True,zld_saving_fraction,0.184,0.184,0.0,0.0
+zld_physics,-,US,cycles_of_concentration,5,True,lever_zero_liquid_discharge_scarcity_saved_pct,4.295516440067085,4.295516440067085,0.0,0.0
+zld_physics,-,EU,cycles_of_concentration,5,True,zld_saving_fraction,0.184,0.184,0.0,0.0
+zld_physics,-,EU,cycles_of_concentration,5,True,lever_zero_liquid_discharge_scarcity_saved_pct,3.2717107871473985,3.2717107871473985,0.0,0.0
+zld_physics,-,India,cycles_of_concentration,7,False,zld_saving_fraction,0.13142857142857142,0.184,-0.052571428571428575,-28.57142857142857
+zld_physics,-,India,cycles_of_concentration,7,False,lever_zero_liquid_discharge_scarcity_saved_pct,4.467544556883188,6.254562379636462,-1.787017822753274,-28.57142857142856
+zld_physics,-,US,cycles_of_concentration,7,False,zld_saving_fraction,0.13142857142857142,0.184,-0.052571428571428575,-28.57142857142857
+zld_physics,-,US,cycles_of_concentration,7,False,lever_zero_liquid_discharge_scarcity_saved_pct,3.068226028619346,4.295516440067085,-1.227290411447739,-28.57142857142858
+zld_physics,-,EU,cycles_of_concentration,7,False,zld_saving_fraction,0.13142857142857142,0.184,-0.052571428571428575,-28.57142857142857
+zld_physics,-,EU,cycles_of_concentration,7,False,lever_zero_liquid_discharge_scarcity_saved_pct,2.3369362765338564,3.2717107871473985,-0.9347745106135421,-28.57142857142856
+zld_physics,-,India,blowdown_recovery,0.9,False,zld_saving_fraction,0.18,0.184,-0.0040000000000000036,-2.1739130434782594
+zld_physics,-,India,blowdown_recovery,0.9,False,lever_zero_liquid_discharge_scarcity_saved_pct,6.118593632253062,6.254562379636462,-0.1359687473833997,-2.173913043478237
+zld_physics,-,US,blowdown_recovery,0.9,False,zld_saving_fraction,0.18,0.184,-0.0040000000000000036,-2.1739130434782594
+zld_physics,-,US,blowdown_recovery,0.9,False,lever_zero_liquid_discharge_scarcity_saved_pct,4.202135647891714,4.295516440067085,-0.09338079217537132,-2.1739130434782594
+zld_physics,-,EU,blowdown_recovery,0.9,False,zld_saving_fraction,0.18,0.184,-0.0040000000000000036,-2.1739130434782594
+zld_physics,-,EU,blowdown_recovery,0.9,False,lever_zero_liquid_discharge_scarcity_saved_pct,3.200586639600716,3.2717107871473985,-0.07112414754668261,-2.1739130434782594
+zld_physics,-,India,blowdown_recovery,0.92,True,zld_saving_fraction,0.184,0.184,0.0,0.0
+zld_physics,-,India,blowdown_recovery,0.92,True,lever_zero_liquid_discharge_scarcity_saved_pct,6.254562379636462,6.254562379636462,0.0,0.0
+zld_physics,-,US,blowdown_recovery,0.92,True,zld_saving_fraction,0.184,0.184,0.0,0.0
+zld_physics,-,US,blowdown_recovery,0.92,True,lever_zero_liquid_discharge_scarcity_saved_pct,4.295516440067085,4.295516440067085,0.0,0.0
+zld_physics,-,EU,blowdown_recovery,0.92,True,zld_saving_fraction,0.184,0.184,0.0,0.0
+zld_physics,-,EU,blowdown_recovery,0.92,True,lever_zero_liquid_discharge_scarcity_saved_pct,3.2717107871473985,3.2717107871473985,0.0,0.0
+zld_physics,-,India,blowdown_recovery,0.95,False,zld_saving_fraction,0.19,0.184,0.006000000000000005,3.2608695652173836
+zld_physics,-,India,blowdown_recovery,0.95,False,lever_zero_liquid_discharge_scarcity_saved_pct,6.458515500711567,6.254562379636462,0.20395312107510488,3.260869565217428
+zld_physics,-,US,blowdown_recovery,0.95,False,zld_saving_fraction,0.19,0.184,0.006000000000000005,3.2608695652173836
+zld_physics,-,US,blowdown_recovery,0.95,False,lever_zero_liquid_discharge_scarcity_saved_pct,4.4355876283301425,4.295516440067085,0.14007118826305742,3.260869565217406
+zld_physics,-,EU,blowdown_recovery,0.95,False,zld_saving_fraction,0.19,0.184,0.006000000000000005,3.2608695652173836
+zld_physics,-,EU,blowdown_recovery,0.95,False,lever_zero_liquid_discharge_scarcity_saved_pct,3.378397008467422,3.2717107871473985,0.10668622132002348,3.2608695652173836
+routing_mc_bands,R7,India,routing MC bands,ci band 1.00 (none),False,lyapunov_share_draws_carbon_up,0.975,0.975,0.0,0.0
+routing_mc_bands,R7,India,routing MC bands,ci band 1.00 (none),False,lyapunov_carbon_change_p05,0.438,0.22,0.218,99.0909090909091
+routing_mc_bands,R7,India,routing MC bands,ci band 1.00 (none),False,lyapunov_carbon_change_p50,1.435,1.286,0.14900000000000002,11.586314152410582
+routing_mc_bands,R7,India,routing MC bands,ci band 1.00 (none),False,lyapunov_carbon_change_p95,1.741,1.784,-0.04299999999999993,-2.4103139013452846
+routing_mc_bands,R7,India,routing MC bands,ci band 1.00 (none),False,lyapunov_scarcity_change_p50,-21.984,-21.931,-0.053000000000000824,0.2416670466462989
+routing_mc_bands,R7,India,routing MC bands,ci band 1.00 (none),False,top_first_order,"{""util_colocation"": 0.87, ""pue_colocation"": 0.0, ""wue"": 0.0}","{""util_colocation"": 0.577, ""ci_Karnataka+Tamil Nadu+Telangana"": 0.268, ""ci_Odisha+West Bengal"": 0.028}",,
+routing_mc_bands,R7,India,routing MC bands,ci band +-5 %,False,lyapunov_share_draws_carbon_up,0.98,0.975,0.0050000000000000044,0.512820512820511
+routing_mc_bands,R7,India,routing MC bands,ci band +-5 %,False,lyapunov_carbon_change_p05,0.298,0.22,0.07799999999999999,35.45454545454545
+routing_mc_bands,R7,India,routing MC bands,ci band +-5 %,False,lyapunov_carbon_change_p50,1.367,1.286,0.08099999999999996,6.298600311041991
+routing_mc_bands,R7,India,routing MC bands,ci band +-5 %,False,lyapunov_carbon_change_p95,1.772,1.784,-0.01200000000000001,-0.6726457399103158
+routing_mc_bands,R7,India,routing MC bands,ci band +-5 %,False,lyapunov_scarcity_change_p50,-21.965,-21.931,-0.03399999999999892,0.1550316903013993
+routing_mc_bands,R7,India,routing MC bands,ci band +-5 %,False,top_first_order,"{""util_colocation"": 0.773, ""ci_Karnataka+Tamil Nadu+Telangana"": 0.149, ""hydro"": 0.023}","{""util_colocation"": 0.577, ""ci_Karnataka+Tamil Nadu+Telangana"": 0.268, ""ci_Odisha+West Bengal"": 0.028}",,
+routing_mc_bands,R7,India,routing MC bands,ci band +-10 % (round 7),True,lyapunov_share_draws_carbon_up,0.975,0.975,0.0,0.0
+routing_mc_bands,R7,India,routing MC bands,ci band +-10 % (round 7),True,lyapunov_carbon_change_p05,0.22,0.22,0.0,0.0
+routing_mc_bands,R7,India,routing MC bands,ci band +-10 % (round 7),True,lyapunov_carbon_change_p50,1.286,1.286,0.0,0.0
+routing_mc_bands,R7,India,routing MC bands,ci band +-10 % (round 7),True,lyapunov_carbon_change_p95,1.784,1.784,0.0,0.0
+routing_mc_bands,R7,India,routing MC bands,ci band +-10 % (round 7),True,lyapunov_scarcity_change_p50,-21.931,-21.931,0.0,0.0
+routing_mc_bands,R7,India,routing MC bands,ci band +-10 % (round 7),True,top_first_order,"{""util_colocation"": 0.577, ""ci_Karnataka+Tamil Nadu+Telangana"": 0.268, ""ci_Odisha+West Bengal"": 0.028}","{""util_colocation"": 0.577, ""ci_Karnataka+Tamil Nadu+Telangana"": 0.268, ""ci_Odisha+West Bengal"": 0.028}",,
+routing_mc_bands,R7,India,routing MC bands,ci band +-20 %,False,lyapunov_share_draws_carbon_up,0.91,0.975,-0.06499999999999995,-6.666666666666665
+routing_mc_bands,R7,India,routing MC bands,ci band +-20 %,False,lyapunov_carbon_change_p05,-0.247,0.22,-0.46699999999999997,-212.2727272727273
+routing_mc_bands,R7,India,routing MC bands,ci band +-20 %,False,lyapunov_carbon_change_p50,1.123,1.286,-0.16300000000000003,-12.67496111975117
+routing_mc_bands,R7,India,routing MC bands,ci band +-20 %,False,lyapunov_carbon_change_p95,1.942,1.784,0.15799999999999992,8.856502242152464
+routing_mc_bands,R7,India,routing MC bands,ci band +-20 %,False,lyapunov_scarcity_change_p50,-21.931,-21.931,0.0,0.0
+routing_mc_bands,R7,India,routing MC bands,ci band +-20 %,False,top_first_order,"{""ci_Karnataka+Tamil Nadu+Telangana"": 0.442, ""util_colocation"": 0.222, ""ci_Delhi+Uttar Pradesh"": 0.042}","{""util_colocation"": 0.577, ""ci_Karnataka+Tamil Nadu+Telangana"": 0.268, ""ci_Odisha+West Bengal"": 0.028}",,
+routing_mc_bands,R7,India,routing MC bands,+-10 % and flexible_share 0.1-0.5,False,lyapunov_share_draws_carbon_up,0.875,0.975,-0.09999999999999998,-10.256410256410254
+routing_mc_bands,R7,India,routing MC bands,+-10 % and flexible_share 0.1-0.5,False,lyapunov_carbon_change_p05,-0.38,0.22,-0.6,-272.72727272727275
+routing_mc_bands,R7,India,routing MC bands,+-10 % and flexible_share 0.1-0.5,False,lyapunov_carbon_change_p50,1.147,1.286,-0.139,-10.808709175738729
+routing_mc_bands,R7,India,routing MC bands,+-10 % and flexible_share 0.1-0.5,False,lyapunov_carbon_change_p95,2.136,1.784,0.3520000000000001,19.730941704035885
+routing_mc_bands,R7,India,routing MC bands,+-10 % and flexible_share 0.1-0.5,False,lyapunov_scarcity_change_p50,-20.234,-21.931,1.6969999999999992,-7.737905248278687
+routing_mc_bands,R7,India,routing MC bands,+-10 % and flexible_share 0.1-0.5,False,top_first_order,"{""rs_flexible_share"": 0.598, ""util_colocation"": 0.185, ""ewif"": 0.09}","{""util_colocation"": 0.577, ""ci_Karnataka+Tamil Nadu+Telangana"": 0.268, ""ci_Odisha+West Bengal"": 0.028}",,
+location,R10,India,centroid radius (km),10.0,False,n_centroid_facilities,71,71,0.0,0.0
+location,R10,India,centroid radius (km),10.0,False,n_facilities_with_alternative_basin,27,62,-35.0,-56.4516129032258
+location,R10,India,centroid radius (km),10.0,False,total_scarcity_range_pct_low,-6.8,-7.9,1.1000000000000005,-13.924050632911399
+location,R10,India,centroid radius (km),10.0,False,total_scarcity_range_pct_high,0.0,0.1,-0.1,-100.0
+location,R10,India,centroid radius (km),25.0,True,n_centroid_facilities,71,71,0.0,0.0
+location,R10,India,centroid radius (km),25.0,True,n_facilities_with_alternative_basin,62,62,0.0,0.0
+location,R10,India,centroid radius (km),25.0,True,total_scarcity_range_pct_low,-7.9,-7.9,0.0,0.0
+location,R10,India,centroid radius (km),25.0,True,total_scarcity_range_pct_high,0.1,0.1,0.0,0.0
+location,R10,India,groundwater placement,site geocodes only (default),True,pct_onsite_over_exploited,59.0,59.0,0.0,0.0
+location,R10,India,groundwater placement,site geocodes only (default),True,pct_onsite_critical_or_worse,59.0,59.0,0.0,0.0
+location,R10,India,groundwater placement,site geocodes only (default),True,pct_onsite_semicritical_or_worse,70.6,70.6,0.0,0.0
+location,R10,India,groundwater placement,site geocodes only (default),True,pct_burden_over_exploited,66.2,66.2,0.0,0.0
+location,R10,India,groundwater placement,centroids read as sites,False,pct_onsite_over_exploited,57.7,59.0,-1.2999999999999972,-2.203389830508473
+location,R10,India,groundwater placement,centroids read as sites,False,pct_onsite_critical_or_worse,59.0,59.0,0.0,0.0
+location,R10,India,groundwater placement,centroids read as sites,False,pct_onsite_semicritical_or_worse,70.6,70.6,0.0,0.0
+location,R10,India,groundwater placement,centroids read as sites,False,pct_burden_over_exploited,65.4,66.2,-0.7999999999999972,-1.2084592145015116
+location,R10,India,groundwater placement,city names only,False,pct_onsite_over_exploited,59.0,59.0,0.0,0.0
+location,R10,India,groundwater placement,city names only,False,pct_onsite_critical_or_worse,59.0,59.0,0.0,0.0
+location,R10,India,groundwater placement,city names only,False,pct_onsite_semicritical_or_worse,70.6,70.6,0.0,0.0
+location,R10,India,groundwater placement,city names only,False,pct_burden_over_exploited,66.2,66.2,0.0,0.0
