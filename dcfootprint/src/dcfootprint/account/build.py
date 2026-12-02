@@ -157,13 +157,13 @@ def facility_month_account(config: dict | None = None, region: str = "India") ->
     e["water_onsite_l"] = e["wue_l_per_kwh"] * e["e_it_mwh"] * 1000.0          # MWh -> kWh
     e["basin_id"] = e["basin_id"].astype("int64")
     cf["basin_id"] = cf["basin_id"].astype("int64")
-    e = e.merge(cf, on=["basin_id", "month"], how="left")
+    e = e.merge(cf, on=["basin_id", "month"], how="left", validate="many_to_one")
     missing_cf = int(e["cf"].isna().sum())
     e = e[e["cf"].notna()].copy()
     e["water_scarcity_onsite_l_eq"] = e["water_onsite_l"] * e["cf"]
 
     # --- scope-2 (grid) water, scarcity at the generation basins of the zone ---
-    e = e.merge(grid_water, on=["zone_id", "month"], how="left")
+    e = e.merge(grid_water, on=["zone_id", "month"], how="left", validate="many_to_one")
     e["water_grid_l"] = e["ewif_l_per_mwh"] * e["e_grid_mwh"]
     e["water_grid_hydro_l"] = e["ewif_hydro_l_per_mwh"] * e["e_grid_mwh"]
     e["water_scarcity_grid_l_eq"] = e["sewif_l_eq_per_mwh"] * e["e_grid_mwh"]

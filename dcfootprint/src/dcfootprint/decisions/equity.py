@@ -169,8 +169,8 @@ def attach_gw_stage(df: pd.DataFrame) -> pd.DataFrame:
     gadm = (_point_districts(out, point_geocodes) if cfg.get("location_method", "district_polygon") == "district_polygon"
             else pd.Series(np.nan, index=out.index, dtype=object))
     by_point = gadm.notna()
-    point_names = canonical_names(gadm.fillna("").astype(str), state)
-    city_names = city_districts(city.fillna("").astype(str), state)
+    point_names = canonical_names(gadm.astype("string").fillna(""), state)
+    city_names = city_districts(city.astype("string").fillna(""), state)
     by_state = {s: g for s, g in units.groupby("state_norm")}
 
     rows = []

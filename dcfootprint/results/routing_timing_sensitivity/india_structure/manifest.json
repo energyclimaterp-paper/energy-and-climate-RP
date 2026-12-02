@@ -1,0 +1,27 @@
+{
+  "head": "2500ae60b639ad2ca768a196cc79d62f1bb4623e",
+  "input_and_code_sha256": {
+    "dcfootprint/results/round7_fixes/india/account_india.parquet": "c145b33596d22e9fc2ebea64b1e4fbc692231fd3629dc2cb84d7700de3342cf4",
+    "data/aware/AWARE20_Intermediate_Variables.xlsx": "37ced4a84be6befbff8e31b0684a3e5c8409a6cec5e93cc402d6eea75c33d3e0",
+    "dcfootprint/config/parameters.yaml": "4a335cfacd579d1e0c5e5e822ddfa4091181ebef88e2c96e30d7742aff97e760",
+    "runs/forecast_benchmark_2026-09-28/forecasts/seasonal_naive/carbon.csv": "10ec48e27da8e2ecdd1485624c77aa571026bcd8e7dfdd56104e57df47b5f8ca",
+    "runs/forecast_benchmark_2026-09-28/forecasts/sarima_dcf/carbon.csv": "c7a3ffc8564a26f1c4c93a893cd2a01606b1dac46ea471a885ab575be8d2c3c3",
+    "dcfootprint/experiments/india_timing_structure.py": "a66220b440d911d25796260453f9edcb7f7bab4c7022de34264d2f62aad861de",
+    "dcfootprint/src/dcfootprint/routing/lyapunov.py": "2e9078177934fe95927c0e6deeb877c41ed86877e067ee57dbc2cec3e53d0927",
+    "dcfootprint/experiments/routing_ci_timing.py": "d9181d9298551601ab9da49c9039b5561a930021ba430fc150b437318ef2796b"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "legal": true,
+  "scope": "frozen Round 7 India account, retrospective; not point-in-time"
+}
