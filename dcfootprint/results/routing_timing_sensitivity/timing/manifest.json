@@ -1,0 +1,35 @@
+{
+  "inputs_sha256": {
+    "data/aware/AWARE20_Intermediate_Variables.xlsx": "37ced4a84be6befbff8e31b0684a3e5c8409a6cec5e93cc402d6eea75c33d3e0",
+    "dcfootprint/config/parameters.yaml": "4a335cfacd579d1e0c5e5e822ddfa4091181ebef88e2c96e30d7742aff97e760",
+    "dcfootprint/results/round7_fixes/india/account_india.parquet": "c145b33596d22e9fc2ebea64b1e4fbc692231fd3629dc2cb84d7700de3342cf4",
+    "dcfootprint/results/round7_fixes/us/account_us.parquet": "fd273bbc331ff813c6926363d9acb8f6a72e4724eb6b7433546b5108d4849fc8",
+    "runs/forecast_benchmark_2026-09-28/forecasts/seasonal_naive/carbon.csv": "10ec48e27da8e2ecdd1485624c77aa571026bcd8e7dfdd56104e57df47b5f8ca",
+    "runs/forecast_benchmark_2026-09-28/forecasts/sarima_dcf/carbon.csv": "c7a3ffc8564a26f1c4c93a893cd2a01606b1dac46ea471a885ab575be8d2c3c3"
+  },
+  "script_sha256": "d9181d9298551601ab9da49c9039b5561a930021ba430fc150b437318ef2796b",
+  "routing_code_sha256": "2e9078177934fe95927c0e6deeb877c41ed86877e067ee57dbc2cec3e53d0927",
+  "python": "3.12.16",
+  "packages": {
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandera": "0.36.0",
+    "pyarrow": "26.0.1"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "warm_start_g_per_kwh": 500.0,
+  "water_budget": "AWARE 2.0 v1.0.0, DOI 10.5281/zenodo.15133241",
+  "scope": "retrospective carbon-signal timing sensitivity; not point-in-time data or a live scheduler"
+}
