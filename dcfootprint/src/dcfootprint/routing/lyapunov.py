@@ -50,6 +50,7 @@ EMBER_CI_SOURCES = ("ember_state", "ember_national_fill", "ember_national")
 def _ci_forecast(account: pd.DataFrame) -> np.ndarray:
     """One-step CI forecast per row, on the SAME basis as the realised CI the account charges.
 
+    This reproduces the archived experiment, not a causal forecast backtest.
     The forecast comes from the L3 pre-registered method (project/hierarchy.py: chosen on
     2022-2023 one-step backtests over the datacenter states; cached), which forecasts Ember
     state GENERATION intensity. Where the account charges another basis (India consumption CI
@@ -58,7 +59,8 @@ def _ci_forecast(account: pd.DataFrame) -> np.ndarray:
     ~400 g/kWh generation vs 543 consumption in 2024). There the forecast's RELATIVE error is
     carried onto the charged basis:
         ci_hat = ci_charged * ci_hat_generation / ci_generation_realised
-    so the controller sees the charged CI with the pre-registered method's forecast skill.
+    This uses current-month realized CI on both bases. It is a retrospective error-transfer
+    scenario, not information a scheduler could have before that month.
     US eGRID subregions (ci_source 'egrid_eia', io/us_grid.py) have no Ember series: their
     forecast is the same subregion-month CI one year earlier (seasonal naive on that basis).
     Zones no forecast covers fall back to the charged CI (perfect foresight).
@@ -103,9 +105,32 @@ def prepare(account: pd.DataFrame, legal: bool = True, budget_alpha: float | Non
     rp = {**_params(), **(overrides or {})}
     re_credit = float(_cfg_params()["grid"].get("re_supply_carbon_credit", 1.0))
     a = account.sort_values(["facility_id", "month"]).reset_index(drop=True).copy()
+    if a.empty:
+        raise ValueError("routing needs at least one facility")
+    expected = set(range(1, 13))
+    if (a.duplicated(["facility_id", "month"]).any()
+            or not a.groupby("facility_id")["month"].agg(set).map(lambda m: m == expected).all()):
+        raise ValueError("routing needs exactly one row per facility for each of months 1-12")
+    location = a[["zone_id", "basin_id"]]
+    if (location.isna().any().any()
+            or (a.groupby("facility_id")[list(location)].nunique() != 1).any().any()):
+        raise ValueError("routing requires a fixed grid zone and basin for each facility")
     a["ci_hat"] = _ci_forecast(a)
+    if (not np.isfinite(a[["ci_gco2_per_kwh", "ci_hat", "e_it_mwh"]].to_numpy(float)).all()
+            or (a[["ci_gco2_per_kwh", "ci_hat"]] < 0).any().any() or (a["e_it_mwh"] <= 0).any()):
+        raise ValueError("routing requires finite nonnegative CI and finite positive IT energy")
+    if (a.groupby(["zone_id", "month"])[["ci_gco2_per_kwh", "ci_hat"]].nunique() > 1).any().any():
+        raise ValueError("routing requires one realized and one forecast CI per grid zone and month")
     a["u_carbon"] = a["carbon_tco2"] / a["e_it_mwh"]                        # tCO2 / MWh-IT
-    a["u_carbon_hat"] = a["u_carbon"] * a["ci_hat"] / a["ci_gco2_per_kwh"]
+    realized = a["ci_gco2_per_kwh"].to_numpy(float)
+    # Preserve the existing coefficient for positive-CI rows. A zero-carbon month
+    # still has a nonzero grid-MWh/IT-MWh conversion for pricing its forecast.
+    a["k_carbon"] = np.divide(
+        a["u_carbon"].to_numpy(float), realized,
+        out=(a["e_grid_mwh"] / a["e_it_mwh"] / 1000).to_numpy(float, copy=True),
+        where=realized > 0,
+    )
+    a["u_carbon_hat"] = a["k_carbon"] * a["ci_hat"]
     a["u_onsite"] = a["water_onsite_l"] / a["e_it_mwh"]                     # L / MWh-IT (scope-1)
     a["u_s1"] = a["water_scarcity_onsite_l_eq"] / a["e_it_mwh"]
     a["u_s2"] = a["water_scarcity_grid_l_eq"] / a["e_it_mwh"]
@@ -117,7 +142,7 @@ def prepare(account: pd.DataFrame, legal: bool = True, budget_alpha: float | Non
             if "zld_mandate" in eff:
                 a.loc[m, ["u_onsite", "u_s1"]] *= (1 - eff["zld_mandate"])
             if "re_share_min" in eff:                    # credited share: grid.re_supply_carbon_credit
-                a.loc[m, ["u_carbon", "u_carbon_hat"]] *= (1 - eff["re_share_min"] * re_credit)
+                a.loc[m, ["u_carbon", "u_carbon_hat", "k_carbon"]] *= (1 - eff["re_share_min"] * re_credit)
             if "ban_new_above_mw" in eff:
                 a.loc[m & (a["capacity_mw"] >= eff["ban_new_above_mw"]), "banned"] = True
     a["u_scarcity"] = a["u_s1"] + a["u_s2"]
@@ -129,13 +154,13 @@ def prepare(account: pd.DataFrame, legal: bool = True, budget_alpha: float | Non
         _, A_basin = build_incidence(fac)
     A_basin = A_basin.reindex(sorted(fac["facility_id"])).fillna(0)
     A_basin = A_basin.loc[:, A_basin.sum(axis=0) > 0]                  # basins that hold an account facility
-    assert (A_basin.sum(axis=1) == 1).all(), "every facility must sit in exactly one basin"
+    if not (A_basin.isin([0, 1]).all().all() and (A_basin.sum(axis=1) == 1).all()):
+        raise ValueError("every facility must sit in exactly one basin")
     F, B = A_basin.shape
 
     def mat(col):                                   # F x 12
         return a.pivot(index="facility_id", columns="month", values=col).reindex(A_basin.index).values
 
-    a["k_carbon"] = a["u_carbon"] / a["ci_gco2_per_kwh"]                   # tCO2/MWh-IT per gCO2/kWh
     arr = {c: mat(c) for c in ["e_it_mwh", "max_e_it", "u_carbon", "u_carbon_hat", "u_onsite", "u_scarcity",
                                "k_carbon"]}
     zones = sorted(a["zone_id"].unique())
@@ -143,7 +168,10 @@ def prepare(account: pd.DataFrame, legal: bool = True, budget_alpha: float | Non
     ci_true, ci_hat = zci("ci_gco2_per_kwh"), zci("ci_hat")                 # zone x 12
     zone_idx = a.groupby("facility_id")["zone_id"].first().reindex(A_basin.index).map(zones.index).values
     arr["banned"] = a.groupby("facility_id")["banned"].first().reindex(A_basin.index).values
-    c_mean, s_mean, w_mean = arr["u_carbon"].mean(), arr["u_scarcity"].mean(), max(arr["u_onsite"].mean(), 1e-12)
+    # If a realized footprint is identically zero, use a neutral positive scale.
+    c_mean = arr["u_carbon"].mean() or 1.0
+    s_mean = arr["u_scarcity"].mean() or 1.0
+    w_mean = max(arr["u_onsite"].mean(), 1e-12)
     lam = float(rp["lambda"])
     arr["cost_true"] = arr["u_carbon"] / c_mean + lam * arr["u_scarcity"] / s_mean
     arr["cost_hat"] = arr["u_carbon_hat"] / c_mean + lam * arr["u_scarcity"] / s_mean
@@ -152,6 +180,8 @@ def prepare(account: pd.DataFrame, legal: bool = True, budget_alpha: float | Non
     alpha = float(rp["budget_alpha"]) if budget_alpha is None else budget_alpha
     bud = basin_budgets(A_basin.columns, alpha)
     R = bud.pivot(index="basin_id", columns="month", values="budget_l").reindex(A_basin.columns).values   # B x 12
+    if R.shape != (B, 12) or not np.isfinite(R).all():
+        raise ValueError("routing needs a finite AWARE water budget for every occupied basin and month")
     fixed_w = A_basin.values.T @ ((1 - float(rp["flexible_share"])) * arr["e_it_mwh"] * arr["u_onsite"])
     # queue price scale = the basin's mean monthly DC scope-1 draw: a backlog of one month of the
     # basin's own datacenter use costs ~1 (same order as the normalised carbon+scarcity cost).
@@ -187,7 +217,7 @@ def _lp_month(cost, head, pool):
 
 def _pools(P: dict, seed: int, noise: float, flex: float) -> np.ndarray:
     rng = np.random.default_rng(seed)
-    return flex * P["arr"]["e_it_mwh"].sum(axis=0) * (1 + noise * rng.standard_normal(12))
+    return flex * P["arr"]["e_it_mwh"].sum(axis=0) * np.maximum(1 + noise * rng.standard_normal(12), 0)
 
 
 def _agents(P: dict, perfect_foresight: bool):
@@ -217,7 +247,8 @@ def simulate(P: dict, policy: str, seed: int = 0, V: float | None = None, solver
         head = np.maximum(arr["max_e_it"][:, t] - fixed, 0.0)
         head[arr["banned"]] = 0.0
         if policy == "static":
-            add = min(pools[t], head.sum()) * head / head.sum()
+            room = head.sum()
+            add = min(pools[t], room) * head / room if room > 0 else np.zeros_like(head)
         elif policy == "status_quo":                                         # load stays where it is
             own = flex * arr["e_it_mwh"][:, t]
             add = np.minimum(pools[t] * own / own.sum(), head)
@@ -341,14 +372,18 @@ def compare(account: pd.DataFrame, seeds: int | None = None, legal: bool = True,
         scarcity_sd=("scarcity_m3eq", "std"), penalty=("penalty", "mean"), penalty_sd=("penalty", "std"),
         peak_basin_queue_m3=("peak_basin_queue_m3", "mean"), end_backlog_m3=("end_backlog_m3", "mean"),
         unserved_mwh=("unserved_mwh", "mean")).reset_index()
+    def saving(values, baseline):
+        # A percent change from zero is undefined; keep the absolute totals.
+        return ((baseline - values) / baseline * 100).round(2) if baseline != 0 else np.nan
+
     base = out.set_index("policy").loc["static"]
-    out["scarcity_saving_pct_vs_static"] = ((base["scarcity_m3eq"] - out["scarcity_m3eq"]) / base["scarcity_m3eq"] * 100).round(2)
-    out["carbon_saving_pct_vs_static"] = ((base["carbon_tco2"] - out["carbon_tco2"]) / base["carbon_tco2"] * 100).round(2)
+    out["scarcity_saving_pct_vs_static"] = saving(out["scarcity_m3eq"], base["scarcity_m3eq"])
+    out["carbon_saving_pct_vs_static"] = saving(out["carbon_tco2"], base["carbon_tco2"])
     sq = out.set_index("policy").loc["status_quo"]
-    out["scarcity_saving_pct_vs_status_quo"] = ((sq["scarcity_m3eq"] - out["scarcity_m3eq"]) / sq["scarcity_m3eq"] * 100).round(2)
-    out["carbon_saving_pct_vs_status_quo"] = ((sq["carbon_tco2"] - out["carbon_tco2"]) / sq["carbon_tco2"] * 100).round(2)
+    out["scarcity_saving_pct_vs_status_quo"] = saving(out["scarcity_m3eq"], sq["scarcity_m3eq"])
+    out["carbon_saving_pct_vs_status_quo"] = saving(out["carbon_tco2"], sq["carbon_tco2"])
     orc = out.set_index("policy").loc["oracle", "penalty"]
-    out["penalty_gap_pct_vs_oracle"] = ((out["penalty"] - orc) / orc * 100).round(3)
+    out["penalty_gap_pct_vs_oracle"] = ((out["penalty"] - orc) / orc * 100).round(3) if orc else np.nan
     out["legal"] = legal
     out["seeds"] = seeds
     out.attrs["n_unstabilisable_basins"] = P["n_unstabilisable"]

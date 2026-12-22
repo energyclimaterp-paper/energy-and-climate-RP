@@ -187,10 +187,25 @@ def _report(region, res, account, cal, lv, q2, q1, rt, unc) -> Path:
     return res / "RESULTS_FULL.md"
 
 
-if __name__ == "__main__":
-    import sys
-    for reg in (sys.argv[1:] or ["US", "EU"]):
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Run the regional footprint pipelines.")
+    parser.add_argument("regions", nargs="*", metavar="{US,EU}")
+    args = parser.parse_args(argv)
+    regions = args.regions or ["US", "EU"]
+    invalid = [region for region in regions if region not in ("US", "EU")]
+    if invalid:
+        parser.error(f"unknown region(s): {', '.join(invalid)}")
+    failed = False
+    for reg in regions:
         out = run_region(reg)
         print(f"\n===== {reg} STATUS =====")
         for n, s in out["status"]:
             print(f"  {'[OK]' if s == 'OK' else '[XX]'} {n:<32} {s}")
+            failed |= s != "OK"
+    return int(failed)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

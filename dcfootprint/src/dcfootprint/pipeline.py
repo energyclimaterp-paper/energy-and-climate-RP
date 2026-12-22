@@ -275,5 +275,9 @@ def _write_report(account, cal, fc, rech, levers_df, gap_overlay, routing, scard
     return RES / "RESULTS_FULL.md"
 
 
+def main() -> int:
+    return int(any(status != "OK" for _, status in run()["status"]))
+
+
 if __name__ == "__main__":
-    run()
+    raise SystemExit(main())

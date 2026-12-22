@@ -44,7 +44,11 @@ def load_raw(region: str = "India", path: str | Path | None = None) -> pd.DataFr
         if not sub.exists():
             raise FileNotFoundError(f"{path.name} is retired by Ember; download {EMBER_US_SUBNATIONAL} into {sub.parent}")
         return _drop_impossible_zero_ci(_us_subnational_to_long(pd.read_csv(sub)))
+    if region == "EU" and _retired(path):
+        path = path.parent / EMBER_EU_MONTHLY
     df = pd.read_csv(path)
+    if region == "EU" and "Electricity source" in df.columns:
+        return _drop_impossible_zero_ci(_eu_monthly_to_long(df))
     df["date"] = pd.to_datetime(df["Date"])
     if region == "EU":
         member = df["EU"].astype(str).str.lower().isin(["true", "1", "1.0"])
@@ -88,6 +92,33 @@ def _retired(path: Path) -> bool:
         return True
     with open(path, encoding="utf-8", errors="ignore") as f:
         return f.readline().strip().lower().startswith("notice")
+
+
+EMBER_EU_MONTHLY = "release_generation_monthly_lower.csv"
+
+
+def _eu_monthly_to_long(raw: pd.DataFrame) -> pd.DataFrame:
+    """Ember July 2026 wide CSV to the pipeline's EU columns (generation and lifecycle CO2e)."""
+    member = raw["EU member"].astype(str).str.lower().isin(["true", "1", "1.0"])
+    agg = raw["Area"].eq("EU") & raw["Area type"].eq("Region")
+    d = raw.loc[(raw["Area type"].eq("Country or economy") & member) | agg].copy()
+    d["State"] = d["Area"].where(~agg, "EU Total")
+    d["date"] = pd.to_datetime(d["Date"])
+    canonical = d["Electricity source"].map(_US_FUELS)
+    base = ["State", "ISO 3 code", "date", "Date"]
+    if d.duplicated(["State", "date", "Electricity source"]).any():
+        raise ValueError("duplicate state-month-source rows in the Ember EU release")
+    # Parent rows Coal and Wind already include their children. Never count both.
+    gen = d.loc[canonical.notna(), base].assign(
+        Variable=canonical, Category="Electricity generation", Unit="GWh",
+        Value=d["Generation (TWh)"] * 1000,
+    )
+    totals = d[d["Electricity source"].eq("Total generation")]
+    em = totals[base].assign(Category="Power sector emissions", Variable="Total emissions",
+                             Unit="ktCO2", Value=totals["Emissions (MtCO2e)"] * 1000)
+    ci = totals[base].assign(Category="Power sector emissions", Variable="CO2 intensity",
+                             Unit="gCO2/kWh", Value=totals["Emissions intensity (gCO2e/kWh)"])
+    return pd.concat([gen, em, ci], ignore_index=True)
 
 
 def _us_subnational_to_long(raw: pd.DataFrame) -> pd.DataFrame:

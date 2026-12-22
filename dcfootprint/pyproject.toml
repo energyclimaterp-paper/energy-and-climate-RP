@@ -18,7 +18,7 @@ dependencies = [
     "shapely>=2.0",
     "pyogrio>=0.9",         # fast gpkg/vector IO
     # data contracts + units (the anti-granularity-mistake core)
-    "pandera>=0.20",        # dataframe schemas: enforce facility-month grain, units, keys
+    "pandera>=0.24",        # dataframe schemas: enforce facility-month grain, units, keys
     "pint>=0.24",           # unit safety
     "pint-pandas>=0.6",
     # config (params never hardcoded)
@@ -38,6 +38,7 @@ dependencies = [
 
 [project.optional-dependencies]
 forecast-tsfm = ["chronos-forecasting"]   # Chronos-2 TSFM (heavy; Ceiling only)
+test = ["pytest>=8", "ruff>=0.5"]
 dev = ["pytest>=8", "ruff>=0.5", "snakemake>=8"]
 
 [build-system]
