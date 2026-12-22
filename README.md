@@ -2,6 +2,13 @@
 
 Code, data, and results for the paper **"Co-benefit or trade-off: the limits of shifting datacenter load for carbon and scarcity-weighted water in India, the United States and the European Union"** (*Energy and Climate Change*, special issue on computing and digitalization).
 
+> **Visibility:** this repository is private while the paper is being prepared, and **it will be made public when
+> the paper is submitted**. The version the paper uses will also be archived with a DOI.
+>
+> **Team notes:** the team's session notes and paper materials are kept in a separate private repository,
+> `energyclimaterp-paper/counterfactual-policy`. Team members clone it into `context/`, which this repository
+> ignores.
+
 The pipeline builds a monthly account of energy, carbon, and water for every datacenter, weights water consumption by scarcity in the river basin where it is used (both on-site and at the power plants supplying the grid), and uses that account to evaluate load shifting, mitigation levers, siting, and the reach of current regulation.
 
 | Region | Unit | Coverage | Year |
@@ -78,6 +85,27 @@ Two later rounds revise the numbers above; `round5_final/` itself is frozen.
 ├── figures/                          # Paper figures (PNG, 300 dpi) and scripts
 └── tables/                           # Tables generated from the canonical snapshot
 ```
+
+## Working on This Repository
+
+The team's full rules, with the checks to run before each commit and the checklist for going public, are in the
+private notes (`context/GITHUB_RULES.md`). In short:
+
+1. **No AI attribution** in commits, pull requests, comments or releases:
+   - no `Co-Authored-By` or `Claude-Session` lines;
+   - no "Generated with" footers;
+   - commits under the author's own name, never an AI identity.
+2. **Never commit** keys, tokens, data, downloaded papers, team notes or personal information (email addresses,
+   personal file paths). `.gitignore` covers `data/`, `*.key`, `.env` and `context/`, but check `git status` and the
+   staged files before every commit.
+3. **One verified change per commit**, with a before-and-after comparison when numbers move.
+4. **Result snapshots in `dcfootprint/results/` are immutable**: a new canonical run gets a new folder.
+5. **Code changes go through a branch and a pull request.** Never push to or merge into `main` without the team's
+   agreement.
+6. **Visibility:** private until the paper is submitted, then public. Only the owner account `energyclimaterp-paper`
+   can change it.
+7. **Starting a work session (team members):** with the notes cloned into `context/`, read
+   `context/HANDOVER_BRIEF.md`, then `context/GITHUB_RULES.md`, then `context/handoff_2026-12-22/00_START_HERE.md`.
 
 ## Quick Start
 

@@ -11,6 +11,9 @@
 dcfootprint/outputs/
 .snakemake/
 
+# the team's private notes and paper materials: a separate private repository, cloned here as context/
+/context/
+
 # Python and editors
 __pycache__/
 *.pyc
@@ -18,5 +21,6 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 .pytest_cache/
+.ruff_cache/
 .DS_Store
 Thumbs.db
