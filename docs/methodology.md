@@ -1,8 +1,9 @@
 # Methodology
 
-This page follows Section 4 of the paper and names the module that implements each step. Every assumed number
-lives in [`dcfootprint/config/parameters.yaml`](../dcfootprint/config/parameters.yaml) and is validated on load
-(`settings.py`, pydantic). Nothing numeric is hard-coded in the modules.
+This page names the module that implements each step. Every assumed number of the account lives in
+[`dcfootprint/config/parameters.yaml`](../dcfootprint/config/parameters.yaml), with its source, and is validated on
+load (`settings.py`, pydantic). A few published totals that serve only as checks are written where they are used
+(LBNL's 176 TWh in `regions.py`, CEEW and JLL's 1.5–1.8 GW in `account/calibrate.py`).
 
 ![Layer diagram](architecture_flow.svg)
 
@@ -17,8 +18,8 @@ lives in [`dcfootprint/config/parameters.yaml`](../dcfootprint/config/parameters
   SHA-256 of every raw input under `data/`, so a rerun on a different download of a living dataset is visible. Ranks and percentiles treat values equal
   up to floating-point noise as exact ties (tied entries share the average rank, and a stable sort with explicit
   keys orders them), so they do not change with the platform or library version (`decisions/ranking.py`).
-- **The method, not the dataset, is the reproducible artifact.** Nothing in the code refers to a particular
-  facility, city, operator or country. Location rules take coordinates and a polygon or line layer (zone, basin,
+- **The method, not the dataset, is the reproducible artifact.** The account's code refers to no particular
+  facility, city or operator. Location rules take coordinates and a polygon or line layer (zone, basin,
   district, coastline); names are used only through a sourced gazetteer of official renames and spelling
   variants (`config/place_name_crosswalk.csv`, `geo/locate.py`). Lists that encode a judgement (which operators
   run hyperscale sites, which places can use seawater cooling) are config entries.
@@ -61,9 +62,9 @@ $$W^{scarce}_{f,m} = W^{on}_{f,m} \, CF_{b,m} + E^{grid}_{f,m} \sum_k s_{z,m,k} 
 
 where $C_f$ is installed capacity, $u_f$ utilisation, $h_m$ hours in the month, $CI_{z,m}$ the grid carbon
 intensity, $s_{z,m,k}$ the share of fuel $k$ in the zone's generation, $\mathrm{EWIF}_k$ the water consumed per
-MWh generated with fuel $k$ (Macknick et al., 2012), $CF_{b,m}$ the AWARE 2.0 scarcity factor of the facility's
+MWh sent out with fuel $k$ (fresh water only, see below), $CF_{b,m}$ the AWARE 2.0 scarcity factor of the facility's
 basin, and $\overline{CF}^{gen}_{z,m,k}$ the capacity-weighted factor of the basins that hold the zone's plants
-of fuel $k$. Physical water ($W^{on} + W^{off}$) and scarcity-weighted water (m³-eq) are reported separately.
+of fuel $k$ (a plant that cools with sea water counts as zero). Physical water ($W^{on} + W^{off}$) and scarcity-weighted water (m³-eq) are reported separately.
 
 **What the account year means.** The account covers the fleet operational at the inventory snapshot (the India
 list and Compute Atlas, both 2026), evaluated on the account year's (2024) grid and climate: an annualised
@@ -73,24 +74,46 @@ first operational one) counts only from that month, and one not yet operating in
 with operational entries alone (an expansion, an acquisition, a listing date) gives no start date. The India
 list has no dates.
 
-**Capacity basis.** $C_f$ is IT capacity.
-The India list states each MW figure on its own basis (`capacity_basis`): IT, critical IT or total facility power.
-Rows stated as total facility power (`operational_total`, 16 of the 71 account facilities, 240 MW) are converted with $C_f = C^{stated}_f / \mathrm{PUE}_f$, the same rule the US inventory applies (`account/energy.py`).
-Rounds 5 and 6 treated those rows as IT capacity, which overstated India's energy, carbon and on-site water by about 9%.
+**Site lists.** India: every running site was checked against its operator's page or filing, and each operator's sites
+add up to the running capacity it publishes ([`datasets/india_dc_facilities/`](../datasets/india_dc_facilities/)).
+US: Compute Atlas, colocation sites only, like India's list. Its sizes were checked at the source for 112 sites
+([`config/us_site_checks.csv`](../dcfootprint/config/us_site_checks.csv)): 15 left out, 33 corrected, 64 confirmed.
+The checked sites hold 78 % of the account's IT power. A building counts once a source says it runs.
 
-**On-site WUE.** Facilities without a disclosed operator WUE take the cooling-tower WUE of their monthly wet-bulb temperature (Gupta et al. 2024; `account/wue.py`),
-times the tower share: not every site has cooling towers. The share, 0.48, comes from the reports of three Indian operators (0.72 L per IT kWh against a curve of 1.49).
-It was not fitted elsewhere, and the EU's reported water (0.49 of the curve) and LBNL's US average (about 0.43) agree with it.
-The fitted quadratic has its minimum at 9.3 °C wet-bulb, and below that it rises again, which is an extrapolation artefact.
-Below 9.3 °C the WUE is held at the minimum (1.17 L/kWh), which removes the spurious winter rise without crediting free-cooling hours.
+**Capacity basis.** $C_f$ is IT capacity. A size given as total facility power is converted with
+$C_f = C^{stated}_f / \mathrm{PUE}_f$ (`account/energy.py`, `io/us_facilities.py`). Where a US source doesn't say which kind
+it means (99 of 204 sites), the size is read as IT capacity; reading it as total power lowers US carbon by 13 %.
 
-**Carbon basis.** India uses the consumption-based, import-adjusted intensity of the five regional grids from
-Electricity Maps (life-cycle), and its power-plant water is taken from the same regional grid (`grid.water_zone`; each state's own
-plants until round 7). The US uses eGRID plant rates with EIA generation (direct), the EU Ember's country values (life-cycle). The India
-generation-basis rerun is in [`results/generation_basis_check/`](../dcfootprint/results/generation_basis_check/).
+**Use level.** Sites run far below their capacity. The 770 EU sites that report by law use 32 % of their IT capacity, CtrlS
+34 % and STT GDC India 36 % (IT energy over IT capacity in service). The account uses 33 %.
+
+**On-site water.** Facilities without a figure of their own take the cooling-tower WUE of their monthly wet-bulb
+temperature (Gupta et al. 2024; `account/wue.py`) times the tower share, because not every site has cooling towers. The
+share is measured: 0.61 in India (CtrlS and STT GDC together, 0.91 L per IT kWh), 0.43 in the US (LBNL's average), 0.49 in
+the EU's reports. The fitted quadratic has its minimum at 9.3 °C wet-bulb, and below that it rises again, which is an
+extrapolation artefact. Below 9.3 °C the WUE is held at the minimum (1.17 L/kWh), which removes the spurious winter rise
+without crediting free-cooling hours.
+
+**Power-plant water: fresh water of the plants that ran.**
+- A plant counts if it ran in the account year (GEM's start and retirement years).
+- Coal, gas and nuclear plants within 5 km of the coast cool with sea water and use no fresh water (`io/gem.sea_cooled`).
+  Against the water type US plants report, this is right for 96 % of the generation. In India it finds 31.4 GW of coal
+  plants; a survey of 154 GW counts 31 GW (CSE 2021).
+- India's coal plants use 3,080 L per MWh sent out: NTPC, a quarter of the country's coal power, FY 2022–23. Other fuels
+  take the medians of Macknick et al. (2012).
+- Ember gives India's electricity as generated; it is converted to electricity sent out with CEA's net figures.
+- US plants report their cooling water to the EIA. Saline and brackish water counts as zero, and a reported intensity above
+  1,500 gallons per MWh, more than cooling can use, is treated as a gap (`io/us_grid.py`).
+
+**Carbon basis.** India: the regional grid's monthly fuel mix (Ember) times what India's own stations emit per kWh sent out
+(CEA station data, by grid and month; `io/cea.py`), from burning fuel only. The national average for 2024 comes out at
+0.719 t per MWh, and CEA's official one is 0.714. Ember and Electricity Maps value coal at the world median of 820 g per
+kWh; India's stations emit about 980, so those sources put India about 15 % too low (`grid.carbon_basis: consumption`
+keeps Electricity Maps as a check). The same regional grid supplies the water (`grid.water_zone`). The US uses eGRID
+plant rates with EIA generation (burning fuel only), the EU Ember's country values (life-cycle).
 
 **EU.** Facility data are confidential, so the measured energy and water input reported by 21 member states
-replace equations (1), (2) and (4). IT energy uses the EU-average PUE of 1.36.
+replace equations (1), (2) and (4). IT energy uses the EU-average PUE of 1.36 (`region_config.EU.reported_pue`).
 
 ### What a report reveals (`reporting.py`, the paper's central test)
 
@@ -105,6 +128,8 @@ from reports or the literature (table below). The test asks what is left of a si
 
 The grid side is settled in steps: which plants supply the site (its state's own, the regional grid or one national grid,
 equally likely), how much water they use, and how much reservoir evaporation is counted (any share, equally likely).
+The test starts from a world without reports, so in it no company has figures of its own. Each outcome is averaged over
+the sites by their share of that outcome (carbon by carbon, scarce water by scarce water), here and in `laws`.
 `right_sites` ranks sites as an official would with the same reports and counts how many of the ten heaviest it finds;
 `laws` applies each rule in [`config/laws.csv`](../dcfootprint/config/laws.csv) to a list of sites. Inside the model a
 complete set of perfect reports leaves nothing by construction; what matters is how much the incomplete ones leave.
@@ -113,12 +138,13 @@ complete set of perfect reports leaves nothing by construction; what matters is 
 
 | Parameter | Default | Monte Carlo band |
 |---|---|---|
-| Use level (share of IT capacity), colocation / hyperscale | 0.31 / 0.47 (0.45 / 0.70 until round 7) | 0.15–0.55 / 0.30–0.70 |
+| Use level (share of IT capacity), colocation / hyperscale | 0.33 / 0.47 (0.45 / 0.70 until round 7) | 0.15–0.55 / 0.30–0.70 |
 | PUE, colocation / hyperscale | 1.6 / 1.2 | 1.2–1.9 / 1.1–1.4 (operator values override where disclosed) |
-| Tower share: part of the cooling-tower curve that sites use on average | 0.48 (1.0 until round 7) | 0–1.05 |
+| Tower share: part of the cooling-tower curve that sites use on average | India 0.61, US 0.43, elsewhere 0.49 (1.0 until round 7) | 0–1.05 |
 | WUE of the constant model (a sensitivity) | 1.9 L/kWh IT | 0.7–2.5 |
-| EWIF coal / gas / nuclear (L/MWh) | 2,600 / 750 / 2,540 | coefficient band |
-| EWIF hydro / solar / wind (L/MWh) | 17,000 / 100 / 0 | hydro multiplier 0–1 |
+| EWIF coal / gas / nuclear (L/MWh) | 2,600 (India 3,080) / 776 / 2,544 | 0.8–1.35 times |
+| EWIF hydro / solar / wind (L/MWh) | 17,000 / 4 / 0 | hydro multiplier 0–1 |
+| Distance to the coast that means sea cooling | 5 km | off in table 10c |
 | Inference share of operational load | 0.85 | 0.80–0.90 (scoping only) |
 | EU PUE | 1.36 | measured |
 | Hyperscale operators (facility type) | Microsoft, Google, AWS/Amazon, Meta/Facebook, Oracle; no size rule | ablation: + AI-campus operators; ≥ 100 MW |
@@ -134,7 +160,8 @@ Every row marked "ablation" is a config entry whose default reproduces round 7; 
 ## Calibration and uncertainty (Section 4.6)
 
 - Totals are compared with CEEW/JLL (India operational capacity, 1.5–1.8 GW), LBNL (US energy, 176 TWh) and the
-  estimated number of EU datacenters. Calibration checks totals, not their spatial distribution.
+  estimated number of EU datacenters. The checked list holds about 71 % of the 1,789 MW that a market survey counts in
+  India (Cushman & Wakefield, first half of 2026). Calibration checks totals, not their spatial distribution.
 - 4,000 Monte Carlo draws, each assumed parameter on a triangular distribution (mode = default, support = band).
   For the EU only the off-site water coefficients and the hydro multiplier vary.
 - Sobol indices of total scarcity-weighted water: first order $S_i = \mathrm{Var}[\mathrm{E}(Y \mid X_i)] / \mathrm{Var}(Y)$ and total $S_{T,i}$, from a Saltelli design with $2^{15}$ base samples (Saltelli et al. 2010 for $S_i$, Jansen 1999 for $S_{T,i}$) and bootstrap 90% intervals (`uncertainty/monte_carlo.sobol_saltelli`).
@@ -172,8 +199,8 @@ Two diagnostics bound how the scarcity weighting should be read. **AWARE caps it
 the factor of a datacenter basin is either low (408 of 852 facility-months at ≤ 10, the wet season) or at the cap
 (373); 89 % of India's scarcity-weighted water rests on capped factors (95 % of on-site, 86 % of power-plant
 water; in the US capped on-site months carry 18 % of the total, scope 2 not computed; EU none;
-`validation/diagnostics.py`). And the **71 India facilities sit in 8 AWARE
-basins**, every one geocoded to a city centroid.
+`validation/diagnostics.py`). And round 7's **71 India facilities sit in 8 AWARE
+basins**, every one geocoded to a city centroid (the checked list: 105 sites in 11 basins, each at its own locality).
 
 ## Regulatory gap (Section 4.7)
 
@@ -211,7 +238,7 @@ Legal limits applied in siting and routing:
   cut-offs in `scorecard:`). Each flagged facility gets the lever that saves the most water within its state's
   rules. India adds the CGWB groundwater-extraction stage of the assessment unit the facility sits in. A facility
   with a researched site coordinate is placed in its GADM district by point-in-polygon; a facility known only to
-  its city (every India facility in this release is geocoded to an ATLAS city centroid) is placed by its city:
+  its city (every India facility until round 7, which used one point per city) is placed by its city:
   the district(s) the city lies in, and for a city that spans several districts CGWB's own aggregate over them
   (total extraction / extractable resource; Mumbai = Mumbai City + Mumbai Suburb, as CGWB assesses it). District
   names reach the CGWB tables through the place-name gazetteer; a state without a CGWB district table on disk

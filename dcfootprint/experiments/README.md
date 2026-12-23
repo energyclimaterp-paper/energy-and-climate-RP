@@ -1,8 +1,14 @@
 # experiments/
 
 Scripts outside the main pipeline: verification checks, tables for the paper and the forecasting benchmark.
-None is needed to produce the account. Run them from the repository root, for example
+Only `paper_tables.py` is needed for the paper's results. Run them from the repository root, for example
 `PYTHONPATH=dcfootprint/src python dcfootprint/experiments/method_rerank.py`.
+
+## The paper's results
+
+| Script | What it does |
+|---|---|
+| `paper_tables.py` | builds the three accounts from the raw data and writes every results table → `results/paper/` (about a minute) |
 
 ## Verification
 

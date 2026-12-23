@@ -11,6 +11,9 @@ dcfootprint/
 │   ├── parameters.yaml           every numeric assumption and modelling choice, with its source and band
 │   ├── datasets.yaml             registry of every input: path, role, the module that reads it
 │   ├── eu_member_state_2023.csv  EU per-country energy and water (from the EED report)
+│   ├── reported_footprints.csv   what operators publish about their own sites, each figure with its page
+│   ├── us_site_checks.csv        corrections and confirmations of the US list, one source per site
+│   ├── laws.csv                  the reporting laws tested, coded from their official texts
 │   ├── legal_constraints.csv     the 7 legal rules applied in siting and routing, with links
 │   ├── policy_sources.csv        the 15 collected policy documents, with links
 │   └── place_name_crosswalk.csv  place-name gazetteer (renames, spellings, city→district), each row sourced
