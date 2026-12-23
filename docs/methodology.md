@@ -120,7 +120,7 @@ scope 2 of the GHG Protocol does. Left out, with how much each would change:
 
 | Left out | How much it would change | Where |
 |---|---|---|
-| Power lost in the wires (scope 3, category 3 for the user) | India's lines lose about 17 % of the power in all (Energy Statistics India 2025); counting all of it raises India's carbon by 20 % and its scarce water by 16 %. The high-voltage lines alone lose about 3.5 %. US lines: 4.2 % (eGRID 2023) | table 10 |
+| Power lost in the wires (scope 3, category 3 for the user) | India's lines lose about 17 % of the power in all (Energy Statistics India 2025); counting all of it raises India's carbon by 20 % and its scarce water by 16 %. The high-voltage lines alone lose about 3.5 % (Ministry of Power, as the press reports it). US lines: 4.2 % (eGRID 2023) | table 10 |
 | Renewable power bought by contract | the site still draws on the same grid, so the account doesn't change. Companies count it as zero carbon: with that rule the account gives what CtrlS, Nxtra and STT GDC publish within about 8 %; without it, STT GDC's electricity comes to 2.2 times its published carbon | table 02c |
 | Backup diesel and leaking refrigerants | about 1 % of the carbon CtrlS publishes, 7 % of Nxtra's (many small edge sites) | operators' reports |
 | Where the on-site water comes from | all of it counts as fresh water of the site's own river basin. If none were fresh, India's scarce water would be 20 % lower (table 10c); if every litre came from a basin at the highest factor, 30 % higher | table 10c, own calculation |
