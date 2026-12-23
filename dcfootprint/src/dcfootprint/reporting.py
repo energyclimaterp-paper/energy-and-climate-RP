@@ -1,0 +1,276 @@
+"""What would a report reveal? The paper's central test, on the finished account.
+
+From outside, six things about a site are unknown: how hard it runs, its PUE, its on-site water per IT kWh,
+which power plants supply it, how much water those plants use, and how reservoir evaporation is counted. Each
+has a range in parameters.yaml, taken from reports or the literature. A report fixes some of them.
+
+  share_left        range of a site's result after a report / range before it, for each set of reported numbers
+  size_limits       what share of the burden lies in sites above each size limit
+  totals_only       error for one site when only company, state or country totals are published
+  right_sites       would an official who ranks sites by burden pick the right ones?
+  laws              the same tests for each existing law (config/laws.csv)
+
+Everything is relative to the account's own values: 1.0 = the account's assumption. Nothing here is fitted.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from dcfootprint.io.facilities import _repo_root
+from dcfootprint.settings import params as _cfg_params
+
+REPORTS = ("nothing", "ratios", "electricity", "on-site water", "both totals")
+GRID_SIDE = ("silent", "supplying plants", "plants' water use", "reservoir rule")     # each adds to the one before
+OUTCOMES = ("carbon", "on-site water", "total water", "scarce water")
+
+
+# --------------------------------------------------------------------------- ranges
+def ranges(facility_type: str = "colocation", p: dict | None = None) -> dict[str, tuple]:
+    """{unknown: (low, most likely, high)}, relative to the account's value."""
+    p = _cfg_params() if p is None else p
+    rel = lambda d: (d["band"][0] / d["default"], 1.0, d["band"][1] / d["default"])
+    lo, hi = p["water_grid"]["ewif_band"]
+    return {"use": rel(p["energy"]["utilisation"]["by_facility_type"][facility_type]),
+            "pue": rel(p["energy"]["pue"]["by_facility_type"][facility_type]),
+            "water": rel(p["water_onsite"]["tower_share"]), "plants": (lo, 1.0, hi)}
+
+
+def _draw(rng, r, shape):
+    return rng.triangular(*r, shape)
+
+
+def _pdf(x, r):
+    lo, mode, hi = r
+    up = np.where((x >= lo) & (x <= mode), (x - lo) / max(mode - lo, 1e-12), 0.0)
+    return np.where((x > mode) & (x <= hi), (hi - x) / max(hi - mode, 1e-12), up)
+
+
+def _width(v: np.ndarray, w: np.ndarray | None = None) -> np.ndarray:
+    """5th to 95th percentile range of each row, with weights if given."""
+    if w is None:
+        return np.subtract(*np.quantile(v, [0.95, 0.05], axis=1))
+    o = np.argsort(v, axis=1)
+    v, c = np.take_along_axis(v, o, 1), np.cumsum(np.take_along_axis(w, o, 1), axis=1)
+    c /= c[:, -1:]
+    at = lambda q: v[np.arange(len(v)), np.minimum((c < q).sum(axis=1), v.shape[1] - 1)]
+    return at(0.95) - at(0.05)
+
+
+# --------------------------------------------------------------------------- sites
+def site_table(account: pd.DataFrame, readings: dict[str, pd.DataFrame] | None = None) -> tuple[pd.DataFrame, dict]:
+    """(one row per site, power side). The power side holds, per reading of 'which grid supplies the site', yearly
+    carbon (t), litres and scarce litres (m3), reservoirs kept apart (_h). One reading = the account's own grid."""
+    g = account.groupby("facility_id")
+    s = g.agg(state=("state", "first"), city=("city", "first"), operator=("operator", "first"), type=("facility_type", "first"),
+              mw=("capacity_mw", "first"), mwh=("e_grid_mwh", "sum"), carbon=("carbon_tco2", "sum"), onsite=("water_onsite_l", "sum"),
+              onsite_s=("water_scarcity_onsite_l_eq", "sum"), scarce=("water_scarcity_l_eq", "sum"))
+    s[["onsite", "onsite_s", "scarce"]] /= 1000.0
+    if readings is None:
+        a = account.assign(l_h=account["water_grid_hydro_l"], s_h=account["water_scarcity_grid_hydro_l_eq"])
+        a["l"], a["s"] = a["water_grid_l"] - a["l_h"], a["water_scarcity_grid_l_eq"] - a["s_h"]
+        one = a.groupby("facility_id")[["carbon_tco2", "l", "l_h", "s", "s_h"]].sum().rename(columns={"carbon_tco2": "c"})
+        one[["l", "l_h", "s", "s_h"]] /= 1000.0
+        readings = {"account": one}
+    power = {k: np.column_stack([r[k].reindex(s.index).to_numpy(float) for r in readings.values()]) for k in ("c", "l", "l_h", "s", "s_h")}
+    return s, power
+
+
+def india_readings(account: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Three readings of which grid supplies an Indian site: its state's own plants, its regional grid (the
+    account's choice) or one national grid. Carbon and water always from the same grid."""
+    from dcfootprint.account.build import charged_ci, grid_tables
+    year = int(_cfg_params()["region_config"]["India"]["account_year"])
+    out = {}
+    for name, zone, water in (("own state", "state", "zone"), ("regional grid", "state", "region"), ("national grid", "national", "zone")):
+        t = grid_tables(zone, year, "India", water)
+        ci = charged_ci(t["ci"], "India", year)[0] if name == "regional grid" else t["ci"]
+        a = (account[["facility_id", "zone_id", "month", "e_grid_mwh"]]
+             .merge(ci[["zone_id", "month", "ci_gco2_per_kwh"]], on=["zone_id", "month"], how="left", validate="many_to_one")
+             .merge(t["grid_water"], on=["zone_id", "month"], how="left", validate="many_to_one"))
+        e = a["e_grid_mwh"]
+        d = pd.DataFrame({"facility_id": a["facility_id"], "c": e * a["ci_gco2_per_kwh"] / 1000,
+                          "l": e * (a["ewif_l_per_mwh"] - a["ewif_hydro_l_per_mwh"]) / 1000, "l_h": e * a["ewif_hydro_l_per_mwh"] / 1000,
+                          "s": e * (a["sewif_l_eq_per_mwh"] - a["sewif_hydro_l_eq_per_mwh"]) / 1000, "s_h": e * a["sewif_hydro_l_eq_per_mwh"] / 1000})
+        if d.isna().any().any():
+            raise ValueError(f"no grid data for some sites under the reading {name!r}")
+        out[name] = d.groupby("facility_id").sum()
+    return out
+
+
+# --------------------------------------------------------------------------- test 1: which numbers?
+def _known(rep: str, U, P, W, u, p, w, r, err):
+    """Samples of (use, PUE, water) that agree with a report, and their weights. err = the report's own error."""
+    e1, e2 = err
+    q, on = u * p * e1, u * w * e2                                    # the two totals, as reported
+    if rep == "nothing":
+        return U, P, W, None
+    if rep == "ratios":
+        return U, p * e1, w * e2, None
+    if rep == "electricity":
+        return q / P, P, W, _pdf(q / P, r["use"]) / P
+    if rep == "on-site water":
+        ok = np.maximum(W, 1e-9)
+        return on / ok, P, W, _pdf(on / ok, r["use"]) / ok
+    return q / P, P, on * P / q, _pdf(q / P, r["use"]) * _pdf(on * P / q, r["water"])
+
+
+def share_left(sites: pd.DataFrame, power: dict, r: dict, error: float = 0.05, truths: int = 250, samples: int = 600,
+               seed: int = 1) -> pd.DataFrame:
+    """Per site: the 5-95 % range of each outcome after a report, as a share of the range before it.
+    Columns (outcome, grid side, report). `error` = a report's own 95 % error (0.05 = +-5 %). Sites with the
+    same make-up (same city or grid, basin and type) share one run; every make-up has its own random draws."""
+    G = power["c"].shape[1]
+    unit = np.column_stack([sites["onsite"], sites["onsite_s"], *(power[k] for k in ("c", "l", "l_h", "s", "s_h"))]) / sites["mwh"].to_numpy(float)[:, None]
+    kinds = pd.Series([tuple(np.round(x, 9)) for x in unit], index=sites.index)
+    out = {}
+    for i, kind in enumerate(dict.fromkeys(kinds)):
+        rng = np.random.default_rng([seed, i])
+        on, on_s = kind[0], kind[1]
+        c, li, lh, sc, sh = np.array(kind[2:]).reshape(5, G)
+        J, N = truths, samples
+        U, P, W, E = (_draw(rng, r[k], (J, N)) for k in ("use", "pue", "water", "plants"))
+        H, g = rng.random((J, N)), rng.integers(0, G, (J, N))         # any share of reservoir water, equally likely
+        u, p, w, e = (_draw(rng, r[k], (J, 1)) for k in ("use", "pue", "water", "plants"))
+        h, gt = rng.random((J, 1)), rng.integers(0, G, (J, 1))
+        err = 1.0 + rng.normal(0.0, error / 1.96, (2, J, N))
+
+        def outcomes(U, P, W, E, H, g, side="silent"):
+            q = U * P                                                # carbon stops changing once the plants are known,
+            v = {"total water": U * W * on + q * (li[g] * E + lh[g] * H), "scarce water": U * W * on_s + q * (sc[g] * E + sh[g] * H)}
+            if side in ("silent", "supplying plants"):
+                v["carbon"] = q * c[g]
+            if side == "silent":                                     # and on-site water never depends on the grid side
+                v["on-site water"] = U * W * on
+            return v
+        before = {k: _width(v).mean() for k, v in outcomes(U, P, W, E, H, g).items()}
+        sides = {"silent": (E, H, g), "supplying plants": (E, H, gt), "plants' water use": (e, H, gt), "reservoir rule": (e, h, gt)}
+        row = {}
+        for side, grid in sides.items():
+            for rep in REPORTS:
+                u_, p_, w_, wt = _known(rep, U, P, W, u, p, w, r, err)
+                if wt is not None:
+                    keep = wt.sum(axis=1) > 0
+                for k, v in outcomes(u_, p_, w_, *grid, side).items():
+                    v = np.broadcast_to(v, (J, N))
+                    row[(k, side, rep)] = (_width(v) if wt is None else _width(v[keep], wt[keep])).mean() / before[k]
+        for rep in REPORTS:
+            row |= {("on-site water", s, rep): row[("on-site water", "silent", rep)] for s in GRID_SIDE[1:]}
+            row |= {("carbon", s, rep): row[("carbon", "supplying plants", rep)] for s in GRID_SIDE[2:]}
+        out[kind] = row
+    t = pd.DataFrame([out[k] for k in kinds], index=sites.index)
+    t.columns = pd.MultiIndex.from_tuples(t.columns, names=["outcome", "grid side", "report"])
+    return t
+
+
+def average(left: pd.DataFrame, weight: pd.Series) -> pd.Series:
+    """Average site, weighted by its share of the burden."""
+    w = weight / weight.sum()
+    return left.mul(w, axis=0).sum()
+
+
+# --------------------------------------------------------------------------- test 2: which sites?
+def size_limits(sites: pd.DataFrame, limits=(0.3, 0.5, 1, 2, 5, 10, 25, 50, 75, 100)) -> pd.DataFrame:
+    rows = []
+    for x in limits:
+        k = sites["mw"] >= x
+        rows.append({"limit_mw": x, "sites": int(k.sum()), "share_of_sites": k.mean(), "power": sites["mw"][k].sum() / sites["mw"].sum(),
+                     **{c: sites[c][k].sum() / sites[c].sum() for c in ("carbon", "onsite", "scarce")}})
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------- tests 3 and 4: detail, and decisions
+def _fleet(sites, power, r, draws, seed, default_reading):
+    """Many possible fleets: use, PUE and water differ by site; the grid side is the same for the whole country."""
+    rng = np.random.default_rng(seed)
+    n, G = len(sites), power["c"].shape[1]
+    U, P, W = (_draw(rng, r[k], (draws, n)) for k in ("use", "pue", "water"))
+    E, H, g = _draw(rng, r["plants"], (draws, 1)), rng.random((draws, 1)), rng.integers(0, G, draws)
+    a = sites["onsite_s"].to_numpy(float)
+    b = power["s"][:, g].T * E + power["s_h"][:, g].T * H                       # what the grid really is
+    mean = {k: sum(r[k]) / 3 for k in r}
+    b0 = power["s"][:, default_reading] * mean["plants"] + power["s_h"][:, default_reading] * 0.5   # what an outsider assumes
+    return U, P, W, a, b, b0, mean
+
+
+def totals_only(sites: pd.DataFrame, power: dict, r: dict, groups: dict[str, pd.Series], draws: int = 2000, seed: int = 7,
+                default_reading: int = 0) -> pd.Series:
+    """Typical error of ONE site's scarce water when only totals are published and have to be shared out by size
+    (the grid side taken as known, so the error is the lack of site detail alone)."""
+    U, P, W, a, b, _, m = _fleet(sites, power, r, draws, seed, default_reading)
+    mw, w = sites["mw"].to_numpy(float), (sites["scarce"] / sites["scarce"].sum()).to_numpy()
+    q, on = mw * U * P, mw * U * W
+    truth = on * a / mw + q * b / mw
+    err = lambda est: float((np.abs(est / truth - 1).mean(axis=0) * w).sum())
+    out = {"nothing": err(m["use"] * m["water"] * a + m["use"] * m["pue"] * b)}
+    for name, key in groups.items():
+        T = pd.get_dummies(pd.Series(key).fillna("?")).to_numpy(float).T
+        share = mw / (T.T @ (T @ mw))
+        out[name] = err((on @ T.T @ T) * share * a / mw + (q @ T.T @ T) * share * b / mw)
+    return pd.Series(out | {"each site": 0.0})
+
+
+def right_sites(sites: pd.DataFrame, power: dict, r: dict, reports: dict[str, np.ndarray] | None = None, top: int = 10,
+                draws: int = 2000, seed: int = 11, default_reading: int = 0, grid_settled: bool = False) -> pd.DataFrame:
+    """An official wants the `top` sites with the largest scarce-water burden and ranks them by the best estimate
+    the reports allow. reports = {name: one entry of REPORTS per site}. Gives the share of the true top sites that
+    are found, and the chance of naming the right state first. grid_settled: the official knows the power side."""
+    U, P, W, a, b, b0, m = _fleet(sites, power, r, draws, seed, default_reading)
+    b0 = b if grid_settled else b0
+    truth = U * W * a + U * P * b
+    n = len(sites)
+    grid = np.linspace(1e-3, r["use"][2] * max(r["pue"][2], r["water"][2]), 400)
+    rng = np.random.default_rng(0)
+
+    def expected_use(other):                                                     # E[use | use x other = total]
+        s = np.maximum(_draw(rng, r[other], 4000), 1e-9)
+        w = _pdf(grid[:, None] / s, r["use"]) / s
+        return np.where(w.sum(1) > 0, (w * grid[:, None] / s).sum(1) / np.maximum(w.sum(1), 1e-300), m["use"])
+    by_pue, by_water = expected_use("pue"), expected_use("water")
+    est = {"nothing": np.broadcast_to(m["use"] * (m["water"] * a + m["pue"] * b0), truth.shape), "ratios": m["use"] * (W * a + P * b0),
+           "electricity": np.interp(U * P, grid, by_pue) * m["water"] * a + U * P * b0,
+           "on-site water": U * W * a + np.interp(U * W, grid, by_water) * m["pue"] * b0, "both totals": U * W * a + U * P * b0}
+    reports = {k: np.full(n, k) for k in REPORTS} if reports is None else reports
+    best = np.argsort(-truth, axis=1)[:, :top]
+    st = pd.get_dummies(sites["state"]).to_numpy(float)
+    first = (truth @ st).argmax(axis=1)
+    rows = {}
+    for name, rep in reports.items():
+        x = np.select([rep == k for k in REPORTS], [est[k] for k in REPORTS])
+        pick = np.argsort(-x, axis=1)[:, :top]
+        hit = (pick[:, :, None] == best[:, None, :]).any(axis=2).mean()
+        rows[name] = {"right_sites": float(hit), "right_state_first": float(((x @ st).argmax(axis=1) == first).mean())}
+    return pd.DataFrame(rows).T
+
+
+# --------------------------------------------------------------------------- test 5: the laws
+def load_laws(path=None) -> pd.DataFrame:
+    """config/laws.csv: one row per rule, coded from its official text (source_url)."""
+    t = pd.read_csv(path or _repo_root() / "dcfootprint" / "config" / "laws.csv")
+    for c in ("reports", "below_limit", "public_sees"):
+        if not t[c].isin(REPORTS).all():
+            raise ValueError(f"laws.csv: {c} must be one of {REPORTS}")
+    if t["source_url"].fillna("").str.strip().eq("").any():
+        raise ValueError("laws.csv: every rule needs a source_url")
+    return t
+
+
+def laws(sites: pd.DataFrame, power: dict, r: dict, left: pd.DataFrame, table: pd.DataFrame, default_reading: int = 0) -> pd.DataFrame:
+    """Each rule applied to this list of sites: how much of today's uncertainty it removes for the authority that
+    receives the reports, with the grid side silent and settled, and how many of the ten heaviest sites it finds."""
+    rep = {row["rule"]: np.where(sites["mw"] >= row["limit_mw"], row["reports"], row["below_limit"]) for _, row in table.iterrows()}
+    found = {s: right_sites(sites, power, r, rep, default_reading=default_reading, grid_settled=s)["right_sites"] for s in (False, True)}
+    rows = []
+    for _, row in table.iterrows():
+        caught = sites["mw"] >= row["limit_mw"]
+        def gain(outcome, side, above, below):
+            l = left[(outcome, side, above)].where(caught, left[(outcome, side, below)])
+            w = sites[{"carbon": "carbon", "on-site water": "onsite", "scarce water": "scarce"}[outcome]]
+            return 1.0 - float((l * w).sum() / w.sum())
+        both = (row["reports"], row["below_limit"])
+        rows.append({"rule": row["rule"], "limit_mw": row["limit_mw"], "sites": int(caught.sum()),
+                     "carbon": gain("carbon", "silent", *both), "onsite": gain("on-site water", "silent", *both),
+                     "scarce": gain("scarce water", "silent", *both), "scarce_grid_settled": gain("scarce water", "reservoir rule", *both),
+                     "scarce_public": gain("scarce water", "silent", row["public_sees"], "nothing"),
+                     "right_sites": found[False][row["rule"]], "right_sites_grid_settled": found[True][row["rule"]]})
+    return pd.DataFrame(rows)
