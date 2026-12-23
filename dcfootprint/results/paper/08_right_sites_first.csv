@@ -1,0 +1,31 @@
+region,burden,sizes,report,"right_sites, grid silent","reached, grid silent","right_state_first, grid silent","right_sites, grid settled","reached, grid settled","right_state_first, grid settled"
+India,scarce water,known,nothing,0.6249,0.863903,0.57,0.767517,0.950743,0.8515
+India,scarce water,known,ratios,0.63835,0.873404,0.568167,0.78475,0.958684,0.866667
+India,scarce water,known,electricity,0.721683,0.913454,0.563,0.911417,0.99344,0.962
+India,scarce water,known,electricity and PUE,0.723,0.913622,0.564833,0.913667,0.993844,0.960833
+India,scarce water,known,on-site water,0.676883,0.892933,0.5655,0.840617,0.977209,0.901333
+India,scarce water,known,both totals,0.747483,0.920101,0.562833,1,1,1
+India,carbon,known,nothing,0.731617,0.939194,1,0.758933,0.95239,1
+India,carbon,known,ratios,0.750333,0.947393,1,0.772933,0.958,1
+India,carbon,known,electricity,0.89875,0.988633,1,1,1,1
+India,carbon,known,electricity and PUE,0.89875,0.988633,1,1,1,1
+India,carbon,known,on-site water,0.762233,0.952755,1,0.7876,0.963064,1
+India,carbon,known,both totals,0.89875,0.988633,1,1,1,1
+India,scarce water,as uncertain as in our first list,nothing,0.474267,0.74218,0.439333,0.571533,0.816579,0.714667
+India,scarce water,as uncertain as in our first list,ratios,0.485033,0.7521,0.442,0.584917,0.827119,0.7205
+India,scarce water,as uncertain as in our first list,electricity,0.721683,0.913454,0.563,0.911417,0.99344,0.962
+India,scarce water,as uncertain as in our first list,electricity and PUE,0.723,0.913622,0.564833,0.913667,0.993844,0.960833
+India,scarce water,as uncertain as in our first list,on-site water,0.676883,0.892933,0.5655,0.840617,0.977209,0.901333
+India,scarce water,as uncertain as in our first list,both totals,0.747483,0.920101,0.562833,1,1,1
+US,scarce water,known,nothing,0.8727,0.981468,0.890667,0.876733,0.982625,0.898667
+US,scarce water,known,ratios,0.877317,0.982613,0.890667,0.8856,0.985047,0.9085
+US,scarce water,known,electricity,0.926617,0.994152,0.892167,0.94805,0.99729,0.966167
+US,scarce water,known,electricity and PUE,0.926917,0.994245,0.8935,0.9485,0.997382,0.9675
+US,scarce water,known,on-site water,0.894417,0.986941,0.891167,0.90655,0.989716,0.928167
+US,scarce water,known,both totals,0.945533,0.996491,0.895,1,1,1
+US,carbon,known,nothing,0.70905,0.936527,1,0.70905,0.936527,1
+US,carbon,known,ratios,0.729533,0.945175,1,0.729533,0.945175,1
+US,carbon,known,electricity,1,1,1,1,1,1
+US,carbon,known,electricity and PUE,1,1,1,1,1,1
+US,carbon,known,on-site water,0.742683,0.949724,1,0.742683,0.949724,1
+US,carbon,known,both totals,1,1,1,1,1,1

@@ -1,10 +1,8 @@
 """L0 — Ember monthly electricity data (India, US, EU; load_raw). Two products per grid zone and month
 (zone = state for India and the US, country for the EU; grid.zone):
-  * FUEL SHARES -> power-plant (scope-2) water through the Macknick coefficients and the generation
-    basins (account/build.grid_tables, geo/generation_basins.py);
-  * CO2 INTENSITY of generation -> EU carbon; India's generation-basis carbon, the sensitivity (the India
-    account charges consumption CI from Electricity Maps, io/electricitymaps.py; CEA's national factor is a
-    cross-check, io/cea.py); the routing CI forecasts; the siting small-grid screen.
+  * FUEL SHARES -> power-plant water through the litres per MWh of each fuel and the generation basins
+    (account/build.grid_tables, geo/generation_basins.py); India's carbon, times what its own stations emit (io/cea.py);
+  * CO2 INTENSITY of generation -> EU carbon; the routing CI forecasts; the siting small-grid screen.
 US: since round 6 the account takes US carbon and power-plant water from eGRID + EIA (io/us_grid.py); Ember
 US gives state names and the Ember-basis sensitivity. Ember retired its US long-format file, so load_raw
 reads release_us_subnational_generation_monthly.csv when the old file is absent. The national_* functions
@@ -38,7 +36,12 @@ def load_raw(region: str = "India", path: str | Path | None = None) -> pd.DataFr
       EU     country-level release filtered to the EU-27 members; the Ember 'EU' region row
              becomes 'EU Total'. Ember Europe reports TWh / MtCO2e / gCO2e per kWh: converted
              (x1000) and relabelled — note the EU emissions are CO2-EQUIVALENT (flagged)."""
-    path = Path(path) if path else _repo_root() / "data" / "ember" / EMBER_FILES[region]
+    folder = _repo_root() / "data" / "ember"
+    if path is None and region == "US" and (folder / EMBER_US_SUBNATIONAL).exists():      # Ember's current releases first:
+        return _drop_impossible_zero_ci(_us_subnational_to_long(pd.read_csv(folder / EMBER_US_SUBNATIONAL)))
+    if path is None and region == "EU" and (folder / EMBER_EU_MONTHLY).exists():          # the long files are retired
+        return _drop_impossible_zero_ci(_eu_monthly_to_long(pd.read_csv(folder / EMBER_EU_MONTHLY)))
+    path = Path(path) if path else folder / EMBER_FILES[region]
     if region == "US" and _retired(path):
         sub = path.parent / EMBER_US_SUBNATIONAL
         if not sub.exists():
@@ -72,7 +75,10 @@ def load_raw(region: str = "India", path: str | Path | None = None) -> pd.DataFr
         f = f.groupby(keys, as_index=False)["Value"].sum()
         tot_em = (f[f["Category"].eq("Power sector emissions")].groupby(["State", "date", "Date"], as_index=False)["Value"].sum()
                   .assign(Category="Power sector emissions", Subcategory="Total", Variable="Total emissions", Unit="ktCO2"))
-        df = pd.concat([df[~fuel & ~df["Unit"].eq("%")], f, tot_em], ignore_index=True)
+        # the release also carries aggregate rows named Coal and Wind; the parts above already add up to them
+        rest = df[~fuel & ~df["Unit"].eq("%")]
+        rest = rest[~(rest["Subcategory"].eq("Aggregate fuel") & rest["Variable"].isin(_FUELS))]
+        df = pd.concat([rest, f, tot_em], ignore_index=True)
     return _drop_impossible_zero_ci(df)
 
 
@@ -286,6 +292,17 @@ def zone_month_fuel_shares(raw: pd.DataFrame, year: int, zone: str = "state") ->
     from dcfootprint.validation import schemas
     return schemas.FuelShares.validate(
         pd.concat([st, fill], ignore_index=True)[["zone_id", "month", "fuel", "share", "share_source"]])
+
+
+def net_shares(shares: pd.DataFrame, net_per_gross: dict | None) -> pd.DataFrame:
+    """Shares of the electricity SENT OUT instead of the electricity generated: stations use part of their own output
+    (region_config.<R>.net_per_gross, by fuel; a fuel not named there counts as 1)."""
+    if not net_per_gross:
+        return shares
+    s = shares.copy()
+    s["share"] = s["share"] * s["fuel"].map(net_per_gross).fillna(1.0)
+    s["share"] /= s.groupby(["zone_id", "month"])["share"].transform("sum")
+    return s
 
 
 if __name__ == "__main__":

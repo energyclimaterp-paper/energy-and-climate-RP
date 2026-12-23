@@ -14,6 +14,13 @@ So each record is classified:
   facility      recorded value equals a stated utility/total/facility figure -> / PUE(type)
   unspecified   neither stated                                               -> treated as IT
                 (the dataset's demonstrated preference; the facility reading is the sensitivity)
+Two rules of region_config.US on top (23 Dec 2026):
+  facility_types    only these types are kept. India's list holds colocation companies only, so the comparison does
+                    too; the sizes of the largest cloud and AI campuses are also off by up to four times against
+                    Epoch AI's current power.
+  site_checks_path  corrections, one row per site, each with its source: drop (no source for the size, a double entry,
+                    not running, or a company's own data centre), set (size and basis) or match (the size is right,
+                    basis = the kind of power the source names). A building counts once a source says it runs.
 State = Compute Atlas' 2-letter state mapped to the Ember name; GADM USA disagreements are
 reported (not overridden), as for India's workbook states.
 """
@@ -29,9 +36,9 @@ from dcfootprint.io.facilities import _repo_root
 from dcfootprint.settings import params as _cfg_params
 
 _NUM = r"(\d+(?:\.\d+)?)\s*(?:mw|megawatts?)"
-_IT = re.compile(_NUM + r"\s*(?:of\s+)?(?:critical\s+)?it\b|(?:critical\s+)?it\s+(?:load|capacity|power)\s+(?:of\s+)?"
+_IT = re.compile(_NUM + r"\s*(?:of\s+)?(?:total\s+)?(?:critical\s+)?it\b|(?:critical\s+)?it\s+(?:load|capacity|power)\s+(?:of\s+)?"
                  + _NUM, re.IGNORECASE)
-_UTIL = re.compile(_NUM + r"\s*(?:of\s+)?(?:total\s+)?(?:utility|grid|facility|total)\s*(?:power|capacity|feed|service)?"
+_UTIL = re.compile(_NUM + r"\s*(?:of\s+)?(?:total\s+)?(?:(?:utility|grid|total)\s*(?:power|capacity|feed|service)?|facility\s+(?:power|load|capacity))"
                    r"|(?:utility|total|facility)\s+(?:power|capacity)\s+(?:of\s+)?" + _NUM, re.IGNORECASE)
 
 
@@ -80,6 +87,32 @@ def first_operational(history) -> pd.Timestamp:
     return min(op)
 
 
+def load_checks(path: str) -> pd.DataFrame:
+    """config/us_site_checks.csv: [id, action (drop | set | match), mw, basis (it | facility | unspecified), note, source_url]."""
+    c = pd.read_csv(_repo_root() / path)
+    if not c["action"].isin(["drop", "set", "match"]).all() or c["id"].duplicated().any():
+        raise ValueError(f"{path}: action must be drop, set or match, one row per site")
+    if c["source_url"].fillna("").str.strip().eq("").any() or not c.loc[c["action"].ne("drop"), "basis"].isin(["it", "facility", "unspecified"]).all():
+        raise ValueError(f"{path}: every row needs a source_url, and every kept site a basis (it | facility | unspecified)")
+    return c
+
+
+def apply_checks(op: pd.DataFrame, checks: pd.DataFrame) -> pd.DataFrame:
+    """Drop and correct sites by id; an id that is not in the list fails loudly."""
+    c = checks.set_index("id")
+    if missing := sorted(set(c.index) - set(op["id"])):
+        raise ValueError(f"us_site_checks.csv: ids not among the running sites with a size: {missing}")
+    op = op[~op["id"].isin(c.index[c["action"].eq("drop")])].copy()
+    s = c[c["action"].ne("drop")]
+    hit = op["id"].isin(s.index)
+    same = op.loc[hit].set_index("id")["capacity_recorded_mw"].astype(float)
+    if wrong := [i for i in s.index[s["action"].eq("match")] if not np.isclose(same[i], s.at[i, "mw"])]:
+        raise ValueError(f"us_site_checks.csv: marked as a match but the list has another size: {wrong}")
+    op.loc[hit, "capacity_recorded_mw"] = op.loc[hit, "id"].map(s["mw"]).astype(float)
+    op.loc[hit, "capacity_basis"] = op.loc[hit, "id"].map(s["basis"])
+    return op
+
+
 def build(unspecified_as: str | None = None) -> pd.DataFrame:
     """Facilities-contract frame for the US (+ capacity basis columns).
     unspecified_as = 'it' | 'facility'; None = region_config.US.unspecified_capacity_basis (default 'it')."""
@@ -97,9 +130,14 @@ def build(unspecified_as: str | None = None) -> pd.DataFrame:
     op["capacity_recorded_mw"] = op["capacityMw.operational"].astype(float)
     op["capacity_basis"] = [classify_basis(r, n if isinstance(n, str) else "")
                             for r, n in zip(op["capacity_recorded_mw"], op["notes"])]
+    rc, n_sized = P["region_config"]["US"], len(op)
+    if rc.get("site_checks_path"):
+        op = apply_checks(op, load_checks(rc["site_checks_path"]))
     dflt = region_default_type(P, "US")
     op["facility_type"] = [infer_facility_type(o or "", "", c, P, dflt)
                            for o, c in zip(op["operator"].fillna(""), op["capacity_recorded_mw"])]
+    if rc.get("facility_types"):
+        op = op[op["facility_type"].isin(rc["facility_types"])].copy()
     pue_cfg = P["energy"]["pue"]["by_facility_type"]
     pue = op["facility_type"].map(lambda t: pue_cfg.get(t, pue_cfg["unknown"])["default"])
     to_facility = (op["capacity_basis"] == "facility") | ((op["capacity_basis"] == "unspecified") & (unspecified_as == "facility"))
@@ -125,7 +163,7 @@ def build(unspecified_as: str | None = None) -> pd.DataFrame:
                              else pd.Series(pd.NaT, index=op.index)).astype("datetime64[ns]"),
     }).reset_index(drop=True)
     mw = out.groupby("capacity_basis")["capacity_recorded_mw"].sum()
-    out.attrs["meta"] = {"n_operational_datacenters": int(n_operational), "n_with_capacity": len(out),
+    out.attrs["meta"] = {"n_operational_datacenters": int(n_operational), "n_sized": n_sized, "n_with_capacity": len(out),
                          "basis_counts": out["capacity_basis"].value_counts().to_dict(),
                          # the share of recorded MW behind each basis: what the unspecified reading moves
                          "basis_capacity_share": {k: round(float(v / mw.sum()), 3) for k, v in mw.items()},

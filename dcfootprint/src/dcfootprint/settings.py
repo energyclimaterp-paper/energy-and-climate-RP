@@ -53,6 +53,7 @@ class FacilityType(_M):
     the fallback live here, not in code, so the rule is the same for any inventory."""
     hyperscale_operators: list[str] = ["microsoft", "google", "aws", "amazon", "meta", "facebook", "oracle"]
     hyperscale_min_mw: float | None = Field(default=None, gt=0)
+    ai_campus_operators: list[str] = []            # AI-training campuses: neither colocation nor cloud regions
     default_type: str = "colocation"
 
 
@@ -80,6 +81,7 @@ class Energy(_M):
 class WaterOnsite(_M):
     wue_default: Band
     wue_model: Literal["constant", "climate"] = "constant"
+    tower_share: Band | None = None           # share of the cooling-tower curve used on average (climate model)
     wue_by_operator: dict[str, float] = {}
 
     @model_validator(mode="after")
@@ -94,6 +96,9 @@ class WaterGrid(_M):
     hydro_multiplier_band: tuple[float, float]
     hydro_multiplier: float = 1.0             # point estimate of the share of reservoir evaporation charged to power
     ewif_band: tuple[float, float] = (0.8, 1.2)  # Monte-Carlo multiplier on the non-hydro coefficients
+    sea_cooled_within_km: float | None = Field(default=None, gt=0)   # thermal plants this near the coast use sea water
+    coastline_path: str = "data/natural_earth/ne_10m_coastline.shp"
+    reported_max_l_per_mwh: float | None = Field(default=None, gt=0)  # US: a reported intensity above this is not cooling
 
     @field_validator("ewif_coeff_L_per_MWh")
     @classmethod
@@ -121,7 +126,9 @@ class Override(_M):
 
 class Grid(_M):
     zone: Literal["state", "national"]
-    carbon_basis: Literal["generation", "consumption"] = "generation"
+    water_zone: Literal["zone", "region"] = "zone"   # India's power-plant water: own state's plants, or the regional grid
+    carbon_basis: Literal["generation", "consumption", "measured"] = "generation"
+    gem_in_account_year: bool = False                # plants that ran in the account year, not at the file's release
     account_year: int = Field(ge=2019, le=2025)
     gem_path: str
     gadm_path: str
@@ -134,6 +141,15 @@ class Grid(_M):
     # share of a state's renewable-SUPPLY mandate credited against the CHARGED carbon intensity of a facility
     # (siting and routing both apply it): 1.0 = full credit (round 7); 0.0 = no credit
     re_supply_carbon_credit: float = Field(default=1.0, ge=0, le=1)
+    # range of the share of a site's electricity bought as renewable power by contract (reporting.if_contracts_count)
+    contract_share_band: tuple[float, float] = (0.0, 0.6)
+
+    @model_validator(mode="after")
+    def _contracts(self):
+        lo, hi = self.contract_share_band
+        if not 0 <= lo < hi <= 1:
+            raise ValueError(f"contract_share_band {self.contract_share_band} must lie within [0, 1]")
+        return self
 
 
 class Inference(_M):

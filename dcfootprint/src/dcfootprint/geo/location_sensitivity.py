@@ -1,7 +1,7 @@
 """L1 - how much does city-centroid geocoding move the scarcity result?
 
-India facilities sit at ATLAS city centroids (no street addresses in the master; researched site
-coordinates can be supplied in datasets/india_dc_facilities/geocodes.csv). A facility may really
+Until round 7 India's facilities sat at ATLAS city centroids; since December 2026 each has its own point
+(datasets/india_dc_facilities/geocodes.csv), so this check now concerns only lists that use centroids. Such a facility may really
 be anywhere in its metro area, so its true AWARE basin may differ from the centroid's. This bounds
 that error: for every centroid-geocoded facility, take every AWARE basin within `radius_km` of the
 point and recompute its scope-1 scarcity-weighted water with the lowest- and the highest-scarcity

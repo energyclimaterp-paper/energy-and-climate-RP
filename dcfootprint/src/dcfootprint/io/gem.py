@@ -2,8 +2,14 @@
 
 Used for (a) scope-2 scarcity at the basins where electricity is GENERATED (geo/
 generation_basins.py) and (b) the Q1 candidate grid + grid fossil share (decisions/
-siting.py). The 23 MB workbook is slow to read, so the India operating subset is cached
-next to it as parquet.
+siting.py). The 23 MB workbook is slow to read, so each region's subset is cached next to it as parquet, under
+the name of the workbook and the year it stands for.
+
+Which plants count: with grid.gem_in_account_year, those that ran in the account year (started by then and not yet
+retired); without it, those operating when GEM published the file (rounds 5-7).
+Sea cooling: a coal, gas or nuclear plant within water_grid.sea_cooled_within_km of the coast is taken to cool with
+sea water and to use no fresh water. Against the water type US plants report to the EIA the rule is right for 96 %
+of the generation at 5 km; in India it finds 31.4 GW of coal plants, and a survey of 154 GW counts 31 GW (CSE 2021).
 """
 from __future__ import annotations
 
@@ -17,32 +23,58 @@ from dcfootprint.settings import params as _cfg_params
 _COLS = {"GEM unit/phase ID": "plant_id", "Type": "type", "Plant / Project name": "plant",
          "Capacity (MW)": "capacity_mw", "Status": "status", "Latitude": "latitude", "Longitude": "longitude",
          "Subnational unit (state, province)": "gem_state"}
+_YEARS = {"Start year": "start_year", "Retired year": "retired_year"}
 _FOSSIL = {"coal", "oil/gas"}
+_THERMAL = {"coal", "oil/gas", "nuclear"}
 
 
 def region_plants(region: str = "India", status: str = "operating") -> pd.DataFrame:
-    """GEM plants of every country in region_config[region].gem_countries, state of record assigned."""
-    rc = _cfg_params()["region_config"][region]
-    return assign_state_of_record(load_plants(list(rc["gem_countries"]), status, tag=region, assign=False), region)
+    """GEM plants of every country in region_config[region].gem_countries, state of record assigned, with
+    `fresh` = 0 for plants that cool with sea water, else 1."""
+    P = _cfg_params()
+    rc = P["region_config"][region]
+    year = int(rc["account_year"]) if P["grid"].get("gem_in_account_year", False) else None
+    p = assign_state_of_record(load_plants(list(rc["gem_countries"]), status, tag=region, assign=False, year=year), region)
+    p["fresh"] = 1.0 - sea_cooled(p["type"].isin(_THERMAL), p["latitude"], p["longitude"])
+    return p
+
+
+def sea_cooled(thermal: pd.Series, lat: pd.Series, lon: pd.Series):
+    """1.0 for each thermal plant within water_grid.sea_cooled_within_km of the coast, else 0.0."""
+    import numpy as np
+    wg = _cfg_params()["water_grid"]
+    km, near = wg.get("sea_cooled_within_km"), np.zeros(len(thermal))
+    t = thermal.to_numpy(bool)
+    if km and t.any():
+        from dcfootprint.geo.locate import coast_distance_km
+        near[t] = coast_distance_km(lat[t], lon[t], wg["coastline_path"]) <= float(km)
+    return near
 
 
 def load_plants(country="India", status: str = "operating", path: str | Path | None = None,
-                tag: str | None = None, assign: bool = True) -> pd.DataFrame:
-    """[plant_id, type, plant, capacity_mw, status, latitude, longitude, gem_state, country, fossil]
-    for one country or a list (cached per `tag`); India state of record assigned if assign."""
+                tag: str | None = None, assign: bool = True, year: int | None = None) -> pd.DataFrame:
+    """[plant_id, type, plant, capacity_mw, status, latitude, longitude, gem_state, start_year, retired_year,
+    country, fossil] for one country or a list (cached per `tag`); India state of record assigned if assign.
+    year = keep the units that ran in that year (a unit without a start year counts)."""
     if path is None:
         from dcfootprint.settings import data_path
         path = data_path(_cfg_params()["grid"]["gem_path"])
     path = Path(path)
     countries = [country] if isinstance(country, str) else list(country)
     tag = tag or countries[0]
-    cache = path.with_name(f"gem_{tag.lower().replace(' ', '_')}_{status}_v4.parquet")
+    cache = path.with_name(f"gem_{tag.lower().replace(' ', '_')}_{status if year is None else year}_{path.stem}_v5.parquet")
     if cache.exists() and cache.stat().st_mtime >= path.stat().st_mtime:
         g = pd.read_parquet(cache)
         return assign_state_of_record(g) if assign else g
-    g = pd.read_excel(path, sheet_name="Power facilities", usecols=["Country/area", *_COLS])
-    g = g[g["Country/area"].isin(countries) & (g["Status"] == status)].rename(columns=_COLS)
-    g = g.rename(columns={"Country/area": "country"})
+    g = pd.read_excel(path, sheet_name="Power facilities", usecols=["Country/area", *_COLS, *_YEARS])
+    g = g[g["Country/area"].isin(countries)].rename(columns={**_COLS, **_YEARS, "Country/area": "country"})
+    for c in _YEARS.values():
+        g[c] = pd.to_numeric(g[c], errors="coerce")                # 'not found' -> unknown
+    if year is None:
+        g = g[g["status"] == status]
+    else:
+        still = g["status"].eq("operating") | (g["status"].isin(["retired", "mothballed"]) & (g["retired_year"] > year))
+        g = g[still & ~(g["start_year"] > year)]
     g["capacity_mw"] = pd.to_numeric(g["capacity_mw"], errors="coerce")
     g["latitude"] = pd.to_numeric(g["latitude"], errors="coerce")
     g["longitude"] = pd.to_numeric(g["longitude"], errors="coerce")

@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parents[2]
     (80.0, "the property totals 80 MW power capacity", "unspecified"),   # ambiguous wording: not facility by rule
     (12.0, "Opened in 2019; expansion planned.", "unspecified"),
     (4.0, "", "unspecified"),
+    (9.0, "3500 Lyman Blvd, 9MW facility (MSP01) per a directory.", "unspecified"),      # "facility" = a data centre here
+    (6.0, "6 MW total IT capacity and 2,500 tons of chillers", "it"),
+    (10.0, "10 MW of facility power", "facility"),
 ])
 def test_classify_basis(recorded, notes, expected):
     assert classify_basis(recorded, notes) == expected
@@ -37,10 +40,11 @@ def test_eu_extraction_reproduces_report_totals():
 
 
 _EMBER = ROOT / "data" / "ember"
-_US_OLD = not ember._retired(_EMBER / "us_monthly_full_release_long_format.csv")
+_US_OLD = not (_EMBER / ember.EMBER_US_SUBNATIONAL).exists()             # the current releases are read first
+_EU_OLD = not (_EMBER / ember.EMBER_EU_MONTHLY).exists()
 _needs_ember = pytest.mark.skipif(not all((_EMBER / f"{r}_monthly_full_release_long_format.csv").exists()
                                           for r in ("india", "europe"))
-                                  or not (_US_OLD or (_EMBER / ember.EMBER_US_SUBNATIONAL).exists()),
+                                  or (_US_OLD and ember._retired(_EMBER / "us_monthly_full_release_long_format.csv")),
                                   reason="raw Ember files not in data/ember/ (see data/README.md)")
 _needs_gem = pytest.mark.skipif(not (ROOT / "data" / "gem").is_dir(), reason="raw GEM file not in data/gem/")
 
@@ -58,10 +62,10 @@ def test_ember_regions_coherent(region, year, n_zones, national):
     assert len(z) == n_zones
     ci = ember.zone_month_ci(raw, year, "state")
     fill = ci[ci["ci_source"] != "ember_state"]
-    # the only national fills: Luxembourg's two 2023 months where Ember lists CI 0.00 next to fossil
-    # generation (dropped by _drop_impossible_zero_ci)
-    expected = {("Luxembourg", m) for m in fill["month"]} if region == "EU" else set()
-    assert set(zip(fill["zone_id"], fill["month"])) == expected and len(fill) == (2 if region == "EU" else 0)
+    # the only national fills: Luxembourg's 2023 months where Ember lists CI 0.00 next to fossil generation
+    # (dropped by _drop_impossible_zero_ci); the retired file has two of them
+    assert set(fill["zone_id"]) <= ({"Luxembourg"} if region == "EU" else set())
+    assert len(fill) == 2 if region == "EU" and _EU_OLD else len(fill) <= 2
     sh = ember.zone_month_fuel_shares(raw, year, "state")
     assert np.allclose(sh.groupby(["zone_id", "month"])["share"].sum(), 1.0)
     gen = raw[(raw["Variable"] == "Total Generation") & (raw["Unit"] == "GWh") & (raw["date"].dt.year == year)]
@@ -70,12 +74,14 @@ def test_ember_regions_coherent(region, year, n_zones, national):
 
 
 @_needs_gem
-def test_india_gem_state_of_record_unchanged():
-    """The region refactor must leave India's GEM state assignment as in round 3."""
+def test_indian_plants_ran_in_the_account_year_and_have_a_state():
     from dcfootprint.io.gem import region_plants
+    from dcfootprint.settings import params
+    year = params()["region_config"]["India"]["account_year"]
     p = region_plants("India")
-    assert len(p) == 5764
-    assert p["state_source"].value_counts().to_dict() == {"gadm_agrees": 5717, "gadm": 43, "override": 3, "ambiguous": 1}
+    assert not (p["start_year"] > year).any() and not (p["status"].ne("operating") & ~(p["retired_year"] > year)).any()
+    assert p.loc[p["state_source"].ne("ambiguous"), "state"].notna().all()
+    assert (p["state_source"] == "gadm_agrees").mean() > 0.98          # GEM's label and the coordinates agree almost always
 
 
 def test_zero_ci_rows_with_fossil_generation_are_dropped():

@@ -8,7 +8,7 @@ extraction reproduces the report's Table 22 EU totals: 3,738.86 MW, 14,088 GWh, 
 
 Per Member State c with reporting datacentres, month m of 2023 (months weighted by hours):
   E_grid(c,m)  = reported energy EDC(c) * hours(m)/8760           MEASURED
-  E_IT         = E_grid / PUE_EU, PUE_EU = 1.36 (Table 23, energy-weighted, n=681) — EU average
+  E_IT         = E_grid / PUE, the EU average (region_config.EU.reported_pue, Table 23, energy-weighted, n=681)
                  applied to every country (per-country PUE is only in an unlabelled figure)
   Carbon       = E_grid * CI(c, m)                                Ember Europe, CO2-equivalent
   W_onsite     = reported water input WIN(c) * hours(m)/8760      MEASURED; categories 1+2 of
@@ -28,7 +28,6 @@ import pandas as pd
 from dcfootprint.io.facilities import _repo_root
 from dcfootprint.settings import params as _cfg_params
 
-PUE_EU = 1.36          # Table 23, energy-weighted average of reporting DCs (n = 681)
 _MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -47,7 +46,7 @@ def country_month_account() -> pd.DataFrame:
     from dcfootprint.io import ember
     P = _cfg_params()
     rc = P["region_config"]["EU"]
-    year, zone = int(rc["account_year"]), P["grid"]["zone"]
+    year, zone, pue = int(rc["account_year"]), P["grid"]["zone"], float(rc["reported_pue"])
     eu = pd.read_csv(_repo_root() / rc["eu_eed_path"])
     rep = eu[eu["reported_energy_gwh"].notna()].copy()
 
@@ -59,7 +58,7 @@ def country_month_account() -> pd.DataFrame:
     e = rep.merge(frac, how="cross")
     e["zone_id"] = e["country"]
     e["e_grid_mwh"] = e["reported_energy_gwh"] * 1000.0 * e["frac"]
-    e["e_it_mwh"] = e["e_grid_mwh"] / PUE_EU
+    e["e_it_mwh"] = e["e_grid_mwh"] / pue
     g = grid_tables(zone, year, "EU")
     e = carbon_mod.carbon_account(e, g["ci"])
     e["water_onsite_l"] = e["reported_water_input_m3"] * 1000.0 * e["frac"]
@@ -83,7 +82,7 @@ def country_month_account() -> pd.DataFrame:
     e["state"], e["basin_id"], e["facility_type"] = e["country"], pd.NA, "country_aggregate"
     e["capacity_mw"] = e["reported_it_mw"]
     e["operator"] = e["reporting_n_dc"].map(lambda n: f"{int(n)} reporting datacentres")
-    e["city"], e["pue"] = None, PUE_EU
+    e["city"], e["pue"] = None, pue
     e["wue_l_per_kwh"] = e["water_onsite_l"] / (e["e_it_mwh"] * 1000.0)
     keep = _CONTRACT_COLS + ["state", "zone_id", "basin_id", "facility_type", "capacity_mw", "operator", "city",
                              "cf", "cf_grid_eff", "ci_gco2_per_kwh", "ci_source", "pue", "wue_l_per_kwh",
@@ -96,7 +95,7 @@ def country_month_account() -> pd.DataFrame:
         "region": "EU", "account_year": year, "tier": "country",
         "n_countries_reporting": int(rep["country"].nunique()), "n_countries_total": len(eu),
         "n_reporting_dc": int(eu["reporting_n_dc"].sum()), "n_estimated_dc": int(eu["est_n_dc"].sum()),
-        "reported_energy_gwh": float(rep["reported_energy_gwh"].sum()), "pue_eu_assumed": PUE_EU,
+        "reported_energy_gwh": float(rep["reported_energy_gwh"].sum()), "pue_eu_assumed": pue,
         "ci_mean_gco2_per_kwh": round(float(account["carbon_tco2"].sum() * 1000 / account["e_grid_mwh"].sum()), 1),
     }
     return account

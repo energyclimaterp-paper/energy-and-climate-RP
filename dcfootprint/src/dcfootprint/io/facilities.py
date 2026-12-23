@@ -1,21 +1,16 @@
 """L0/L1 — the facility spine (the make-or-break layer).
 
-Loads the hand-curated India datacenter master, normalises it to the
-``schemas.Facilities`` contract, and attaches ATLAS **city-centroid** coordinates
-as a first, honest geocode (precise siting is a later, per-facility step in
-``geo/geocode.py``). One row per facility; the facility is the join key for the
-whole account.
+Loads the checked list of India's data centres (region_config.India.facility_list), normalises it to the
+``schemas.Facilities`` contract and gives every running site its own map point
+(datasets/india_dc_facilities/geocodes.csv). One row per facility; the facility is the join key for the
+whole account. Rounds 5-7 put every site at the centre of its city (region_config.India.atlas_city_points).
 
 Design (same pattern as the account/ modules):
   * pure-ish: reads declared inputs, returns a DataFrame; the DAG writes it.
   * config-driven paths, resolved from the repo root (runnable standalone too).
   * output validated against schemas.Facilities before it leaves this module.
 
-Correction vs the scaffolding note ("merge our-list + ATLAS coords + CEA plant"):
-CEA V22 is a *power-generation* database (its `Data` sheet is generating plants),
-not a datacenter inventory — it is the carbon anchor used in L2, NOT a source of
-DC capacity. So the facility layer = our master (normalised) + ATLAS coords only.
-Uncosted operational rows are filled later from JLL/trade-press, not from CEA.
+Running sites that publish no size stay in the list with an empty capacity and are left out of the account.
 """
 from __future__ import annotations
 
@@ -82,17 +77,21 @@ def _make_facility_ids(names: pd.Series, prefix: str = "in") -> pd.Series:
 # Load + normalise
 # --------------------------------------------------------------------------- #
 def load_india_master(path: str | Path | None = None) -> pd.DataFrame:
-    """Raw read of the hand-curated India facility master (194 rows)."""
-    path = Path(path) if path else _repo_root() / "datasets" / "india_dc_facilities" / "India_DC_Facilities_v0.xlsx"
+    """Raw read of the India facility list named in region_config.India.facility_list (v1: every running site
+    checked against its operator's page or filing on 23 Dec 2026; v0: the unchecked first version)."""
+    if path is None:
+        from dcfootprint.settings import params
+        path = _repo_root() / params()["region_config"]["India"]["facility_list"]
+    path = Path(path)
     if not path.exists():
         raise FileNotFoundError(f"India facility master not found: {path}")
-    return pd.read_excel(path)
+    return pd.read_excel(path) if path.suffix == ".xlsx" else pd.read_csv(path)
 
 
 def normalize_india(raw: pd.DataFrame) -> pd.DataFrame:
     """Map the master's columns onto the Facilities contract (+ useful extras).
     Coordinates, zone_id and basin_id are left null here — filled downstream
-    (ATLAS centroids below; precise geocode + point-in-polygon in geo/)."""
+    (attach_site_geocodes below; the river basin in geo/join.py)."""
     df = pd.DataFrame(index=raw.index)
     df["facility_id"] = _make_facility_ids(raw["facility_name"])
     df["operator"] = raw["operator"].fillna(raw.get("operator_family"))
@@ -113,7 +112,7 @@ def normalize_india(raw: pd.DataFrame) -> pd.DataFrame:
     df["cea_grid_region"] = raw["cea_grid_region"]
     df["status"] = raw["status"]
     df["capacity_basis"] = raw.get("capacity_basis")
-    df["op_capacity_mw"] = pd.to_numeric(raw.get("op_capacity_mw"), errors="coerce")
+    df["op_capacity_mw"] = pd.to_numeric(raw["op_capacity_mw"], errors="coerce") if "op_capacity_mw" in raw else np.nan
     df["confidence"] = raw.get("confidence")
     df["area_sqft"] = pd.to_numeric(raw.get("area_sqft"), errors="coerce")
     df["operator_family"] = raw.get("operator_family")
@@ -217,13 +216,16 @@ def validate(df: pd.DataFrame) -> pd.DataFrame:
 def build(config: dict | None = None) -> pd.DataFrame:
     """Build the validated facility spine. `config` is accepted for DAG parity;
     paths currently resolve from the repo root."""
+    from dcfootprint.settings import params
     raw = load_india_master()
     fac = normalize_india(raw)
-    try:
+    if params()["region_config"]["India"].get("atlas_city_points", False):   # rounds 5-7: one point per city
         fac = attach_atlas_city_centroids(fac, atlas_city_centroids())
-    except (OSError, KeyError, ValueError) as e:  # ATLAS coords are a gap-filler, not a hard dependency
-        print(f"[facilities] WARNING: ATLAS geocode skipped ({e!r}); coordinates left null.")
-    fac = attach_site_geocodes(fac, raw, load_site_geocodes())
+    else:                                                                    # every site at its own locality
+        fac = attach_site_geocodes(fac, raw, load_site_geocodes())
+        lost = fac["status"].eq("Operational") & fac["capacity_mw"].notna() & fac["latitude"].isna()
+        if lost.any():
+            raise ValueError(f"running sites without a point in geocodes.csv: {fac.loc[lost, 'facility_id'].tolist()}")
     return validate(fac)
 
 
@@ -237,7 +239,7 @@ if __name__ == "__main__":  # smoke test on real data
     print(f"op_capacity_mw non-null: {fac['op_capacity_mw'].notna().sum():>3}/{len(fac)}  "
           f"sum={fac['op_capacity_mw'].sum():.1f} MW")
     geo = fac["latitude"].notna()
-    print(f"geocoded (ATLAS city-centroid): {geo.sum()}/{len(fac)}  "
+    print(f"with a map point: {geo.sum()}/{len(fac)}  "
           f"({geo.mean()*100:.0f}%); unique ids: {fac['facility_id'].is_unique}")
     print("\nsample:\n", fac.loc[:4, ["facility_id", "operator", "city", "state", "capacity_mw", "latitude", "longitude"]].to_string(index=False))
 

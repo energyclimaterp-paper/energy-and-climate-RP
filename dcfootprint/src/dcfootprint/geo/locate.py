@@ -167,26 +167,30 @@ def gadm_district(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------- coastline
+def _on_sphere(lat, lon) -> np.ndarray:
+    la, lo = np.radians(np.asarray(lat, float)), np.radians(np.asarray(lon, float))
+    return np.column_stack([np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)])
+
+
 @lru_cache(maxsize=2)
 def _coastline(path: str):
+    """Search tree of coastline points, one at least every 0.01 degrees (about 1 km)."""
     import geopandas as gpd
+    import shapely
+    from scipy.spatial import cKDTree
     from dcfootprint.settings import data_path
-    return gpd.read_file(data_path(path)).geometry.union_all()
+    lines = shapely.segmentize(shapely.get_parts(gpd.read_file(data_path(path)).geometry.to_numpy()), 0.01)
+    xy = shapely.get_coordinates(lines)
+    return cKDTree(_on_sphere(xy[:, 1], xy[:, 0]))
 
 
 def coast_distance_km(lat: pd.Series, lon: pd.Series, coastline_path: str) -> np.ndarray:
-    """Great-circle distance (km) from each point to the nearest point of the coastline layer. The
-    nearest coastline point is found in longitude/latitude and the distance is then measured on the
-    sphere (haversine): exact enough for a tens-of-km eligibility threshold, and valid anywhere."""
-    from shapely.geometry import Point
-    from shapely.ops import nearest_points
-    coast = _coastline(coastline_path)
-    out = np.full(len(lat), np.nan)
-    for i, (la, lo) in enumerate(zip(lat, lon)):
-        if pd.isna(la) or pd.isna(lo):
-            continue
-        q = nearest_points(Point(lo, la), coast)[1]
-        out[i] = haversine_km(la, lo, q.y, q.x)
+    """Great-circle distance (km) from each point to the coastline, right to about half a kilometre."""
+    lat, lon = np.asarray(lat, float), np.asarray(lon, float)
+    out, ok = np.full(len(lat), np.nan), np.isfinite(lat) & np.isfinite(lon)
+    if ok.any():
+        chord = _coastline(coastline_path).query(_on_sphere(lat[ok], lon[ok]))[0]
+        out[ok] = 2 * EARTH_RADIUS_KM * np.arcsin(np.clip(chord / 2, 0, 1))
     return out
 
 

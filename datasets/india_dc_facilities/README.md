@@ -1,43 +1,51 @@
-# India datacenter facility list (v0)
+# India datacenter facility list
 
-An open list of Indian datacenter facilities, compiled for this study from operator disclosures, regulatory
-filings and market reports. It is the facility spine of the India account.
+An open list of Indian datacenter facilities, compiled for this study from operators' pages, filings and market reports.
+It is the site list behind the India account.
 
 | File | Content |
 |---|---|
-| `India_DC_Facilities_v0.xlsx` | sheet `Facilities` (194 rows), plus `Summary` (coverage) and `Notes & Method` (deduplication rules and caveats) |
-| `india_dc_facilities.psv` | the `Facilities` sheet as pipe-separated text |
+| `india_dc_facilities_v1.csv` | **the list the account uses**: 198 rows, checked on 23 December 2026 |
+| `geocodes.csv` | one point per running site, at its locality, each with its source |
+| `operator_totals.csv` | the running capacity six operators publish, which their sites have to add up to |
+| `India_DC_Facilities_v0.xlsx`, `india_dc_facilities.psv` | the first version (194 rows), kept because rounds 5 to 7 used it |
 
-## Columns
+## What was checked
+
+Every running site was compared with its operator's page, a filing or, where neither gives a size, a trade source.
+
+| Result | Rows |
+|---|---|
+| size and kind of power confirmed | 50 |
+| corrected (size, kind of power, city or status); ten of them turned out not to run | 61 |
+| new sites | 4 |
+| running, but no size published | 27 |
+| not running (being built, announced or uncertain), not checked again | 56 |
+
+**105 running sites have a size, 1,264 MW of IT power in all**: about 71 % of the 1,789 MW that a market survey counts
+in India (Cushman & Wakefield, first half of 2026). Where an operator publishes its total running capacity (NTT, CtrlS,
+Sify, AdaniConneX, Iron Mountain, Anant Raj), its sites add up to it within 2 %; a test checks this.
+
+## Columns of `india_dc_facilities_v1.csv`
 
 | Column | Meaning |
 |---|---|
-| `facility_name`, `operator`, `operator_family` | facility and operator names |
-| `city`, `state` | location (coordinates are assigned in the pipeline from city centroids) |
-| `cea_grid_region` | Indian regional grid (Northern, Western, Southern, Eastern, North-Eastern) |
-| `capacity_mw`, `capacity_basis`, `op_capacity_mw` | stated capacity, what it refers to, and the operational capacity used |
+| `facility_name`, `operator`, `operator_family` | facility and operator |
+| `city`, `state`, `cea_grid_region` | place and regional grid |
 | `status` | Operational, Under-construction, Announced or Uncertain |
-| `area_sqft` | floor area where disclosed |
-| `confidence` | High / Med / Low, the reliability of the capacity figure |
-| `source_url`, `notes` | where each row comes from |
+| `capacity_mw`, `capacity_basis` | running capacity, and what it is: `operational_IT` or `operational_total` (total facility power, which the code divides by the PUE) |
+| `printed_mw` | the figure as printed at the source, where it differs from `capacity_mw` |
+| `check`, `checked_on`, `check_source_url`, `check_note` | result of the check (match, corrected, new, no size), date, source and what it says |
+| `source_url`, `notes`, `area_sqft`, `confidence` | from the first version |
 
-## Site coordinates (optional)
+## Limits
 
-Facilities are placed at ATLAS city centroids, because the list has no street addresses.
-Researched site coordinates can be added in `geocodes.csv` (columns `facility_name`, `latitude`, `longitude`,
-`precision` = address | campus | locality, `source_url`), one row per facility, keyed by `facility_name`.
-A row replaces the centroid for that facility (`geocode_method = site_<precision>`).
-Every row needs a source; a point outside India, an unknown name or a duplicate fails the build.
-How much the centroids can move the scarcity result is bounded in
-`dcfootprint/results/round6_robustness/india/location_sensitivity.json`.
-
-## How the account uses it
-
-Of the 194 rows, 129 are operational. Ten hyperscale cloud regions are excluded (capacity not disclosed at the
-region level), 30 operational rows have no cited capacity, and 18 could not be placed in a basin. That leaves
-**71 colocation facilities with 962 MW** in the account (paper Appendix A).
+- Yotta, Techno Digital, PDG and Digital Connexion publish design or first-phase figures, not a running total.
+- CtrlS's and Sify's sites are scaled to the running capacity the company reports; Iron Mountain's small sites share its total.
+- 27 running sites publish no size and are not in the account. Ten cloud regions (Amazon, Microsoft, Google and others) are
+  among them: their operators publish no size by region.
 
 ## Licence
 
 CC BY 4.0 ([`LICENSE-DATA.md`](../../LICENSE-DATA.md)): free to share and adapt with credit to the paper. The
-pages linked in `source_url` remain under their owners' terms.
+pages linked in the list remain under their owners' terms.

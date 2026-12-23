@@ -13,13 +13,20 @@ The pipeline builds a monthly account of energy, carbon, and water for every dat
 
 | Region | Unit | Coverage | Year |
 |---|---|---|---|
-| India | Facility | 71 colocation facilities (from the 194-row list released here) | 2024 |
-| United States | Facility | 235 facilities (Compute Atlas) | 2024 |
+| India | Facility | 105 colocation facilities (from the list released here) | 2024 |
+| United States | Facility | 204 colocation facilities (Compute Atlas, sizes checked) | 2024 |
 | European Union | Country | 21 reporting member states (Energy Efficiency Directive reports) | 2023 |
 
-## Headline Results
+## Current Results
 
-All figures below come from the canonical snapshot [`dcfootprint/results/round5_final/`](dcfootprint/results/round5_final/).
+The paper's results on the checked data are in [`dcfootprint/results/paper/RESULTS.md`](dcfootprint/results/paper/RESULTS.md):
+105 Indian sites, 204 US colocation sites and 21 EU countries. In December 2026 every running Indian site and the larger
+US sites were checked at the source, and the power plants' carbon and water were corrected ([`docs/methodology.md`](docs/methodology.md)).
+**The figures below are from the project's earlier rounds and are kept as a record; don't quote them.**
+
+## Earlier Rounds
+
+All figures below come from the snapshot [`dcfootprint/results/round5_final/`](dcfootprint/results/round5_final/).
 
 | Result | India | United States | European Union |
 |---|---:|---:|---:|
@@ -73,7 +80,8 @@ Two later rounds revise the numbers above; `round5_final/` itself is frozen.
 │   ├── tests/                        # pytest suite
 │   ├── experiments/                  # Checks, robustness runs, ablations, forecasting benchmark
 │   └── results/
-│       ├── round5_final/             # Frozen canonical snapshot used in the paper
+│       ├── paper/                    # The paper's results tables, on the checked data
+│       ├── round5_final/             # Frozen snapshot of the earlier phase
 │       ├── round7_fixes/             # Round-7 bug fixes and consistency checks
 │       ├── audit_ablations/          # One-factor ablations on the round-7 accounts
 │       └── generation_basis_check/   # India generation-carbon-basis sensitivity
@@ -152,7 +160,18 @@ GitHub Actions runs the offline suite and Ruff on Python 3.11 and 3.12.
 
 Follow the instructions in [`data/README.md`](data/README.md) and place the required input files in `data/`.
 
-### 4. Run the Pipeline
+### 4. The Paper's Results, in One Command
+
+```bash
+PYTHONPATH=dcfootprint/src .venv/bin/python dcfootprint/experiments/paper_tables.py
+```
+
+It builds the three accounts from the raw data, checks them against operators' reports, tests what each reported number
+reveals, applies each reporting law, and writes every table to `dcfootprint/results/paper/` (about a minute). Any failure
+stops the run. The pipeline below also runs the siting, load-shifting and forecasting modules of the project's earlier
+phase; the paper uses three of them as examples of decisions that need the missing numbers.
+
+### 5. Run the Pipeline
 
 Execute these commands from the repository root.
 
@@ -174,7 +193,7 @@ Fresh runs write results to `dcfootprint/results/`. The frozen `round5_final/` s
 A failed stage leaves an exit status of 1, even if other stages produced artifacts. Do not use a partial run
 for paper tables; check the stage summary and start from a clean checkout to avoid mixing in older outputs.
 
-### 5. Generate the Figures
+### 6. Generate the Figures
 
 ```bash
 .venv/bin/python figures/scripts/fig1_framework.py
@@ -199,7 +218,7 @@ The project includes the following checks and supporting records:
 
 - **Load shifting:** The routing analysis is a diagnostic bound based on stylised demand, not a deployable scheduler.
 - **Coverage:** Absolute totals are lower bounds because facility and reporting coverage is partial in every region.
-- **Carbon accounting:** India uses consumption-based life-cycle CI from Electricity Maps when available, with the generation-basis sensitivity reported separately. Round 5 used Ember for the US; rounds 6 and 7 use eGRID plant output rates and EIA monthly generation. The EU is a separate country-tier account in CO₂e. Compare like with like.
+- **Carbon accounting:** India uses the regional grid's fuel mix and the measured emissions of its own power stations (CEA); until round 7 it used Electricity Maps. The US uses eGRID plant output rates and EIA monthly generation. Both count burning fuel only. The EU is a separate country-tier account in life-cycle CO₂e. Compare like with like.
 - **Forecasting and routing:** India's consumption-basis routing transfers a forecast's relative error onto the observed CI for the evaluation month. It is a retrospective sensitivity, not a forward-only test. See the [code review and rerun checklist](docs/review_followups.md).
 - **Policy review:** The policy registry reflects English-language sources accessible in September 2026.
 - **EU load shifting:** The analysis was not run because site-level locations were unavailable.

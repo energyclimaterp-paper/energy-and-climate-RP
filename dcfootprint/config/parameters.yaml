@@ -11,36 +11,45 @@ energy:
   # E_IT = capacity_MW * utilisation * hours(month); E_grid = E_IT * PUE
   utilisation:            # IT load factor (no per-facility data -> modeled, by type)
     by_facility_type:
-      hyperscale: {default: 0.70, band: [0.55, 0.85]}
-      colocation: {default: 0.45, band: [0.30, 0.65]}
+      # Measured levels (fixed 2026-12-23, before the run that uses them). Colocation, IT energy over IT capacity in
+      # service: the 770 EU data centres that report by law 0.32 (0.14-0.54 across the 13 countries with 10 MW or more;
+      # EU first technical report 2025, Tables 24-25); CtrlS 0.34 (259 GWh on 87 MW, FY2023-24; capacity from ICRA);
+      # STT GDC India 0.36 (515 GWh on 165 MW, FY2024-25). Rounded to a third. Hyperscale: Meta's two mature sites,
+      # 0.48 and 0.46 (Environmental Data Index 2025). Was 0.45 and 0.70 (round 7, assumed).
+      hyperscale: {default: 0.47, band: [0.30, 0.70]}
+      colocation: {default: 0.33, band: [0.15, 0.55]}
       enterprise: {default: 0.40, band: [0.25, 0.60]}
+      ai_campus:  {default: 0.55, band: [0.40, 0.75]}   # not in any account today (region_config.US.facility_types)
       unknown:    {default: 0.55, band: [0.40, 0.75]}   # fallback = global mid
-    source: "modeled (no per-facility utilisation dataset exists; DATA.md E4)"
-  # Stated capacities that are TOTAL FACILITY power, not IT capacity. The India list tags each MW
-  # figure (datasets/india_dc_facilities, Notes & Method: "mixes IT, critical-IT and total-facility
-  # bases"); operational_total rows are converted with the facility PUE, C_IT = C / PUE (account/energy.py),
-  # the same rule as US facility-basis records. operational_IT and operational_critical are IT load.
+    source: "EU data-centre report 2025 (Tables 24-25); operators' reports (config/reported_footprints.csv)"
+  # Stated capacities that are TOTAL FACILITY power, not IT capacity. The India list says for each site which
+  # kind its MW figure is (capacity_basis); operational_total rows are converted with the facility PUE,
+  # C_IT = C / PUE (account/energy.py), the same rule as US facility-basis records.
   facility_power_capacity_bases: [operational_total]
   pue:
     by_facility_type:
       hyperscale: {default: 1.2, band: [1.1, 1.4]}
-      colocation: {default: 1.6, band: [1.4, 1.9]}
+      # Uptime Institute 2024 survey: Asia-Pacific 1.61, world 1.56. India's two operators that publish the energy of
+      # both sides: 1.64 together. Lower end: EU sites above 10 MW report 1.21.
+      colocation: {default: 1.6, band: [1.2, 1.9]}
       enterprise: {default: 1.7, band: [1.5, 2.0]}
+      ai_campus:  {default: 1.3, band: [1.1, 1.5]}
       unknown:    {default: 1.55, band: [1.2, 1.9]}
     by_operator:          # override where disclosed (fleet averages, DATA.md §D)
       microsoft: 1.17
       meta: 1.08
       aws: 1.14
+      amazon: 1.14        # the facility lists write "Amazon Web Services"
       google: 1.09
+      ctrls: 1.466        # sustainability report FY2023-24, p. 19
+      stt gdc: 1.71       # ESG report FY2025: 878.8 GWh in all; IT energy = 298,595 m3 / 0.58 L per kWh
   # Facility type (sets utilisation and PUE). Inferred from the operator, not from code: an operator in
   # this registry is hyperscale; optionally, any single facility at or above hyperscale_min_mw of stated
   # capacity is too; everything else takes default_type (region_config.<R>.default_facility_type overrides).
-  # NOT in the registry by default: AI-training campus operators (xAI, Crusoe, CoreWeave, Lambda, Nebius).
-  # The round-7 README flags xAI Colossus and Crusoe Abilene as typed colocation although they are
-  # hyperscale training campuses; adding them changes the US account (quantified in
-  # experiments/audit_ablations.py, facility-type ablation) and is the authors' call.
+  # AI-training campuses are a type of their own (since 2026-12-23): neither colocation nor cloud regions.
   facility_type:
     hyperscale_operators: [microsoft, google, aws, amazon, meta, facebook, oracle]
+    ai_campus_operators: [xai, crusoe, galaxy digital, nebius, whitefiber, core scientific, cerebras, ardent data centers, coreweave]
     hyperscale_min_mw: null
     default_type: colocation
   # What the account year means. false (the definition used throughout): the fleet operational at the
@@ -63,28 +72,44 @@ water_onsite:             # scope-1 WUE (L per kWh IT), fleet-average -> wide ba
   # wet-bulb temperature (Gupta et al. 2024, ACM e-Energy, eq. "fixed cold water"; NASA POWER T2MWET),
   # see account/wue.py. Disclosed operator WUEs below override either.
   wue_model: climate
+  # Share of the cooling-tower curve that sites use on average: not every site has towers. Each region has its own
+  # measured share (region_config.<R>.tower_share). India 0.61: CtrlS and STT GDC together, 708 million L for 774 GWh of
+  # IT energy = 0.91 L per kWh against a curve of about 1.5 (Nxtra's figure can't be used: its water and energy cover
+  # different sites). US 0.43: LBNL's average, 66 billion L for 176 TWh in 2023. The EU's own reports give 0.49, the
+  # value used where no region is named. Range: no water (air cooling) to CtrlS's 1.05. Company figures override it.
+  tower_share: {default: 0.49, band: [0.0, 1.05]}
   wue_by_operator:
     microsoft: 0.27
     meta: 0.19
     aws: 0.12
+    amazon: 0.12          # the facility lists write "Amazon Web Services"
+    ctrls: 1.58           # 409,037 m3 for 259,375 MWh of IT energy, sustainability report FY2023-24
+    stt gdc: 0.58         # ESG report FY2025, p. 23
     # google: publishes NO fleet WUE -> derive + flag (DATA.md §D)
 
 water_grid:               # scope-2 EWIF = sum(fuel_share * macknick_coeff)
   macknick_source: "Macknick et al. 2012 ERL 7:045802 (data/macknick), recirculating consumption"
-  # fuel crosswalk Ember Variable -> Macknick tech (DATA.md F1). L/MWh consumption.
+  # Medians of the paper's Tables 1 and 2, cooling towers, consumption: gallons per MWh x 3.785 = L per MWh.
+  # Checked number by number on 2026-12-23: gas, bioenergy, solar and the last two differed from the paper before.
   ewif_coeff_L_per_MWh:
-    Coal: 2600
-    Gas: 750             # NGCC recirculating
-    Nuclear: 2540
-    Bioenergy: 2600
-    Hydro: 17000         # reservoir evaporation (huge; flag/sensitivity)
-    Solar: 100           # PV
+    Coal: 2600           # generic, 687 gal
+    Gas: 776             # combined cycle, 205 gal
+    Nuclear: 2544        # generic, 672 gal
+    Bioenergy: 2093      # steam, 553 gal
+    Hydro: 17000         # in-stream and reservoir, 4,491 gal: reservoir evaporation (range 1,425-18,000 gal)
+    Solar: 4             # photovoltaic, 1 gal
     Wind: 0
-    Other Fossil: 1800   # default
-    Other Renewables: 500
-  note: "US coefficients applied to IN/EU -> representativeness caveat + sensitivity"
+    Other Fossil: 3127   # steam plant on oil or gas, 826 gal
+    Other Renewables: 57 # geothermal, flash, 15 gal
+  note: "US medians; India's coal plants have their own measured value (region_config.India)"
   # Region-specific coefficients: region_config.<R>.ewif_coeff_L_per_MWh overrides this table fuel by
-  # fuel (settings.ewif_coefficients). None is set: India and the EU use the US Macknick table above.
+  # fuel (settings.ewif_coefficients). Set for India's coal plants.
+  # Coal, gas and nuclear plants this near the coast cool with sea water and use no fresh water (io/gem.sea_cooled).
+  sea_cooled_within_km: 5
+  coastline_path: "data/natural_earth/ne_10m_coastline.shp"
+  # US plants report their cooling water. More than 1,500 gallons per MWh is not cooling for electricity: evaporating
+  # ALL the waste heat of a plant at 33 % efficiency takes about 800.
+  reported_max_l_per_mwh: 5678
   # Hydro's 17,000 L/MWh is reservoir evaporation attributed wholly to power; run-of-river
   # and multi-purpose reservoirs argue for far less (Grubert 2016 allocates multi-purpose reservoir
   # evaporation across uses). hydro_multiplier = the point estimate (share charged to power; 1.0 = full
@@ -94,30 +119,46 @@ water_grid:               # scope-2 EWIF = sum(fuel_share * macknick_coeff)
   # Monte-Carlo multiplier on the non-hydro coefficients. ASSUMPTION (+-20%), not sourced: Macknick et al.
   # 2012 report per-technology min-max ranges that would source a per-fuel band; the cooling-type structural
   # uncertainty (once-through vs recirculating) is larger and is tested separately (audit ablations).
-  ewif_band: [0.8, 1.2]
+  # India: 0.8 = the best private coal plants (about 2,300 L per MWh generated); 1.35 = 3,850, above the legal limit of
+  # 3,500 that about half of the surveyed fresh-water plants exceed (CSE 2021).
+  ewif_band: [0.8, 1.35]
 
-# Grid zone used for carbon CI, scope-2 EWIF and scope-2 scarcity (generation basins).
-# state    = Ember state-month generation mix (generation-based, NOT consumption; R2 caveat)
-# national = Ember India-total month (the pooled synchronous-grid reading)
-# CEA national-annual EF is kept only as a cross-check when data/cea/ is present.
+# Which plants supply a site. The carbon and the power plants' water both follow from it.
+# state    = the site is looked up by its state. India: water_zone and carbon_basis below then take the whole
+#            regional grid that the state belongs to
+# national = one mix for the whole country
+# CEA's official national average is the check on the result (io/cea.official_average).
 grid:
   zone: state
-  # India carbon basis: generation = Ember state own-generation mix (R2 caveat); consumption =
-  # Electricity Maps regional flow-traced (import-adjusted) CI, which removes R2. Falls back to
-  # generation if the EM key/cache is absent. US/EU unaffected (EM covers India zones only).
-  carbon_basis: consumption
+  # Grid behind INDIA's power-plant water: region = the five regional grids, the same ones its carbon intensity uses;
+  # zone = each state's own plants (rounds 5-7), which put carbon and water of one site on two different grids.
+  water_zone: region
+  # India carbon basis:
+  # measured    = the regional grid's fuel mix (the same as for the water) x what India's own stations emit per kWh sent
+  #               out (CEA station data): coal about 980 g. Its national average for 2024 comes within 1 % of the
+  #               official one. Carbon only from burning fuel, like the US figures (eGRID).
+  # consumption = Electricity Maps, regional and flow-traced (rounds 5-7). It and Ember value coal at the world
+  #               median of 820 g/kWh, which puts India about 15 % too low.
+  # generation  = Ember's own state figures.
+  carbon_basis: measured
   # If Electricity Maps cannot be reached (no key, no cache, no network): true = fall back to Ember
   # generation CI and record the basis in the results label; false = fail. Only data-access errors fall
   # back; any other error propagates (account/build.charged_ci).
-  allow_generation_fallback: true
+  allow_generation_fallback: false
   # A state's renewable-SUPPLY mandate (config/legal_constraints.csv re_share_min) cuts a facility's charged
   # carbon by re_share_min x this credit, in siting (a new facility) and routing (existing ones) alike.
-  # 1.0 = round-7 behaviour (the whole mandate credited against the CHARGED intensity). India's charged CI
-  # is already consumption-based, so full credit double-counts unless the supply is hourly-matched; 0.0
-  # removes the cut. ASSUMPTION; the audit ablations show the siting #1 depends on it.
+  # 1.0 = round-7 behaviour (the whole mandate credited against the CHARGED intensity). India's grid mix
+  # already holds the region's renewables, so full credit counts them twice unless the supply is
+  # hourly-matched; 0.0 removes the cut. ASSUMPTION; the audit ablations show the siting #1 depends on it.
   re_supply_carbon_credit: 1.0
+  # Renewable power bought by contract is LEFT OUT of the account: the site still draws on the same grid. Companies
+  # count it as zero carbon. This range is the contracted share of an Indian operator's electricity: CtrlS 0.2 %
+  # (report FY2023-24, p. 18), STT GDC 58.9 % (ESG report FY2025, p. 44). It only serves to show what a rule that lets
+  # contracts count would also have to ask for (reporting.if_contracts_count).
+  contract_share_band: [0.0, 0.6]
   account_year: 2024
-  gem_path: "data/gem/Global-Integrated-Power-March-2026-II.xlsx"
+  gem_path: "data/gem/Global-Integrated-Power-September-2026-V2.xlsx"
+  gem_in_account_year: true      # plants that ran in the account year, not those running when GEM published the file
   gadm_path: "data/gadm/gadm41_IND.gpkg"     # GADM 4.1, layer ADM_ADM_1, field NAME_1
   # GEM plant state of record = GADM from coordinates (io/gem.assign_state_of_record), except
   # these reviewed cases from results/gem_gadm_state_mismatches.csv (decision 2026-09-27):
@@ -223,10 +264,10 @@ regions:
   # ⚠️ R2: a DC consumes the POOLED regional/national grid, not its state's generation mix.
   # -> carbon must be CONSUMPTION-based at the grid region, NOT state generation-CI.
   carbon_working_source:
-    India: electricitymaps_regional_consumption_monthly   # grid.carbon_basis: consumption (R2 resolved); Ember state generation = the generation-basis rerun
-    India_generation_basis: ember_state_monthly
-    India_pooled_alternative: ember_national_monthly   # grid.zone: national
-    India_crosscheck: cea_national_annual              # only if data/cea/ is present
+    India: ember_regional_mix_x_cea_station_factors_monthly   # grid.carbon_basis: measured
+    India_second_estimate: electricitymaps_regional_consumption_monthly   # grid.carbon_basis: consumption
+    India_pooled_alternative: ember_national_mix_x_cea_monthly   # grid.zone: national
+    India_crosscheck: cea_official_national_average    # io/cea.official_average
     US: egrid_eia_subregion_monthly   # region_config.US.grid_source: eia_egrid (io/us_grid.py); ember_macknick = round-5 sensitivity
     EU: ember_country_monthly         # no sub-national -> light tier
   # => India sub-national NOVELTY rides on WATER (local), not carbon (regional). Stated.
@@ -327,7 +368,7 @@ scorecard:
 equity:
   # The placement is never finer than the geocode. district_polygon: a facility with a researched SITE
   # geocode (geocode_method in point_geocodes) -> the GADM district its point falls in; a facility known only
-  # to its city (atlas_city_centroid, i.e. every India facility in this release) -> its city's district(s)
+  # to its city (atlas_city_centroid: every India facility until round 7, none now) -> its city's district(s)
   # (crosswalk city_to_district rows; a city spanning several districts takes CGWB's aggregate, total
   # extraction / extractable resource). District names reach CGWB through the place-name crosswalk
   # (config/place_name_crosswalk.csv) and a fuzzy match within the state; else the state value.
@@ -344,6 +385,18 @@ region_config:
     account_year: 2024
     gem_countries: [India]
     gadm_path: "data/gadm/gadm41_IND.gpkg"
+    # v1: every running site checked against its operator's page or filing on 2026-12-23, and each operator's sites
+    # reconciled to the running capacity it publishes. v0: the unchecked first version (rounds 5-7).
+    facility_list: "datasets/india_dc_facilities/india_dc_facilities_v1.csv"
+    atlas_city_points: false     # true = one point per city from the Global Datacenter Atlas (rounds 5-7)
+    tower_share: 0.61
+    # Ember's Indian figures are electricity generated; stations keep part of it for themselves. Electricity sent out
+    # (CEA, net) over generated (Ember), fiscal 2023-25; hydro: CEA's standard 0.5 % own use.
+    net_per_gross: {Coal: 0.925, Gas: 0.965, Nuclear: 0.895, Hydro: 0.995}
+    ewif_coeff_L_per_MWh:
+      # NTPC, a quarter of India's coal power: 1,073.79 million m3 of fresh water for 376.3 TWh from coal in FY2022-23
+      # (Sustainability Data Trend 2024) = 2.85 L per kWh generated, / 0.925 = 3.08 per kWh sent out.
+      Coal: 3080
   US:
     tier: facility
     account_year: 2024
@@ -351,10 +404,13 @@ region_config:
     gadm_path: "data/gadm/gadm41_USA.gpkg"
     compute_atlas_path: "data/compute_atlas/facilities_v1.34.0.json"   # pinned release v1.34.0 (CC BY 4.0)
     # Compute Atlas does not say whether a capacity is IT or facility power. Records whose notes state it
-    # are classified (io/us_facilities.classify_basis); the rest ("unspecified", 192 of 235 in v1.34.0) are
+    # are classified (io/us_facilities.classify_basis); the rest ("unspecified", 99 of the 204 colocation sites) are
     # read as: it (round 7; the dataset's demonstrated preference in 26 of 28 records that state an IT
     # figure) | facility (divide by PUE). The choice moves US energy and carbon (audit ablations).
     unspecified_capacity_basis: it
+    facility_types: [colocation]                               # like for like with India's list
+    site_checks_path: "dcfootprint/config/us_site_checks.csv"  # corrections, each with its source
+    tower_share: 0.43
     # US grid carbon + power-plant water source (io/us_grid.py):
     #   eia_egrid       zone = eGRID subregion; carbon = EIA-923 monthly plant generation x eGRID plant
     #                   CO2 rates; water = EIA reported cooling-water consumption per plant (Macknick
@@ -370,6 +426,7 @@ region_config:
   EU:
     tier: country            # facility data confidential under Reg (EU) 2024/1364
     account_year: 2023       # first EED reporting period covers calendar 2023
+    reported_pue: 1.36       # first technical report (2025), Table 23: energy-weighted average of 681 reporting sites
     gem_countries: [Austria, Belgium, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland,
                     France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta,
                     Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden]

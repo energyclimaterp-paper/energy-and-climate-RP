@@ -1,14 +1,15 @@
 """L2 build — assemble the facility-month account (product ②, the dataset).
 
 Wires the layers on real data:
-  energy (E_IT, E_grid)  ->  carbon  E_grid * CI(zone, month)            (Ember zone-month)
-                          ->  water   scope-1 WUE*E_IT  +  scope-2 EWIF(zone, month)*E_grid
-                          ->  scarcity scope-1 * AWARE_CF(facility basin, month)
-                                       scope-2 * CF of the basins where the zone's power is
-                                                 generated (GEM plants; geo/generation_basins.py)
+  energy (E_IT, E_grid)  ->  carbon   E_grid x carbon per kWh of the grid that supplies the site, by month
+                          ->  water    on site: WUE x E_IT; at the power plants: E_grid x litres per kWh of that grid
+                          ->  scarcity on-site water x AWARE factor of the site's basin, by month
+                                       power-plant water x factors of the basins where the grid's plants stand
+                                       (geo/generation_basins.py)
                           ->  inference scoping scalar (column)
-zone = grid.zone in parameters.yaml (state | national). Output validated against
-schemas.FacilityMonthAccount, then written; a small git-committed summary goes to results/.
+India: the five regional grids (fuel mix Ember, carbon CEA's station data, plants GEM). US: eGRID regions, plant by
+plant (io/us_grid.py). EU: account/eu.py. Output validated against schemas.FacilityMonthAccount, then written; a
+small git-committed summary goes to results/.
 
 Present-account scope: Operational, costed (capacity known), basin-resolved facilities.
 Pipeline (announced/under-construction) is held for the L3 projection, not the present account.
@@ -18,6 +19,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from dcfootprint.account import carbon as carbon_mod
@@ -37,26 +39,68 @@ def load_params() -> dict:
 
 
 @lru_cache(maxsize=8)
-def grid_tables(zone: str, year: int, region: str = "India") -> dict:
+def grid_tables(zone: str, year: int, region: str = "India", water_zone: str | None = None) -> dict:
     """Zone-month grid inputs shared by the account, routing and siting:
     ci [zone_id, month, ci_gco2_per_kwh, ci_source], grid_water [zone_id, month, ewif...,
-    sewif...], plants (GEM operating, with basin_id), fuel_cf."""
+    sewif...], plants (GEM operating, with basin_id), fuel_cf. For India, water_zone 'region' (grid.water_zone)
+    takes the water of the whole regional grid a state belongs to, the grid its carbon intensity already uses."""
     from dcfootprint.geo import generation_basins as gb
     from dcfootprint.geo import join as gj
     params = load_params()
     raw = ember.load_raw(region)
     ci = ember.zone_month_ci(raw, year, zone)
-    shares = ember.zone_month_fuel_shares(raw, year, zone)
+    net = params["region_config"][region].get("net_per_gross")
+    shares = ember.net_shares(ember.zone_month_fuel_shares(raw, year, zone), net)
     basins = gj.load_aware_basins()
     cf = gj.basin_monthly_cf(basins)
-    plants = gb.plant_basins(gem.region_plants(region), basins)
+    plants = gb.plant_basins(gem.region_plants(region), basins, shore=bool(params["water_grid"].get("sea_cooled_within_km")))
     fuel_cf = gb.fuel_basin_cf(plants, cf, params["grid"]["gem_type_to_fuel"], zone)
     from dcfootprint.settings import ewif_coefficients
     gw = gb.zone_month_grid_water(shares, fuel_cf, ewif_coefficients(region, params), zone)
+    if region == "India" and zone == "state" and (water_zone or params["grid"].get("water_zone", "zone")) == "region":
+        from dcfootprint.io.electricitymaps import STATE_TO_EM
+        pool = lambda s: s.map(lambda x: STATE_TO_EM.get(x, x))            # a state outside the five grids keeps its own
+        rs = ember.net_shares(ember.zone_month_fuel_shares(raw.assign(State=pool(raw["State"])), year, zone), net)
+        where = pool(plants["state"].fillna(plants["gadm_state"]))         # a plant between two states of one grid counts
+        rf = gb.fuel_basin_cf(plants.assign(state=where), cf, params["grid"]["gem_type_to_fuel"], zone)
+        rw = gb.zone_month_grid_water(rs, rf, ewif_coefficients(region, params), zone).rename(columns={"zone_id": "_grid"})
+        gw = (gw[["zone_id", "month"]].assign(_grid=pool(gw["zone_id"])).merge(rw, on=["_grid", "month"], how="left")
+              .drop(columns="_grid"))
+        mix = (gw[["zone_id", "month"]].assign(_grid=pool(gw["zone_id"]))
+               .merge(rs.rename(columns={"zone_id": "_grid"}), on=["_grid", "month"]).drop(columns="_grid"))
+    else:
+        mix = shares
+    if region == "India" and params["grid"].get("carbon_basis") == "measured":
+        ci = measured_ci(mix, year, zone)
     from dcfootprint.validation import schemas
     schemas.GridWater.validate(gw)
     schemas.GemPlants.validate(plants)
     return {"ci": ci, "shares": shares, "grid_water": gw, "plants": plants, "fuel_cf": fuel_cf, "basin_cf": cf}
+
+
+def measured_ci(mix: pd.DataFrame, year: int, zone: str = "state") -> pd.DataFrame:
+    """[zone_id, month, ci_gco2_per_kwh, ci_source] for India: the same fuel mix as the power-plant water, times what
+    India's own stations emit per kWh sent out (io/cea.fuel_factors, by regional grid; combustion CO2 only)."""
+    from dcfootprint.io import cea
+    from dcfootprint.io.electricitymaps import STATE_TO_EM
+    ef = cea.fuel_factors(year)
+    m = mix.assign(grid="India" if zone == "national" else mix["zone_id"].map(lambda s: STATE_TO_EM.get(s, "India")))
+    m = m.merge(ef, on=["grid", "month", "fuel"], how="left")
+    oil = m["fuel"].eq("Other Fossil")                        # diesel sets, on the islands only: taken as coal
+    coal = m[["grid", "month"]].merge(ef[ef["fuel"].eq("Coal")], on=["grid", "month"], how="left")["t_per_mwh"].to_numpy()
+    m["g"] = m["share"] * np.where(oil, coal, m["t_per_mwh"].fillna(0.0)) * 1000.0
+    return m.groupby(["zone_id", "month"], as_index=False)["g"].sum().rename(columns={"g": "ci_gco2_per_kwh"}).assign(ci_source="ember_mix_cea_measured")
+
+
+def carbon_note(basis: str) -> str:
+    """One sentence on where India's grid carbon comes from, for the reports."""
+    if basis.startswith("measured"):
+        return ("grid carbon: the regional grid's fuel mix times what India's own stations emit per kWh sent out (CEA), from burning "
+                "fuel only, like the US figures (eGRID). Ember's EU figures are life-cycle.")
+    if basis.startswith("consumption"):
+        return ("grid carbon: Electricity Maps, regional, imports included, life-cycle. It values coal at the world median "
+                "(820 g/kWh), which puts India about 15 % below its measured average.")
+    return "grid carbon: each state's own generation (Ember, life-cycle factors); a small grid that imports power shows a value its users don't see."
 
 
 def charged_ci(ci: pd.DataFrame, region: str, year: int, params: dict | None = None) -> tuple[pd.DataFrame, str]:
@@ -66,6 +110,8 @@ def charged_ci(ci: pd.DataFrame, region: str, year: int, params: dict | None = N
     is scored on the same carbon basis as the existing ones."""
     params = load_params() if params is None else params
     carbon_basis = params["grid"].get("carbon_basis", "generation")
+    if carbon_basis == "measured":                     # grid_tables has already used India's measured factors
+        return ci, "measured (fuel mix of the regional grid x CEA station data)" if region == "India" else "generation"
     if carbon_basis == "consumption" and region == "India":
         try:                                           # R2: consumption-based India carbon (Electricity Maps)
             from dcfootprint.io import electricitymaps as em
@@ -83,14 +129,14 @@ def charged_ci(ci: pd.DataFrame, region: str, year: int, params: dict | None = N
 
 
 def facility_month_account(config: dict | None = None, region: str = "India") -> pd.DataFrame:
-    """Facility-month account for a facility-tier region (India, US)."""
+    """Facility-month account for a facility-tier region (India, US), always built from the site list."""
     params = load_params()
-    root = _repo_root()
     zone = params["grid"]["zone"]
     year = int(params["region_config"][region]["account_year"])
     basins = None
     if region == "India":
-        fac = pd.read_parquet(root / "dcfootprint" / "outputs" / "interim" / "facilities_geocoded.parquet")
+        from dcfootprint.geo import join as gj
+        fac = gj.build()
         acct_fac = fac[(fac["status"] == "Operational") & fac["capacity_mw"].notna() & fac["basin_id"].notna()].copy()
         n_op_total = int((fac["status"] == "Operational").sum())
         # Hyperscale cloud regions are EXCLUDED (decision 2026-09-27): no region-level capacity is
@@ -194,14 +240,14 @@ def facility_month_account(config: dict | None = None, region: str = "India") ->
         **extra_meta,
         "dropped_facility_months_no_cf": missing_cf,
         "carbon_basis": carbon_basis,
-        "ci_state_fill_months": int((~account["ci_source"].isin(["ember_state", "em_consumption"])).sum()) if zone == "state" else 0,
+        "ci_state_fill_months": int((~account["ci_source"].isin(["ember_state", "em_consumption", "ember_mix_cea_measured"])).sum()) if zone == "state" else 0,
         "water_grid_source": ("EIA reported cooling water (gaps filled by technology x cooling intensity); Macknick for "
                               "non-reporting plants; AWARE CF at each plant's basin") if grid_source == "eia_egrid"
-                             else "Ember fuel mix x Macknick 2012; AWARE CF at GEM plant basins",
+                             else "Ember fuel mix, sent out, x litres per MWh (Macknick 2012; India's coal: NTPC); fresh water only; AWARE CF at GEM plant basins",
     }
     try:                                           # optional cross-check, CEA not required
         from dcfootprint.io import cea
-        account.attrs["meta"]["cea_national_ef_crosscheck"] = round(cea.india_grid_ef()["ef_tco2_per_mwh"], 4)
+        account.attrs["meta"]["cea_national_ef_crosscheck"] = round(cea.official_average(year), 4) if region == "India" else None
     except (OSError, KeyError, ValueError):        # CEA workbook absent or reshaped: cross-check only
         account.attrs["meta"]["cea_national_ef_crosscheck"] = None
     return account
@@ -231,18 +277,9 @@ def _write_results(account: pd.DataFrame) -> Path:
     tot_ws1 = ann["water_scarcity_onsite_m3eq_yr"].sum()
     by_state = ann.groupby("state")["water_scarcity_m3eq_yr"].sum().sort_values(ascending=False)
 
-    basis = str(meta.get("carbon_basis", "generation"))
-    carbon_caveat = (
-        "- India carbon is **consumption-based** (Electricity Maps regional flow-traced, lifecycle) -> removes "
-        "the R2 generation-vs-consumption caveat; generation basis via `grid.carbon_basis: generation` is the "
-        "sensitivity (EM is lifecycle vs Ember direct, so the level blends the two; the re-ranking is the "
-        "consumption signal).\n"
-        if basis.startswith("consumption") else
-        "- state CI is Ember GENERATION-based (a state's own plants), not consumption-based (R2); set "
-        "grid.carbon_basis: consumption (Electricity Maps) for the consumption reading.\n"
-    )
+    carbon_caveat = "- " + carbon_note(str(meta.get("carbon_basis", "generation"))) + "\n"
     md = [
-        "# India AI-datacenter account — v2 results (present, operational)\n",
+        "# India data-centre account — v2 results (present, operational)\n",
         (f"*Generated by `dcfootprint.account.build` on real data. Account year {meta['account_year']}; "
         f"grid zone = **{meta['grid_zone']}**; carbon basis = **{meta.get('carbon_basis', 'generation')}** "
         f"(energy-weighted mean {meta['ci_mean_gco2_per_kwh']} gCO2/kWh).*\n"),
@@ -260,7 +297,7 @@ def _write_results(account: pd.DataFrame) -> Path:
         "- util/PUE are modeled scalars (R1) -> absolutes are indicative; lead with spatial/relative results.\n"
         + carbon_caveat +
         "- scope-2 scarcity uses capacity-weighted CF of the zone's GEM plants per fuel (proxy for generation weighting).\n"
-        "- coordinates are ATLAS city-centroids (facilities in one city share a basin); precise geocode pending.\n",
+        "- every site is placed at its own locality (datasets/india_dc_facilities/geocodes.csv).\n",
     ]
     (resdir / "RESULTS.md").write_text("\n".join(md), encoding="utf-8")
     return resdir

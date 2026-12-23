@@ -14,6 +14,10 @@ plant-level sources the US literature uses (Siddik et al. 2021; Talukder et al. 
   water     thermoelectric plants: REPORTED monthly cooling-water consumption (EIA thermoelectric
             cooling water data, from EIA-923 schedule 8D / EIA-860 cooling systems); reporting gaps
             filled with the reported intensity (gal/MWh) of the same technology and cooling type.
+            Fresh water only: plants that report saline or brackish water count as zero, and so do plants
+            without a report within water_grid.sea_cooled_within_km of the coast. A reported intensity above
+            water_grid.reported_max_l_per_mwh is not cooling for electricity (steel mills, refineries,
+            typing errors) and is treated as a gap.
             Other plants: Macknick et al. 2012 coefficient of the fuel (water_grid.ewif_coeff_L_per_MWh)
             for steam / combined-cycle prime movers; zero for simple-cycle turbines, engines, wind,
             batteries and pumped storage; hydro reservoir evaporation kept separate (hydro column).
@@ -145,10 +149,12 @@ def eia860_plants() -> pd.DataFrame:
 
 
 def cooling_water(year: int) -> pd.DataFrame:
-    """[plant_id, month, water_l, water_reported_l, thermal_gen_mwh] plant-month cooling-water
-    consumption. Rows without a reported volume take the reported intensity (consumption / net
-    generation) of the same technology x cooling type that year (else the technology's)."""
+    """[plant_id, month, water_l, water_reported_l, thermal_gen_mwh] plant-month consumption of FRESH cooling water.
+    Rows without a usable volume take the reported intensity (consumption / net generation) of the same
+    technology x cooling type that year (else the technology's)."""
     path = _resolve("eia_cooling_path", year)
+    wg = _cfg_params()["water_grid"]
+    top, fresh_only = wg.get("reported_max_l_per_mwh"), bool(wg.get("sea_cooled_within_km"))
 
     def build():
         c = pd.read_excel(path, header=2)
@@ -162,6 +168,10 @@ def cooling_water(year: int) -> pd.DataFrame:
                           "tech": c["Generator Primary Technology"].astype(str),
                           "cooling": c["860 Cooling Type 1"].astype(str), "gen": gen,
                           "wc_l": num(c["Water Consumption Volume (Million Gallons)"]) * 1e6 * GAL_TO_L})
+        if top:                          # judged on the year, per plant, technology and cooling type, in the rows with a volume
+            y = (d.assign(gen=d["gen"].where(d["wc_l"].notna()))
+                 .groupby(["plant_id", "tech", "cooling"])[["wc_l", "gen"]].transform("sum"))
+            d.loc[y["wc_l"] > float(top) * y["gen"], "wc_l"] = np.nan
         rep = d[d["wc_l"].notna() & (d["gen"] > 0)]
         s_tc = rep.groupby(["tech", "cooling"])[["wc_l", "gen"]].sum()
         s_t = rep.groupby("tech")[["wc_l", "gen"]].sum()
@@ -170,9 +180,12 @@ def cooling_water(year: int) -> pd.DataFrame:
         d = d.join(k_tc, on=["tech", "cooling"]).join(k_t, on="tech")
         d["k_fill"] = d["k_tc"].fillna(d["k_t"]).fillna(0.0)
         d["water_l"] = d["wc_l"].fillna(d["gen"] * d["k_fill"])
+        if fresh_only:
+            salt = c["Water Type"].isin(["Saline", "Brackish"]).to_numpy()
+            d.loc[salt, ["water_l", "wc_l"]] = 0.0
         return (d.groupby(["plant_id", "month"], as_index=False)
                 .agg(water_l=("water_l", "sum"), water_reported_l=("wc_l", "sum"), thermal_gen_mwh=("gen", "sum")))
-    return _cached(path, f"eia_cooling_water_{year}.parquet", build)
+    return _cached(path, f"eia_cooling_water_{year}{'_fresh' if fresh_only else ''}{f'_max{top:g}_v2' if top else ''}.parquet", build)
 
 
 @lru_cache(maxsize=1)
@@ -215,14 +228,19 @@ def _plant_month(year: int) -> pd.DataFrame:
     loc = pd.concat([loc, new[["plant_id", "subregion", "latitude", "longitude"]]], ignore_index=True)
 
     cw = cooling_water(year)
-    # covered = the cooling file reports this plant in THIS month (some plants report only part of the year)
-    in_cooling = pd.MultiIndex.from_frame(cw[["plant_id", "month"]])
+    # covered = the cooling file has this plant's generation in THIS month (some plants report only part of the year,
+    # and some are listed with no generation at all)
+    in_cooling = pd.MultiIndex.from_frame(cw.loc[cw["thermal_gen_mwh"] > 0, ["plant_id", "month"]])
     pm = g["prime_mover"].astype(str)
     thermal = pm.isin(THERMAL_PM) & ~g["fuel"].isin(["Solar", "Wind", "Hydro"])
     covered = thermal & pd.MultiIndex.from_frame(g[["plant_id", "month"]]).isin(in_cooling)
     hydro = pm.eq("HY")
     k = g["fuel"].map(coeff).fillna(0.0)
-    g["water_macknick_l"] = np.where(thermal & ~covered, g["gen"] * k, 0.0)
+    from dcfootprint.io.gem import sea_cooled
+    at = g[["plant_id"]].merge(loc.drop_duplicates("plant_id"), on="plant_id", how="left")
+    pts = at.drop_duplicates("plant_id")
+    sea = dict(zip(pts["plant_id"], sea_cooled(pts["latitude"].notna(), pts["latitude"], pts["longitude"])))
+    g["water_macknick_l"] = np.where(thermal & ~covered, g["gen"] * k * (1.0 - g["plant_id"].map(sea).fillna(0.0)), 0.0)
     g.loc[pm.eq("PV") | (g["fuel"].eq("Solar") & ~hydro), "water_macknick_l"] = g["gen"] * coeff["Solar"]
     geo = g["fuel"].eq("Other Renewables") & ~covered          # geothermal: never on top of reported water
     g.loc[geo, "water_macknick_l"] = g["gen"] * coeff["Other Renewables"]

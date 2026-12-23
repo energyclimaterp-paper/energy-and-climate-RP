@@ -4,7 +4,7 @@ Absolute footprints rest on util/PUE/WUE/EWIF assumptions (red-team R1), so we p
 their bands (parameters.yaml) to intervals on the totals. Analytic scaling of the account
 components per facility type (fast, exact) rather than re-running the pipeline:
   carbon         ~ util_t * pue_t
-  onsite W       ~ util_t * wue      (band 0.7-2.5 L/kWh around the 1.9 default)
+  onsite W       ~ util_t * wue      (share of the cooling-tower curve, around the region's own)
   grid W (non-hydro) ~ util_t * pue_t * ewif
   grid W (hydro) ~ util_t * pue_t * hydro     (hydro multiplier on Macknick's 17,000 L/MWh)
   inference-attributed = total * inference_share
@@ -24,16 +24,18 @@ from dcfootprint.io.facilities import _repo_root
 from dcfootprint.settings import params as _cfg_params
 
 
-def _bands() -> dict:
+def _bands(region: str | None = None) -> dict:
+    from dcfootprint.account.wue import tower_share
     p = _cfg_params()
-    rel = lambda d: (d["band"][0] / d["default"], d["band"][1] / d["default"])
+    rel = lambda d, mid=None: (d["band"][0] / (mid or d["default"]), d["band"][1] / (mid or d["default"]))
     wg = p["water_grid"]
     h0 = float(wg.get("hydro_multiplier", 1.0))          # the account is built at this hydro share
     h_lo, h_hi = wg["hydro_multiplier_band"]
     return {
         "util": {t: rel(v) for t, v in p["energy"]["utilisation"]["by_facility_type"].items()},
         "pue": {t: rel(v) for t, v in p["energy"]["pue"]["by_facility_type"].items()},
-        "wue": rel(p["water_onsite"]["wue_default"]),
+        "wue": (rel(p["water_onsite"]["tower_share"], tower_share(p, region)) if p["water_onsite"].get("wue_model") == "climate"
+                and p["water_onsite"].get("tower_share") else rel(p["water_onsite"]["wue_default"])),
         "ewif": tuple(wg.get("ewif_band", (0.8, 1.2))),
         # the absolute hydro band, drawn RELATIVE to the account's point estimate h0 (mode 1 = h0)
         "hydro": (h_lo / h0, h_hi / h0) if h0 > 0 else (1.0, 1.0),
@@ -134,7 +136,7 @@ def monte_carlo(account: pd.DataFrame, n: int | None = None, seed: int = 0, dist
     """measured=True (EU): energy and on-site water are REPORTED, so util/PUE/WUE are not
     sampled (held at 1); only EWIF, hydro and the inference share vary."""
     comp = _components(account)
-    b = _bands()
+    b = _bands(str(account["region"].iloc[0]) if "region" in account else None)
     n = b["n_samples"] if n is None else n
     dist = b["distribution"] if distribution is None else distribution
     rng = np.random.default_rng(seed)

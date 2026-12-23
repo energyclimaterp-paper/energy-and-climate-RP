@@ -1,0 +1,8 @@
+supplying plants,reservoirs,cooling,"cooling's share, all sites",sites,sites where cooling is more than half
+own state,counted,as in the account,0.261477,105,31
+own state,not counted,as in the account,0.319258,105,40
+regional grid,counted,as in the account,0.20444,105,0
+regional grid,not counted,as in the account,0.314271,105,7
+national grid,counted,as in the account,0.186254,105,0
+national grid,not counted,as in the account,0.28645,105,1
+regional grid,counted,cooling towers at every site,0.288858,105,2

@@ -57,7 +57,8 @@ def test_ewif_coefficients_apply_region_overrides_and_the_hydro_multiplier():
     from dcfootprint.settings import ewif_coefficients
     p = _cfg()
     base = {k: float(v) for k, v in p["water_grid"]["ewif_coeff_L_per_MWh"].items()}
-    assert ewif_coefficients("India", p) == base                                # defaults: the round-7 table
+    assert ewif_coefficients("India", p) == {**base, **{k: float(v) for k, v in p["region_config"]["India"].pop("ewif_coeff_L_per_MWh").items()}}
+    assert ewif_coefficients("India", p) == base
     fuel = next(k for k in base if k != "Hydro")
     p["region_config"].setdefault("US", {})["ewif_coeff_L_per_MWh"] = {fuel: 999.0}
     p["water_grid"]["hydro_multiplier"] = 0.5
@@ -201,6 +202,8 @@ def test_only_data_access_errors_switch_the_carbon_basis(monkeypatch):
     def no_key(*_):
         raise OSError("HTTP 401")
     monkeypatch.setattr(em, "apply_consumption_ci", no_key)
+    assert p["grid"]["allow_generation_fallback"] is False                      # the paper's run must stop instead
+    p["grid"]["allow_generation_fallback"] = True
     out, basis = build.charged_ci(ci, "India", 2024, p)
     assert basis.startswith("generation (consumption unavailable") and out.equals(ci)
     p["grid"]["allow_generation_fallback"] = False
@@ -291,8 +294,9 @@ def test_siting_new_facility_takes_the_accounts_wue_model(monkeypatch):
     p = _cfg()
     p["water_onsite"]["wue_model"] = "climate"
     w = cell_wue(cells, plants, p, 2024).groupby("state")["wue_l_per_kwh"].first()
-    assert w["A"] == pytest.approx(float(wue.gupta_cold_water_wue([25.0])[0]))     # warm: on the curve
-    assert w["B"] == pytest.approx(float(wue.gupta_cold_water_wue([5.0])[0]))      # cold: the clamped minimum
+    share = p["water_onsite"]["tower_share"]["default"]
+    assert w["A"] == pytest.approx(share * float(wue.gupta_cold_water_wue([25.0])[0]))     # warm: on the curve
+    assert w["B"] == pytest.approx(share * float(wue.gupta_cold_water_wue([5.0])[0]))      # cold: the clamped minimum
     p["water_onsite"]["wue_model"] = "constant"
     assert (cell_wue(cells, plants, p, 2024)["wue_l_per_kwh"] == float(p["water_onsite"]["wue_default"]["default"])).all()
 

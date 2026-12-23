@@ -1,0 +1,14 @@
+changed,carbon (Mt),scarce water (million m3-eq),power plants' share of scarce water,four states' share,sites of 5 MW or more: scarce water,sites of 5 MW or more: carbon
+the account,4.16408,692.3,0.79556,0.830385,0.894987,0.914223
+plants use 35% more water,4.16408,800.388,0.823168,0.82995,0.895756,0.914223
+power from the own state,4.27957,541.287,0.738523,0.831738,0.8923,0.913281
+power from the national grid,4.21491,759.898,0.813746,0.877088,0.909906,0.911387
+the regional grid of 2022,4.18874,762.146,0.814296,0.830586,0.894203,0.915337
+the regional grid of 2023,4.22704,688.823,0.794528,0.829356,0.895237,0.914556
+power lost in the wires counted,5.01697,805.108,0.824205,0.828363,0.894683,0.914223
+on-site months at the scarcity cap left out,4.16408,561.33,0.981181,0.815588,0.892834,0.914223
+"with the sites that publish no size, filling the market",5.87231,972.442,0.79125,0.760747,0.925239,0.939175
+"1,000 redrawn site lists, 5th percentile",3.51261,570.491,0.766247,0.742969,0.851335,0.87955
+"1,000 redrawn site lists, 95th percentile",4.87324,826.064,0.821864,0.904898,0.928478,0.939015
+"one operator left out, lowest",3.35387,561.763,0.77662,0.801428,0.885495,0.906531
+"one operator left out, highest",4.15692,689.261,0.818602,0.873291,0.912715,0.930114

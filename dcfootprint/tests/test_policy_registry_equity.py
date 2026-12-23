@@ -40,7 +40,7 @@ def test_region_effects_equal_a_direct_reading_of_the_config():
             expect["zld_mandate"] = zld_saving_fraction()
         assert gap.region_effects(region) == expect, region
     assert gap.region_effects("Nowhere") == {}
-    assert gap.region_effects("Rajasthan")["zld_mandate"] < 0.3          # not the round-5 0.92
+    assert gap.region_effects("Rajasthan") == {}      # the policy subsidises zero liquid discharge, it does not require it
 
 
 def test_four_axis_matrix_is_derived_from_in_force_mandates():

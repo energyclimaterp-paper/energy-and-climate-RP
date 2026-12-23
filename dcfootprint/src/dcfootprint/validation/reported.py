@@ -11,7 +11,9 @@ and compared metric by metric:
   water_withdrawal_m3 / _consumption_m3   model on-site (scope-1) water
   pue, wue_l_per_kwh              model energy-weighted PUE / on-site water per IT kWh
   scope2_location_tco2 / grid_electricity_mwh   reported grid emission factor vs model CI
-  capacity_mw                     coverage: model MW of the matched facilities vs reported MW
+  capacity_mw                     coverage: model MW of the matched facilities vs reported MW (total power)
+  it_capacity_mw                  IT capacity in service in the reported year (used by experiments/paper_tables.py)
+  scope12_tco2, renewable_share   published carbon and contracted renewables (experiments/paper_tables.carbon_check)
 
 Two kinds of ratio are reported, model / reported:
   total     the totals as they stand (sensitive to how many facilities the account holds)
@@ -98,7 +100,7 @@ def compare(account: pd.DataFrame, reported: pd.DataFrame | None = None) -> pd.D
             continue
         rep_mw = vals.get("capacity_mw")
         for metric, v in vals.items():
-            if metric in ("capacity_mw", "scope2_location_tco2", "grid_electricity_mwh"):
+            if metric in ("capacity_mw", "it_capacity_mw", "scope2_location_tco2", "grid_electricity_mwh", "scope12_tco2", "renewable_share"):
                 continue
             mv = m[metric]
             per_mw = (mv / m["capacity_mw"]) / (v / rep_mw) if rep_mw and metric not in ("pue", "wue_l_per_kwh") else np.nan

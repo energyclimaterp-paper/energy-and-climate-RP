@@ -64,7 +64,7 @@ def candidate_cells(account: pd.DataFrame, g: dict) -> pd.DataFrame:
     return cells.astype({"basin_id": "int64", "n_plants": int, "n_existing_dc": int})
 
 
-def cell_wue(cells: pd.DataFrame, plants: pd.DataFrame, cfg: dict, year: int) -> pd.DataFrame:
+def cell_wue(cells: pd.DataFrame, plants: pd.DataFrame, cfg: dict, year: int, region: str | None = None) -> pd.DataFrame:
     """[state, basin_id, month, wue_l_per_kwh] of the new facility in each cell, by the account's own WUE model
     (water_onsite.wue_model, through account/wue.facility_month_wue): climate = the cooling-tower WUE at the
     cell's monthly wet-bulb temperature, read at the mean location of the cell's operating plants (NASA POWER,
@@ -75,7 +75,7 @@ def cell_wue(cells: pd.DataFrame, plants: pd.DataFrame, cfg: dict, year: int) ->
     loc = p.groupby(["state", "basin_id"], as_index=False)[["latitude", "longitude"]].mean()
     f = cells[["state", "basin_id"]].drop_duplicates().merge(loc, on=["state", "basin_id"], how="left")
     f["facility_id"] = f["state"].astype(str) + "|" + f["basin_id"].astype(str)
-    f["operator"] = ""
+    f["operator"], f["region"] = "", region                         # the region sets the share of the cooling-tower curve
     w = facility_month_wue(f, cfg, year)
     return f[["facility_id", "state", "basin_id"]].merge(w, on="facility_id")[["state", "basin_id", "month", "wue_l_per_kwh"]]
 
@@ -104,7 +104,7 @@ def score_cells(account: pd.DataFrame, legal: bool = True) -> pd.DataFrame:
     e_it = hrs.assign(e_it_mwh=S * util * hrs["hours"])[["month", "e_it_mwh"]]          # MWh-IT per month
 
     cf = g["basin_cf"][g["basin_cf"]["basin_id"].isin(cells["basin_id"])]
-    cw = cell_wue(cells, g["plants"], cfg, year)                    # the account's WUE model, per cell-month
+    cw = cell_wue(cells, g["plants"], cfg, year, region)             # the account's WUE model, per cell-month
     s1 = (cw.merge(cf, on=["basin_id", "month"]).merge(e_it, on="month")
           .assign(s1_l=lambda d: d["e_it_mwh"] * 1000 * d["wue_l_per_kwh"] * d["cf"])
           .groupby(["state", "basin_id"], as_index=False)["s1_l"].sum())               # before legal

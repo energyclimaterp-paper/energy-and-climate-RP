@@ -68,12 +68,9 @@ def assign_zone_and_basin(facilities: pd.DataFrame) -> pd.DataFrame:
 
 
 def build(config: dict | None = None) -> pd.DataFrame:
-    """Load the facility spine, attach zone_id + basin_id. Reads the L0 parquet if
-    present, else builds it in-memory."""
+    """The facility spine with zone_id + basin_id, always built from the list (never from an earlier run)."""
     from dcfootprint.io import facilities as fac_io
-    out = _repo_root() / "dcfootprint" / "outputs" / "interim" / "facilities.parquet"
-    fac = pd.read_parquet(out) if out.exists() else fac_io.build(config)
-    return assign_zone_and_basin(fac)
+    return assign_zone_and_basin(fac_io.build(config))
 
 
 if __name__ == "__main__":

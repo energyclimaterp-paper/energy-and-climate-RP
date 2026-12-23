@@ -1,0 +1,4 @@
+operator,period,it_mw,reported_GWh,reported_water_ML,"electricity, assumed / reported","on-site water, assumed / reported","electricity, averages / reported","on-site water, averages / reported"
+nxtra,FY2024-25,137.5,771.792,201.028,1.12367,4.01522,0.824025,1.79614
+ctrls,FY2023-24,87,389.655,409.037,1.4121,1.28495,1.03554,0.574801
+stt gdc,FY2024-25,165.6,878.788,298.595,1.18854,3.22861,0.871594,1.44427

@@ -74,7 +74,7 @@ STRUCTURAL = "rs_"          # draw-key prefix of a structural routing parameter 
 
 
 def _ranges(account: pd.DataFrame) -> dict:
-    b = _bands()
+    b = _bands(str(account["region"].iloc[0]) if "region" in account else None)
     unc = _cfg_params()["uncertainty"]
     ci_band = tuple(unc.get("ci_zone_band", (1.0, 1.0)))
     r = {}

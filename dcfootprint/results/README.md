@@ -2,7 +2,8 @@
 
 | Folder | What it is |
 |---|---|
-| [`round5_final/`](round5_final/) | **The canonical snapshot quoted in the paper.** India, US and EU. Frozen: never edited. |
+| [`paper/`](paper/) | **The paper's results**, on the checked data (December 2026): one CSV per table, `RESULTS.md`, the three accounts (`experiments/paper_tables.py`). Rewritten by each run until it is frozen for the submission |
+| [`round5_final/`](round5_final/) | The earlier phase's snapshot, India, US and EU. Frozen: never edited |
 | [`round6_robustness/`](round6_robustness/) | Robustness run: validation against operator reports, US on eGRID + EIA plant data, routing Monte Carlo, forecast value for routing, climate WUE, location sensitivity (`experiments/robustness_round6.py`) |
 | [`round7_fixes/`](round7_fixes/) | Round-7 bug fixes and consistency checks: capacity basis, ZLD physics, cold-weather WUE, siting carbon basis, Sobol, groundwater scope, status-quo routing baseline (`experiments/robustness_round7.py`) |
 | [`audit_ablations/`](audit_ablations/) | One-factor ablations on the round-7 accounts: what each assumption moves and what it does not (`experiments/audit_ablations.py`; summary in `docs/methodology.md`) |
