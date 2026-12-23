@@ -37,7 +37,7 @@ load (`settings.py`, pydantic). A few published totals that serve only as checks
 | L3 | Forecasts and 2030/2050 scenarios | `project/` |
 | L4 | Incidence matrices, basin budgets | `geo/incidence.py`, `project/recharge.py` |
 | L5 | Policy registry and regulatory gap | `policy/` |
-| L6 | Routing bound | `routing/` |
+| L6 | Load shifting: the paper's rule; the earlier phase's controller | `shifting.py`; `routing/` |
 | L7 | Levers, harm scorecard, groundwater overlay, siting; ranking with deterministic ties | `counterfactual/levers.py`, `decisions/` (`ranking.py`) |
 | L8 | Uncertainty: Monte Carlo and Sobol | `uncertainty/monte_carlo.py` |
 | L9 | Reports and figures | `viz/figures.py`, `pipeline.py`, `regions.py` |
@@ -159,6 +159,10 @@ efficient (correlation -0.8). In every case ratios leave 86 to 98 % of a site's 
 second method, a large pool of possible sites weighted by how well each fits the report, gives the same shares within 2
 points (`tests/test_reporting.py`).
 
+**One site as an example** (table 04c, `one_site`): the site of 10 MW or more whose shares lie closest to India's average, a 10 MW site in
+Kolkata. From outside its carbon could be 23 to 60 thousand tonnes a year, 24 to 60 with PUE and WUE, 32 to 44 with both totals, and 41 to
+44 once it is settled which plants supply it.
+
 **What would overturn it** (table 10f). For carbon, ratios come close to the totals only if outsiders already know how hard
 every site runs to within one or two percentage points. For scarce water about five points are enough as long as nobody says
 which power plants supply a site, because that is then most of what is left. Reports show 14 to 54 %. With three assumptions against the finding at once
@@ -183,6 +187,36 @@ limit on the power it counts (IT power, or the whole building's: Germany and Cal
 arithmetic: Germany's asks for electricity, PUE and WUE (water = WUE x electricity / PUE), and NITI Aayog's framework for
 each site's emissions with its CUE, PUE and WUE (IT electricity = emissions / CUE). Inside the model a
 complete set of perfect reports leaves nothing by construction; what matters is how much the incomplete ones leave.
+
+### Would moving computing help? (`shifting.py`, tables 08e to 08h)
+
+Every month, the part of each site's computing that can move goes to the sites with the lowest burden per unit of computing that still have
+room (at most 90 % full). Burden is scarce water plus carbon, each over its average. Computing moves among an operator's own sites or, as
+an upper limit, among all sites of a country; it never leaves the country. India and the US; the EU publishes no site locations.
+
+**Nobody reports how much of a site's computing can move**, so the result is given per share that can. Published figures run from 7.5 % of
+all work (offline data processing at Meta) to 40 % of all jobs (jobs at Google that may take a day; both in Acun et al. 2023). In
+colocation the customers own the servers (Ren and Islam 2014), so even an operator's own sites are an upper limit.
+
+| For every 10 % that can move | Scarce water | Carbon |
+|---|---|---|
+| India, own sites; all sites | −5.1 %; −6.6 % | 0.0 %; −0.5 % |
+| US, own sites; all sites | −5.0 %; −9.3 % | −0.9 %; −2.4 % |
+
+- **It follows the seasons.** A kWh of computing in Noida costs 968 litres-equivalent of scarce water in May and 17 in September, in Chennai
+  96 in May and 406 in August (table 08f). Moving once for the whole year saves less water (4.2 %) and adds 0.8 % carbon.
+- **Moving for carbon alone backfires on water:** India's scarce water rises by 8.3 % for 1.2 % less carbon, that of the US by 4.1 % for 2.0 %.
+- **No forecast is needed:** planned on last year's grid the saving is 4.8 % instead of 5.1 % (US 5.0 %).
+- **The extra power** may come only from the plants that follow demand. With coal and gas plants alone the saving is 4.5 % (US 4.2 %).
+  For India these plants' average carbon agrees with CEA's official operating margin within 2 % (`tests/test_shifting.py`).
+- **Which plants supply the sites** decides how much is saved: 1.2 % if one national grid does, 5.8 % if each state's own plants do.
+- **Site reports add little.** With nothing reported a planner reaches 86 % of the best plan's saving in India and more than 98 % in the US
+  (table 08h, 600 possible fleets as in the tests above). It never backfired.
+- **The simple rule is enough.** The Lyapunov controller of the earlier phase (below), which also watches each basin's water, saves 6.4 %
+  among all of India's sites against the rule's 6.6 %, the same in the US, and leaves the same water debt in the driest basins.
+
+The rule equals the optimum of a linear programme and the controller module's own simple rule (`tests/test_shifting.py`). What it leaves
+out: the power and the time it takes to move data and work, contracts, and laws on where data may be kept.
 
 ### Parameters (paper Table 2)
 

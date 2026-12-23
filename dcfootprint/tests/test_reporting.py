@@ -190,3 +190,14 @@ def test_the_central_table_and_the_laws_weight_the_sites_alike(left):
     row, m = R.laws(s, power, R.ranges(), t, law).iloc[0], R.average(t, s)
     for col, outcome in (("carbon", "carbon"), ("onsite", "on-site water"), ("scarce", "scarce water")):
         assert row[col] == pytest.approx(1 - m[(outcome, "silent", "both totals")])
+
+
+def test_the_example_site(left):
+    """The worked example: its range shrinks as in the test, and perfect reports with the grid side settled leave nothing."""
+    s, power, t = left
+    e = R.one_site(s, power, R.ranges(), t, min_mw=0.0, error=0.0, samples=60_000).set_index("it reports")
+    share = e.filter(like="range left")
+    assert (share.loc["nothing"] == 1.0).all() and share.loc["both totals, and the whole grid side"].max() < 1e-6
+    assert (share.loc["both totals"] <= share.loc["ratios"] + 0.02).all() and share.loc["electricity and PUE", "carbon, kt, range left"] <= 1.0
+    one = t.loc[e["site"].iloc[0]]
+    assert abs(share.loc["ratios", "carbon, kt, range left"] - one[("carbon", "silent", "ratios")]) < 0.12       # one true site, not the mean of many

@@ -5,6 +5,7 @@ which power plants supply it, how much water those plants use, and how reservoir
 has a range in parameters.yaml, taken from reports or the literature. A report fixes some of them.
 
   share_left        range of a site's result after a report / range before it, for each set of reported numbers
+  one_site          the same on one site, as an example in tonnes and litres: its range before and after each report
   size_limits       what share of the burden lies in sites above each size limit
   totals_only       error for one site when only company, state or country totals are published
   without_place     error for one site that reports both totals but not where it is
@@ -215,6 +216,44 @@ def share_left(sites: pd.DataFrame, power: dict, r: dict, error: float = 0.05, t
     t = pd.DataFrame([out[k] for k in kinds], index=sites.index)
     t.columns = pd.MultiIndex.from_tuples(t.columns, names=["outcome", "grid side", "report"])
     return t
+
+
+def one_site(sites: pd.DataFrame, power: dict, r: dict, left: pd.DataFrame, own: int = 0, min_mw: float = 10.0, error: float = 0.05,
+             samples: int = 400_000, seed: int = 1) -> pd.DataFrame:
+    """An example for the reader: the site of at least `min_mw` whose shares left (`left`, from share_left) lie closest to the
+    average of all sites; the largest if several do. What could its yearly carbon (kt), on-site water (million litres) and scarce water
+    (million m3-eq) be before and after each report, if it really runs at the most likely values and on grid reading `own`?"""
+    want = [(o, side, rep) for o in ("carbon", "scarce water") for side in ("silent", "supplying plants") for rep in ("ratios", "both totals")]
+    gap = pd.DataFrame({w: (left[w] - average(left, sites)[w]).abs() for w in want}).max(axis=1)[sites["mw"] >= min_mw].round(3)
+    best = gap[gap == gap.min()].index
+    i = sites["mw"].reindex(best).idxmax()
+    k, s, G = sites.index.get_loc(i), sites.loc[i], power["c"].shape[1]
+    c, sc, sh = (power[x][k] for x in ("c", "s", "s_h"))
+    rng, shape = np.random.default_rng(seed), (1, samples)
+    U, P, W, E = (_draw(rng, r[x], shape) for x in ("use", "pue", "water", "plants"))
+    H, g, known = rng.random(shape), rng.integers(0, G, shape), np.full(shape, own)
+    err = 1.0 + rng.normal(0.0, error / 1.96, (2, *shape))
+    sides = {"": (E, H, g), ", and which plants supply it": (E, H, known), ", and the whole grid side": (np.ones(shape), np.ones(shape), known)}
+    rows, first = [], {}
+    for rep in REPORTS:
+        u, p, w, wt = _known(rep, U, P, W, 1.0, 1.0, 1.0, r, err)
+        for side, (e, h, q) in sides.items():
+            if side and rep != "both totals":
+                continue
+            row = {"site": i, "it_mw": s["mw"], "it reports": rep + side}
+            for name, v in (("carbon, kt", u * p * c[q] / 1e3), ("on-site water, million L", u * w * s["onsite"] / 1e3),
+                            ("scarce water, million m3-eq", (u * w * s["onsite_s"] + u * p * (sc[q] * e + sh[q] * h)) / 1e6)):
+                v = np.broadcast_to(v, shape)[0]
+                if wt is None:
+                    lo, hi = np.quantile(v, [0.05, 0.95])
+                else:
+                    o = np.argsort(v)
+                    t = np.cumsum(wt[0][o])
+                    lo, hi = v[o][np.searchsorted(t, [0.05 * t[-1], 0.95 * t[-1]])]
+                first.setdefault(name, hi - lo)
+                row |= {f"{name}, from": lo, f"{name}, to": hi, f"{name}, range left": (hi - lo) / first[name]}
+            rows.append(row)
+    return pd.DataFrame(rows)
 
 
 def if_contracts_count(r: dict, share: tuple, error: float = 0.05, truths: int = 1000, samples: int = 2000, seed: int = 1) -> pd.DataFrame:

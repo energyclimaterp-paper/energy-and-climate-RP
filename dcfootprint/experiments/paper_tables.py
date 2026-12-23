@@ -264,6 +264,7 @@ def reporting(region: str, a: pd.DataFrame, changes: dict | None = None, error: 
                                                for side, settled in (("grid silent", False), ("grid settled", True))}, axis=1)
                               for case, k in cases.items()}, names=["burden", "sizes", "report"])
     out["fix"] = R.what_to_fix(sites, power, r, default_reading=own)
+    out["example"] = R.one_site(sites, power, r, left, own=own)
     out["laws"] = R.laws(sites, power, r, left, R.load_laws(), default_reading=own)
     return out
 
@@ -560,6 +561,7 @@ def main() -> None:
         "03_three_regions": three_regions(accounts),
         "04_what_each_number_reveals_india": reveals(in_),
         "04b_what_each_number_reveals_us": reveals(us),
+        "04c_one_site_as_an_example": in_["example"],
         "05_size_limits": sizes(accounts),
         "05b_eu_size_check": eu_size_check(),
         "06_site_company_state_country": pd.DataFrame({"India": in_["totals"], "US": us["totals"], "India, a company's sites alike": in_["totals, alike"],

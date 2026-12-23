@@ -7,7 +7,7 @@ licence applies to its data and to values derived from it.
 
 ## Behind the paper's results
 
-These are the inputs that `experiments/paper_tables.py` opens (traced on 23 December 2026).
+These are the inputs that `experiments/paper_tables.py` opens (traced on 23 December 2026; the load shifting on 24 December).
 
 | Question it answers | Dataset | Coverage | Source |
 |---|---|---|---|
@@ -35,11 +35,13 @@ Institute 2024).
 **Checks only:** Electricity Maps (a second estimate of India's grid carbon, table 10c), CEA's official national average,
 EIA's water types (the sea-cooling rule), Epoch AI (sizes of US AI campuses).
 
-**One table only:** where to build (08b) also reads Aqueduct 4.0 and AWARE's intermediate variables.
+**One or two tables only:** where to build (08b) also reads Aqueduct 4.0. Load shifting (08g) reads AWARE's intermediate variables, the water
+left in each basin and month, for the controller it is compared with; the published scarcity factors follow from them within 0.5 % in all
+112,872 basin-months. It also reads the 2023 files of EIA-923 and of the cooling water, for a plan made on last year's grid.
 
 ## Only in the project's earlier phase
 
-Load shifting, siting for 2030 and 2050, forecasting and the groundwater overlay (rounds 5 to 7) also used these:
+The controller for load shifting, siting for 2030 and 2050, forecasting and the groundwater overlay (rounds 5 to 7) also used these:
 
 | Dataset | Used for | Source |
 |---|---|---|
