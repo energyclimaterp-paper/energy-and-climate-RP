@@ -72,7 +72,10 @@ def load_raw(region: str = "India", path: str | Path | None = None) -> pd.DataFr
         f = f.groupby(keys, as_index=False)["Value"].sum()
         tot_em = (f[f["Category"].eq("Power sector emissions")].groupby(["State", "date", "Date"], as_index=False)["Value"].sum()
                   .assign(Category="Power sector emissions", Subcategory="Total", Variable="Total emissions", Unit="ktCO2"))
-        df = pd.concat([df[~fuel & ~df["Unit"].eq("%")], f, tot_em], ignore_index=True)
+        # the release also carries aggregate rows named Coal and Wind; the parts above already add up to them
+        rest = df[~fuel & ~df["Unit"].eq("%")]
+        rest = rest[~(rest["Subcategory"].eq("Aggregate fuel") & rest["Variable"].isin(_FUELS))]
+        df = pd.concat([rest, f, tot_em], ignore_index=True)
     return _drop_impossible_zero_ci(df)
 
 
