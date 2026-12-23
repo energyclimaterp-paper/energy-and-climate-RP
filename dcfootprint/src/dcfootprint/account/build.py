@@ -37,10 +37,11 @@ def load_params() -> dict:
 
 
 @lru_cache(maxsize=8)
-def grid_tables(zone: str, year: int, region: str = "India") -> dict:
+def grid_tables(zone: str, year: int, region: str = "India", water_zone: str | None = None) -> dict:
     """Zone-month grid inputs shared by the account, routing and siting:
     ci [zone_id, month, ci_gco2_per_kwh, ci_source], grid_water [zone_id, month, ewif...,
-    sewif...], plants (GEM operating, with basin_id), fuel_cf."""
+    sewif...], plants (GEM operating, with basin_id), fuel_cf. For India, water_zone 'region' (grid.water_zone)
+    takes the water of the whole regional grid a state belongs to, the grid its carbon intensity already uses."""
     from dcfootprint.geo import generation_basins as gb
     from dcfootprint.geo import join as gj
     params = load_params()
@@ -53,6 +54,15 @@ def grid_tables(zone: str, year: int, region: str = "India") -> dict:
     fuel_cf = gb.fuel_basin_cf(plants, cf, params["grid"]["gem_type_to_fuel"], zone)
     from dcfootprint.settings import ewif_coefficients
     gw = gb.zone_month_grid_water(shares, fuel_cf, ewif_coefficients(region, params), zone)
+    if region == "India" and zone == "state" and (water_zone or params["grid"].get("water_zone", "zone")) == "region":
+        from dcfootprint.io.electricitymaps import STATE_TO_EM
+        pool = lambda s: s.map(lambda x: STATE_TO_EM.get(x, x))            # a state outside the five grids keeps its own
+        rs = ember.zone_month_fuel_shares(raw.assign(State=pool(raw["State"])), year, zone)
+        where = pool(plants["state"].fillna(plants["gadm_state"]))         # a plant between two states of one grid counts
+        rf = gb.fuel_basin_cf(plants.assign(state=where), cf, params["grid"]["gem_type_to_fuel"], zone)
+        rw = gb.zone_month_grid_water(rs, rf, ewif_coefficients(region, params), zone).rename(columns={"zone_id": "_grid"})
+        gw = (gw[["zone_id", "month"]].assign(_grid=pool(gw["zone_id"])).merge(rw, on=["_grid", "month"], how="left")
+              .drop(columns="_grid"))
     from dcfootprint.validation import schemas
     schemas.GridWater.validate(gw)
     schemas.GemPlants.validate(plants)

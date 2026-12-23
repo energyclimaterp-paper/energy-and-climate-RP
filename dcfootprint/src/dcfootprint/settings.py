@@ -122,6 +122,7 @@ class Override(_M):
 
 class Grid(_M):
     zone: Literal["state", "national"]
+    water_zone: Literal["zone", "region"] = "zone"   # India's power-plant water: own state's plants, or the regional grid
     carbon_basis: Literal["generation", "consumption"] = "generation"
     account_year: int = Field(ge=2019, le=2025)
     gem_path: str

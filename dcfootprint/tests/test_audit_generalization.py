@@ -201,6 +201,8 @@ def test_only_data_access_errors_switch_the_carbon_basis(monkeypatch):
     def no_key(*_):
         raise OSError("HTTP 401")
     monkeypatch.setattr(em, "apply_consumption_ci", no_key)
+    assert p["grid"]["allow_generation_fallback"] is False                      # the paper's run must stop instead
+    p["grid"]["allow_generation_fallback"] = True
     out, basis = build.charged_ci(ci, "India", 2024, p)
     assert basis.startswith("generation (consumption unavailable") and out.equals(ci)
     p["grid"]["allow_generation_fallback"] = False

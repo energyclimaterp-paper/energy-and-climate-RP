@@ -34,9 +34,10 @@ EM_ZONES = ["IN-NO", "IN-WE", "IN-SO", "IN-EA", "IN-NE"]
 STATE_TO_EM = {
     "Delhi": "IN-NO", "Haryana": "IN-NO", "Punjab": "IN-NO", "Rajasthan": "IN-NO",
     "Uttar Pradesh": "IN-NO", "Uttarakhand": "IN-NO", "Himachal Pradesh": "IN-NO",
-    "Jammu and Kashmir": "IN-NO", "Chandigarh": "IN-NO",
+    "Jammu and Kashmir": "IN-NO", "Ladakh": "IN-NO", "Chandigarh": "IN-NO",
     "Maharashtra": "IN-WE", "Gujarat": "IN-WE", "Madhya Pradesh": "IN-WE",
     "Chhattisgarh": "IN-WE", "Goa": "IN-WE", "Dadra and Nagar Haveli": "IN-WE",
+    "Dadra and Nagar Haveli and Daman and Diu": "IN-WE", "Daman and Diu": "IN-WE",
     "Tamil Nadu": "IN-SO", "Karnataka": "IN-SO", "Kerala": "IN-SO", "Andhra Pradesh": "IN-SO",
     "Telangana": "IN-SO", "Puducherry": "IN-SO",
     "West Bengal": "IN-EA", "Bihar": "IN-EA", "Jharkhand": "IN-EA", "Odisha": "IN-EA",

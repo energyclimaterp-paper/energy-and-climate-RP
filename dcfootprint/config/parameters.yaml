@@ -115,6 +115,9 @@ water_grid:               # scope-2 EWIF = sum(fuel_share * macknick_coeff)
 # CEA national-annual EF is kept only as a cross-check when data/cea/ is present.
 grid:
   zone: state
+  # Grid behind INDIA's power-plant water: region = the five regional grids, the same ones its carbon intensity uses;
+  # zone = each state's own plants (rounds 5-7), which put carbon and water of one site on two different grids.
+  water_zone: region
   # India carbon basis: generation = Ember state own-generation mix (R2 caveat); consumption =
   # Electricity Maps regional flow-traced (import-adjusted) CI, which removes R2. Falls back to
   # generation if the EM key/cache is absent. US/EU unaffected (EM covers India zones only).
@@ -122,7 +125,7 @@ grid:
   # If Electricity Maps cannot be reached (no key, no cache, no network): true = fall back to Ember
   # generation CI and record the basis in the results label; false = fail. Only data-access errors fall
   # back; any other error propagates (account/build.charged_ci).
-  allow_generation_fallback: true
+  allow_generation_fallback: false
   # A state's renewable-SUPPLY mandate (config/legal_constraints.csv re_share_min) cuts a facility's charged
   # carbon by re_share_min x this credit, in siting (a new facility) and routing (existing ones) alike.
   # 1.0 = round-7 behaviour (the whole mandate credited against the CHARGED intensity). India's charged CI
