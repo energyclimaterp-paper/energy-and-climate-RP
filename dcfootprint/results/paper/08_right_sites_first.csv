@@ -1,0 +1,6 @@
+report,"right_sites, grid silent","right_state_first, grid silent","right_sites, grid settled","right_state_first, grid settled"
+nothing,0.66955,0.64,0.7977,0.969
+ratios,0.6943,0.64,0.81675,0.9685
+electricity,0.7587,0.6385,0.9333,0.9835
+on-site water,0.7232,0.639,0.85695,0.977
+both totals,0.77425,0.6355,1,1

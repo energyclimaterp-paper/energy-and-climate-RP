@@ -1,0 +1,4 @@
+region,sites,it_mw,TWh,carbon_Mt,g_per_kWh,onsite_L_per_kWh,offsite_L_per_kWh,scarce_Leq_per_kWh,scarce_million_m3eq,power_plants_share_of_scarce,onsite_litres_in_capped_months
+India,89,1263.52,5.50498,3.33802,606.364,0.449529,3.19688,118.77,653.828,0.839457,0.393452
+US,235,8023.2,35.3363,11.0105,311.593,0.325308,2.93656,38.4217,1357.68,0.870795,0.118963
+EU,21,3738.87,14.088,3.34901,237.721,0.441751,2.58728,10.784,151.925,0.839863,0

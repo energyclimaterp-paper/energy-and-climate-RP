@@ -1,0 +1,21 @@
+outcome,report,silent,supplying plants,plants' water use,reservoir rule
+carbon,nothing,1,1,1,1
+carbon,ratios,0.944586,0.944586,0.944586,0.944586
+carbon,electricity,0.0972207,0.0972207,0.0972207,0.0972207
+carbon,on-site water,0.877269,0.877269,0.877269,0.877269
+carbon,both totals,0.0969845,0.0969845,0.0969845,0.0969845
+on-site water,nothing,1,1,1,1
+on-site water,ratios,0.506732,0.506732,0.506732,0.506732
+on-site water,electricity,0.884321,0.884321,0.884321,0.884321
+on-site water,on-site water,0.0523377,0.0523377,0.0523377,0.0523377
+on-site water,both totals,0.0523631,0.0523631,0.0523631,0.0523631
+total water,nothing,1,1,0.98609,0.768361
+total water,ratios,0.946523,0.946523,0.931222,0.703668
+total water,electricity,0.638425,0.638425,0.604456,0.255244
+total water,on-site water,0.81202,0.81202,0.789623,0.52608
+total water,both totals,0.560522,0.560522,0.5022,0.0605017
+scarce water,nothing,1,1,0.979248,0.846212
+scarce water,ratios,0.939358,0.939358,0.917478,0.775997
+scarce water,electricity,0.573736,0.573736,0.52306,0.272004
+scarce water,on-site water,0.788658,0.788658,0.758347,0.58613
+scarce water,both totals,0.48892,0.48892,0.413779,0.0673814

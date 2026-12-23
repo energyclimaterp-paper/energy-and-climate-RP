@@ -1,0 +1,9 @@
+rule,limit_mw,sites,carbon,onsite,scarce,scarce_grid_settled,scarce_public,right_sites,right_sites_grid_settled
+"Efficiency ratios only, every site",0,89,0.045517,0.503321,0.0436618,0.352032,0.0436618,0.6943,0.81675
+California AB 1577,10,43,0.64818,0.0980048,0.233989,0.69845,0,0.7587,0.9333
+California AB 2619,0,89,0.11235,0.948741,0.155613,0.517048,0,0.7232,0.85695
+"California, both laws",10,43,0.663642,0.948744,0.299103,0.884319,0,0.77425,1
+EU Regulation 2024/1364,0.5,87,0.750345,0.948419,0.3214,0.944104,0.0436495,0.77425,1
+"Germany, Energy Efficiency Act 2023",0.3,88,0.750535,0.948649,0.32145,0.944203,0.32145,0.77425,1
+"Both totals, published, from 5 MW",5,56,0.702729,0.885079,0.29768,0.893518,0.29768,0.77425,1
+"Both totals, published, from 10 MW",10,43,0.648256,0.81779,0.277407,0.851701,0.277407,0.77425,1
