@@ -281,8 +281,11 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | plants use 35% more water | 4.16 | 800 | 0.823 | 0.83 | 0.896 | 0.914 |
 | power from the own state | 4.28 | 541 | 0.739 | 0.832 | 0.892 | 0.913 |
 | power from the national grid | 4.21 | 760 | 0.814 | 0.877 | 0.91 | 0.911 |
+| the regional grid of 2022 | 4.19 | 762 | 0.814 | 0.831 | 0.894 | 0.915 |
+| the regional grid of 2023 | 4.23 | 689 | 0.795 | 0.829 | 0.895 | 0.915 |
 | power lost in the wires counted | 5.02 | 805 | 0.824 | 0.828 | 0.895 | 0.914 |
 | on-site months at the scarcity cap left out | 4.16 | 561 | 0.981 | 0.816 | 0.893 | 0.914 |
+| with the sites that publish no size, filling the market | 5.87 | 972 | 0.791 | 0.761 | 0.925 | 0.939 |
 | 1,000 redrawn site lists, 5th percentile | 3.51 | 570 | 0.766 | 0.743 | 0.851 | 0.88 |
 | 1,000 redrawn site lists, 95th percentile | 4.87 | 826 | 0.822 | 0.905 | 0.928 | 0.939 |
 | one operator left out, lowest | 3.35 | 562 | 0.777 | 0.801 | 0.885 | 0.907 |
@@ -301,6 +304,22 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | every value in the ranges equally likely | 0.919 | 0.197 | 0.941 | 0.657 | 0.573 | 0.32 | 0.0451 |
 | busy sites much more efficient | 0.857 | 0.342 | 0.882 | 0.81 | 0.737 | 0.395 | 0.0612 |
 | sizes as uncertain as in our first list | 0.977 | 0.166 | 0.981 | 0.565 | 0.519 | 0.263 | 0.0415 |
+| three things against us at once: use level 24-44%, busy sites much more efficient, reports off by 10% | 0.985 | 0.734 | 0.914 | 0.971 | 0.877 | 0.496 | 0.128 |
+
+## 10f_how_well_must_the_use_level_be_known
+
+| region | use level known to lie at | ratios, carbon | both totals, carbon | ratios, scarce water | both totals, scarce water |
+| --- | --- | --- | --- | --- | --- |
+| India | 15 to 55 % (the paper's range) | 0.949 | 0.257 | 0.954 | 0.669 |
+| India | 24 to 44 % | 0.86 | 0.388 | 0.916 | 0.805 |
+| India | 28 to 38 % | 0.724 | 0.481 | 0.893 | 0.86 |
+| India | 31 to 35 % | 0.591 | 0.525 | 0.883 | 0.874 |
+| India | 32 to 34 % | 0.555 | 0.528 | 0.882 | 0.868 |
+| US | 15 to 55 % (the paper's range) | 0.943 | 0.0988 | 0.939 | 0.53 |
+| US | 24 to 44 % | 0.823 | 0.165 | 0.876 | 0.683 |
+| US | 28 to 38 % | 0.607 | 0.225 | 0.824 | 0.759 |
+| US | 31 to 35 % | 0.372 | 0.256 | 0.801 | 0.785 |
+| US | 32 to 34 % | 0.303 | 0.26 | 0.797 | 0.783 |
 
 ## 10c_data_choices
 
