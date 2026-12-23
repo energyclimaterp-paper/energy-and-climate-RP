@@ -38,9 +38,6 @@ EU_CLASSES = [(0.1, 0.5, 101), (0.5, 1, 140), (1, 2, 185), (2, 10, 217), (10, np
 # high-voltage lines alone lose about 3.5 %). The account counts power at the site's meter, as scope 2 does.
 WIRE_LOSS = 0.17
 
-# Settings swept in the decision tables.
-RENEWABLE_CREDITS = (1.0, 0.5, 0.0)
-
 # The reporting tests start from a world without reports, so in them no company has figures of its own.
 NO_REPORTS = {"water_onsite.wue_by_operator": {}, "energy.pue.by_operator": {}}
 
@@ -245,8 +242,13 @@ def reporting(region: str, a: pd.DataFrame, changes: dict | None = None, error: 
     groups = {"country totals": pd.Series("x", index=sites.index), "state totals": sites["state"], "company totals": sites["operator"]}
     out["totals"] = R.totals_only(sites, power, r, groups, default_reading=own)
     out["totals, alike"] = R.totals_only(sites, power, r, groups, default_reading=own, alike=ALIKE)
-    out["sites"] = pd.concat({name: R.right_sites(sites, power, r, default_reading=own, grid_settled=settled)
-                              for name, settled in (("silent", False), ("settled", True))}, axis=1)
+    cases = {("scarce water", "known"): {}, ("carbon", "known"): {"outcome": "carbon"}}
+    if region == "India":
+        cases[("scarce water", "as uncertain as in our first list")] = {"listed": size_errors()}
+    out["sites"] = pd.concat({case: pd.concat({side: R.right_sites(sites, power, r, default_reading=own, grid_settled=settled, **k)
+                                               for side, settled in (("grid silent", False), ("grid settled", True))}, axis=1)
+                              for case, k in cases.items()}, names=["burden", "sizes", "report"])
+    out["fix"] = R.what_to_fix(sites, power, r, default_reading=own)
     out["laws"] = R.laws(sites, power, r, left, R.load_laws(), default_reading=own)
     return out
 
@@ -260,22 +262,30 @@ def states_by_reading(a: pd.DataFrame, grids: dict) -> pd.DataFrame:
     return pd.DataFrame(share | {f"{k}, L-eq per kWh": v / mwh for k, v in by_state.items()})
 
 
-# =========================================================================== 4 decisions (modules of the earlier phase)
-def where_to_build(a: pd.DataFrame, credit: float) -> dict:
-    """Rank places for a new 150 MW site (decisions/siting.py). Gujarat makes approved projects of that size use 51 %
-    renewable power; `credit` = how much of it counts as the site's own: the 'which plants supply it' question."""
-    from dcfootprint.decisions.siting import rank_sites
-    with_settings({"grid.re_supply_carbon_credit": credit, "siting.new_facility_mw": 150})
-    top = rank_sites(a)["headline"].head(10)["state"].value_counts()
-    return {"share of the state's renewables credited to the site": credit, "ten best places": ", ".join(f"{k} {v}" for k, v in top.items())}
+# =========================================================================== 4 decisions
+def where_to_build(a: pd.DataFrame) -> pd.DataFrame:
+    """What a kWh costs at an average site in each state that has data centres, under each reading of the grid. `a` is the
+    account without any company's own figures, because a new site has none yet."""
+    s, _ = R.site_table(a)
+    out, mwh = {}, s.groupby("state")["mwh"].sum()
+    for k, g in R.india_readings(a).items():
+        out[f"{k}, g CO2 per kWh"] = g["c"].groupby(s["state"]).sum() / mwh * 1000
+        out[f"{k}, L-eq per kWh"] = (s["onsite_s"] + g["s"] + g["s_h"]).groupby(s["state"]).sum() / mwh
+    return pd.DataFrame(out).sort_values("regional grid, L-eq per kWh").reset_index()
 
 
-def cooling_or_power(changes: dict) -> dict:
-    """Does a site's scarce water come from its cooling or from its power?"""
-    s = account_under(changes).groupby("facility_id")[["water_scarcity_onsite_l_eq", "water_scarcity_grid_l_eq"]].sum()
-    cooling, power = s.iloc[:, 0], s.iloc[:, 1]
-    return {"cooling's share, all sites": cooling.sum() / (cooling.sum() + power.sum()), "sites": len(s),
-            "sites where cooling is more than half": int((cooling > power).sum())}
+def cooling_or_power(a: pd.DataFrame, grids: dict, towers: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Does the scarce water come from the sites' cooling or from their power? Under each reading of the grid, with and
+    without reservoir evaporation, and for other assumptions on cooling (`towers`: accounts under those)."""
+    def row(plants, dams, cooling, on, off):
+        return {"supplying plants": plants, "reservoirs": dams, "cooling": cooling, "cooling's share, all sites": on.sum() / (on.sum() + off.sum()),
+                "sites": len(on), "sites where cooling is more than half": int((on > off).sum())}
+    s, _ = R.site_table(a)
+    rows = [row(k, dams, "as in the account", s["onsite_s"], g["s"] + x * g["s_h"]) for k, g in grids.items() for dams, x in (("counted", 1), ("not counted", 0))]
+    for name, other in towers.items():
+        t, _ = R.site_table(other)
+        rows.append(row("regional grid", "counted", name, t["onsite_s"], t["scarce"] - t["onsite_s"]))
+    return pd.DataFrame(rows)
 
 
 # =========================================================================== 6 robustness
@@ -438,11 +448,10 @@ def main() -> None:
     accounts = dict(zip(REGIONS, first))
     india = accounts["India"]
     grids = R.india_readings(india)
-    towers = [k for k in DATA_CHOICES if k in ("the account", "no site uses water for cooling", "cooling towers at every site")]
     jobs = {"tests": [("reporting", "India", silent), ("reporting", "US", us_silent)],
-            "build": [("where_to_build", india, c) for c in RENEWABLE_CREDITS],
+            "build": [("where_to_build", silent)],
             "check": [("check",), ("measured",)],
-            "cooling": [("cooling_or_power", DATA_CHOICES[k]) for k in towers],
+            "towers": [("account_under", DATA_CHOICES["cooling towers at every site"])],
             "headlines": [("headline_variants", india, grids)],
             "choices": [("data_choice", c) for c in DATA_CHOICES.values()],
             "us_choices": [("us_choice", c) for c in US_CHOICES.values()],
@@ -453,8 +462,8 @@ def main() -> None:
     in_, us = done["tests"]
     choices, us_choices = pd.DataFrame(done["choices"], index=list(DATA_CHOICES)), pd.DataFrame(done["us_choices"], index=list(US_CHOICES))
 
-    right = in_["sites"].copy()
-    right.columns = [f"{what}, grid {side}" for side, what in right.columns]
+    right = pd.concat({"India": in_["sites"], "US": us["sites"]}, names=["region"])
+    right.columns = [f"{what}, {side}" for side, what in right.columns]
     tables = {
         "01_burden_by_state": burden(india, "state"),
         "01b_burden_by_site": burden(india, ["facility_id", "operator", "city", "state"]),
@@ -470,9 +479,10 @@ def main() -> None:
                                                         "US, a company's sites alike": us["totals, alike"]}).rename_axis("published").reset_index(),
         "06b_does_the_place_matter": places(accounts),
         "07_states_by_grid_reading": states_by_reading(india, grids).sort_values("regional grid", ascending=False).reset_index(),
-        "08_right_sites_first": right.rename_axis("report").reset_index(),
-        "08b_where_to_build": pd.DataFrame(done["build"]),
-        "08c_cooling_or_power": pd.DataFrame(done["cooling"], index=towers).rename_axis("cooling").reset_index(),
+        "08_right_sites_first": right.reset_index(),
+        "08b_where_to_build": done["build"][0],
+        "08c_cooling_or_power": cooling_or_power(india, grids, {"cooling towers at every site": done["towers"][0]}),
+        "08d_what_to_fix_at_a_site": pd.concat({"India": in_["fix"], "US": us["fix"]}, names=["region", "report"]).reset_index(),
         "09_laws_india": in_["laws"],
         "09b_laws_us": us["laws"],
         "10_robustness_headlines": done["headlines"][0].rename_axis("changed").reset_index(),

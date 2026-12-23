@@ -159,7 +159,14 @@ efficient (correlation -0.8). In every case ratios leave 86 to 98 % of a site's 
 second method, a large pool of possible sites weighted by how well each fits the report, gives the same shares within 2
 points (`tests/test_reporting.py`).
 
-`right_sites` ranks sites as an official would with the same reports and counts how many of the ten heaviest it finds;
+**Would it change a decision?** `right_sites` ranks sites as an official would with the same reports. It counts how many of
+the ten heaviest are found and how much of their burden the ten chosen sites carry (`reached`), for scarce water and for
+carbon, and also for an official whose list has sizes as uncertain as our first one (table 08). `what_to_fix` asks whether
+an official would know if a site's scarce water comes mainly from its cooling or from its power supply (table 08d). How hard
+the site runs cancels out there, so PUE and WUE tell as much as the totals. Two decisions depend on the grid side alone:
+which state a kWh costs least in (table 08b) and whether cooling or power leads (table 08c), both shown under every reading
+of the grid. The siting module of the earlier phase (`decisions/siting.py`) isn't used here: it scores each state's own
+share of fossil plants, while the account takes the whole regional grid.
 `laws` applies each rule in [`config/laws.csv`](../dcfootprint/config/laws.csv) to a list of sites. Inside the model a
 complete set of perfect reports leaves nothing by construction; what matters is how much the incomplete ones leave.
 

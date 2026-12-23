@@ -51,9 +51,24 @@ def test_more_information_never_leaves_more(left):
 
 def test_the_right_sites_are_found_once_everything_is_known():
     s, power = made_up(30)
-    t = R.right_sites(s, power, R.ranges(), top=5, draws=300, default_reading=1, grid_settled=True)
-    assert t.loc["both totals", "right_sites"] == 1.0 and t.loc["both totals", "right_state_first"] == 1.0
-    assert t.loc["nothing", "right_sites"] < 1.0
+    for outcome in ("scarce water", "carbon"):
+        t = R.right_sites(s, power, R.ranges(), top=5, draws=300, default_reading=1, grid_settled=True, outcome=outcome)
+        assert (t.loc["both totals"] == 1.0).all()
+        assert t.loc["nothing", "right_sites"] < t.loc["nothing", "reached"] < 1.0           # a wrong pick is still a large site
+
+
+def test_wrong_sizes_hurt_only_while_nobody_reports_a_total():
+    s, power = made_up(30)
+    know, list_ = (R.right_sites(s, power, R.ranges(), top=5, draws=600, default_reading=1, grid_settled=True, listed=x) for x in (None, np.array([0.3, 1.0, 1.0, 1.6])))
+    assert (list_.loc[["nothing", "ratios"], "reached"] < know.loc[["nothing", "ratios"], "reached"] - 0.02).all()
+    assert list_.loc["both totals", "reached"] == 1.0
+
+
+def test_ratios_tell_what_to_fix_as_well_as_totals():
+    s, power = made_up(30)
+    t = R.what_to_fix(s, power, R.ranges(), draws=600, default_reading=1)
+    assert t.loc["ratios"].equals(t.loc["both totals"]) and t.loc["ratios", "grid settled"] == 1.0
+    assert t.loc["nothing", "grid settled"] < 1.0
 
 
 def test_totals_shared_out_beat_nothing_only_with_detail():

@@ -9,6 +9,7 @@ has a range in parameters.yaml, taken from reports or the literature. A report f
   totals_only       error for one site when only company, state or country totals are published
   without_place     error for one site that reports both totals but not where it is
   right_sites       would an official who ranks sites by burden pick the right ones?
+  what_to_fix       would an official know whether a site's cooling or its power supply comes first?
   laws              the same tests for each existing law (config/laws.csv)
   if_contracts_count  what a rule must also ask for if renewable power bought by contract counts as zero carbon
 
@@ -253,15 +254,18 @@ def size_limits(sites: pd.DataFrame, limits=(0.3, 0.5, 1, 2, 5, 10, 25, 50, 75, 
 
 
 # --------------------------------------------------------------------------- tests 3 and 4: detail, and decisions
-def _fleet(sites, power, r, draws, seed, default_reading):
-    """Many possible fleets: use, PUE and water differ by site; the grid side is the same for the whole country."""
+def _fleet(sites, power, r, draws, seed, default_reading, outcome="scarce water"):
+    """Many possible fleets: use, PUE and water differ by site; the grid side is the same for the whole country, and every
+    reading of the grid comes up equally often. Burden = use x water x a + use x PUE x b (carbon has no on-site part)."""
     rng = np.random.default_rng(seed)
     n, G = len(sites), power["c"].shape[1]
     U, P, W = (_draw(rng, r[k], (draws, n)) for k in ("use", "pue", "water"))
-    E, H, g = _draw(rng, r["plants"], (draws, 1)), rng.random((draws, 1)), rng.integers(0, G, draws)
+    E, H, g = _draw(rng, r["plants"], (draws, 1)), rng.random((draws, 1)), rng.permutation(np.arange(draws) % G)
+    mean = {k: sum(r[k]) / 3 for k in r}
+    if outcome == "carbon":
+        return U, P, W, np.zeros(n), power["c"][:, g].T, power["c"][:, default_reading], mean
     a = sites["onsite_s"].to_numpy(float)
     b = power["s"][:, g].T * E + power["s_h"][:, g].T * H                       # what the grid really is
-    mean = {k: sum(r[k]) / 3 for k in r}
     b0 = power["s"][:, default_reading] * mean["plants"] + power["s_h"][:, default_reading] * 0.5   # what an outsider assumes
     return U, P, W, a, b, b0, mean
 
@@ -306,11 +310,14 @@ def without_place(sites: pd.DataFrame, groups: dict[str, pd.Series]) -> pd.DataF
 
 
 def right_sites(sites: pd.DataFrame, power: dict, r: dict, reports: dict[str, np.ndarray] | None = None, top: int = 10,
-                draws: int = 2000, seed: int = 11, default_reading: int = 0, grid_settled: bool = False) -> pd.DataFrame:
-    """An official wants the `top` sites with the largest scarce-water burden and ranks them by the best estimate
-    the reports allow. reports = {name: one entry of REPORTS per site}. Gives the share of the true top sites that
-    are found, and the chance of naming the right state first. grid_settled: the official knows the power side."""
-    U, P, W, a, b, b0, m = _fleet(sites, power, r, draws, seed, default_reading)
+                draws: int = 6000, seed: int = 11, default_reading: int = 0, grid_settled: bool = False,
+                outcome: str = "scarce water", listed: np.ndarray | None = None) -> pd.DataFrame:
+    """An official wants the `top` sites with the largest burden (`outcome`: scarce water or carbon) and ranks them by the
+    best estimate the reports allow. reports = {name: one entry of REPORTS per site}. grid_settled: the official knows
+    the power side. listed: real over listed size, if the official only has a list whose sizes are off by such factors;
+    a total makes the size unnecessary, a ratio doesn't. Gives right_sites = share of the true top sites found, reached =
+    the burden of the sites picked over that of the true top, and the chance of naming the right state first."""
+    U, P, W, a, b, b0, m = _fleet(sites, power, r, draws, seed, default_reading, outcome)
     b0 = b if grid_settled else b0
     truth = U * W * a + U * P * b
     n = len(sites)
@@ -325,6 +332,9 @@ def right_sites(sites: pd.DataFrame, power: dict, r: dict, reports: dict[str, np
     est = {"nothing": np.broadcast_to(m["use"] * (m["water"] * a + m["pue"] * b0), truth.shape), "ratios": m["use"] * (W * a + P * b0),
            "electricity": np.interp(U * P, grid, by_pue) * m["water"] * a + U * P * b0,
            "on-site water": U * W * a + np.interp(U * W, grid, by_water) * m["pue"] * b0, "both totals": U * W * a + U * P * b0}
+    if listed is not None:
+        off = np.random.default_rng(seed + 1).choice(listed, truth.shape)
+        est["nothing"], est["ratios"] = est["nothing"] / off, est["ratios"] / off
     reports = {k: np.full(n, k) for k in REPORTS} if reports is None else reports
     best = np.argsort(-truth, axis=1)[:, :top]
     st = pd.get_dummies(sites["state"]).to_numpy(float)
@@ -334,8 +344,21 @@ def right_sites(sites: pd.DataFrame, power: dict, r: dict, reports: dict[str, np
         x = np.select([rep == k for k in REPORTS], [est[k] for k in REPORTS])
         pick = np.argsort(-x, axis=1)[:, :top]
         hit = (pick[:, :, None] == best[:, None, :]).any(axis=2).mean()
-        rows[name] = {"right_sites": float(hit), "right_state_first": float(((x @ st).argmax(axis=1) == first).mean())}
+        reached = np.take_along_axis(truth, pick, 1).sum(axis=1) / np.take_along_axis(truth, best, 1).sum(axis=1)
+        rows[name] = {"right_sites": float(hit), "reached": float(reached.mean()),
+                      "right_state_first": float(((x @ st).argmax(axis=1) == first).mean())}
     return pd.DataFrame(rows).T
+
+
+def what_to_fix(sites: pd.DataFrame, power: dict, r: dict, draws: int = 6000, seed: int = 13, default_reading: int = 0) -> pd.DataFrame:
+    """Does a site's scarce water come mainly from its own cooling or from its power supply? Share of the sites an official
+    judges rightly after each report. How hard a site runs cancels out, so here the ratios tell as much as the totals."""
+    _, P, W, a, b, b0, m = _fleet(sites, power, r, draws, seed, default_reading)
+    truth, rows = W * a > P * b, {}
+    for side, grid in (("grid silent", b0), ("grid settled", b)):
+        calls = {"nothing": m["water"] * a > m["pue"] * grid, "ratios": W * a > P * grid, "both totals": W * a > P * grid}
+        rows[side] = {k: float((np.broadcast_to(v, truth.shape) == truth).mean()) for k, v in calls.items()}
+    return pd.DataFrame(rows).assign(**{"sites where cooling really leads": float(truth.mean())})
 
 
 # --------------------------------------------------------------------------- test 5: the laws
@@ -356,7 +379,7 @@ def laws(sites: pd.DataFrame, power: dict, r: dict, left: pd.DataFrame, table: p
     """Each rule applied to this list of sites: how much of today's uncertainty it removes for the authority that
     receives the reports, with the grid side silent and settled, and how many of the ten heaviest sites it finds."""
     rep = {row["rule"]: np.where(sites["mw"] >= row["limit_mw"], row["reports"], row["below_limit"]) for _, row in table.iterrows()}
-    found = {s: right_sites(sites, power, r, rep, default_reading=default_reading, grid_settled=s)["right_sites"] for s in (False, True)}
+    found = {s: right_sites(sites, power, r, rep, default_reading=default_reading, grid_settled=s) for s in (False, True)}
     rows = []
     for _, row in table.iterrows():
         caught = sites["mw"] >= row["limit_mw"]
@@ -369,6 +392,7 @@ def laws(sites: pd.DataFrame, power: dict, r: dict, left: pd.DataFrame, table: p
                      "carbon": gain("carbon", "silent", *both), "onsite": gain("on-site water", "silent", *both),
                      "scarce": gain("scarce water", "silent", *both), "scarce_grid_settled": gain("scarce water", "reservoir rule", *both),
                      "scarce_public": gain("scarce water", "silent", row["public_sees"], "nothing"),
-                     "right_sites": found[False][row["rule"]], "right_sites_grid_settled": found[True][row["rule"]],
+                     "right_sites": found[False].loc[row["rule"], "right_sites"], "reached": found[False].loc[row["rule"], "reached"],
+                     "right_sites_grid_settled": found[True].loc[row["rule"], "right_sites"],
                      "asks_contract_share": row.get("asks_contract_share", "")})
     return pd.DataFrame(rows)
