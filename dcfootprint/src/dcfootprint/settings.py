@@ -80,6 +80,7 @@ class Energy(_M):
 class WaterOnsite(_M):
     wue_default: Band
     wue_model: Literal["constant", "climate"] = "constant"
+    tower_share: Band | None = None           # share of the cooling-tower curve used on average (climate model)
     wue_by_operator: dict[str, float] = {}
 
     @model_validator(mode="after")

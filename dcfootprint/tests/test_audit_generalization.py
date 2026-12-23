@@ -291,8 +291,9 @@ def test_siting_new_facility_takes_the_accounts_wue_model(monkeypatch):
     p = _cfg()
     p["water_onsite"]["wue_model"] = "climate"
     w = cell_wue(cells, plants, p, 2024).groupby("state")["wue_l_per_kwh"].first()
-    assert w["A"] == pytest.approx(float(wue.gupta_cold_water_wue([25.0])[0]))     # warm: on the curve
-    assert w["B"] == pytest.approx(float(wue.gupta_cold_water_wue([5.0])[0]))      # cold: the clamped minimum
+    share = p["water_onsite"]["tower_share"]["default"]
+    assert w["A"] == pytest.approx(share * float(wue.gupta_cold_water_wue([25.0])[0]))     # warm: on the curve
+    assert w["B"] == pytest.approx(share * float(wue.gupta_cold_water_wue([5.0])[0]))      # cold: the clamped minimum
     p["water_onsite"]["wue_model"] = "constant"
     assert (cell_wue(cells, plants, p, 2024)["wue_l_per_kwh"] == float(p["water_onsite"]["wue_default"]["default"])).all()
 

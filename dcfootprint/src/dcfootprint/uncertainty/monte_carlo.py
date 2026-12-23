@@ -33,7 +33,8 @@ def _bands() -> dict:
     return {
         "util": {t: rel(v) for t, v in p["energy"]["utilisation"]["by_facility_type"].items()},
         "pue": {t: rel(v) for t, v in p["energy"]["pue"]["by_facility_type"].items()},
-        "wue": rel(p["water_onsite"]["wue_default"]),
+        "wue": rel(p["water_onsite"]["tower_share"] if p["water_onsite"].get("wue_model") == "climate"
+                   and p["water_onsite"].get("tower_share") else p["water_onsite"]["wue_default"]),
         "ewif": tuple(wg.get("ewif_band", (0.8, 1.2))),
         # the absolute hydro band, drawn RELATIVE to the account's point estimate h0 (mode 1 = h0)
         "hydro": (h_lo / h0, h_hi / h0) if h0 > 0 else (1.0, 1.0),

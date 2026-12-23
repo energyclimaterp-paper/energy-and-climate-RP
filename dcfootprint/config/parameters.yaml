@@ -69,6 +69,11 @@ water_onsite:             # scope-1 WUE (L per kWh IT), fleet-average -> wide ba
   # wet-bulb temperature (Gupta et al. 2024, ACM e-Energy, eq. "fixed cold water"; NASA POWER T2MWET),
   # see account/wue.py. Disclosed operator WUEs below override either.
   wue_model: climate
+  # Share of the cooling-tower curve that sites use on average: not every site has towers. Set from the reports of
+  # three Indian operators with 47 of the 71 sites placed in round 7 (0.72 L per IT kWh against a curve of 1.49). Not
+  # fitted elsewhere: the EU's reported water gives 0.49 and LBNL's US average (66 billion L, 176 TWh, 2023) about 0.43.
+  # Range: no water use (air cooling) to CtrlS's 1.05. Company figures below override it.
+  tower_share: {default: 0.48, band: [0.0, 1.05]}
   wue_by_operator:
     microsoft: 0.27
     meta: 0.19
@@ -101,7 +106,8 @@ water_grid:               # scope-2 EWIF = sum(fuel_share * macknick_coeff)
   # Monte-Carlo multiplier on the non-hydro coefficients. ASSUMPTION (+-20%), not sourced: Macknick et al.
   # 2012 report per-technology min-max ranges that would source a per-fuel band; the cooling-type structural
   # uncertainty (once-through vs recirculating) is larger and is tested separately (audit ablations).
-  ewif_band: [0.8, 1.2]
+  # Upper end 1.35: India's legal limit for older coal plants, 3,500 L/MWh, over Macknick's 2,600.
+  ewif_band: [0.8, 1.35]
 
 # Grid zone used for carbon CI, scope-2 EWIF and scope-2 scarcity (generation basins).
 # state    = Ember state-month generation mix (generation-based, NOT consumption; R2 caveat)

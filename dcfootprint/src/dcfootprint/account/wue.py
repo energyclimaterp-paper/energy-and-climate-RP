@@ -11,8 +11,8 @@ water_onsite.wue_model:
             Tw = monthly mean wet-bulb temperature at the facility for the account year, NASA POWER
             T2MWET (MERRA-2), cached under data/climate/. Disclosed operator WUEs are measured fleet
             values and are kept.
-The curve is for water-cooled (cooling tower) plants; it does not model air-cooled chillers, which
-use little water (see validation/reported.py for what operators report).
+The curve is for water-cooled (cooling tower) plants. Many sites are cooled partly or wholly by air, so
+the curve is multiplied by water_onsite.tower_share, the average share that operators' reports show.
 Evaluating the curve at the monthly MEAN wet-bulb (not hour by hour) is a stated approximation.
 """
 from __future__ import annotations
@@ -106,7 +106,7 @@ def facility_month_wue(fac: pd.DataFrame, params: dict, year: int) -> pd.DataFra
         tw = wet_bulb_monthly(f, year)
         fm["lat_r"], fm["lon_r"] = fm["latitude"].round(2), fm["longitude"].round(2)
         fm = fm.drop(columns="tw_c").merge(tw, on=["lat_r", "lon_r", "month"], how="left")
-        clim = gupta_cold_water_wue(fm["tw_c"])
+        clim = gupta_cold_water_wue(fm["tw_c"]) * float((w.get("tower_share") or {"default": 1.0})["default"])
         fm["wue_l_per_kwh"] = np.where(fm["op_wue"].notna(), fm["op_wue"], np.where(fm["tw_c"].notna(), clim, default))
         fm["wue_source"] = np.where(fm["op_wue"].notna(), "operator_disclosed",
                                     np.where(fm["tw_c"].notna(), "climate_gupta2024", "default_no_climate"))
