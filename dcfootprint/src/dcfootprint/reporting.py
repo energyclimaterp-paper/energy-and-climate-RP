@@ -9,6 +9,7 @@ has a range in parameters.yaml, taken from reports or the literature. A report f
   totals_only       error for one site when only company, state or country totals are published
   right_sites       would an official who ranks sites by burden pick the right ones?
   laws              the same tests for each existing law (config/laws.csv)
+  if_contracts_count  what a rule must also ask for if renewable power bought by contract counts as zero carbon
 
 Everything is relative to the account's own values: 1.0 = the account's assumption. Nothing here is fitted.
 """
@@ -164,6 +165,28 @@ def share_left(sites: pd.DataFrame, power: dict, r: dict, error: float = 0.05, t
     return t
 
 
+def if_contracts_count(r: dict, share: tuple, error: float = 0.05, truths: int = 1000, samples: int = 2000, seed: int = 1) -> pd.DataFrame:
+    """One site's carbon under two rules for renewable power bought by contract: left out (the account's rule: the site
+    still draws on the same grid) or counted as zero carbon (what companies do). The grid that supplies the site is
+    settled, so how hard it runs, its PUE and its contracted share (anywhere in `share`, equally likely) are unknown.
+    Gives the 5-95 % range left after each report, as a share of the range before any report under the same rule."""
+    rng, J, N = np.random.default_rng(seed), truths, samples
+    U, P, W = (_draw(rng, r[k], (J, N)) for k in ("use", "pue", "water"))
+    u, p, w = (_draw(rng, r[k], (J, 1)) for k in ("use", "pue", "water"))
+    H, h = rng.uniform(*share, (J, N)), rng.uniform(*share, (J, 1))
+    err = 1.0 + rng.normal(0.0, error / 1.96, (3, J, N))
+    out = {}
+    for rule, before, after in (("contracts left out", 0.0 * H, 0.0 * H), ("contracts count, share not reported", H, H),
+                                ("contracts count, share reported", H, np.clip(h * err[2], 0.0, 1.0))):
+        whole = _width(U * P * (1.0 - before)).mean()
+        for rep in REPORTS:
+            u_, p_, _, wt = _known(rep, U, P, W, u, p, w, r, err[:2])
+            v = np.broadcast_to(u_ * p_ * (1.0 - after), (J, N))
+            keep = slice(None) if wt is None else wt.sum(axis=1) > 0
+            out[(rep, rule)] = _width(v[keep], None if wt is None else wt[keep]).mean() / whole
+    return pd.Series(out).unstack().reindex(REPORTS)[list(dict.fromkeys(k[1] for k in out))].rename_axis("report")
+
+
 BURDEN = {"carbon": "carbon", "on-site water": "onsite", "total water": "water", "scarce water": "scarce"}
 
 
@@ -253,6 +276,8 @@ def load_laws(path=None) -> pd.DataFrame:
     for c in ("reports", "below_limit", "public_sees"):
         if not t[c].isin(REPORTS).all():
             raise ValueError(f"laws.csv: {c} must be one of {REPORTS}")
+    if not t["asks_contract_share"].isin(["yes", "no"]).all():
+        raise ValueError("laws.csv: asks_contract_share must be yes or no")
     if t["source_url"].fillna("").str.strip().eq("").any():
         raise ValueError("laws.csv: every rule needs a source_url")
     return t
@@ -275,5 +300,6 @@ def laws(sites: pd.DataFrame, power: dict, r: dict, left: pd.DataFrame, table: p
                      "carbon": gain("carbon", "silent", *both), "onsite": gain("on-site water", "silent", *both),
                      "scarce": gain("scarce water", "silent", *both), "scarce_grid_settled": gain("scarce water", "reservoir rule", *both),
                      "scarce_public": gain("scarce water", "silent", row["public_sees"], "nothing"),
-                     "right_sites": found[False][row["rule"]], "right_sites_grid_settled": found[True][row["rule"]]})
+                     "right_sites": found[False][row["rule"]], "right_sites_grid_settled": found[True][row["rule"]],
+                     "asks_contract_share": row.get("asks_contract_share", "")})
     return pd.DataFrame(rows)

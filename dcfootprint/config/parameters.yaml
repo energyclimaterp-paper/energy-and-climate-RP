@@ -22,10 +22,9 @@ energy:
       ai_campus:  {default: 0.55, band: [0.40, 0.75]}   # not in any account today (region_config.US.facility_types)
       unknown:    {default: 0.55, band: [0.40, 0.75]}   # fallback = global mid
     source: "EU data-centre report 2025 (Tables 24-25); operators' reports (config/reported_footprints.csv)"
-  # Stated capacities that are TOTAL FACILITY power, not IT capacity. The India list tags each MW
-  # figure (datasets/india_dc_facilities, Notes & Method: "mixes IT, critical-IT and total-facility
-  # bases"); operational_total rows are converted with the facility PUE, C_IT = C / PUE (account/energy.py),
-  # the same rule as US facility-basis records. operational_IT and operational_critical are IT load.
+  # Stated capacities that are TOTAL FACILITY power, not IT capacity. The India list says for each site which
+  # kind its MW figure is (capacity_basis); operational_total rows are converted with the facility PUE,
+  # C_IT = C / PUE (account/energy.py), the same rule as US facility-basis records.
   facility_power_capacity_bases: [operational_total]
   pue:
     by_facility_type:
@@ -124,10 +123,11 @@ water_grid:               # scope-2 EWIF = sum(fuel_share * macknick_coeff)
   # 3,500 that about half of the surveyed fresh-water plants exceed (CSE 2021).
   ewif_band: [0.8, 1.35]
 
-# Grid zone used for carbon CI, scope-2 EWIF and scope-2 scarcity (generation basins).
-# state    = Ember state-month generation mix (generation-based, NOT consumption; R2 caveat)
-# national = Ember India-total month (the pooled synchronous-grid reading)
-# CEA national-annual EF is kept only as a cross-check when data/cea/ is present.
+# Which plants supply a site. The carbon and the power plants' water both follow from it.
+# state    = the site is looked up by its state. India: water_zone and carbon_basis below then take the whole
+#            regional grid that the state belongs to
+# national = one mix for the whole country
+# CEA's official national average is the check on the result (io/cea.official_average).
 grid:
   zone: state
   # Grid behind INDIA's power-plant water: region = the five regional grids, the same ones its carbon intensity uses;
@@ -147,10 +147,15 @@ grid:
   allow_generation_fallback: false
   # A state's renewable-SUPPLY mandate (config/legal_constraints.csv re_share_min) cuts a facility's charged
   # carbon by re_share_min x this credit, in siting (a new facility) and routing (existing ones) alike.
-  # 1.0 = round-7 behaviour (the whole mandate credited against the CHARGED intensity). India's charged CI
-  # is already consumption-based, so full credit double-counts unless the supply is hourly-matched; 0.0
-  # removes the cut. ASSUMPTION; the audit ablations show the siting #1 depends on it.
+  # 1.0 = round-7 behaviour (the whole mandate credited against the CHARGED intensity). India's grid mix
+  # already holds the region's renewables, so full credit counts them twice unless the supply is
+  # hourly-matched; 0.0 removes the cut. ASSUMPTION; the audit ablations show the siting #1 depends on it.
   re_supply_carbon_credit: 1.0
+  # Renewable power bought by contract is LEFT OUT of the account: the site still draws on the same grid. Companies
+  # count it as zero carbon. This range is the contracted share of an Indian operator's electricity: CtrlS 0.2 %
+  # (report FY2023-24, p. 18), STT GDC 58.9 % (ESG report FY2025, p. 44). It only serves to show what a rule that lets
+  # contracts count would also have to ask for (reporting.if_contracts_count).
+  contract_share_band: [0.0, 0.6]
   account_year: 2024
   gem_path: "data/gem/Global-Integrated-Power-September-2026-V2.xlsx"
   gem_in_account_year: true      # plants that ran in the account year, not those running when GEM published the file
@@ -363,7 +368,7 @@ scorecard:
 equity:
   # The placement is never finer than the geocode. district_polygon: a facility with a researched SITE
   # geocode (geocode_method in point_geocodes) -> the GADM district its point falls in; a facility known only
-  # to its city (atlas_city_centroid, i.e. every India facility in this release) -> its city's district(s)
+  # to its city (atlas_city_centroid: every India facility until round 7, none now) -> its city's district(s)
   # (crosswalk city_to_district rows; a city spanning several districts takes CGWB's aggregate, total
   # extraction / extractable resource). District names reach CGWB through the place-name crosswalk
   # (config/place_name_crosswalk.csv) and a fuzzy match within the state; else the state value.
@@ -399,7 +404,7 @@ region_config:
     gadm_path: "data/gadm/gadm41_USA.gpkg"
     compute_atlas_path: "data/compute_atlas/facilities_v1.34.0.json"   # pinned release v1.34.0 (CC BY 4.0)
     # Compute Atlas does not say whether a capacity is IT or facility power. Records whose notes state it
-    # are classified (io/us_facilities.classify_basis); the rest ("unspecified", 192 of 235 in v1.34.0) are
+    # are classified (io/us_facilities.classify_basis); the rest ("unspecified", 99 of the 204 colocation sites) are
     # read as: it (round 7; the dataset's demonstrated preference in 26 of 28 records that state an IT
     # figure) | facility (divide by PUE). The choice moves US energy and carbon (audit ablations).
     unspecified_capacity_basis: it

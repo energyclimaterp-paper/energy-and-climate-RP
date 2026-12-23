@@ -6,7 +6,7 @@ hyperscale; otherwise the region's default type.
 
 Capacity must be IT capacity. Rows whose `capacity_basis` is listed in
 energy.facility_power_capacity_bases (the India list's `operational_total`: total facility
-power, see its Notes & Method sheet) are converted with the facility's PUE,
+power) are converted with the facility's PUE,
 C_IT = C_recorded / PUE, the same rule the US inventory applies (io/us_facilities.py).
 `capacity_mw` is then the IT capacity and `capacity_recorded_mw` the stated figure.
 

@@ -141,6 +141,15 @@ class Grid(_M):
     # share of a state's renewable-SUPPLY mandate credited against the CHARGED carbon intensity of a facility
     # (siting and routing both apply it): 1.0 = full credit (round 7); 0.0 = no credit
     re_supply_carbon_credit: float = Field(default=1.0, ge=0, le=1)
+    # range of the share of a site's electricity bought as renewable power by contract (reporting.if_contracts_count)
+    contract_share_band: tuple[float, float] = (0.0, 0.6)
+
+    @model_validator(mode="after")
+    def _contracts(self):
+        lo, hi = self.contract_share_band
+        if not 0 <= lo < hi <= 1:
+            raise ValueError(f"contract_share_band {self.contract_share_band} must lie within [0, 1]")
+        return self
 
 
 class Inference(_M):

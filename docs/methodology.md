@@ -115,6 +115,17 @@ plant rates with EIA generation (burning fuel only), the EU Ember's country valu
 **EU.** Facility data are confidential, so the measured energy and water input reported by 21 member states
 replace equations (1), (2) and (4). IT energy uses the EU-average PUE of 1.36 (`region_config.EU.reported_pue`).
 
+**What the account leaves out.** It covers running the sites and making their electricity, counted at the site's meter as
+scope 2 of the GHG Protocol does. Left out, with how much each would change:
+
+| Left out | How much it would change | Where |
+|---|---|---|
+| Power lost in the wires (scope 3, category 3 for the user) | India's lines lose about 17 % of the power in all (Energy Statistics India 2025); counting all of it raises India's carbon by 20 % and its scarce water by 16 %. The high-voltage lines alone lose about 3.5 %. US lines: 4.2 % (eGRID 2023) | table 10 |
+| Renewable power bought by contract | the site still draws on the same grid, so the account doesn't change. Companies count it as zero carbon: with that rule the account gives what CtrlS, Nxtra and STT GDC publish within about 8 %; without it, STT GDC's electricity comes to 2.2 times its published carbon | table 02c |
+| Backup diesel and leaking refrigerants | about 1 % of the carbon CtrlS publishes, 7 % of Nxtra's (many small edge sites) | operators' reports |
+| Where the on-site water comes from | all of it counts as fresh water of the site's own river basin. If none were fresh, India's scarce water would be 20 % lower (table 10c); if every litre came from a basin at the highest factor, 30 % higher | table 10c, own calculation |
+| Building the sites and making the equipment | not estimated | |
+
 ### What a report reveals (`reporting.py`, the paper's central test)
 
 Six things about a site are unknown from outside: its use level, its PUE, its on-site water per IT kWh, which power
@@ -130,6 +141,9 @@ The grid side is settled in steps: which plants supply the site (its state's own
 equally likely), how much water they use, and how much reservoir evaporation is counted (any share, equally likely).
 The test starts from a world without reports, so in it no company has figures of its own. Each outcome is averaged over
 the sites by their share of that outcome (carbon by carbon, scarce water by scarce water), here and in `laws`.
+**If contracts count.** A rule may let renewable power bought by contract count as zero carbon. `if_contracts_count` repeats
+the test for a site's carbon under that rule, with the contracted share anywhere from 0 to 60 % (CtrlS 0.2 %, STT GDC
+58.9 %). Unless the share is reported too, both totals then leave about two-thirds of the range (table 10e).
 `right_sites` ranks sites as an official would with the same reports and counts how many of the ten heaviest it finds;
 `laws` applies each rule in [`config/laws.csv`](../dcfootprint/config/laws.csv) to a list of sites. Inside the model a
 complete set of perfect reports leaves nothing by construction; what matters is how much the incomplete ones leave.
@@ -145,6 +159,7 @@ complete set of perfect reports leaves nothing by construction; what matters is 
 | EWIF coal / gas / nuclear (L/MWh) | 2,600 (India 3,080) / 776 / 2,544 | 0.8–1.35 times |
 | EWIF hydro / solar / wind (L/MWh) | 17,000 / 4 / 0 | hydro multiplier 0–1 |
 | Distance to the coast that means sea cooling | 5 km | off in table 10c |
+| Renewable power bought by contract, share of an Indian operator's electricity | left out of the account | 0–0.6 (table 10e only) |
 | Inference share of operational load | 0.85 | 0.80–0.90 (scoping only) |
 | EU PUE | 1.36 | measured |
 | Hyperscale operators (facility type) | Microsoft, Google, AWS/Amazon, Meta/Facebook, Oracle; no size rule | ablation: + AI-campus operators; ≥ 100 MW |

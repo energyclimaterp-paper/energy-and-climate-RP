@@ -48,6 +48,16 @@ def test_our_indian_grid_average_agrees_with_the_official_one():
     assert abs(ours / (cea.official_average(2024) * 1000) - 1) < 0.02
 
 
+@needs(*INDIA)
+def test_the_accounts_carbon_gives_what_the_operators_publish(monkeypatch, tmp_path):
+    """For each operator's own electricity, and with its own rule for renewable contracts (zero carbon)."""
+    import sys
+    sys.path.insert(0, str(_repo_root() / "dcfootprint" / "experiments"))
+    import paper_tables as T
+    t = T.carbon_check(india(monkeypatch, tmp_path))
+    assert len(t) >= 3 and t["contracts at zero / published"].between(0.9, 1.1).all()
+
+
 @needs(*ROUND_7)
 def test_round_7_settings_still_give_round_7(monkeypatch, tmp_path):
     p = copy.deepcopy(settings.params())

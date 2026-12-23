@@ -1,21 +1,16 @@
 """L0/L1 — the facility spine (the make-or-break layer).
 
-Loads the hand-curated India datacenter master, normalises it to the
-``schemas.Facilities`` contract, and attaches ATLAS **city-centroid** coordinates
-as a first, honest geocode (precise siting is a later, per-facility step in
-``geo/geocode.py``). One row per facility; the facility is the join key for the
-whole account.
+Loads the checked list of India's data centres (region_config.India.facility_list), normalises it to the
+``schemas.Facilities`` contract and gives every running site its own map point
+(datasets/india_dc_facilities/geocodes.csv). One row per facility; the facility is the join key for the
+whole account. Rounds 5-7 put every site at the centre of its city (region_config.India.atlas_city_points).
 
 Design (same pattern as the account/ modules):
   * pure-ish: reads declared inputs, returns a DataFrame; the DAG writes it.
   * config-driven paths, resolved from the repo root (runnable standalone too).
   * output validated against schemas.Facilities before it leaves this module.
 
-Correction vs the scaffolding note ("merge our-list + ATLAS coords + CEA plant"):
-CEA V22 is a *power-generation* database (its `Data` sheet is generating plants),
-not a datacenter inventory — it is the carbon anchor used in L2, NOT a source of
-DC capacity. So the facility layer = our master (normalised) + ATLAS coords only.
-Uncosted operational rows are filled later from JLL/trade-press, not from CEA.
+Running sites that publish no size stay in the list with an empty capacity and are left out of the account.
 """
 from __future__ import annotations
 
@@ -96,7 +91,7 @@ def load_india_master(path: str | Path | None = None) -> pd.DataFrame:
 def normalize_india(raw: pd.DataFrame) -> pd.DataFrame:
     """Map the master's columns onto the Facilities contract (+ useful extras).
     Coordinates, zone_id and basin_id are left null here — filled downstream
-    (ATLAS centroids below; precise geocode + point-in-polygon in geo/)."""
+    (attach_site_geocodes below; the river basin in geo/join.py)."""
     df = pd.DataFrame(index=raw.index)
     df["facility_id"] = _make_facility_ids(raw["facility_name"])
     df["operator"] = raw["operator"].fillna(raw.get("operator_family"))
@@ -244,7 +239,7 @@ if __name__ == "__main__":  # smoke test on real data
     print(f"op_capacity_mw non-null: {fac['op_capacity_mw'].notna().sum():>3}/{len(fac)}  "
           f"sum={fac['op_capacity_mw'].sum():.1f} MW")
     geo = fac["latitude"].notna()
-    print(f"geocoded (ATLAS city-centroid): {geo.sum()}/{len(fac)}  "
+    print(f"with a map point: {geo.sum()}/{len(fac)}  "
           f"({geo.mean()*100:.0f}%); unique ids: {fac['facility_id'].is_unique}")
     print("\nsample:\n", fac.loc[:4, ["facility_id", "operator", "city", "state", "capacity_mw", "latitude", "longitude"]].to_string(index=False))
 

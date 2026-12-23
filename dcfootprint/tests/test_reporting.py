@@ -68,14 +68,24 @@ def test_size_limits_fall_as_the_limit_rises():
     assert (t[["share_of_sites", "power", "carbon", "scarce"]].diff().dropna() <= 1e-12).all().all()
 
 
+def test_contracts_matter_when_they_count_and_nobody_reports_them():
+    none = R.if_contracts_count(R.ranges(), (0.0, 1e-9), error=0.0, truths=100, samples=400)
+    assert np.allclose(none.sub(none["contracts left out"], axis=0), 0, atol=1e-6)
+    t = R.if_contracts_count(R.ranges(), (0.0, 0.6), error=0.0, truths=200, samples=600)
+    assert np.allclose(t.loc["both totals", ["contracts left out", "contracts count, share reported"]], 0, atol=1e-9)
+    assert t.loc["both totals", "contracts count, share not reported"] > 0.4
+    assert np.allclose(t.loc["nothing", ["contracts left out", "contracts count, share not reported"]], 1)
+
+
 def test_every_law_has_a_source_and_a_known_report(tmp_path):
     t = R.load_laws()
     assert t["source_url"].str.len().gt(0).all() and t["rule"].is_unique
-    bad = t.copy()
-    bad.loc[0, "reports"] = "everything"
-    bad.to_csv(tmp_path / "laws.csv", index=False)
-    with pytest.raises(ValueError):
-        R.load_laws(tmp_path / "laws.csv")
+    for column, wrong in (("reports", "everything"), ("asks_contract_share", "perhaps")):
+        bad = t.copy()
+        bad.loc[0, column] = wrong
+        bad.to_csv(tmp_path / "laws.csv", index=False)
+        with pytest.raises(ValueError):
+            R.load_laws(tmp_path / "laws.csv")
 
 
 def test_a_lower_limit_never_reveals_less(left):

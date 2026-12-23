@@ -34,6 +34,10 @@ ASSUMED = {"use": 0.45, "tower_share": 1.0}
 # EU first technical report (2025), Table 15: sites per size class as (MW from, MW to, sites).
 EU_CLASSES = [(0.1, 0.5, 101), (0.5, 1, 140), (1, 2, 185), (2, 10, 217), (10, np.inf, 55)]
 
+# Power lost between the power plants and the users, India 2023-24, all lines together (Energy Statistics India 2025; the
+# high-voltage lines alone lose about 3.5 %). The account counts power at the site's meter, as scope 2 does.
+WIRE_LOSS = 0.17
+
 # Settings swept in the decision tables.
 RENEWABLE_CREDITS = (1.0, 0.5, 0.0)
 
@@ -158,6 +162,24 @@ def check() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def carbon_check(a: pd.DataFrame) -> pd.DataFrame:
+    """Each operator's own electricity at the account's carbon per kWh, over the carbon it publishes: with its renewable
+    contracts left out (the account's rule) and counted as zero carbon (the operators' rule)."""
+    from dcfootprint.validation.reported import load_reported
+    r, rows = load_reported(), []
+    for op, x in r[r["region"].eq("India")].groupby("operator_match", sort=False):
+        v = dict(zip(x["metric"], x["value"].astype(float)))
+        own = a[a["operator"].str.lower().str.contains(op, regex=False)]
+        g = own["carbon_tco2"].sum() / own["e_grid_mwh"].sum()
+        share = v.get("renewable_share", 1 - v["grid_electricity_mwh"] / v["electricity_mwh"] if "grid_electricity_mwh" in v else np.nan)
+        published, covers = (v["scope2_location_tco2"], "scope 2") if "scope2_location_tco2" in v else (v["scope12_tco2"], "scope 1 and 2")
+        rows.append({"operator": op, "period": x["period"].iloc[0], "reported_GWh": v["electricity_mwh"] / 1000, "contracted_renewables": share,
+                     "published_carbon_kt": published / 1000, "covers": covers, "account_g_per_kWh": g * 1000,
+                     "contracts left out / published": g * v["electricity_mwh"] / published,
+                     "contracts at zero / published": g * v["electricity_mwh"] * (1 - share) / published})
+    return pd.DataFrame(rows)
+
+
 def eu_reports() -> pd.DataFrame:
     """The EU's reported totals, one row per country with reporting sites."""
     return pd.read_csv(_repo_root() / settings.params()["region_config"]["EU"]["eu_eed_path"]).dropna(subset=["reported_energy_gwh"])
@@ -274,6 +296,9 @@ def headline_variants(a: pd.DataFrame, grids: dict) -> pd.DataFrame:
         b["water_scarcity_grid_l_eq"] *= b["facility_id"].map((g["s"] + g["s_h"]) / (own["s"] + own["s_h"])).to_numpy()
         b["carbon_tco2"] *= b["facility_id"].map(g["c"] / own["c"]).to_numpy()
         rows[f"power from the {name}"] = headlines(b)
+    wires = a.copy()
+    wires[["carbon_tco2", "water_scarcity_grid_l_eq"]] /= 1 - WIRE_LOSS
+    rows["power lost in the wires counted"] = headlines(wires)
     capped = a.copy()
     capped.loc[capped["cf"] >= 100, "water_scarcity_onsite_l_eq"] = 0.0
     rows["on-site months at the scarcity cap left out"] = headlines(capped)
@@ -401,6 +426,7 @@ def main() -> None:
         "01b_burden_by_site": burden(india, ["facility_id", "operator", "city", "state"]),
         "02_our_estimates_against_reports": done["check"][0],
         "02b_measured_ratios": done["check"][1],
+        "02c_carbon_against_reports": carbon_check(india),
         "03_three_regions": three_regions(accounts),
         "04_what_each_number_reveals_india": reveals(in_),
         "04b_what_each_number_reveals_us": reveals(us),
@@ -417,6 +443,7 @@ def main() -> None:
         "10b_robustness_reports": report_variants(done["variants"]),
         "10c_data_choices": choices.rename_axis("changed").reset_index(),
         "10d_data_choices_us": us_choices.rename_axis("changed").reset_index(),
+        "10e_if_contracts_count": R.if_contracts_count(R.ranges(region="India"), settings.params()["grid"]["contract_share_band"]).reset_index(),
     }
     write(tables, accounts)
     print(f"wrote {len(tables)} tables to {OUT}")

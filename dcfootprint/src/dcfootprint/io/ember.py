@@ -1,10 +1,8 @@
 """L0 — Ember monthly electricity data (India, US, EU; load_raw). Two products per grid zone and month
 (zone = state for India and the US, country for the EU; grid.zone):
-  * FUEL SHARES -> power-plant (scope-2) water through the Macknick coefficients and the generation
-    basins (account/build.grid_tables, geo/generation_basins.py);
-  * CO2 INTENSITY of generation -> EU carbon; India's generation-basis carbon, the sensitivity (the India
-    account charges consumption CI from Electricity Maps, io/electricitymaps.py; CEA's national factor is a
-    cross-check, io/cea.py); the routing CI forecasts; the siting small-grid screen.
+  * FUEL SHARES -> power-plant water through the litres per MWh of each fuel and the generation basins
+    (account/build.grid_tables, geo/generation_basins.py); India's carbon, times what its own stations emit (io/cea.py);
+  * CO2 INTENSITY of generation -> EU carbon; the routing CI forecasts; the siting small-grid screen.
 US: since round 6 the account takes US carbon and power-plant water from eGRID + EIA (io/us_grid.py); Ember
 US gives state names and the Ember-basis sensitivity. Ember retired its US long-format file, so load_raw
 reads release_us_subnational_generation_monthly.csv when the old file is absent. The national_* functions

@@ -15,7 +15,7 @@ Only `paper_tables.py` is needed for the paper's results. Run them from the repo
 | Script | What it does |
 |---|---|
 | `determinism_check.py` | compares two clean runs file by file (writes `DETERMINISM.md`) |
-| `spotcheck_trace.py` | recomputes three Indian facilities from the raw files without the pipeline's functions (writes `SPOTCHECK.md`) |
+| `spotcheck_trace.py "<site>" --month 4` | works out one Indian site by hand from the raw files, step by step, without the project's functions, then all sites against the paper's account (under a minute) |
 | `compare_results.py <dir_a> <dir_b>` | compares two results folders file by file, CSVs numerically |
 | `gadm_gem_state_check.py` | checks GEM power-plant state labels against GADM boundaries |
 | `robustness_round6.py` | validation against operator reports, US on eGRID + EIA, routing Monte Carlo, forecast value for routing, climate WUE, location sensitivity → `results/round6_robustness/` |
