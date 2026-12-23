@@ -1,6 +1,6 @@
-published,India,US
-nothing,0.245043,0.243146
-country totals,0.242482,0.241161
-state totals,0.219445,0.211596
-company totals,0.192358,0.148166
-each site,0,0
+published,India,US,"India, a company's sites alike","US, a company's sites alike"
+nothing,0.245043,0.243146,0.246619,0.242752
+country totals,0.242482,0.241161,0.237498,0.239306
+state totals,0.219445,0.211596,0.215078,0.206738
+company totals,0.192358,0.148166,0.131773,0.10102
+each site,0,0,0,0

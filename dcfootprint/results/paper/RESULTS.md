@@ -127,13 +127,21 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 
 ## 06_site_company_state_country
 
-| published | India | US |
-| --- | --- | --- |
-| nothing | 0.245 | 0.243 |
-| country totals | 0.242 | 0.241 |
-| state totals | 0.219 | 0.212 |
-| company totals | 0.192 | 0.148 |
-| each site | 0 | 0 |
+| published | India | US | India, a company's sites alike | US, a company's sites alike |
+| --- | --- | --- | --- | --- |
+| nothing | 0.245 | 0.243 | 0.247 | 0.243 |
+| country totals | 0.242 | 0.241 | 0.237 | 0.239 |
+| state totals | 0.219 | 0.212 | 0.215 | 0.207 |
+| company totals | 0.192 | 0.148 | 0.132 | 0.101 |
+| each site | 0 | 0 | 0 | 0 |
+
+## 06b_does_the_place_matter
+
+| what is known of its place | India, carbon | India, scarce water | US, carbon | US, scarce water |
+| --- | --- | --- | --- | --- |
+| country | 0.117 | 0.518 | 0.189 | 0.989 |
+| state | 1.08e-16 | 0.0154 | 0.00935 | 0.0799 |
+| town | 8.41e-17 | 0.0142 | 0.00244 | 0.0152 |
 
 ## 07_states_by_grid_reading
 
@@ -221,14 +229,17 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 
 ## 10b_robustness_reports
 
-| changed | ratios, carbon | ratios, scarce water | electricity, scarce water | both totals, scarce water | both totals and supplying plants | both totals and grid settled |
-| --- | --- | --- | --- | --- | --- | --- |
-| as in the paper | 0.949 | 0.954 | 0.732 | 0.669 | 0.353 | 0.0552 |
-| perfect reports | 0.945 | 0.952 | 0.73 | 0.667 | 0.348 | 7.66e-17 |
-| reports off by 10% | 0.961 | 0.959 | 0.739 | 0.676 | 0.367 | 0.108 |
-| only two grid readings | 0.949 | 0.937 | 0.647 | 0.545 | 0.396 | 0.0644 |
-| round 7's assumed ranges | 0.955 | 0.973 | 0.837 | 0.805 | 0.419 | 0.0676 |
-| wider use level (10-70%) | 0.97 | 0.971 | 0.63 | 0.577 | 0.298 | 0.0467 |
+| changed | ratios, carbon | both totals, carbon | ratios, scarce water | electricity, scarce water | both totals, scarce water | both totals and supplying plants | both totals and grid settled |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| as in the paper | 0.949 | 0.257 | 0.954 | 0.732 | 0.669 | 0.353 | 0.0552 |
+| perfect reports | 0.945 | 0.198 | 0.952 | 0.73 | 0.667 | 0.348 | 7.66e-17 |
+| reports off by 10% | 0.961 | 0.322 | 0.959 | 0.739 | 0.676 | 0.367 | 0.108 |
+| only two grid readings | 0.949 | 0.191 | 0.937 | 0.647 | 0.545 | 0.396 | 0.0644 |
+| round 7's assumed ranges | 0.955 | 0.362 | 0.973 | 0.837 | 0.805 | 0.419 | 0.0676 |
+| wider use level (10-70%) | 0.97 | 0.201 | 0.971 | 0.63 | 0.577 | 0.298 | 0.0467 |
+| every value in the ranges equally likely | 0.919 | 0.197 | 0.941 | 0.657 | 0.573 | 0.32 | 0.0451 |
+| busy sites much more efficient | 0.857 | 0.342 | 0.882 | 0.81 | 0.737 | 0.395 | 0.0612 |
+| sizes as uncertain as in our first list | 0.977 | 0.166 | 0.981 | 0.565 | 0.519 | 0.263 | 0.0415 |
 
 ## 10c_data_choices
 

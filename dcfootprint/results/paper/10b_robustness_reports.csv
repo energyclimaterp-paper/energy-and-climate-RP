@@ -1,7 +1,10 @@
-changed,"ratios, carbon","ratios, scarce water","electricity, scarce water","both totals, scarce water",both totals and supplying plants,both totals and grid settled
-as in the paper,0.948745,0.953754,0.732271,0.669052,0.353313,0.0551501
-perfect reports,0.944639,0.952271,0.729768,0.66707,0.348474,7.65798e-17
-reports off by 10%,0.96122,0.958543,0.739009,0.675924,0.366551,0.108411
-only two grid readings,0.949089,0.937476,0.646574,0.545253,0.396148,0.0643944
-round 7's assumed ranges,0.954777,0.973467,0.837104,0.80542,0.419484,0.0675919
-wider use level (10-70%),0.970178,0.970564,0.630137,0.577231,0.298164,0.0467346
+changed,"ratios, carbon","both totals, carbon","ratios, scarce water","electricity, scarce water","both totals, scarce water",both totals and supplying plants,both totals and grid settled
+as in the paper,0.948745,0.257489,0.953754,0.732271,0.669052,0.353313,0.0551501
+perfect reports,0.944639,0.197684,0.952271,0.729768,0.66707,0.348474,7.65798e-17
+reports off by 10%,0.96122,0.321815,0.958543,0.739009,0.675924,0.366551,0.108411
+only two grid readings,0.949089,0.190733,0.937476,0.646574,0.545253,0.396148,0.0643944
+round 7's assumed ranges,0.954777,0.362369,0.973467,0.837104,0.80542,0.419484,0.0675919
+wider use level (10-70%),0.970178,0.200737,0.970564,0.630137,0.577231,0.298164,0.0467346
+every value in the ranges equally likely,0.918765,0.197492,0.941262,0.656989,0.572538,0.319753,0.0450849
+busy sites much more efficient,0.856969,0.341516,0.882086,0.809774,0.736533,0.394706,0.0611551
+sizes as uncertain as in our first list,0.976731,0.166027,0.981131,0.564882,0.519284,0.263229,0.0414737
