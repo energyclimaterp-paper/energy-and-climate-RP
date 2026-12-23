@@ -7,104 +7,109 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 
 | state | sites | GWh | carbon_kt | onsite_ML | offsite_ML | scarce_million_m3eq | scarce_offsite | it_mw | share_of_scarce |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Maharashtra | 32 | 2,571 | 1,697 | 1,159 | 7,050 | 144 | 106 | 590 | 0.22 |
-| Tamil Nadu | 12 | 841 | 457 | 409 | 2,761 | 140 | 119 | 193 | 0.214 |
-| Karnataka | 12 | 726 | 395 | 304 | 2,384 | 125 | 102 | 167 | 0.192 |
-| Uttar Pradesh | 11 | 438 | 239 | 185 | 2,056 | 104 | 95.6 | 100 | 0.159 |
-| Haryana | 2 | 191 | 104 | 79.7 | 896 | 45.2 | 41.7 | 43.8 | 0.0692 |
-| Andhra Pradesh | 1 | 261 | 142 | 125 | 858 | 42.1 | 36.8 | 60 | 0.0644 |
-| Telangana | 6 | 148 | 80.5 | 64.7 | 486 | 23.6 | 20.9 | 34 | 0.0361 |
-| Delhi | 3 | 52.3 | 28.6 | 22.2 | 246 | 12.4 | 11.4 | 12 | 0.019 |
-| West Bengal | 4 | 192 | 137 | 88.7 | 613 | 11.1 | 11 | 44 | 0.017 |
-| Gujarat | 3 | 43.6 | 28.8 | 19.1 | 119 | 3.1 | 1.8 | 10 | 0.00474 |
-| Bihar | 2 | 32.9 | 23.6 | 14.5 | 105 | 2.55 | 1.89 | 7.56 | 0.00389 |
-| Odisha | 1 | 7.84 | 5.62 | 3.63 | 25.1 | 0.466 | 0.449 | 1.8 | 0.000712 |
+| Uttar Pradesh | 16 | 741 | 458 | 372 | 3,763 | 194 | 176 | 157 | 0.28 |
+| Maharashtra | 37 | 2,858 | 2,227 | 1,728 | 7,818 | 170 | 114 | 618 | 0.246 |
+| Tamil Nadu | 16 | 1,142 | 713 | 717 | 3,274 | 155 | 119 | 246 | 0.224 |
+| Karnataka | 11 | 388 | 242 | 203 | 1,113 | 55.7 | 40.4 | 82.8 | 0.0805 |
+| Haryana | 3 | 188 | 116 | 101 | 954 | 49.2 | 44.7 | 40.5 | 0.0711 |
+| Telangana | 7 | 222 | 138 | 153 | 636 | 29.5 | 23.1 | 48.9 | 0.0426 |
+| Delhi | 3 | 59.5 | 36.8 | 20.2 | 302 | 15.2 | 14.1 | 12 | 0.0219 |
+| West Bengal | 6 | 164 | 150 | 105 | 587 | 11.1 | 10.9 | 35.5 | 0.016 |
+| Bihar | 2 | 52.8 | 48.2 | 56.9 | 189 | 6.45 | 3.53 | 12.4 | 0.00931 |
+| Punjab | 1 | 14.5 | 8.97 | 7.67 | 73.7 | 3.79 | 3.45 | 3.13 | 0.00548 |
+| Gujarat | 2 | 24.5 | 19.1 | 9.31 | 66.9 | 1.63 | 0.975 | 5 | 0.00236 |
+| Odisha | 1 | 8.35 | 7.62 | 4.91 | 29.9 | 0.58 | 0.558 | 1.8 | 0.000837 |
 
 ## 02_our_estimates_against_reports
 
-| number | operator | n_model_facilities | model_mw | reported_mw | assumed | model | reported | assumed_over_reported | account_over_reported |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| electricity (GWh) | ctrls | 11 | 167 | 140 | 754 | 519 | 390 | 1.62 | 1.12 |
-| electricity (GWh) | nxtra | 23 | 275 | 220 | 1,740 | 1,199 | 772 | 1.8 | 1.24 |
-| electricity (GWh) | stt gdc | 21 | 172 |  | 1,087 | 749 | 879 | 1.24 | 0.852 |
-| electricity (GWh) | together | 55 | 614 |  | 3,581 | 2,467 | 2,040 | 1.76 | 1.21 |
-| on-site water (million L) | ctrls | 11 | 167 | 140 | 710 | 235 | 409 | 1.46 | 0.482 |
-| on-site water (million L) | nxtra | 23 | 275 | 220 | 1,609 | 532 | 201 | 6.4 | 2.12 |
-| on-site water (million L) | stt gdc | 21 | 172 |  | 1,009 | 334 | 299 | 3.38 | 1.12 |
-| on-site water (million L) | together | 55 | 614 |  | 3,327 | 1,100 | 909 | 3.66 | 1.21 |
+| operator | period | it_mw | reported_GWh | reported_water_ML | electricity, assumed / reported | on-site water, assumed / reported | electricity, averages / reported | on-site water, averages / reported |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| nxtra | FY2024-25 | 138 | 772 | 201 | 1.12 | 4.02 | 0.824 | 1.8 |
+| ctrls | FY2023-24 | 87 | 390 | 409 | 1.41 | 1.28 | 1.04 | 0.575 |
+| stt gdc | FY2024-25 | 166 | 879 | 299 | 1.19 | 3.23 | 0.872 | 1.44 |
+
+## 02b_measured_ratios
+
+| who | period | it_mw | use_level | pue | onsite_L_per_IT_kWh |
+| --- | --- | --- | --- | --- | --- |
+| nxtra | FY2024-25 | 138 |  |  |  |
+| ctrls | FY2023-24 | 87 | 0.339 | 1.5 | 1.58 |
+| stt gdc | FY2024-25 | 166 | 0.355 | 1.71 | 0.58 |
+| Indian operators with both energies |  | 253 | 0.35 | 1.64 | 0.914 |
+| 770 EU data centres | 2023 | 3,739 | 0.316 | 1.36 | 0.601 |
 
 ## 03_three_regions
 
 | region | sites | it_mw | TWh | carbon_Mt | g_per_kWh | onsite_L_per_kWh | offsite_L_per_kWh | scarce_Leq_per_kWh | scarce_million_m3eq | power_plants_share_of_scarce | onsite_litres_in_capped_months |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| India | 89 | 1,264 | 5.5 | 3.34 | 606 | 0.45 | 3.2 | 119 | 654 | 0.839 | 0.393 |
-| US | 235 | 8,023 | 35.3 | 11 | 312 | 0.325 | 2.94 | 38.4 | 1,358 | 0.871 | 0.119 |
-| EU | 21 | 3,739 | 14.1 | 3.35 | 238 | 0.442 | 2.59 | 10.8 | 152 | 0.84 | 0 |
+| India | 105 | 1,264 | 5.86 | 4.16 | 710 | 0.593 | 3.21 | 118 | 692 | 0.796 | 0.377 |
+| US | 204 | 3,497 | 16.2 | 4.85 | 299 | 0.331 | 2.72 | 46 | 746 | 0.87 | 0.146 |
+| EU | 21 | 3,739 | 14.1 | 3.31 | 235 | 0.442 | 2.25 | 9.13 | 129 | 0.811 | 0 |
 
 ## 04_what_each_number_reveals_india
 
 | outcome | report | silent | supplying plants | plants' water use | reservoir rule |
 | --- | --- | --- | --- | --- | --- |
-| carbon | nothing | 1 | 0.914 | 0.914 | 0.914 |
-| carbon | ratios | 0.955 | 0.866 | 0.866 | 0.866 |
-| carbon | electricity | 0.32 | 0.0888 | 0.0888 | 0.0888 |
-| carbon | on-site water | 0.897 | 0.8 | 0.8 | 0.8 |
-| carbon | both totals | 0.32 | 0.0885 | 0.0885 | 0.0885 |
+| carbon | nothing | 1 | 0.946 | 0.946 | 0.946 |
+| carbon | ratios | 0.949 | 0.892 | 0.892 | 0.892 |
+| carbon | electricity | 0.258 | 0.094 | 0.094 | 0.094 |
+| carbon | on-site water | 0.868 | 0.804 | 0.804 | 0.804 |
+| carbon | both totals | 0.257 | 0.0938 | 0.0938 | 0.0938 |
 | on-site water | nothing | 1 | 1 | 1 | 1 |
-| on-site water | ratios | 0.498 | 0.498 | 0.498 | 0.498 |
-| on-site water | electricity | 0.882 | 0.882 | 0.882 | 0.882 |
-| on-site water | on-site water | 0.0512 | 0.0512 | 0.0512 | 0.0512 |
-| on-site water | both totals | 0.0512 | 0.0512 | 0.0512 | 0.0512 |
-| total water | nothing | 1 | 0.978 | 0.952 | 0.856 |
-| total water | ratios | 0.951 | 0.927 | 0.9 | 0.799 |
-| total water | electricity | 0.572 | 0.511 | 0.444 | 0.227 |
-| total water | on-site water | 0.818 | 0.787 | 0.751 | 0.629 |
-| total water | both totals | 0.526 | 0.456 | 0.366 | 0.071 |
-| scarce water | nothing | 1 | 0.792 | 0.772 | 0.71 |
-| scarce water | ratios | 0.956 | 0.736 | 0.714 | 0.648 |
-| scarce water | electricity | 0.729 | 0.421 | 0.371 | 0.235 |
-| scarce water | on-site water | 0.844 | 0.596 | 0.567 | 0.483 |
-| scarce water | both totals | 0.678 | 0.338 | 0.262 | 0.0557 |
+| on-site water | ratios | 0.523 | 0.523 | 0.523 | 0.523 |
+| on-site water | electricity | 0.873 | 0.873 | 0.873 | 0.873 |
+| on-site water | on-site water | 0.0551 | 0.0551 | 0.0551 | 0.0551 |
+| on-site water | both totals | 0.0553 | 0.0553 | 0.0553 | 0.0553 |
+| total water | nothing | 1 | 0.935 | 0.908 | 0.825 |
+| total water | ratios | 0.953 | 0.885 | 0.857 | 0.768 |
+| total water | electricity | 0.608 | 0.484 | 0.413 | 0.224 |
+| total water | on-site water | 0.814 | 0.732 | 0.691 | 0.582 |
+| total water | both totals | 0.567 | 0.428 | 0.331 | 0.0693 |
+| scarce water | nothing | 1 | 0.789 | 0.771 | 0.698 |
+| scarce water | ratios | 0.954 | 0.734 | 0.714 | 0.635 |
+| scarce water | electricity | 0.732 | 0.44 | 0.394 | 0.24 |
+| scarce water | on-site water | 0.83 | 0.581 | 0.553 | 0.452 |
+| scarce water | both totals | 0.669 | 0.353 | 0.283 | 0.0552 |
 
 ## 04b_what_each_number_reveals_us
 
 | outcome | report | silent | supplying plants | plants' water use | reservoir rule |
 | --- | --- | --- | --- | --- | --- |
 | carbon | nothing | 1 | 1 | 1 | 1 |
-| carbon | ratios | 0.945 | 0.945 | 0.945 | 0.945 |
-| carbon | electricity | 0.0972 | 0.0972 | 0.0972 | 0.0972 |
-| carbon | on-site water | 0.877 | 0.877 | 0.877 | 0.877 |
-| carbon | both totals | 0.097 | 0.097 | 0.097 | 0.097 |
+| carbon | ratios | 0.943 | 0.943 | 0.943 | 0.943 |
+| carbon | electricity | 0.099 | 0.099 | 0.099 | 0.099 |
+| carbon | on-site water | 0.887 | 0.887 | 0.887 | 0.887 |
+| carbon | both totals | 0.0988 | 0.0988 | 0.0988 | 0.0988 |
 | on-site water | nothing | 1 | 1 | 1 | 1 |
-| on-site water | ratios | 0.507 | 0.507 | 0.507 | 0.507 |
-| on-site water | electricity | 0.884 | 0.884 | 0.884 | 0.884 |
-| on-site water | on-site water | 0.0523 | 0.0523 | 0.0523 | 0.0523 |
-| on-site water | both totals | 0.0524 | 0.0524 | 0.0524 | 0.0524 |
-| total water | nothing | 1 | 1 | 0.986 | 0.768 |
-| total water | ratios | 0.947 | 0.947 | 0.931 | 0.704 |
-| total water | electricity | 0.638 | 0.638 | 0.604 | 0.255 |
-| total water | on-site water | 0.812 | 0.812 | 0.79 | 0.526 |
-| total water | both totals | 0.561 | 0.561 | 0.502 | 0.0605 |
-| scarce water | nothing | 1 | 1 | 0.979 | 0.846 |
-| scarce water | ratios | 0.939 | 0.939 | 0.917 | 0.776 |
-| scarce water | electricity | 0.574 | 0.574 | 0.523 | 0.272 |
-| scarce water | on-site water | 0.789 | 0.789 | 0.758 | 0.586 |
-| scarce water | both totals | 0.489 | 0.489 | 0.414 | 0.0674 |
+| on-site water | ratios | 0.481 | 0.481 | 0.481 | 0.481 |
+| on-site water | electricity | 0.894 | 0.894 | 0.894 | 0.894 |
+| on-site water | on-site water | 0.0506 | 0.0506 | 0.0506 | 0.0506 |
+| on-site water | both totals | 0.0506 | 0.0506 | 0.0506 | 0.0506 |
+| total water | nothing | 1 | 1 | 0.991 | 0.663 |
+| total water | ratios | 0.955 | 0.955 | 0.945 | 0.603 |
+| total water | electricity | 0.734 | 0.734 | 0.716 | 0.213 |
+| total water | on-site water | 0.85 | 0.85 | 0.836 | 0.466 |
+| total water | both totals | 0.667 | 0.667 | 0.628 | 0.0542 |
+| scarce water | nothing | 1 | 1 | 0.979 | 0.815 |
+| scarce water | ratios | 0.939 | 0.939 | 0.917 | 0.741 |
+| scarce water | electricity | 0.61 | 0.61 | 0.566 | 0.267 |
+| scarce water | on-site water | 0.805 | 0.805 | 0.776 | 0.57 |
+| scarce water | both totals | 0.53 | 0.53 | 0.466 | 0.066 |
 
 ## 05_size_limits
 
 | limit_mw | India sites | India share_of_sites | India power | India carbon | India onsite | India scarce | US sites | US share_of_sites | US power | US carbon | US onsite | US scarce |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.3 | 88 | 0.989 | 1 | 1 | 1 | 1 | 234 | 0.996 | 1 | 1 | 1 | 1 |
-| 0.5 | 87 | 0.978 | 1 | 1 | 1 | 1 | 230 | 0.979 | 1 | 1 | 1 | 1 |
-| 1 | 85 | 0.955 | 0.998 | 0.999 | 0.999 | 0.998 | 218 | 0.928 | 0.999 | 0.999 | 0.999 | 0.999 |
-| 2 | 76 | 0.854 | 0.988 | 0.988 | 0.989 | 0.985 | 198 | 0.843 | 0.995 | 0.995 | 0.995 | 0.998 |
-| 5 | 56 | 0.629 | 0.931 | 0.933 | 0.933 | 0.922 | 158 | 0.672 | 0.98 | 0.979 | 0.978 | 0.98 |
-| 10 | 43 | 0.483 | 0.86 | 0.859 | 0.862 | 0.857 | 116 | 0.494 | 0.946 | 0.946 | 0.939 | 0.934 |
-| 25 | 15 | 0.169 | 0.489 | 0.493 | 0.495 | 0.454 | 70 | 0.298 | 0.846 | 0.846 | 0.826 | 0.819 |
-| 50 | 4 | 0.0449 | 0.209 | 0.208 | 0.21 | 0.189 | 36 | 0.153 | 0.693 | 0.706 | 0.654 | 0.602 |
-| 75 | 1 | 0.0112 | 0.0673 | 0.0732 | 0.0683 | 0.0322 | 24 | 0.102 | 0.598 | 0.62 | 0.551 | 0.478 |
-| 100 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 0.0723 | 0.528 | 0.562 | 0.472 | 0.418 |
+| 0.3 | 103 | 0.981 | 1 | 1 | 1 | 1 | 203 | 0.995 | 1 | 1 | 1 | 1 |
+| 0.5 | 100 | 0.952 | 0.999 | 0.999 | 0.999 | 0.998 | 199 | 0.975 | 0.999 | 0.999 | 0.999 | 1 |
+| 1 | 95 | 0.905 | 0.996 | 0.996 | 0.996 | 0.995 | 186 | 0.912 | 0.997 | 0.996 | 0.997 | 0.999 |
+| 2 | 88 | 0.838 | 0.988 | 0.988 | 0.99 | 0.985 | 169 | 0.828 | 0.99 | 0.988 | 0.99 | 0.997 |
+| 5 | 60 | 0.571 | 0.912 | 0.914 | 0.916 | 0.895 | 132 | 0.647 | 0.959 | 0.954 | 0.959 | 0.96 |
+| 10 | 45 | 0.429 | 0.825 | 0.825 | 0.825 | 0.811 | 90 | 0.441 | 0.879 | 0.869 | 0.878 | 0.867 |
+| 25 | 13 | 0.124 | 0.377 | 0.391 | 0.382 | 0.278 | 47 | 0.23 | 0.668 | 0.646 | 0.668 | 0.678 |
+| 50 | 2 | 0.019 | 0.0911 | 0.0999 | 0.0891 | 0.0398 | 19 | 0.0931 | 0.386 | 0.366 | 0.385 | 0.368 |
+| 75 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0.0294 | 0.156 | 0.147 | 0.155 | 0.142 |
+| 100 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0.0098 | 0.0669 | 0.0751 | 0.0656 | 0.0366 |
 
 ## 05b_eu_size_check
 
@@ -116,115 +121,127 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 
 | published | India | US |
 | --- | --- | --- |
-| nothing | 0.247 | 0.245 |
-| country totals | 0.244 | 0.243 |
-| state totals | 0.201 | 0.207 |
-| company totals | 0.168 | 0.13 |
+| nothing | 0.245 | 0.243 |
+| country totals | 0.242 | 0.241 |
+| state totals | 0.219 | 0.212 |
+| company totals | 0.192 | 0.148 |
 | each site | 0 | 0 |
 
 ## 07_states_by_grid_reading
 
 | state | own state | regional grid | national grid | own state, L-eq per kWh | regional grid, L-eq per kWh | national grid, L-eq per kWh |
 | --- | --- | --- | --- | --- | --- | --- |
-| Maharashtra | 0.173 | 0.22 | 0.451 | 34.8 | 56 | 124 |
-| Tamil Nadu | 0.315 | 0.214 | 0.16 | 194 | 166 | 135 |
-| Karnataka | 0.171 | 0.192 | 0.145 | 122 | 172 | 141 |
-| Uttar Pradesh | 0.128 | 0.159 | 0.0795 | 151 | 238 | 129 |
-| Haryana | 0.0523 | 0.0692 | 0.0345 | 142 | 237 | 128 |
-| Andhra Pradesh | 0.0847 | 0.0644 | 0.0479 | 168 | 161 | 130 |
-| Telangana | 0.0393 | 0.0361 | 0.0268 | 138 | 159 | 128 |
-| Delhi | 0.00488 | 0.019 | 0.00951 | 48.4 | 238 | 129 |
-| West Bengal | 0.0154 | 0.017 | 0.0298 | 41.5 | 57.9 | 110 |
-| Gujarat | 0.0062 | 0.00474 | 0.00857 | 73.8 | 71.1 | 139 |
-| Bihar | 0.00972 | 0.00389 | 0.00603 | 153 | 77.3 | 130 |
-| Odisha | 0.000622 | 0.000712 | 0.00124 | 41.1 | 59.4 | 112 |
+| Uttar Pradesh | 0.243 | 0.28 | 0.126 | 177 | 261 | 129 |
+| Maharashtra | 0.204 | 0.246 | 0.471 | 38.6 | 59.6 | 125 |
+| Tamil Nadu | 0.293 | 0.224 | 0.206 | 139 | 136 | 137 |
+| Karnataka | 0.0929 | 0.0805 | 0.074 | 130 | 143 | 145 |
+| Haryana | 0.0583 | 0.0711 | 0.0321 | 168 | 262 | 130 |
+| Telangana | 0.0594 | 0.0426 | 0.0392 | 145 | 133 | 134 |
+| Delhi | 0.00517 | 0.0219 | 0.00962 | 47.1 | 255 | 123 |
+| West Bengal | 0.0146 | 0.016 | 0.0229 | 48.3 | 67.6 | 106 |
+| Bihar | 0.0207 | 0.00931 | 0.0112 | 212 | 122 | 161 |
+| Punjab | 0.00695 | 0.00548 | 0.00247 | 259 | 261 | 129 |
+| Gujarat | 0.00234 | 0.00236 | 0.00426 | 51.8 | 66.7 | 132 |
+| Odisha | 0.00074 | 0.000837 | 0.00119 | 48 | 69.4 | 108 |
 
 ## 08_right_sites_first
 
 | report | right_sites, grid silent | right_state_first, grid silent | right_sites, grid settled | right_state_first, grid settled |
 | --- | --- | --- | --- | --- |
-| nothing | 0.67 | 0.64 | 0.798 | 0.969 |
-| ratios | 0.694 | 0.64 | 0.817 | 0.969 |
-| electricity | 0.759 | 0.638 | 0.933 | 0.984 |
-| on-site water | 0.723 | 0.639 | 0.857 | 0.977 |
-| both totals | 0.774 | 0.635 | 1 | 1 |
+| nothing | 0.632 | 0.546 | 0.767 | 0.838 |
+| ratios | 0.647 | 0.547 | 0.787 | 0.861 |
+| electricity | 0.728 | 0.55 | 0.911 | 0.958 |
+| on-site water | 0.685 | 0.55 | 0.841 | 0.892 |
+| both totals | 0.756 | 0.546 | 1 | 1 |
 
-## 08b_shift_load
-
-| use level | carbon change % | scarce water change % |
-| --- | --- | --- |
-| 0.15 | 0.42 | -18.9 |
-| 0.25 | 0.31 | -18.6 |
-| 0.31 | 0.38 | -18.2 |
-| 0.45 | 0.85 | -17.5 |
-| 0.55 | 1.16 | -17.3 |
-
-## 08c_where_to_build
+## 08b_where_to_build
 
 | share of the state's renewables credited to the site | ten best places |
 | --- | --- |
-| 1 | Gujarat 10 |
-| 0.5 | Gujarat 7, Karnataka 2, Tamil Nadu 1 |
-| 0 | Karnataka 7, Tamil Nadu 3 |
+| 1 | Karnataka 4, Gujarat 4, Tamil Nadu 2 |
+| 0.5 | Karnataka 10 |
+| 0 | Karnataka 10 |
 
-## 08d_cooling_or_power
+## 08c_cooling_or_power
 
-| tower share | cooling's share, all sites | sites where cooling is more than half |
-| --- | --- | --- |
-| 0 | 0 | 0 |
-| 0.48 | 0.161 | 0 |
-| 1 | 0.285 | 3 |
+| cooling | cooling's share, all sites | sites | sites where cooling is more than half |
+| --- | --- | --- | --- |
+| the account | 0.204 | 105 | 0 |
+| no site uses water for cooling | 0 | 105 | 0 |
+| cooling towers at every site | 0.289 | 105 | 2 |
 
 ## 09_laws_india
 
 | rule | limit_mw | sites | carbon | onsite | scarce | scarce_grid_settled | scarce_public | right_sites | right_sites_grid_settled |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Efficiency ratios only, every site | 0 | 89 | 0.0455 | 0.503 | 0.0437 | 0.352 | 0.0437 | 0.694 | 0.817 |
-| California AB 1577 | 10 | 43 | 0.648 | 0.098 | 0.234 | 0.698 | 0 | 0.759 | 0.933 |
-| California AB 2619 | 0 | 89 | 0.112 | 0.949 | 0.156 | 0.517 | 0 | 0.723 | 0.857 |
-| California, both laws | 10 | 43 | 0.664 | 0.949 | 0.299 | 0.884 | 0 | 0.774 | 1 |
-| EU Regulation 2024/1364 | 0.5 | 87 | 0.75 | 0.948 | 0.321 | 0.944 | 0.0436 | 0.774 | 1 |
-| Germany, Energy Efficiency Act 2023 | 0.3 | 88 | 0.751 | 0.949 | 0.321 | 0.944 | 0.321 | 0.774 | 1 |
-| Both totals, published, from 5 MW | 5 | 56 | 0.703 | 0.885 | 0.298 | 0.894 | 0.298 | 0.774 | 1 |
-| Both totals, published, from 10 MW | 10 | 43 | 0.648 | 0.818 | 0.277 | 0.852 | 0.277 | 0.774 | 1 |
+| Efficiency ratios only, every site | 0 | 105 | 0.0513 | 0.477 | 0.0462 | 0.365 | 0.0462 | 0.647 | 0.787 |
+| California AB 1577 | 10 | 45 | 0.622 | 0.105 | 0.217 | 0.67 | 0 | 0.728 | 0.911 |
+| California AB 2619 | 0 | 105 | 0.132 | 0.945 | 0.17 | 0.548 | 0 | 0.685 | 0.841 |
+| California, both laws | 10 | 45 | 0.643 | 0.945 | 0.3 | 0.867 | 0 | 0.756 | 1 |
+| EU Regulation 2024/1364 | 0.5 | 100 | 0.742 | 0.944 | 0.331 | 0.944 | 0.0462 | 0.756 | 1 |
+| Germany, Energy Efficiency Act 2023 | 0.3 | 103 | 0.742 | 0.944 | 0.331 | 0.945 | 0.331 | 0.756 | 1 |
+| Both totals, published, from 5 MW | 5 | 60 | 0.685 | 0.863 | 0.296 | 0.875 | 0.296 | 0.756 | 1 |
+| Both totals, published, from 10 MW | 10 | 45 | 0.622 | 0.782 | 0.268 | 0.82 | 0.268 | 0.756 | 1 |
 
 ## 09b_laws_us
 
 | rule | limit_mw | sites | carbon | onsite | scarce | scarce_grid_settled | scarce_public | right_sites | right_sites_grid_settled |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Efficiency ratios only, every site | 0 | 227 | 0.0541 | 0.494 | 0.0606 | 0.224 | 0.0606 | 0.853 | 0.866 |
-| California AB 1577 | 10 | 109 | 0.832 | 0.106 | 0.396 | 0.686 | 0 | 0.923 | 0.947 |
-| California AB 2619 | 0 | 227 | 0.127 | 0.948 | 0.211 | 0.414 | 0 | 0.881 | 0.895 |
-| California, both laws | 10 | 109 | 0.842 | 0.948 | 0.49 | 0.895 | 0 | 0.943 | 1 |
-| EU Regulation 2024/1364 | 0.5 | 222 | 0.902 | 0.947 | 0.511 | 0.933 | 0.0606 | 0.943 | 1 |
-| Germany, Energy Efficiency Act 2023 | 0.3 | 226 | 0.903 | 0.948 | 0.511 | 0.933 | 0.511 | 0.943 | 1 |
-| Both totals, published, from 5 MW | 5 | 150 | 0.875 | 0.922 | 0.5 | 0.915 | 0.5 | 0.943 | 1 |
-| Both totals, published, from 10 MW | 10 | 109 | 0.832 | 0.879 | 0.475 | 0.875 | 0.475 | 0.943 | 1 |
+| Efficiency ratios only, every site | 0 | 204 | 0.0569 | 0.519 | 0.0608 | 0.259 | 0.0608 | 0.877 | 0.887 |
+| California AB 1577 | 10 | 90 | 0.783 | 0.093 | 0.339 | 0.663 | 0 | 0.926 | 0.948 |
+| California AB 2619 | 0 | 204 | 0.113 | 0.949 | 0.195 | 0.43 | 0 | 0.895 | 0.907 |
+| California, both laws | 10 | 90 | 0.798 | 0.949 | 0.435 | 0.869 | 0 | 0.946 | 1 |
+| EU Regulation 2024/1364 | 0.5 | 199 | 0.901 | 0.949 | 0.47 | 0.934 | 0.0608 | 0.946 | 1 |
+| Germany, Energy Efficiency Act 2023 | 0.3 | 203 | 0.901 | 0.949 | 0.47 | 0.934 | 0.47 | 0.946 | 1 |
+| Both totals, published, from 5 MW | 5 | 132 | 0.86 | 0.91 | 0.453 | 0.906 | 0.453 | 0.946 | 1 |
+| Both totals, published, from 10 MW | 10 | 90 | 0.783 | 0.834 | 0.408 | 0.835 | 0.408 | 0.946 | 0.999 |
 
 ## 10_robustness_headlines
 
-| changed | power plants' share of scarce water | four states' share | sites of 5 MW or more: scarce water | sites of 5 MW or more: carbon |
-| --- | --- | --- | --- | --- |
-| the account | 0.839 | 0.785 | 0.922 | 0.933 |
-| no site uses water for cooling | 1 | 0.771 | 0.921 | 0.933 |
-| towers at every site | 0.715 | 0.796 | 0.923 | 0.933 |
-| plants use 35% more water | 0.864 | 0.786 | 0.922 | 0.933 |
-| no reservoir evaporation counted | 0.764 | 0.808 | 0.926 | 0.933 |
-| power from the own state | 0.797 | 0.787 | 0.925 | 0.931 |
-| power from the national grid | 0.852 | 0.836 | 0.931 | 0.931 |
-| on-site months at the scarcity cap left out | 0.986 | 0.768 | 0.921 | 0.933 |
-| 1,000 redrawn site lists, 5th percentile | 0.821 | 0.656 | 0.882 | 0.901 |
-| 1,000 redrawn site lists, 95th percentile | 0.855 | 0.907 | 0.95 | 0.957 |
-| one operator left out, lowest | 0.835 | 0.755 | 0.916 | 0.926 |
-| one operator left out, highest | 0.845 | 0.839 | 0.931 | 0.945 |
+| changed | carbon (Mt) | scarce water (million m3-eq) | power plants' share of scarce water | four states' share | sites of 5 MW or more: scarce water | sites of 5 MW or more: carbon |
+| --- | --- | --- | --- | --- | --- | --- |
+| the account | 4.16 | 692 | 0.796 | 0.83 | 0.895 | 0.914 |
+| plants use 35% more water | 4.16 | 800 | 0.823 | 0.83 | 0.896 | 0.914 |
+| power from the own state | 4.28 | 541 | 0.739 | 0.832 | 0.892 | 0.913 |
+| power from the national grid | 4.21 | 760 | 0.814 | 0.877 | 0.91 | 0.911 |
+| on-site months at the scarcity cap left out | 4.16 | 561 | 0.981 | 0.816 | 0.893 | 0.914 |
+| 1,000 redrawn site lists, 5th percentile | 3.51 | 570 | 0.766 | 0.743 | 0.851 | 0.88 |
+| 1,000 redrawn site lists, 95th percentile | 4.87 | 826 | 0.822 | 0.905 | 0.928 | 0.939 |
+| one operator left out, lowest | 3.35 | 562 | 0.777 | 0.801 | 0.885 | 0.907 |
+| one operator left out, highest | 4.16 | 689 | 0.819 | 0.873 | 0.913 | 0.93 |
 
 ## 10b_robustness_reports
 
 | changed | ratios, carbon | ratios, scarce water | electricity, scarce water | both totals, scarce water | both totals and supplying plants | both totals and grid settled |
 | --- | --- | --- | --- | --- | --- | --- |
-| as in the paper | 0.955 | 0.956 | 0.729 | 0.678 | 0.338 | 0.0557 |
-| perfect reports | 0.952 | 0.955 | 0.727 | 0.677 | 0.333 | 7.11e-17 |
-| reports off by 10% | 0.967 | 0.961 | 0.735 | 0.684 | 0.352 | 0.11 |
-| only two grid readings | 0.958 | 0.943 | 0.654 | 0.567 | 0.358 | 0.0621 |
-| round 7's assumed ranges | 0.962 | 0.979 | 0.848 | 0.832 | 0.399 | 0.0683 |
-| wider use level (10-70%) | 0.974 | 0.971 | 0.623 | 0.581 | 0.286 | 0.0472 |
+| as in the paper | 0.949 | 0.954 | 0.732 | 0.669 | 0.353 | 0.0552 |
+| perfect reports | 0.945 | 0.952 | 0.73 | 0.667 | 0.348 | 7.66e-17 |
+| reports off by 10% | 0.961 | 0.959 | 0.739 | 0.676 | 0.367 | 0.108 |
+| only two grid readings | 0.949 | 0.937 | 0.647 | 0.545 | 0.396 | 0.0644 |
+| round 7's assumed ranges | 0.955 | 0.973 | 0.837 | 0.805 | 0.419 | 0.0676 |
+| wider use level (10-70%) | 0.97 | 0.971 | 0.63 | 0.577 | 0.298 | 0.0467 |
+
+## 10c_data_choices
+
+| changed | carbon (Mt) | scarce water (million m3-eq) | power plants' share of scarce water | four states' share | sites of 5 MW or more: scarce water | sites of 5 MW or more: carbon |
+| --- | --- | --- | --- | --- | --- | --- |
+| the account | 4.16 | 692 | 0.796 | 0.83 | 0.895 | 0.914 |
+| no site uses water for cooling | 4.16 | 551 | 1 | 0.816 | 0.893 | 0.914 |
+| cooling towers at every site | 4.16 | 774 | 0.711 | 0.839 | 0.895 | 0.914 |
+| every company at the average water use | 4.16 | 687 | 0.801 | 0.832 | 0.895 | 0.914 |
+| no reservoir evaporation counted | 4.16 | 450 | 0.686 | 0.846 | 0.902 | 0.914 |
+| coal plants at the US water use | 4.16 | 646 | 0.781 | 0.831 | 0.895 | 0.914 |
+| coastal plants counted as fresh-water users | 4.16 | 795 | 0.822 | 0.839 | 0.895 | 0.914 |
+| plants of today instead of 2024 | 4.16 | 700 | 0.798 | 0.831 | 0.895 | 0.914 |
+| electricity generated instead of sent out | 4.23 | 686 | 0.794 | 0.831 | 0.895 | 0.914 |
+| carbon from Electricity Maps | 3.56 | 692 | 0.796 | 0.83 | 0.895 | 0.914 |
+
+## 10d_data_choices_us
+
+| changed | sites | IT MW | carbon (Mt) | scarce water (million m3-eq) | power plants' share of scarce water | sites of 5 MW or more: scarce water | sites of 5 MW or more: carbon |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| the account | 204 | 3,497 | 4.85 | 746 | 0.87 | 0.96 | 0.954 |
+| sizes of unclear kind read as total power | 204 | 3,076 | 4.22 | 673 | 0.87 | 0.946 | 0.936 |
+| the list as published, without our corrections | 219 | 5,182 | 6.99 | 1,149 | 0.864 | 0.978 | 0.968 |
+| salt water and impossible reports counted | 204 | 3,497 | 4.85 | 763 | 0.873 | 0.96 | 0.954 |
+| no reservoir evaporation counted | 204 | 3,497 | 4.85 | 408 | 0.762 | 0.965 | 0.954 |

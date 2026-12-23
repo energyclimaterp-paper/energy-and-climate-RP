@@ -1,9 +1,4 @@
-number,operator,n_model_facilities,model_mw,reported_mw,assumed,model,reported,assumed_over_reported,account_over_reported
-electricity (GWh),ctrls,11,166.7,140,753.799,519.284,389.655,1.62468,1.11922
-electricity (GWh),nxtra,23,275.2,220,1740.5,1199.01,771.792,1.8028,1.24193
-electricity (GWh),stt gdc,21,171.8,,1086.55,748.509,878.788,1.23641,0.851752
-electricity (GWh),together,55,613.7,,3580.84,2466.8,2040.23,1.75511,1.20908
-on-site water (million L),ctrls,11,166.7,140,709.512,234.612,409.037,1.45676,0.481704
-on-site water (million L),nxtra,23,275.2,220,1608.66,531.929,201.028,6.39707,2.1153
-on-site water (million L),stt gdc,21,171.8,,1009.04,333.656,298.595,3.37929,1.11742
-on-site water (million L),together,55,613.7,,3327.21,1100.2,908.66,3.66166,1.21079
+operator,period,it_mw,reported_GWh,reported_water_ML,"electricity, assumed / reported","on-site water, assumed / reported","electricity, averages / reported","on-site water, averages / reported"
+nxtra,FY2024-25,137.5,771.792,201.028,1.12367,4.01522,0.824025,1.79614
+ctrls,FY2023-24,87,389.655,409.037,1.4121,1.28495,1.03554,0.574801
+stt gdc,FY2024-25,165.6,878.788,298.595,1.18854,3.22861,0.871594,1.44427

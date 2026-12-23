@@ -1,0 +1,4 @@
+cooling,"cooling's share, all sites",sites,sites where cooling is more than half
+the account,0.20444,105,0
+no site uses water for cooling,0,105,0
+cooling towers at every site,0.288858,105,2

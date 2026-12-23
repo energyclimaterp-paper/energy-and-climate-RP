@@ -1,13 +1,10 @@
-changed,power plants' share of scarce water,four states' share,sites of 5 MW or more: scarce water,sites of 5 MW or more: carbon
-the account,0.839457,0.785039,0.921937,0.932852
-no site uses water for cooling,1,0.770602,0.920793,0.932852
-towers at every site,0.715088,0.796223,0.922823,0.932852
-plants use 35% more water,0.864209,0.785988,0.922384,0.932852
-no reservoir evaporation counted,0.76437,0.807532,0.925565,0.932852
-power from the own state,0.797414,0.786866,0.92482,0.930794
-power from the national grid,0.851954,0.835656,0.930954,0.931481
-on-site months at the scarcity cap left out,0.986339,0.768207,0.920858,0.932852
-"1,000 redrawn site lists, 5th percentile",0.821383,0.655619,0.882426,0.901036
-"1,000 redrawn site lists, 95th percentile",0.855318,0.907395,0.950407,0.956824
-"one operator left out, lowest",0.83519,0.75481,0.915765,0.926073
-"one operator left out, highest",0.844559,0.839035,0.931405,0.944816
+changed,carbon (Mt),scarce water (million m3-eq),power plants' share of scarce water,four states' share,sites of 5 MW or more: scarce water,sites of 5 MW or more: carbon
+the account,4.16408,692.3,0.79556,0.830385,0.894987,0.914223
+plants use 35% more water,4.16408,800.388,0.823168,0.82995,0.895756,0.914223
+power from the own state,4.27957,541.287,0.738523,0.831738,0.8923,0.913281
+power from the national grid,4.21491,759.898,0.813746,0.877088,0.909906,0.911387
+on-site months at the scarcity cap left out,4.16408,561.33,0.981181,0.815588,0.892834,0.914223
+"1,000 redrawn site lists, 5th percentile",3.51261,570.491,0.766247,0.742969,0.851335,0.87955
+"1,000 redrawn site lists, 95th percentile",4.87324,826.064,0.821864,0.904898,0.928478,0.939015
+"one operator left out, lowest",3.35387,561.763,0.77662,0.801428,0.885495,0.906531
+"one operator left out, highest",4.15692,689.261,0.818602,0.873291,0.912715,0.930114

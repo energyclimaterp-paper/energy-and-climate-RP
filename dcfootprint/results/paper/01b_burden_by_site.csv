@@ -1,90 +1,106 @@
 facility_id,operator,city,state,sites,GWh,carbon_kt,onsite_ML,offsite_ML,scarce_million_m3eq,scarce_offsite,it_mw,share_of_scarce
-in-ntt-bengaluru-4-campus,NTT GDC India,Bengaluru,Karnataka,1,292.781,159.051,122.417,960.904,50.4857,41.2496,67.2,0.0772154
-in-pi-vijayawada-amaravati-campus,Pi Datacenters,Mangalagiri,Andhra Pradesh,1,261.412,142.01,125.311,857.95,42.0772,36.83,60,0.0643551
-in-anant-raj-cloud-panchkula,Anant Raj,Panchkula,Haryana,1,136.152,74.4026,56.6171,639.668,32.2833,29.7529,31.25,0.0493757
-in-sify-noida-02-campus,Sify,Noida,Uttar Pradesh,1,112.93,61.7125,47.8695,530.566,26.8445,24.6783,25.92,0.0410574
-in-adaniconnex-chennai-1-maa,AdaniConneX,Chennai,Tamil Nadu,1,143.777,78.1054,69.8295,471.873,23.9097,20.2565,33,0.0365688
-in-sify-rabale-dc-park-mumbai-03,Sify,Navi Mumbai,Maharashtra,1,370.333,244.385,169.014,1015.36,21.063,15.3365,85,0.0322148
-in-nxtra-siruseri-dc3,Nxtra by Airtel,Chennai,Tamil Nadu,1,117.635,63.9044,57.1332,386.078,19.5625,16.5735,27,0.0299199
-in-yotta-d1-shakti-greater-noida,Yotta,Greater Noida,Uttar Pradesh,1,81.6912,44.6415,34.6278,383.801,19.4188,17.8518,18.75,0.0297001
-in-stt-chennai-2-ambattur,STT GDC India,Chennai,Tamil Nadu,1,113.278,61.5376,55.0172,371.778,18.8379,15.9597,26,0.0288118
-in-nxtra-ncr-hyperscale-ncr4,Nxtra by Airtel,Noida,Uttar Pradesh,1,78.4236,42.8559,33.2427,368.449,18.642,17.1377,18,0.0285121
-in-stt-noida-1,STT GDC India,Noida,Uttar Pradesh,1,74.0667,40.475,31.3959,347.98,17.6063,16.1856,17,0.0269281
-in-techno-digital-chennai-dc,Techno Digital,Chennai,Tamil Nadu,1,98.0294,53.2537,47.611,321.731,16.3021,13.8113,22.5,0.0249332
-in-nxtra-bangalore-dc2,Nxtra by Airtel,Bengaluru,Karnataka,1,87.1373,47.3366,36.4336,285.983,15.0255,12.2767,20,0.0229808
-in-digital-connexion-maa10-chennai,Digital Connexion,Chennai,Tamil Nadu,1,87.1373,47.3366,42.3209,285.983,14.4907,12.2767,20,0.0221629
-in-stt-bengaluru-3-whitefield,STT GDC India,Bengaluru,Karnataka,1,78.4236,42.6029,32.7902,257.385,13.5229,11.049,18,0.0206827
-in-nxtra-manesar-ncr3,Nxtra by Airtel,Manesar,Haryana,1,54.4608,29.761,23.0825,255.867,12.9455,11.9012,12.5,0.0197996
-in-ntt-chennai-2-ambattur,NTT GDC India,Chennai,Tamil Nadu,1,75.8094,41.1828,36.8192,248.806,12.6069,10.6807,17.4,0.0192817
-in-pdg-mu1,Princeton Digital Group,Mumbai,Maharashtra,1,209.129,138.006,95.4431,573.382,11.8944,8.6606,48,0.0181919
-in-nxtra-siruseri-2-che3,Nxtra by Airtel,Chennai,Tamil Nadu,1,69.7098,37.8693,33.8567,228.787,11.5926,9.82134,16,0.0177303
-in-stt-chennai-3-ambattur,STT GDC India,Chennai,Tamil Nadu,1,65.353,35.5024,31.7407,214.488,10.868,9.2075,15,0.0166222
-in-nxtra-hoskote-1-blr2,Nxtra by Airtel,Bengaluru,Karnataka,1,60.9961,33.1356,25.5035,200.188,10.5178,8.59367,14,0.0160866
-in-stt-delhi-3-gk,STT GDC India,Delhi,Delhi,1,44.0043,24.0469,18.6506,206.741,10.46,9.61615,10.1,0.015998
-in-nxtra-mahape-2-mum4,Nxtra by Airtel,Navi Mumbai,Maharashtra,1,182.988,120.755,83.5127,501.709,10.4076,7.57803,42,0.0159179
-in-ctrls-mumbai-dc1-dc2-nine-zone,CtrlS,Mumbai,Maharashtra,1,174.275,115.005,79.5359,477.818,9.91198,7.21717,40,0.0151599
-in-yotta-nm1,Yotta,Navi Mumbai,Maharashtra,1,226.557,149.506,103.397,621.164,9.78078,9.38232,52,0.0149592
-in-nxtgen-hddc-bidadi,NxtGen,Bengaluru Rural,Karnataka,1,54.4608,29.5854,22.771,178.74,9.41391,7.67292,12.5,0.0143981
-in-ntt-bengaluru-3-bidrahalli,NTT GDC India,Bengaluru,Karnataka,1,52.2824,28.402,21.8602,171.59,9.0153,7.366,12,0.0137885
-in-iron-mountain-ncr-1-noida,Iron Mountain,Noida,Uttar Pradesh,1,32.6765,17.8566,13.8511,153.52,7.7675,7.1407,7.5,0.01188
-in-ntt-navi-mumbai-nav1-mahape,NTT GDC India,Navi Mumbai,Maharashtra,1,130.706,86.2535,59.6519,358.364,7.43399,5.41288,30,0.0113699
-in-nxtra-kokapet-hyd1,Nxtra by Airtel,Hyderabad,Telangana,1,43.5686,23.6683,19.0201,142.992,6.94467,6.13834,10,0.0106216
-in-ntt-mumbai-7-andheri,NTT GDC India,Mumbai,Maharashtra,1,111.536,73.603,50.903,305.804,6.34367,4.61899,25.6,0.00970234
-in-ntt-kolkata-1,NTT GDC India,Kolkata,West Bengal,1,108.922,78.0165,50.4119,348.374,6.3028,6.24206,25,0.00963984
-in-nxtra-hinjewadi-3-pun4,Nxtra by Airtel,Pune,Maharashtra,1,104.565,69.0028,43.8524,286.691,6.20585,4.3303,24,0.00949155
-in-ctrls-mumbai-dc4,CtrlS,Mumbai,Maharashtra,1,100.208,66.1277,45.7331,274.745,5.69939,4.14987,23,0.00871695
-in-ctrls-hyderabad-dc3,CtrlS,Hyderabad,Telangana,1,35.3995,19.2305,15.4538,116.181,5.64255,4.9874,8.125,0.00863001
-in-colt-mumbai-1-dighe,Colt DCS,Navi Mumbai,Maharashtra,1,95.851,63.2526,43.7447,262.8,5.45159,3.96944,22,0.00833795
-in-stt-chennai-7-siruseri,STT GDC India,Chennai,Tamil Nadu,1,31.3694,17.0412,15.2355,102.954,5.21666,4.4196,7.2,0.00797864
-in-ctrls-mumbai-dc5,CtrlS,Mumbai,Maharashtra,1,87.1373,57.5023,39.7679,238.909,4.95599,3.60858,20,0.00757996
-in-ntt-mumbai-6-andheri,NTT GDC India,Mumbai,Maharashtra,1,83.6518,55.2022,38.1772,229.353,4.75775,3.46424,19.2,0.00727676
-in-nxtra-noida-sec-62-ncr1,Nxtra by Airtel,Noida,Uttar Pradesh,1,19.6059,10.714,8.31067,92.1122,4.6605,4.28442,4.5,0.00712802
-in-l-t-cloudfiniti-mumbai-chennai,L&T Cloudfiniti,Mumbai,Maharashtra,1,81.6912,53.9084,37.2824,223.977,4.64624,3.38305,18.75,0.00710621
-in-nxtra-hoskote-2-blr3,Nxtra by Airtel,Bengaluru,Karnataka,1,26.1412,14.201,10.9301,85.795,4.50765,3.683,6,0.00689424
-in-nxtra-mahape-1-mum3,Nxtra by Airtel,Navi Mumbai,Maharashtra,1,78.4236,51.7521,35.7911,215.018,4.46039,3.24773,18,0.00682196
-in-nxtra-hinjewadi-1-pun2,Nxtra by Airtel,Pune,Maharashtra,1,74.0667,48.877,31.0621,203.073,4.39581,3.0673,17,0.00672318
-in-nxtra-whitefield-blr1,Nxtra by Airtel,Bengaluru,Karnataka,1,23.5271,12.7809,9.83707,77.2155,4.05688,3.3147,5.4,0.00620481
-in-stt-pune-2,STT GDC India,Pune,Maharashtra,1,65.353,43.1267,27.4078,179.182,3.87865,2.70644,15,0.00593222
-in-stt-pune-3,STT GDC India,Pune,Maharashtra,1,65.353,43.1267,27.4078,179.182,3.87865,2.70644,15,0.00593222
-in-nxtra-noida-sec-81-ncr2,Nxtra by Airtel,Noida,Uttar Pradesh,1,15.249,8.33309,6.46385,71.6429,3.62483,3.33233,3.5,0.00554402
-in-ntt-bengaluru-2-electronic-city,NTT GDC India,Bengaluru,Karnataka,1,19.6059,10.6507,8.19756,64.3463,3.38074,2.76225,4.5,0.00517068
-in-ctrls-hyderabad-dc2,CtrlS,Hyderabad,Telangana,1,20.1505,10.9466,8.79679,66.1337,3.21191,2.83898,4.625,0.00491247
-in-ntt-mumbai-5-chandivali,NTT GDC India,Mumbai,Maharashtra,1,54.4608,35.939,24.855,149.318,3.09749,2.25536,12.5,0.00473747
-in-stt-bengaluru-2-kiadb,STT GDC India,Bengaluru,Karnataka,1,17.4275,9.46732,7.28672,57.1967,3.0051,2.45533,4,0.00459616
-in-nxtra-siruseri-1-che2,Nxtra by Airtel,Chennai,Tamil Nadu,1,17.4275,9.46732,8.46418,57.1967,2.89815,2.45533,4,0.00443258
-in-stt-hyderabad-1-hitec,STT GDC India,Hyderabad,Telangana,1,17.4275,9.46732,7.60804,57.1967,2.77787,2.45533,4,0.00424862
-in-ctrls-hyderabad-dc1,CtrlS,Hyderabad,Telangana,1,16.3382,8.87561,7.13253,53.6219,2.60425,2.30188,3.75,0.00398308
-in-nxtra-kolkata-kol1,Nxtra by Airtel,Kolkata,West Bengal,1,43.5686,31.2066,20.1647,139.349,2.52112,2.49683,10,0.00385594
-in-ctrls-patna-edge-dc2,CtrlS,Patna,Bihar,1,31.5873,22.6248,13.9375,101.028,2.44072,1.8102,7.25,0.00373296
-in-iron-mountain-hyd-1,Iron Mountain,Hyderabad,Telangana,1,15.249,8.2839,6.65703,50.0471,2.43064,2.14842,3.5,0.00371754
-in-stt-pune-1-dighi,STT GDC India,Pune,Maharashtra,1,39.2118,25.876,16.4447,107.509,2.32719,1.62386,9,0.00355933
-in-stt-mumbai-3-bkc,STT GDC India,Mumbai,Maharashtra,1,39.2118,25.876,17.8956,107.509,2.2302,1.62386,9,0.00341098
-in-stt-chennai-1-vsb,STT GDC India,Chennai,Tamil Nadu,1,13.0706,7.10049,6.34814,42.8975,2.17361,1.8415,3,0.00332443
-in-cyfuture-noida-dc,Cyfuture,Noida,Uttar Pradesh,1,8.16912,4.46415,3.46278,38.3801,1.94188,1.78518,1.875,0.00297001
-in-iron-mountain-blr-1,Iron Mountain,Bengaluru,Karnataka,1,10.8922,5.91707,4.5542,35.7479,1.87819,1.53458,2.5,0.0028726
-in-iron-mountain-ncr-2-noida,Iron Mountain,Noida,Uttar Pradesh,1,7.62451,4.16654,3.23193,35.8214,1.81242,1.66616,1.75,0.00277201
-in-ctrls-ahmedabad-edge-dc,CtrlS,Ahmedabad,Gujarat,1,25.052,16.5319,10.992,68.6864,1.78105,1.03747,5.75,0.00272404
-in-nxtra-airoli-mum2,Nxtra by Airtel,Navi Mumbai,Maharashtra,1,30.498,20.1258,13.9188,83.6182,1.7346,1.263,7,0.00265298
-in-iron-mountain-mum-2-rabale,Iron Mountain,Navi Mumbai,Maharashtra,1,27.4482,18.1132,12.5269,75.2564,1.56114,1.1367,6.3,0.00238769
-in-ntt-noida-1,NTT GDC India,Noida,Uttar Pradesh,1,6.5353,3.57132,2.77022,30.7041,1.5535,1.42814,1.5,0.00237601
-in-ctrls-mumbai-dc3,CtrlS,Mumbai,Maharashtra,1,27.2304,17.9695,12.4275,74.6591,1.54875,1.12768,6.25,0.00236874
-in-stt-kolkata-2-new-town,STT GDC India,Kolkata,West Bengal,1,26.1412,18.724,12.0988,83.6097,1.51267,1.4981,6,0.00231356
-in-nxtra-santhome-che1,Nxtra by Airtel,Chennai,Tamil Nadu,1,8.71373,4.73366,4.23209,28.5983,1.44907,1.22767,2,0.00221629
-in-nxtra-kharadi-pun1,Nxtra by Airtel,Pune,Maharashtra,1,19.6059,12.938,8.22233,53.7545,1.1636,0.811931,4.5,0.00177967
-in-stt-delhi-2-gk1,STT GDC India,Delhi,Delhi,1,4.35686,2.38088,1.8466,20.4694,1.03564,0.952094,1,0.00158396
-in-nxtra-hinjewadi-2-pun3,Nxtra by Airtel,Pune,Maharashtra,1,17.4275,11.5005,7.30874,47.7818,1.03431,0.721717,4,0.00158193
-in-stt-mumbai-1-prabhadevi,STT GDC India,Mumbai,Maharashtra,1,17.4275,11.5005,7.95359,47.7818,0.991198,0.721717,4,0.00151599
-in-nxtra-chandivali-mum1,Nxtra by Airtel,Mumbai,Maharashtra,1,17.4275,11.5005,7.95359,47.7818,0.991198,0.721717,4,0.00151599
-in-stt-delhi-1,STT GDC India,Delhi,Delhi,1,3.92118,2.14279,1.66194,18.4224,0.932077,0.856885,0.9,0.00142557
-in-stt-ahmedabad-1-gift-city,STT GDC India,Gandhinagar,Gujarat,1,13.0706,8.62535,5.73496,35.8364,0.929246,0.541288,3,0.00142124
-in-stt-kolkata-1-ultadanga,STT GDC India,Kolkata,West Bengal,1,13.0706,9.36198,6.04942,41.8048,0.756336,0.749048,3,0.00115678
-in-ntt-mumbai-vikhroli-iv,NTT GDC India,Mumbai,Maharashtra,1,13.0706,8.62535,5.96519,35.8364,0.743399,0.541288,3,0.00113699
-in-ntt-mumbai-vikhroli,NTT GDC India,Mumbai,Maharashtra,1,10.4565,6.90028,4.77215,28.6691,0.594719,0.43303,2.4,0.000909595
-in-nxtra-bhubaneshwar-bbr1,Nxtra by Airtel,Bhubaneswar,Odisha,1,7.84236,5.61719,3.63229,25.0829,0.465639,0.449429,1.8,0.000712172
-in-stt-bengaluru-1-sanjay-nagar,STT GDC India,Bengaluru,Karnataka,1,2.61412,1.4201,1.09301,8.5795,0.450765,0.3683,0.6,0.000689424
-in-yotta-g1-gift-city,Yotta,Gandhinagar,Gujarat,1,5.44608,3.5939,2.38957,14.9318,0.387186,0.225536,1.25,0.000592183
-in-iron-mountain-mum-1-rabale,Iron Mountain,Navi Mumbai,Maharashtra,1,6.26299,4.13298,2.85832,17.1716,0.356212,0.259367,1.4375,0.000544809
-in-iron-mountain-pun-1-hinjewadi,Iron Mountain,Pune,Maharashtra,1,5.44608,3.5939,2.28398,14.9318,0.323221,0.225536,1.25,0.000494352
-in-stt-mumbai-2-andheri,STT GDC India,Mumbai,Maharashtra,1,4.35686,2.87512,1.9884,11.9455,0.2478,0.180429,1,0.000378998
-in-ctrls-lucknow-edge-dc,CtrlS,Lucknow,Uttar Pradesh,1,0.544608,0.29761,0.234064,2.55867,0.129628,0.119012,0.125,0.00019826
-in-ctrls-patna-edge-dc1,CtrlS,Patna,Bihar,1,1.36152,0.975206,0.600754,4.35467,0.105203,0.0780258,0.3125,0.000160904
+in-yotta-d1-shakti-greater-noida,Yotta,Greater Noida,Uttar Pradesh,1,139.139,85.9794,74.9524,706.61,36.4709,33.0791,30,0.0526807
+in-ctrls-chennai-dc-park,CtrlS,Chennai,Tamil Nadu,1,179.84,112.195,193.825,515.409,28.9861,18.7238,42.32,0.0418693
+in-stt-noida-2,STT GDC India,Noida,Uttar Pradesh,1,109.05,67.3863,36.9877,553.806,27.822,25.9257,22,0.0401878
+in-ntt-noida-2-tech-zone-iv,NTT GDC India,Greater Noida,Uttar Pradesh,1,103.89,64.1979,55.9645,527.602,27.2316,24.699,22.4,0.0393349
+in-anant-raj-cloud-manesar,Anant Raj,Manesar,Haryana,1,97.397,60.1856,52.4605,494.627,25.5289,23.1554,21,0.0368754
+in-adaniconnex-noida-campus,AdaniConneX,Noida,Uttar Pradesh,1,92.759,57.3196,49.9683,471.074,24.3139,22.0527,20,0.0351205
+in-stt-noida-1,STT GDC India,Noida,Uttar Pradesh,1,84.2658,52.0712,28.5814,427.941,21.4988,20.0335,17,0.0310542
+in-sify-noida-02-campus,Sify,Noida,Uttar Pradesh,1,78.335,48.4064,42.1982,397.822,20.5331,18.6235,16.89,0.0296592
+in-l-t-cloudfiniti-mumbai-chennai,L&T Cloudfiniti,Sriperumbudur,Tamil Nadu,1,139.139,86.8027,85.879,398.762,18.6242,14.4863,30,0.0269019
+in-sify-rabale-dc-park-mumbai-03,Sify,Navi Mumbai,Maharashtra,1,292.933,228.2,169.897,801.194,17.4297,11.6733,63.16,0.0251765
+in-stt-chennai-2-ambattur,STT GDC India,Chennai,Tamil Nadu,1,128.877,80.401,43.7127,369.353,15.7323,13.4179,26,0.0227247
+in-nxtra-manesar-ncr3,Nxtra by Airtel,Manesar,Haryana,1,57.9744,35.8247,31.2265,294.421,15.1958,13.7829,12.5,0.0219497
+in-ntt-bengaluru-4-campus,NTT GDC India,Bengaluru,Karnataka,1,103.89,64.8127,55.2028,297.742,14.9813,10.8164,22.4,0.0216399
+in-techno-digital-chennai-dc,Techno Digital,Chennai,Tamil Nadu,1,104.354,65.102,64.4093,299.072,13.9681,10.8647,22.5,0.0201764
+in-pdg-mu1,Princeton Digital Group,Navi Mumbai,Maharashtra,1,222.622,173.427,129.118,608.887,13.2461,8.87139,48,0.0191335
+in-stt-delhi-3-gk,STT GDC India,Delhi,Delhi,1,50.0638,30.9364,16.9807,254.247,12.7728,11.9023,10.1,0.0184499
+in-digital-connexion-maa10-chennai,Digital Connexion,Chennai,Tamil Nadu,1,92.759,57.8685,57.2527,265.841,12.6527,9.6575,20,0.0182764
+in-sify-chennai-campus-siruseri,Sify,Chennai,Tamil Nadu,1,90.672,56.5664,55.9645,259.86,12.1368,9.44021,19.55,0.0175311
+in-stt-bengaluru-3-whitefield,STT GDC India,Bengaluru,Karnataka,1,89.2226,55.6622,30.2626,255.706,11.5685,9.28931,18,0.0167103
+in-adaniconnex-hyderabad-campus,AdaniConneX,Hyderabad,Telangana,1,89.0487,55.5537,49.4032,255.208,11.3656,9.2712,19.2,0.0164172
+in-adaniconnex-pune-campus,AdaniConneX,Pune,Maharashtra,1,178.097,138.741,94.9193,487.11,11.1568,7.09711,38.4,0.0161155
+in-ntt-chennai-2-ambattur,NTT GDC India,Chennai,Tamil Nadu,1,80.7004,50.3456,49.8098,231.282,11.0079,8.40203,17.4,0.0159004
+in-adaniconnex-chennai-1-maa,AdaniConneX,Chennai,Tamil Nadu,1,78.8452,49.1882,48.6648,225.965,10.5537,8.20888,17,0.0152444
+in-yotta-nm1,Yotta,Navi Mumbai,Maharashtra,1,241.174,187.879,139.877,659.628,10.1497,9.61067,52,0.0146609
+in-nxtra-siruseri-2-che3,Nxtra by Airtel,Chennai,Tamil Nadu,1,74.2072,46.2948,45.8022,212.673,9.9329,7.726,16,0.0143477
+in-capitaland-navi-mumbai-tower-1,CapitaLand/Ascendas,Navi Mumbai,Maharashtra,1,156.299,121.76,90.6513,427.489,9.29988,6.22845,33.7,0.0134333
+in-stt-chennai-3-ambattur,STT GDC India,Chennai,Tamil Nadu,1,74.3522,46.3852,25.2189,213.088,9.07634,7.74109,15,0.0131104
+in-sify-noida-01,Sify,Noida,Uttar Pradesh,1,33.115,20.4631,17.8387,168.173,8.68007,7.87282,7.14,0.012538
+in-anant-raj-cloud-panchkula,Anant Raj,Panchkula,Haryana,1,32.4657,20.0619,17.1568,164.876,8.48522,7.71845,7,0.0122566
+in-ntt-navi-mumbai-nav1b-mahape,NTT GDC India,Navi Mumbai,Maharashtra,1,140.994,109.837,81.7744,385.628,8.38921,5.61855,30.4,0.0121179
+in-ntt-navi-mumbai-nav1-mahape,NTT GDC India,Navi Mumbai,Maharashtra,1,139.139,108.392,80.6985,380.554,8.27882,5.54462,30,0.0119584
+in-ntt-bengaluru-3-bidrahalli,NTT GDC India,Bengaluru,Karnataka,1,55.6554,34.7211,29.5729,159.505,8.0257,5.7945,12,0.0115928
+in-ctrls-mumbai-dc1-dc2-nine-zone,CtrlS,Navi Mumbai,Maharashtra,1,99.9063,77.8289,107.675,273.251,7.7041,3.98123,23.51,0.0111283
+in-ntt-mumbai-8-chandivali,NTT GDC India,Mumbai,Maharashtra,1,128.471,100.082,74.5116,351.379,7.64411,5.11953,27.7,0.0110416
+in-ctrls-mumbai-dc4,CtrlS,Navi Mumbai,Maharashtra,1,91.9172,71.6052,99.0649,251.4,7.08803,3.66286,21.63,0.0102384
+in-ntt-mumbai-7-andheri,NTT GDC India,Mumbai,Maharashtra,1,118.732,92.4942,68.8627,324.74,7.0646,4.73141,25.6,0.0102045
+in-ctrls-patna-edge-dc2,CtrlS,Patna,Bihar,1,50.9943,46.5488,54.9597,182.538,6.22364,3.40593,12,0.0089898
+in-ctrls-mumbai-dc5,CtrlS,Navi Mumbai,Maharashtra,1,79.9335,62.2698,86.1494,218.624,6.16393,3.18532,18.81,0.00890356
+in-colt-mumbai-1-dighe,Colt DCS,Navi Mumbai,Maharashtra,1,102.035,79.4872,59.1789,279.073,6.07114,4.06605,22,0.00876952
+in-ctrls-bangalore-dc1,CtrlS,Bengaluru,Karnataka,1,32.4664,20.2544,34.991,93.0465,6.01556,3.3802,7.64,0.00868923
+in-ctrls-noida-dc1,CtrlS,Noida,Uttar Pradesh,1,19.9728,12.342,21.5259,101.431,5.85197,4.74836,4.7,0.00845293
+in-sify-hyderabad-1,Sify,Hyderabad,Telangana,1,43.504,27.1403,24.1355,124.68,5.55257,4.52937,9.38,0.00802047
+in-bridge-data-centres-bby01,Bridge Data Centres,Navi Mumbai,Maharashtra,1,92.759,72.2611,53.799,253.703,5.51922,3.69641,20,0.00797229
+in-nxtra-noida-sec-62-ncr1,Nxtra by Airtel,Noida,Uttar Pradesh,1,20.8708,12.8969,11.2429,105.992,5.47063,4.96186,4.5,0.00790211
+in-ntt-mumbai-6-andheri,NTT GDC India,Mumbai,Maharashtra,1,89.0487,69.3706,51.647,243.555,5.29845,3.54856,19.2,0.0076534
+in-nxtra-mahape-1-mum3,Nxtra by Airtel,Navi Mumbai,Maharashtra,1,83.4831,65.035,48.4191,228.333,4.96729,3.32677,18,0.00717506
+in-nxtra-hinjewadi-1-pun2,Nxtra by Airtel,Pune,Maharashtra,1,78.8452,61.4219,42.0215,215.648,4.93919,3.14195,17,0.00713446
+in-ctrls-hyderabad-dc3,CtrlS,Hyderabad,Telangana,1,32.4664,20.2544,34.991,93.0465,4.81439,3.3802,7.64,0.0069542
+in-stt-chennai-7-siruseri,STT GDC India,Chennai,Tamil Nadu,1,35.689,22.2649,12.1051,102.282,4.30824,3.71572,7.2,0.00622308
+in-nxtra-noida-sec-81-ncr2,Nxtra by Airtel,Noida,Uttar Pradesh,1,16.2328,10.0309,8.74445,82.4379,4.25493,3.85923,3.5,0.00614608
+in-stt-pune-3,STT GDC India,Pune,Maharashtra,1,74.3522,57.9218,25.2189,203.359,3.99656,2.9629,15,0.00577288
+in-stt-pune-2,STT GDC India,Pune,Maharashtra,1,74.3522,57.9218,25.2189,203.359,3.99656,2.9629,15,0.00577288
+in-sify-lucknow,Sify,Lucknow,Uttar Pradesh,1,14.5168,8.97051,7.92883,73.723,3.81086,3.45125,3.13,0.00550464
+in-sify-chandigarh,Sify,Mohali,Punjab,1,14.5168,8.97051,7.67155,73.723,3.79411,3.45125,3.13,0.00548044
+in-nxtra-whitefield-blr1,Nxtra by Airtel,Bengaluru,Karnataka,1,25.0449,15.6245,13.3078,71.7772,3.61157,2.60753,5.4,0.00521676
+in-ntt-mumbai-5-chandivali,NTT GDC India,Mumbai,Maharashtra,1,57.9744,45.1632,33.6244,158.564,3.44951,2.31026,12.5,0.00498268
+in-nxtra-kolkata-kol1,Nxtra by Airtel,Kolkata,West Bengal,1,46.3795,42.3363,27.3544,166.019,3.13073,3.09771,10,0.00452222
+in-sify-bangalore-02,Sify,Bengaluru,Karnataka,1,21.1491,13.194,11.2377,60.6118,3.04977,2.20191,4.56,0.00440527
+in-cyfuture-noida-dc,Cyfuture,Noida,Uttar Pradesh,1,11.5949,7.16495,6.24603,58.8842,3.03924,2.75659,2.5,0.00439006
+in-ntt-bengaluru-2-electronic-city,NTT GDC India,Bengaluru,Karnataka,1,20.8708,13.0204,11.0898,59.8143,3.00964,2.17294,4.5,0.0043473
+in-ctrls-hyderabad-dc2,CtrlS,Hyderabad,Telangana,1,18.4854,11.5323,19.9229,52.978,2.74118,1.92459,4.35,0.00395953
+in-ctrls-kolkata-dc1,CtrlS,Kolkata,West Bengal,1,39.9455,36.4632,43.0518,142.988,2.72749,2.66798,9.4,0.00393976
+in-stt-bengaluru-2-kiadb,STT GDC India,Bengaluru,Karnataka,1,19.8272,12.3694,6.72503,56.8236,2.57079,2.06429,4,0.0037134
+in-nxtra-siruseri-1-che2,Nxtra by Airtel,Chennai,Tamil Nadu,1,18.5518,11.5737,11.4505,53.1683,2.48322,1.9315,4,0.00358692
+in-stt-pune-1-dighi,STT GDC India,Pune,Maharashtra,1,44.6113,34.7531,15.1313,122.015,2.39794,1.77774,9,0.00346373
+in-stt-hyderabad-1-hitec,STT GDC India,Hyderabad,Telangana,1,19.8272,12.3694,6.72503,56.8236,2.33993,2.06429,4,0.00337994
+in-stt-mumbai-3-bkc,STT GDC India,Mumbai,Maharashtra,1,44.6113,34.7531,15.1313,122.015,2.30091,1.77774,9,0.00332357
+in-ctrls-hyderabad-dc1,CtrlS,Hyderabad,Telangana,1,15.0008,9.35838,16.1673,42.9914,2.22445,1.56179,3.53,0.00321313
+in-sify-bangalore-01,Sify,Bengaluru,Karnataka,1,14.5632,9.08535,7.73825,41.7371,2.10006,1.51623,3.14,0.00303345
+in-iron-mountain-ncr-1-noida,Iron Mountain,Noida,Uttar Pradesh,1,7.699,4.75752,4.14737,39.0991,2.01805,1.83038,1.66,0.002915
+in-ntt-kolkata-1,NTT GDC India,Kolkata,West Bengal,1,29.6829,27.0953,17.5068,106.252,2.00367,1.98253,6.4,0.00289422
+in-stt-kolkata-2-new-town,STT GDC India,Kolkata,West Bengal,1,29.7409,27.1482,10.0875,106.46,2.00035,1.98641,6,0.00288943
+in-nxtra-airoli-mum2,Nxtra by Airtel,Navi Mumbai,Maharashtra,1,32.4657,25.2914,18.8296,88.796,1.93173,1.29374,7,0.0027903
+in-ctrls-mumbai-dc3,CtrlS,Navi Mumbai,Maharashtra,1,24.9872,19.4655,26.9303,68.3419,1.92684,0.99573,5.88,0.00278325
+in-ntt-noida-1,NTT GDC India,Noida,Uttar Pradesh,1,6.95693,4.29897,3.74762,35.3305,1.82354,1.65395,1.5,0.00263404
+in-stt-chennai-1-vsb,STT GDC India,Chennai,Tamil Nadu,1,14.8704,9.27704,5.04377,42.6177,1.81527,1.54822,3,0.00262208
+in-iron-mountain-mum-2-rabale,Iron Mountain,Navi Mumbai,Maharashtra,1,27.8277,21.6783,16.1397,76.1109,1.65576,1.10892,6,0.00239169
+in-sify-chennai-01,Sify,Chennai,Tamil Nadu,1,10.8064,6.74168,6.66994,30.9705,1.47404,1.1251,2.33,0.0021292
+in-nxtra-kharadi-pun1,Nxtra by Airtel,Pune,Maharashtra,1,20.8708,16.2587,11.1233,57.0832,1.30743,0.831693,4.5,0.00188853
+in-stt-ahmedabad-1-gift-city,STT GDC India,Gandhinagar,Gujarat,1,19.8272,15.4458,6.72503,54.229,1.27279,0.790108,4,0.00183849
+in-ntt-chennai-1-velappanchavadi,NTT GDC India,Chennai,Tamil Nadu,1,9.2759,5.78685,5.72527,26.5841,1.26527,0.96575,2,0.00182764
+in-nxtra-santhome-che1,Nxtra by Airtel,Chennai,Tamil Nadu,1,9.2759,5.78685,5.72527,26.5841,1.26527,0.96575,2,0.00182764
+in-stt-delhi-2-gk1,STT GDC India,Delhi,Delhi,1,4.95681,3.06301,1.68126,25.173,1.26464,1.17844,1,0.00182672
+in-nxtra-hinjewadi-2-pun3,Nxtra by Airtel,Pune,Maharashtra,1,18.5518,14.4522,9.88742,50.7406,1.16216,0.739282,4,0.0016787
+in-stt-delhi-1,STT GDC India,Delhi,Delhi,1,4.46113,2.75671,1.51313,22.6557,1.13817,1.0606,0.9,0.00164405
+in-nxtra-chandivali-mum1,Nxtra by Airtel,Mumbai,Maharashtra,1,18.5518,14.4522,10.7598,50.7406,1.10384,0.739282,4,0.00159446
+in-stt-mumbai-1-prabhadevi,STT GDC India,Mumbai,Maharashtra,1,19.8272,15.4458,6.72503,54.229,1.02263,0.790108,4,0.00147714
+in-stt-kolkata-1-ultadanga,STT GDC India,Kolkata,West Bengal,1,14.8704,13.5741,5.04377,53.2298,1.00018,0.993203,3,0.00144471
+in-ntt-mumbai-vikhroli-iv,NTT GDC India,Mumbai,Maharashtra,1,13.9139,10.8392,8.06985,38.0554,0.827882,0.554462,3,0.00119584
+in-sify-mumbai-02-airoli,Sify,Navi Mumbai,Maharashtra,1,12.2442,9.53846,7.10146,33.4888,0.728536,0.487926,2.64,0.00105234
+in-ntt-mumbai-vikhroli,NTT GDC India,Mumbai,Maharashtra,1,11.1311,8.67133,6.45588,30.4444,0.662306,0.443569,2.4,0.000956674
+in-iron-mountain-mum-1-rabale,Iron Mountain,Navi Mumbai,Maharashtra,1,10.6673,8.31002,6.18688,29.1758,0.63471,0.425087,2.3,0.000916813
+in-nxtra-bhubaneshwar-bbr1,Nxtra by Airtel,Bhubaneswar,Odisha,1,8.34831,7.62054,4.91385,29.8834,0.579517,0.557588,1.8,0.000837089
+in-iron-mountain-ncr-2-noida,Iron Mountain,Noida,Uttar Pradesh,1,1.8088,1.11773,0.974381,9.18594,0.474121,0.430028,0.39,0.000684849
+in-iron-mountain-hyd-1,Iron Mountain,Hyderabad,Telangana,1,3.66398,2.2858,2.00661,10.5007,0.46662,0.381471,0.79,0.000674014
+in-iron-mountain-pun-1-hinjewadi,Iron Mountain,Pune,Maharashtra,1,7.42072,5.78089,3.95497,20.2962,0.464865,0.295713,1.6,0.000671479
+in-stt-bengaluru-1-sanjay-nagar,STT GDC India,Bengaluru,Karnataka,1,2.97409,1.85541,1.00875,8.52354,0.385618,0.309644,0.6,0.00055701
+in-iron-mountain-blr-1,Iron Mountain,Bengaluru,Karnataka,1,2.64363,1.64925,1.40471,7.57648,0.381221,0.275239,0.57,0.000550659
+in-yotta-g1-gift-city,Yotta,Gandhinagar,Gujarat,1,4.63795,3.61305,2.58613,12.6851,0.359767,0.184821,1,0.000519669
+in-stt-mumbai-2-andheri,STT GDC India,Mumbai,Maharashtra,1,4.95681,3.86145,1.68126,13.5573,0.255656,0.197527,1,0.000369286
+in-ctrls-patna-edge-dc1,CtrlS,Patna,Bihar,1,1.8273,1.668,1.96939,6.54093,0.223014,0.122046,0.43,0.000322135
+in-sify-kolkata,Sify,Kolkata,West Bengal,1,3.24657,2.96354,1.90955,11.6213,0.21914,0.21684,0.7,0.000316539
+in-ctrls-lucknow-edge-dc,CtrlS,Lucknow,Uttar Pradesh,1,0.722419,0.446412,0.778596,3.66878,0.211667,0.171749,0.17,0.000305744
+in-ntt-mumbai-bse,NTT GDC India,Mumbai,Maharashtra,1,1.39139,1.08392,0.806985,3.80554,0.0827882,0.0554462,0.3,0.000119584
+in-sify-mumbai-01-vashi,Sify,Navi Mumbai,Maharashtra,1,1.15949,0.903263,0.672487,3.17129,0.0689902,0.0462051,0.25,9.96536e-05
