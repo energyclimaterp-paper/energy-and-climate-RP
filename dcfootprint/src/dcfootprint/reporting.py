@@ -117,11 +117,12 @@ def site_table(account: pd.DataFrame, readings: dict[str, pd.DataFrame] | None =
     return s, power
 
 
-def india_readings(account: pd.DataFrame) -> dict[str, pd.DataFrame]:
+def india_readings(account: pd.DataFrame, year: int | None = None) -> dict[str, pd.DataFrame]:
     """Three readings of which grid supplies an Indian site: its state's own plants, its regional grid (the
-    account's choice) or one national grid. Carbon and water always from the same grid."""
+    account's choice) or one national grid. Carbon and water always from the same grid. `year`: another year's fuel mix
+    and station emissions, for the same sites and the same power plants."""
     from dcfootprint.account.build import charged_ci, grid_tables
-    year = int(_cfg_params()["region_config"]["India"]["account_year"])
+    year = year or int(_cfg_params()["region_config"]["India"]["account_year"])
     out = {}
     for name, zone, water in (("own state", "state", "zone"), ("regional grid", "state", "region"), ("national grid", "national", "zone")):
         t = grid_tables(zone, year, "India", water)

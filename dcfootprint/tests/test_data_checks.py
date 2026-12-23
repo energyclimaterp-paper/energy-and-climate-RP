@@ -73,6 +73,17 @@ def test_the_us_list_is_colocation_only_and_every_correction_is_applied():
     assert np.allclose(f.loc["us-" + s.index, "capacity_recorded_mw"], s["mw"])
 
 
+def test_the_sites_without_a_size_fill_the_market():
+    sys.path.insert(0, str(ROOT / "dcfootprint" / "experiments"))
+    import paper_tables as T
+    listed = pd.DataFrame({"state": ["Maharashtra", "Karnataka"], "operator": "x", "capacity_mw": [800.0, 400.0], "carbon_tco2": [8.0, 2.0],
+                           "water_scarcity_onsite_l_eq": [1.0, 4.0], "water_scarcity_grid_l_eq": [5.0, 5.0]})
+    t = T.sites_without_a_size(listed)
+    assert listed["capacity_mw"].sum() + t["capacity_mw"].sum() == pytest.approx(T.MARKET_MW)
+    here = t[t["state"].eq("Karnataka")]
+    assert len(here) and np.allclose(here["carbon_tco2"] / here["capacity_mw"], 2.0 / 400)
+
+
 def test_a_jobs_settings_do_not_reach_the_next_job():
     from concurrent.futures import ProcessPoolExecutor
     sys.path.insert(0, str(ROOT / "dcfootprint" / "experiments"))

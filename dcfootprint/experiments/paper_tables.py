@@ -45,6 +45,14 @@ NO_REPORTS = {"water_onsite.wue_by_operator": {}, "energy.pue.by_operator": {}}
 # known to be negative, -0.8 is extreme), and how much of the difference between sites is the company's.
 LINK, ALIKE = -0.8, 0.5
 
+# How well would outsiders have to know how hard a site runs before the ratios are enough? The range around 33 %, narrowed step by step.
+USE_KNOWN = {"15 to 55 % (the paper's range)": [0.15, 0.55], "24 to 44 %": [0.24, 0.44], "29 to 38 %": [0.285, 0.385], "31 to 35 %": [0.312, 0.352],
+             "32 to 34 %": [0.321, 0.341]}
+
+# IT power running in India in the first half of 2026, by a market survey (Cushman & Wakefield), MW: our list has 71 % of it.
+MARKET_MW = 1789
+OTHER_YEARS = (2022, 2023)
+
 # The central test again under other choices: name -> (changed settings, reporting error, grid readings, awkward ranges).
 _USE = "energy.utilisation.by_facility_type.colocation"
 _PUE = "energy.pue.by_facility_type.colocation"
@@ -64,6 +72,8 @@ VARIANTS = {
     "every value in the ranges equally likely": ({}, 0.05, None, "flat"),
     "busy sites much more efficient": ({}, 0.05, None, "link"),
     "sizes as uncertain as in our first list": ({}, 0.05, None, "size"),
+    "three things against us at once: use level 24-44%, busy sites much more efficient, reports off by 10%":
+        ({_USE: {"default": 0.33, "band": [0.24, 0.44]}}, 0.10, None, "link"),
 }
 
 # India's account again under other data choices: name -> changed settings. Each run builds the account from the raw files.
@@ -319,16 +329,31 @@ def us_choice(changes: dict) -> dict:
     return {"sites": a["facility_id"].nunique(), "IT MW": a.drop_duplicates("facility_id")["capacity_mw"].sum()} | h
 
 
+def sites_without_a_size(year: pd.DataFrame) -> pd.DataFrame:
+    """The running sites that publish no size, as large as it takes to fill the market, each like the average MW of its state
+    (of all of India where the list has no other site in that state)."""
+    v = pd.read_csv(_repo_root() / settings.params()["region_config"]["India"]["facility_list"])
+    v = v[v["status"].eq("Operational") & v["capacity_mw"].isna()].reset_index(drop=True)
+    cols = ["carbon_tco2", "water_scarcity_onsite_l_eq", "water_scarcity_grid_l_eq"]
+    per_mw = lambda t: t[cols].sum() / t["capacity_mw"].sum()
+    by_state = {k: per_mw(t) for k, t in year.groupby("state")}
+    size = (MARKET_MW - year["capacity_mw"].sum()) / len(v)
+    t = pd.DataFrame([by_state.get(k, per_mw(year)) * size for k in v["state"]], index="no size " + v.index.astype(str))
+    return t.assign(state=v["state"].to_numpy(), operator=v["operator"].to_numpy(), capacity_mw=size)
+
+
 def headline_variants(a: pd.DataFrame, grids: dict) -> pd.DataFrame:
     """The same statements for other site lists and other readings of the grid (India; exact rescaling of the account)."""
     from dcfootprint.uncertainty.routing_mc import scale_account
     rows = {"the account": headlines(a), "plants use 35% more water": headlines(scale_account(a, {"ewif": 1.35}))}
     own = grids["regional grid"]
-    for name in ("own state", "national grid"):
-        g, b = grids[name], a.copy()
+    others = {f"power from the {name}": grids[name] for name in ("own state", "national grid")}
+    others |= {f"the regional grid of {y}": R.india_readings(a, y)["regional grid"] for y in OTHER_YEARS}
+    for name, g in others.items():
+        b = a.copy()
         b["water_scarcity_grid_l_eq"] *= b["facility_id"].map((g["s"] + g["s_h"]) / (own["s"] + own["s_h"])).to_numpy()
         b["carbon_tco2"] *= b["facility_id"].map(g["c"] / own["c"]).to_numpy()
-        rows[f"power from the {name}"] = headlines(b)
+        rows[name] = headlines(b)
     wires = a.copy()
     wires[["carbon_tco2", "water_scarcity_grid_l_eq"]] /= 1 - WIRE_LOSS
     rows["power lost in the wires counted"] = headlines(wires)
@@ -339,6 +364,8 @@ def headline_variants(a: pd.DataFrame, grids: dict) -> pd.DataFrame:
     first = a.drop_duplicates("facility_id").set_index("facility_id")[["state", "operator", "capacity_mw"]]
     year = a.groupby("facility_id")[["carbon_tco2", "water_scarcity_onsite_l_eq", "water_scarcity_grid_l_eq"]].sum().join(first)
     of = lambda ids: headlines(year.loc[ids].reset_index(drop=True).rename_axis("facility_id").reset_index())
+    whole = pd.concat([year, sites_without_a_size(year)])
+    rows["with the sites that publish no size, filling the market"] = headlines(whole.rename_axis("facility_id").reset_index())
     ids, rng = a["facility_id"].unique(), np.random.default_rng(3)
     redrawn = pd.DataFrame([of(rng.choice(ids, len(ids))) for _ in range(1000)])
     rows["1,000 redrawn site lists, 5th percentile"] = redrawn.quantile(0.05).to_dict()
@@ -414,6 +441,14 @@ def report_variants(results: list[dict]) -> pd.DataFrame:
     return pd.DataFrame([{"changed": name} | {k: float(x["left"][v]) for k, v in want.items()} for name, x in zip(VARIANTS, results)])
 
 
+def use_known(results: list[dict]) -> pd.DataFrame:
+    """How much ratios and totals leave when the use level is known better and better (each case against its own start)."""
+    keys = [(region, width) for region in ("India", "US") for width in USE_KNOWN]
+    want = {f"{rep}, {o}": (o, "silent", rep) for o in ("carbon", "scarce water") for rep in ("ratios", "both totals")}
+    return pd.DataFrame([{"region": region, "use level known to lie at": width} | {k: float(x["left"][v]) for k, v in want.items()}
+                         for (region, width), x in zip(keys, results)])
+
+
 def as_markdown(t: pd.DataFrame) -> str:
     def cell(v) -> str:
         if isinstance(v, (float, np.floating)):
@@ -455,7 +490,9 @@ def main() -> None:
             "headlines": [("headline_variants", india, grids)],
             "choices": [("data_choice", c) for c in DATA_CHOICES.values()],
             "us_choices": [("us_choice", c) for c in US_CHOICES.values()],
-            "variants": [("reporting", "India", silent, *v, False) for v in VARIANTS.values()]}
+            "variants": [("reporting", "India", silent, *v, False) for v in VARIANTS.values()],
+            "use": [("reporting", region, x, {_USE: {"default": 0.33, "band": band}}, 0.05, None, None, False)
+                    for region, x in (("India", silent), ("US", us_silent)) for band in USE_KNOWN.values()]}
     with ProcessPoolExecutor(max_workers=6, max_tasks_per_child=1) as pool:
         flat = iter(pool.map(_run, [j for group in jobs.values() for j in group]))
         done = {name: [next(flat) for _ in group] for name, group in jobs.items()}
@@ -487,6 +524,7 @@ def main() -> None:
         "09b_laws_us": us["laws"],
         "10_robustness_headlines": done["headlines"][0].rename_axis("changed").reset_index(),
         "10b_robustness_reports": report_variants(done["variants"]),
+        "10f_how_well_must_the_use_level_be_known": use_known(done["use"]),
         "10c_data_choices": choices.rename_axis("changed").reset_index(),
         "10d_data_choices_us": us_choices.rename_axis("changed").reset_index(),
         "10e_if_contracts_count": R.if_contracts_count(R.ranges(region="India"), settings.params()["grid"]["contract_share_band"]).reset_index(),

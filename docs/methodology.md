@@ -159,6 +159,15 @@ efficient (correlation -0.8). In every case ratios leave 86 to 98 % of a site's 
 second method, a large pool of possible sites weighted by how well each fits the report, gives the same shares within 2
 points (`tests/test_reporting.py`).
 
+**What would overturn it** (table 10f). Ratios come close to the totals only if outsiders already know how hard every site
+runs to within one or two percentage points. Reports show 14 to 54 %. With three assumptions against the finding at once
+(a use level known to lie at 24 to 44 %, busy sites much more efficient, reports off by 10 %) ratios still leave 98 % of the
+carbon range and both totals 73 % (table 10b, last row).
+
+**Totals and shares** (table 10) are also worked out with the fuel mix and station emissions of 2022 and 2023, and with the 27
+running sites that publish no size: as large as it takes to reach the 1,789 MW a market survey counts, each like the average
+MW of its state. India's carbon would then be 5.9 instead of 4.2 Mt. The shares hardly move.
+
 **Would it change a decision?** `right_sites` ranks sites as an official would with the same reports. It counts how many of
 the ten heaviest are found and how much of their burden the ten chosen sites carry (`reached`), for scarce water and for
 carbon, and also for an official whose list has sizes as uncertain as our first one (table 08). `what_to_fix` asks whether
