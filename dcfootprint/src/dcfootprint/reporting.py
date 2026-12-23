@@ -27,7 +27,7 @@ from scipy.special import ndtr, ndtri
 from dcfootprint.io.facilities import _repo_root
 from dcfootprint.settings import params as _cfg_params
 
-REPORTS = ("nothing", "ratios", "electricity", "on-site water", "both totals")
+REPORTS = ("nothing", "ratios", "electricity", "electricity and PUE", "on-site water", "both totals")
 GRID_SIDE = ("silent", "supplying plants", "plants' water use", "reservoir rule")     # each adds to the one before
 OUTCOMES = ("carbon", "on-site water", "total water", "scarce water")
 
@@ -106,6 +106,7 @@ def site_table(account: pd.DataFrame, readings: dict[str, pd.DataFrame] | None =
               mw=("capacity_mw", "first"), mwh=("e_grid_mwh", "sum"), carbon=("carbon_tco2", "sum"), onsite=("water_onsite_l", "sum"),
               onsite_s=("water_scarcity_onsite_l_eq", "sum"), water=("water_phys_l", "sum"), scarce=("water_scarcity_l_eq", "sum"))
     s[["onsite", "onsite_s", "water", "scarce"]] /= 1000.0
+    s["total_mw"] = s["mw"] * g["pue"].first()                        # the whole building's power, for limits set on that
     if readings is None:
         a = account.assign(l_h=account["water_grid_hydro_l"], s_h=account["water_scarcity_grid_hydro_l_eq"])
         a["l"], a["s"] = a["water_grid_l"] - a["l_h"], a["water_scarcity_grid_l_eq"] - a["s_h"]
@@ -150,6 +151,8 @@ def _known(rep: str, U, P, W, u, p, w, r, err):
         return U, p * e1, w * e2, None
     if rep == "electricity":
         return q / P, P, W, _pdf_use(q / P, r) / P
+    if rep == "electricity and PUE":                                  # their quotient tells how hard the site runs
+        return q / (p * e2), p * e2, W, None
     if rep == "on-site water":
         ok = np.maximum(W, 1e-9)
         return on / ok, P, W, _pdf_use(on / ok, r) / ok
@@ -330,7 +333,7 @@ def right_sites(sites: pd.DataFrame, power: dict, r: dict, reports: dict[str, np
         return np.where(w.sum(1) > 0, (w * grid[:, None] / s).sum(1) / np.maximum(w.sum(1), 1e-300), m["use"])
     by_pue, by_water = expected_use("pue"), expected_use("water")
     est = {"nothing": np.broadcast_to(m["use"] * (m["water"] * a + m["pue"] * b0), truth.shape), "ratios": m["use"] * (W * a + P * b0),
-           "electricity": np.interp(U * P, grid, by_pue) * m["water"] * a + U * P * b0,
+           "electricity": np.interp(U * P, grid, by_pue) * m["water"] * a + U * P * b0, "electricity and PUE": U * m["water"] * a + U * P * b0,
            "on-site water": U * W * a + np.interp(U * W, grid, by_water) * m["pue"] * b0, "both totals": U * W * a + U * P * b0}
     if listed is not None:
         off = np.random.default_rng(seed + 1).choice(listed, truth.shape)
@@ -368,27 +371,32 @@ def load_laws(path=None) -> pd.DataFrame:
     for c in ("reports", "below_limit", "public_sees"):
         if not t[c].isin(REPORTS).all():
             raise ValueError(f"laws.csv: {c} must be one of {REPORTS}")
-    if not t["asks_contract_share"].isin(["yes", "no"]).all():
-        raise ValueError("laws.csv: asks_contract_share must be yes or no")
+    if not t["asks_contract_share"].isin(["yes", "no"]).all() or not t["limit_basis"].isin(["IT", "total"]).all():
+        raise ValueError("laws.csv: asks_contract_share must be yes or no, limit_basis IT or total")
     if t["source_url"].fillna("").str.strip().eq("").any():
         raise ValueError("laws.csv: every rule needs a source_url")
     return t
 
 
+def caught(sites: pd.DataFrame, rule: pd.Series) -> pd.Series:
+    """Sites at or above a rule's size limit, which counts either IT power or the whole building's (limit_basis)."""
+    return (sites["total_mw"] if rule.get("limit_basis") == "total" else sites["mw"]) >= rule["limit_mw"]
+
+
 def laws(sites: pd.DataFrame, power: dict, r: dict, left: pd.DataFrame, table: pd.DataFrame, default_reading: int = 0) -> pd.DataFrame:
     """Each rule applied to this list of sites: how much of today's uncertainty it removes for the authority that
     receives the reports, with the grid side silent and settled, and how many of the ten heaviest sites it finds."""
-    rep = {row["rule"]: np.where(sites["mw"] >= row["limit_mw"], row["reports"], row["below_limit"]) for _, row in table.iterrows()}
+    rep = {row["rule"]: np.where(caught(sites, row), row["reports"], row["below_limit"]) for _, row in table.iterrows()}
     found = {s: right_sites(sites, power, r, rep, default_reading=default_reading, grid_settled=s) for s in (False, True)}
     rows = []
     for _, row in table.iterrows():
-        caught = sites["mw"] >= row["limit_mw"]
+        above_limit = caught(sites, row)
         def gain(outcome, side, above, below):
-            l = left[(outcome, side, above)].where(caught, left[(outcome, side, below)])
+            l = left[(outcome, side, above)].where(above_limit, left[(outcome, side, below)])
             w = sites[BURDEN[outcome]]
             return 1.0 - float((l * w).sum() / w.sum())
         both = (row["reports"], row["below_limit"])
-        rows.append({"rule": row["rule"], "limit_mw": row["limit_mw"], "sites": int(caught.sum()),
+        rows.append({"rule": row["rule"], "limit_mw": row["limit_mw"], "limit_basis": row.get("limit_basis", "IT"), "sites": int(above_limit.sum()),
                      "carbon": gain("carbon", "silent", *both), "onsite": gain("on-site water", "silent", *both),
                      "scarce": gain("scarce water", "silent", *both), "scarce_grid_settled": gain("scarce water", "reservoir rule", *both),
                      "scarce_public": gain("scarce water", "silent", row["public_sees"], "nothing"),

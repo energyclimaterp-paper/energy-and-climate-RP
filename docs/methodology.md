@@ -167,7 +167,10 @@ the site runs cancels out there, so PUE and WUE tell as much as the totals. Two 
 which state a kWh costs least in (table 08b) and whether cooling or power leads (table 08c), both shown under every reading
 of the grid. The siting module of the earlier phase (`decisions/siting.py`) isn't used here: it scores each state's own
 share of fossil plants, while the account takes the whole regional grid.
-`laws` applies each rule in [`config/laws.csv`](../dcfootprint/config/laws.csv) to a list of sites. Inside the model a
+`laws` applies each rule in [`config/laws.csv`](../dcfootprint/config/laws.csv) to a list of sites, each with its size
+limit on the power it counts (IT power, or the whole building's: Germany and California). Two rules give the totals only by
+arithmetic: Germany's asks for electricity, PUE and WUE (water = WUE x electricity / PUE), and NITI Aayog's framework for
+each site's emissions with its CUE, PUE and WUE (IT electricity = emissions / CUE). Inside the model a
 complete set of perfect reports leaves nothing by construction; what matters is how much the incomplete ones leave.
 
 ### Parameters (paper Table 2)

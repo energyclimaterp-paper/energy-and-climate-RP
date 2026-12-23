@@ -13,6 +13,7 @@ def made_up(n: int = 12, seed: int = 0):
                       "mwh": mw * 4000, "carbon": mw * 2400, "onsite": mw * 1500, "onsite_s": mw * rng.uniform(5e3, 1.5e5, n)}, index=[f"s{i}" for i in range(n)])
     k = lambda lo, hi: mw[:, None] * rng.uniform(lo, hi, (n, 3))
     power = {"c": k(1500, 3000), "l": k(5e3, 1.2e4), "l_h": k(1e3, 8e3), "s": k(5e4, 6e5), "s_h": k(1e4, 3e5)}
+    s["total_mw"] = s["mw"] * 1.6
     s["scarce"] = s["onsite_s"] + power["s"][:, 1] + power["s_h"][:, 1]
     s["water"] = s["onsite"] + power["l"][:, 1] + power["l_h"][:, 1]
     return s, power
@@ -153,7 +154,7 @@ def test_contracts_matter_when_they_count_and_nobody_reports_them():
 def test_every_law_has_a_source_and_a_known_report(tmp_path):
     t = R.load_laws()
     assert t["source_url"].str.len().gt(0).all() and t["rule"].is_unique
-    for column, wrong in (("reports", "everything"), ("asks_contract_share", "perhaps")):
+    for column, wrong in (("reports", "everything"), ("asks_contract_share", "perhaps"), ("limit_basis", "feet")):
         bad = t.copy()
         bad.loc[0, column] = wrong
         bad.to_csv(tmp_path / "laws.csv", index=False)
@@ -166,6 +167,20 @@ def test_a_lower_limit_never_reveals_less(left):
     rules = pd.DataFrame({"rule": ["low", "high"], "limit_mw": [1, 25], "reports": "both totals", "below_limit": "nothing", "public_sees": "nothing"})
     out = R.laws(s, power, R.ranges(), t, rules, default_reading=1).set_index("rule")
     assert (out.loc["low", ["carbon", "onsite", "scarce", "scarce_grid_settled"]] >= out.loc["high", ["carbon", "onsite", "scarce", "scarce_grid_settled"]]).all()
+
+
+def test_a_limit_on_the_whole_buildings_power_catches_smaller_sites(left):
+    s, power, t = left
+    rules = pd.DataFrame({"rule": ["IT", "total"], "limit_mw": 20, "limit_basis": ["IT", "total"], "reports": "both totals", "below_limit": "nothing", "public_sees": "nothing"})
+    n = R.laws(s, power, R.ranges(), t, rules, default_reading=1).set_index("rule")["sites"]
+    assert n["IT"] == (s["mw"] >= 20).sum() and n["total"] == (s["mw"] >= 12.5).sum() > n["IT"]
+
+
+def test_the_pue_adds_little_once_the_electricity_is_known(left):
+    s, _, t = left
+    m = R.average(t, s)
+    assert 0 < m[("on-site water", "silent", "electricity")] - m[("on-site water", "silent", "electricity and PUE")] < 0.05
+    assert m[("carbon", "silent", "electricity and PUE")] == pytest.approx(m[("carbon", "silent", "electricity")], abs=0.02)
 
 
 def test_the_central_table_and_the_laws_weight_the_sites_alike(left):
