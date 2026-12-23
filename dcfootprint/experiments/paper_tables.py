@@ -46,8 +46,8 @@ NO_REPORTS = {"water_onsite.wue_by_operator": {}, "energy.pue.by_operator": {}}
 LINK, ALIKE = -0.8, 0.5
 
 # How well would outsiders have to know how hard a site runs before the ratios are enough? The range around 33 %, narrowed step by step.
-USE_KNOWN = {"15 to 55 % (the paper's range)": [0.15, 0.55], "24 to 44 %": [0.24, 0.44], "29 to 38 %": [0.285, 0.385], "31 to 35 %": [0.312, 0.352],
-             "32 to 34 %": [0.321, 0.341]}
+USE_KNOWN = {"15 to 55 % (the paper's range)": [0.15, 0.55], "24 to 44 %": [0.24, 0.44], "28 to 38 %": [0.28, 0.38], "31 to 35 %": [0.31, 0.35],
+             "32 to 34 %": [0.32, 0.34]}
 
 # IT power running in India in the first half of 2026, by a market survey (Cushman & Wakefield), MW: our list has 71 % of it.
 MARKET_MW = 1789
