@@ -57,7 +57,8 @@ def test_ewif_coefficients_apply_region_overrides_and_the_hydro_multiplier():
     from dcfootprint.settings import ewif_coefficients
     p = _cfg()
     base = {k: float(v) for k, v in p["water_grid"]["ewif_coeff_L_per_MWh"].items()}
-    assert ewif_coefficients("India", p) == base                                # defaults: the round-7 table
+    assert ewif_coefficients("India", p) == {**base, **{k: float(v) for k, v in p["region_config"]["India"].pop("ewif_coeff_L_per_MWh").items()}}
+    assert ewif_coefficients("India", p) == base
     fuel = next(k for k in base if k != "Hydro")
     p["region_config"].setdefault("US", {})["ewif_coeff_L_per_MWh"] = {fuel: 999.0}
     p["water_grid"]["hydro_multiplier"] = 0.5

@@ -89,6 +89,12 @@ def wet_bulb_monthly(points: pd.DataFrame, year: int) -> pd.DataFrame:
     return have.astype({"lat_r": float, "lon_r": float, "month": int, "tw_c": float})
 
 
+def tower_share(params: dict, region: str | None) -> float:
+    """Average share of the cooling-tower curve that sites use, for a region (region_config.<R>.tower_share) or overall."""
+    own = (params.get("region_config", {}).get(region) or {}).get("tower_share") if region else None
+    return float(own if own is not None else (params["water_onsite"].get("tower_share") or {"default": 1.0})["default"])
+
+
 def facility_month_wue(fac: pd.DataFrame, params: dict, year: int) -> pd.DataFrame:
     """[facility_id, month, wue_l_per_kwh, wue_source, tw_c] for every facility x month."""
     w = params["water_onsite"]
@@ -106,7 +112,7 @@ def facility_month_wue(fac: pd.DataFrame, params: dict, year: int) -> pd.DataFra
         tw = wet_bulb_monthly(f, year)
         fm["lat_r"], fm["lon_r"] = fm["latitude"].round(2), fm["longitude"].round(2)
         fm = fm.drop(columns="tw_c").merge(tw, on=["lat_r", "lon_r", "month"], how="left")
-        clim = gupta_cold_water_wue(fm["tw_c"]) * float((w.get("tower_share") or {"default": 1.0})["default"])
+        clim = gupta_cold_water_wue(fm["tw_c"]) * tower_share(params, fac["region"].iloc[0] if "region" in fac and len(fac) else None)
         fm["wue_l_per_kwh"] = np.where(fm["op_wue"].notna(), fm["op_wue"], np.where(fm["tw_c"].notna(), clim, default))
         fm["wue_source"] = np.where(fm["op_wue"].notna(), "operator_disclosed",
                                     np.where(fm["tw_c"].notna(), "climate_gupta2024", "default_no_climate"))

@@ -36,8 +36,8 @@ def facility_power_mask(basis: pd.Series, params: dict) -> np.ndarray:
 
 def infer_facility_type(operator: str, operator_family: str = "", capacity_mw: float | None = None,
                         params: dict | None = None, default: str | None = None) -> str:
-    """hyperscale if the operator (or its family) names an operator in
-    energy.facility_type.hyperscale_operators, or if the stated capacity is at least
+    """ai_campus if the operator is in energy.facility_type.ai_campus_operators; hyperscale if the operator (or its
+    family) names an operator in energy.facility_type.hyperscale_operators, or if the stated capacity is at least
     energy.facility_type.hyperscale_min_mw (when set); else `default` (the region's fallback,
     region_config.<R>.default_facility_type) or energy.facility_type.default_type."""
     if params is None:
@@ -45,6 +45,8 @@ def infer_facility_type(operator: str, operator_family: str = "", capacity_mw: f
         params = _p()
     cfg = params["energy"].get("facility_type", {})
     text = f"{operator} {operator_family}".lower()
+    if any(str(h).lower() in text for h in cfg.get("ai_campus_operators") or []):
+        return "ai_campus"
     if any(str(h).lower() in text for h in cfg.get("hyperscale_operators", [])):
         return "hyperscale"
     mn = cfg.get("hyperscale_min_mw")

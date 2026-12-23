@@ -6,7 +6,8 @@ Stages: 1 accounts (India, US, EU) -> 2 check against operators' reports -> 3 wh
 -> 4 decisions that need the missing numbers -> 5 laws -> 6 robustness -> 7 tables.
 
 Writes dcfootprint/results/paper/: one CSV per table, RESULTS.md, the three accounts and run_manifest.json.
-Any failure stops the run, and nothing is read from an earlier run.
+Any failure stops the run, and nothing is read from an earlier run. Every job runs in a process of its own, so a job
+that changes a setting can't pass it on to the next one.
 """
 from __future__ import annotations
 
@@ -30,30 +31,53 @@ FOUR_STATES = ["Tamil Nadu", "Karnataka", "Maharashtra", "Uttar Pradesh"]
 # What an outsider assumes without any report: the values of round 7 (45 % use, cooling towers at every site).
 ASSUMED = {"use": 0.45, "tower_share": 1.0}
 
-# EU first technical report (2025): Table 15, sites per size class as (MW from, MW to, sites); Table 22, reported IT MW.
+# EU first technical report (2025), Table 15: sites per size class as (MW from, MW to, sites).
 EU_CLASSES = [(0.1, 0.5, 101), (0.5, 1, 140), (1, 2, 185), (2, 10, 217), (10, np.inf, 55)]
-EU_MW = 3738.86
 
 # Settings swept in the decision tables.
-USE_LEVELS = (0.15, 0.25, 0.31, 0.45, 0.55)
 RENEWABLE_CREDITS = (1.0, 0.5, 0.0)
-TOWER_SHARES = (0.0, 0.48, 1.0)
+
+# The reporting tests start from a world without reports, so in them no company has figures of its own.
+NO_REPORTS = {"water_onsite.wue_by_operator": {}, "energy.pue.by_operator": {}}
 
 # The central test again under other choices: name -> (changed settings, reporting error, grid readings).
 _USE = "energy.utilisation.by_facility_type.colocation"
 _PUE = "energy.pue.by_facility_type.colocation"
 _TOWER = "water_onsite.tower_share"
 _PLANTS = "water_grid.ewif_band"
+_INDIA = "region_config.India."
 VARIANTS = {
     "as in the paper": ({}, 0.05, None),
     "perfect reports": ({}, 0.0, None),
     "reports off by 10%": ({}, 0.10, None),
     "only two grid readings": ({}, 0.05, ("own state", "regional grid")),
-    "round 7's assumed ranges": ({_USE: {"default": 0.31, "band": [0.207, 0.448]},           # 0.30-0.65 around 0.45, rescaled
+    "round 7's assumed ranges": ({_USE: {"default": 0.33, "band": [0.22, 0.477]},            # 0.30-0.65 around 0.45, rescaled
                                   _PUE: {"default": 1.6, "band": [1.4, 1.9]},
-                                  _TOWER: {"default": 0.48, "band": [0.177, 0.632]},          # 0.7-2.5 around 1.9, rescaled
+                                  _TOWER: {"default": 0.61, "band": [0.225, 0.803]},          # 0.7-2.5 around 1.9, rescaled
                                   _PLANTS: [0.8, 1.2]}, 0.05, None),
-    "wider use level (10-70%)": ({_USE: {"default": 0.31, "band": [0.10, 0.70]}}, 0.05, None),
+    "wider use level (10-70%)": ({_USE: {"default": 0.33, "band": [0.10, 0.70]}}, 0.05, None),
+}
+
+# India's account again under other data choices: name -> changed settings. Each run builds the account from the raw files.
+_NO_OWN = {"water_onsite.wue_by_operator": {}}
+DATA_CHOICES = {
+    "the account": {},
+    "no site uses water for cooling": {_INDIA + "tower_share": 0.0, **_NO_OWN},
+    "cooling towers at every site": {_INDIA + "tower_share": 1.0, **_NO_OWN},
+    "every company at the average water use": _NO_OWN,
+    "no reservoir evaporation counted": {"water_grid.hydro_multiplier": 0.0},
+    "coal plants at the US water use": {_INDIA + "ewif_coeff_L_per_MWh": {}},
+    "coastal plants counted as fresh-water users": {"water_grid.sea_cooled_within_km": None},
+    "plants of today instead of 2024": {"grid.gem_in_account_year": False},
+    "electricity generated instead of sent out": {_INDIA + "net_per_gross": None},
+    "carbon from Electricity Maps": {"grid.carbon_basis": "consumption"},
+}
+US_CHOICES = {
+    "the account": {},
+    "sizes of unclear kind read as total power": {"region_config.US.unspecified_capacity_basis": "facility"},
+    "the list as published, without our corrections": {"region_config.US.site_checks_path": None},
+    "salt water and impossible reports counted": {"water_grid.sea_cooled_within_km": None, "water_grid.reported_max_l_per_mwh": None},
+    "no reservoir evaporation counted": {"water_grid.hydro_multiplier": 0.0},
 }
 
 
@@ -88,12 +112,6 @@ def account(region: str) -> pd.DataFrame:
         from dcfootprint.account.eu import country_month_account
         return country_month_account()
     from dcfootprint.account.build import facility_month_account
-    if region == "India":
-        from dcfootprint.geo.join import assign_zone_and_basin
-        from dcfootprint.io import facilities
-        f = _repo_root() / "dcfootprint" / "outputs" / "interim" / "facilities_geocoded.parquet"
-        f.parent.mkdir(parents=True, exist_ok=True)
-        assign_zone_and_basin(facilities.build()).to_parquet(f)
     a = facility_month_account(region=region)
     months = a.groupby("facility_id")["month"].nunique()
     if len(a) == 0 or not (months == 12).all():
@@ -102,42 +120,82 @@ def account(region: str) -> pd.DataFrame:
 
 
 # =========================================================================== 2 check
-def check(a: pd.DataFrame) -> pd.DataFrame:
-    """India's three reporting operators: what we would assume without reports, this account, and their reports."""
-    from dcfootprint.validation.reported import compare
-    c = compare(a)
-    c = c[c["metric"].isin(["electricity_mwh", "water_withdrawal_m3", "water_consumption_m3"])].copy()
-    power = c["metric"].eq("electricity_mwh")
-    use, tower = ASSUMED["use"] / default(_USE), ASSUMED["tower_share"] / default(_TOWER)
-    c["number"] = np.where(power, "electricity (GWh)", "on-site water (million L)")
-    c["assumed"] = c["model"] * np.where(power, use, use * tower)
-    t = c[["number", "operator", "n_model_facilities", "model_mw", "reported_mw", "assumed", "model", "reported"]].copy()
-    t[["assumed", "model", "reported"]] /= 1000
-    total = t.groupby("number")[["n_model_facilities", "model_mw", "assumed", "model", "reported"]].sum().reset_index()
-    t = pd.concat([t, total.assign(operator="together")], ignore_index=True).sort_values(["number", "operator"], ignore_index=True)
-    size = (t["model_mw"] / t["reported_mw"]).where(t["reported_mw"].notna(), 1.0)          # our list's MW against the company's
-    return t.assign(assumed_over_reported=t["assumed"] / t["reported"] / size,
-                    account_over_reported=t["model"] / t["reported"] / size)
+def operator_figures() -> pd.DataFrame:
+    """What India's operators publish for one year, on one footing: capacity in service (IT MW), hours, energy, water."""
+    from dcfootprint.validation.reported import load_reported
+    r = load_reported()
+    rows = []
+    for op, g in r[r["region"].eq("India")].groupby("operator_match", sort=False):
+        v = dict(zip(g["metric"], g["value"].astype(float)))
+        hours = (pd.Timestamp(g["period_end"].iloc[0]) - pd.Timestamp(g["period_start"].iloc[0])).days * 24 + 24
+        water = v.get("water_consumption_m3", v.get("water_withdrawal_m3"))
+        rows.append({"operator": op, "period": g["period"].iloc[0], "it_mw": v.get("it_capacity_mw", v["capacity_mw"] / default(_PUE) if "capacity_mw" in v else np.nan),
+                     "hours": hours, "GWh": v["electricity_mwh"] / 1000, "it_GWh": v.get("it_energy_mwh", np.nan) / 1000, "water_ML": water / 1000})
+    return pd.DataFrame(rows).set_index("operator")
+
+
+def check() -> pd.DataFrame:
+    """Two estimates of each operator's year from its capacity alone, over what it reports: the usual assumptions (45 %
+    use, cooling towers everywhere) and the measured averages this study uses. No operator's own ratio goes in."""
+    from dcfootprint.account.wue import facility_month_wue
+    from dcfootprint.geo.join import build
+    p = copy.deepcopy(settings.params())
+    year = int(p["region_config"]["India"]["account_year"])
+    share = p["region_config"]["India"]["tower_share"]
+    p["region_config"]["India"]["tower_share"], p["water_onsite"]["wue_by_operator"] = 1.0, {}
+    f = build()
+    f = f[f["status"].eq("Operational") & f["capacity_mw"].notna()]
+    curve = facility_month_wue(f, p, year).groupby("facility_id")["wue_l_per_kwh"].mean()       # litres per IT kWh with towers
+    o, rows = operator_figures(), []
+    for op, x in o.iterrows():
+        own = f[f["operator"].str.lower().str.contains(op, regex=False)]
+        litres = np.average(own["facility_id"].map(curve), weights=own["capacity_mw"])
+        row = {"operator": op, "period": x["period"], "it_mw": x["it_mw"], "reported_GWh": x["GWh"], "reported_water_ML": x["water_ML"]}
+        for who, use, tower in (("assumed", ASSUMED["use"], ASSUMED["tower_share"]), ("averages", default(_USE), share)):
+            it = x["it_mw"] * x["hours"] * use / 1000                                             # GWh of IT energy
+            row |= {f"electricity, {who} / reported": it * default(_PUE) / x["GWh"], f"on-site water, {who} / reported": it * litres * tower / x["water_ML"]}
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def eu_reports() -> pd.DataFrame:
+    """The EU's reported totals, one row per country with reporting sites."""
+    return pd.read_csv(_repo_root() / settings.params()["region_config"]["EU"]["eu_eed_path"]).dropna(subset=["reported_energy_gwh"])
+
+
+def measured() -> pd.DataFrame:
+    """The ratios behind the averages: how hard sites run, PUE and on-site litres per IT kWh, from published reports."""
+    o = operator_figures()
+    t = pd.DataFrame({"who": o.index, "period": o["period"], "it_mw": o["it_mw"], "use_level": o["it_GWh"] * 1000 / (o["it_mw"] * o["hours"]),
+                      "pue": o["GWh"] / o["it_GWh"], "onsite_L_per_IT_kWh": o["water_ML"] / o["it_GWh"]})
+    both = o.dropna(subset=["it_GWh"])
+    pooled = {"who": "Indian operators with both energies", "period": "", "it_mw": both["it_mw"].sum(), "use_level": both["it_GWh"].sum() * 1000 / (both["it_mw"] * both["hours"]).sum(),
+              "pue": both["GWh"].sum() / both["it_GWh"].sum(), "onsite_L_per_IT_kWh": both["water_ML"].sum() / both["it_GWh"].sum()}
+    e, eu_pue = eu_reports(), settings.params()["region_config"]["EU"]["reported_pue"]
+    it = e["reported_energy_gwh"].sum() / eu_pue
+    eu = {"who": "770 EU data centres", "period": "2023", "it_mw": e["reported_it_mw"].sum(), "use_level": it * 1000 / (e["reported_it_mw"].sum() * 8760), "pue": eu_pue,
+          "onsite_L_per_IT_kWh": e["reported_water_input_m3"].sum() / 1000 / it}
+    return pd.concat([t, pd.DataFrame([pooled, eu])], ignore_index=True)
 
 
 # =========================================================================== 3 and 5 the reporting test and the laws
 def reporting(region: str, a: pd.DataFrame, changes: dict | None = None, error: float = 0.05,
               readings: tuple | None = None, full: bool = True) -> dict:
-    """The central test for one region; with `full`, also the level of detail, the right sites and the laws."""
+    """The central test for one region; with `full`, also the level of detail, the right sites and the laws.
+    `a` is the account without any company's own figures (NO_REPORTS)."""
     if changes:
         with_settings(changes)
-    r = R.ranges()
+    r = R.ranges(region=region)
     if region == "India":
         grids = R.india_readings(a)
         grids = {k: grids[k] for k in (readings or grids)}
         sites, power = R.site_table(a, grids)
         own = list(grids).index("regional grid")
     else:                                        # the EPA's regions settle which plants supply a US site
-        a = a[a["facility_type"].eq("colocation") & a["wue_source"].ne("operator_disclosed")]
-        grids, own = None, 0
+        own = 0
         sites, power = R.site_table(a)
     left = R.share_left(sites, power, r, error=error)
-    out = {"left": R.average(left, sites["scarce"])}
+    out = {"left": R.average(left, sites)}
     if not full:
         return out
     groups = {"country totals": pd.Series("x", index=sites.index), "state totals": sites["state"], "company totals": sites["operator"]}
@@ -145,13 +203,12 @@ def reporting(region: str, a: pd.DataFrame, changes: dict | None = None, error: 
     out["sites"] = pd.concat({name: R.right_sites(sites, power, r, default_reading=own, grid_settled=settled)
                               for name, settled in (("silent", False), ("settled", True))}, axis=1)
     out["laws"] = R.laws(sites, power, r, left, R.load_laws(), default_reading=own)
-    if grids:
-        out["states"] = states_by_reading(sites, grids)
     return out
 
 
-def states_by_reading(sites: pd.DataFrame, grids: dict) -> pd.DataFrame:
+def states_by_reading(a: pd.DataFrame, grids: dict) -> pd.DataFrame:
     """Each state's share of India's scarce water, and scarce litres-eq per kWh, under each grid reading."""
+    sites, _ = R.site_table(a, grids)
     mwh = sites.groupby("state")["mwh"].sum()
     by_state = {k: (sites["onsite_s"] + g["s"] + g["s_h"]).groupby(sites["state"]).sum() for k, g in grids.items()}
     share = {k: v / v.sum() for k, v in by_state.items()}
@@ -159,17 +216,6 @@ def states_by_reading(sites: pd.DataFrame, grids: dict) -> pd.DataFrame:
 
 
 # =========================================================================== 4 decisions (modules of the earlier phase)
-def shift_load(a: pd.DataFrame, use: float) -> dict:
-    """Move 30 % of the load between India's sites to where carbon and scarce water are lowest (routing/, its simple
-    greedy rule): what happens to both if sites run at `use`?"""
-    from dcfootprint.routing import lyapunov
-    from dcfootprint.uncertainty.routing_mc import scale_account
-    scaled = scale_account(a, {"util_colocation": use / default(_USE)})
-    t = lyapunov.compare(scaled, seeds=5, legal=False).set_index("policy").loc["greedy"]
-    return {"use level": use, "carbon change %": -float(t["carbon_saving_pct_vs_static"]),
-            "scarce water change %": -float(t["scarcity_saving_pct_vs_static"])}
-
-
 def where_to_build(a: pd.DataFrame, credit: float) -> dict:
     """Rank places for a new 150 MW site (decisions/siting.py). Gujarat makes approved projects of that size use 51 %
     renewable power; `credit` = how much of it counts as the site's own: the 'which plants supply it' question."""
@@ -179,11 +225,11 @@ def where_to_build(a: pd.DataFrame, credit: float) -> dict:
     return {"share of the state's renewables credited to the site": credit, "ten best places": ", ".join(f"{k} {v}" for k, v in top.items())}
 
 
-def cooling_or_power(a: pd.DataFrame, tower_share: float) -> dict:
-    """Does a site's scarce water come from its cooling or from its power, if it uses this share of the tower curve?"""
-    s = a.groupby("facility_id")[["water_scarcity_onsite_l_eq", "water_scarcity_grid_l_eq"]].sum()
-    cooling, power = s.iloc[:, 0] * tower_share / default(_TOWER), s.iloc[:, 1]
-    return {"tower share": tower_share, "cooling's share, all sites": cooling.sum() / (cooling.sum() + power.sum()),
+def cooling_or_power(changes: dict) -> dict:
+    """Does a site's scarce water come from its cooling or from its power?"""
+    s = account_under(changes).groupby("facility_id")[["water_scarcity_onsite_l_eq", "water_scarcity_grid_l_eq"]].sum()
+    cooling, power = s.iloc[:, 0], s.iloc[:, 1]
+    return {"cooling's share, all sites": cooling.sum() / (cooling.sum() + power.sum()), "sites": len(s),
             "sites where cooling is more than half": int((cooling > power).sum())}
 
 
@@ -193,20 +239,35 @@ def headlines(a: pd.DataFrame) -> dict:
     s = a.groupby("facility_id").agg(state=("state", "first"), mw=("capacity_mw", "first"), carbon=("carbon_tco2", "sum"),
                                      cooling=("water_scarcity_onsite_l_eq", "sum"), power=("water_scarcity_grid_l_eq", "sum"))
     scarce, big = s["cooling"] + s["power"], s["mw"] >= 5
-    return {"power plants' share of scarce water": s["power"].sum() / scarce.sum(),
+    return {"carbon (Mt)": s["carbon"].sum() / 1e6, "scarce water (million m3-eq)": scarce.sum() / 1e9,
+            "power plants' share of scarce water": s["power"].sum() / scarce.sum(),
             "four states' share": scarce[s["state"].isin(FOUR_STATES)].sum() / scarce.sum(),
             "sites of 5 MW or more: scarce water": scarce[big].sum() / scarce.sum(),
             "sites of 5 MW or more: carbon": s["carbon"][big].sum() / s["carbon"].sum()}
 
 
+def account_under(changes: dict, region: str = "India") -> pd.DataFrame:
+    """An account from the raw files under changed settings."""
+    if changes:
+        with_settings(changes)
+    return account(region)
+
+
+def data_choice(changes: dict) -> dict:
+    return headlines(account_under(changes))
+
+
+def us_choice(changes: dict) -> dict:
+    a = account_under(changes, "US")
+    h = headlines(a)
+    h.pop("four states' share")
+    return {"sites": a["facility_id"].nunique(), "IT MW": a.drop_duplicates("facility_id")["capacity_mw"].sum()} | h
+
+
 def headline_variants(a: pd.DataFrame, grids: dict) -> pd.DataFrame:
-    """The same statements under other assumptions and other site lists (India; exact rescaling of the account)."""
+    """The same statements for other site lists and other readings of the grid (India; exact rescaling of the account)."""
     from dcfootprint.uncertainty.routing_mc import scale_account
-    rows = {"the account": headlines(a),
-            "no site uses water for cooling": headlines(scale_account(a, {"wue": 0.0})),
-            "towers at every site": headlines(scale_account(a, {"wue": 1 / default(_TOWER)})),
-            "plants use 35% more water": headlines(scale_account(a, {"ewif": 1.35})),
-            "no reservoir evaporation counted": headlines(scale_account(a, {"hydro": 0.0}))}
+    rows = {"the account": headlines(a), "plants use 35% more water": headlines(scale_account(a, {"ewif": 1.35}))}
     own = grids["regional grid"]
     for name in ("own state", "national grid"):
         g, b = grids[name], a.copy()
@@ -271,7 +332,8 @@ def eu_size_check() -> pd.DataFrame:
     """The EU's own reports as an outside check: how much of the reported power sits in sites of 2 MW or more."""
     known, big = sum(n for *_, n in EU_CLASSES), sum(n for *_, n in EU_CLASSES[3:])
     least, most = (sum(c[i] * c[2] for c in EU_CLASSES[:3]) for i in (1, 0))
-    return pd.DataFrame([{"limit_mw": 2, "sites": big, "share_of_sites": big / known, "power_at_least": 1 - least / EU_MW, "power_at_most": 1 - most / EU_MW}])
+    mw = eu_reports()["reported_it_mw"].sum()
+    return pd.DataFrame([{"limit_mw": 2, "sites": big, "share_of_sites": big / known, "power_at_least": 1 - least / mw, "power_at_most": 1 - most / mw}])
 
 
 def report_variants(results: list[dict]) -> pd.DataFrame:
@@ -312,41 +374,49 @@ def _run(job: tuple):
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     settings.write_run_manifest(OUT, {"entry_point": "experiments/paper_tables.py"})
-    with ProcessPoolExecutor(max_workers=3) as pool:
-        accounts = dict(zip(REGIONS, pool.map(account, REGIONS)))
+    with ProcessPoolExecutor(max_workers=5, max_tasks_per_child=1) as pool:
+        *first, silent, us_silent = pool.map(_run, [*(("account", r) for r in REGIONS), ("account_under", NO_REPORTS), ("account_under", NO_REPORTS, "US")])
+    accounts = dict(zip(REGIONS, first))
     india = accounts["India"]
-    jobs = {"tests": [("reporting", "India", india), ("reporting", "US", accounts["US"])],
-            "shift": [("shift_load", india, u) for u in USE_LEVELS],
+    grids = R.india_readings(india)
+    towers = [k for k in DATA_CHOICES if k in ("the account", "no site uses water for cooling", "cooling towers at every site")]
+    jobs = {"tests": [("reporting", "India", silent), ("reporting", "US", us_silent)],
             "build": [("where_to_build", india, c) for c in RENEWABLE_CREDITS],
-            "cooling": [("cooling_or_power", india, t) for t in TOWER_SHARES],
-            "headlines": [("headline_variants", india, R.india_readings(india))],
-            "variants": [("reporting", "India", india, *v, False) for v in VARIANTS.values()]}
-    with ProcessPoolExecutor(max_workers=6) as pool:
+            "check": [("check",), ("measured",)],
+            "cooling": [("cooling_or_power", DATA_CHOICES[k]) for k in towers],
+            "headlines": [("headline_variants", india, grids)],
+            "choices": [("data_choice", c) for c in DATA_CHOICES.values()],
+            "us_choices": [("us_choice", c) for c in US_CHOICES.values()],
+            "variants": [("reporting", "India", silent, *v, False) for v in VARIANTS.values()]}
+    with ProcessPoolExecutor(max_workers=6, max_tasks_per_child=1) as pool:
         flat = iter(pool.map(_run, [j for group in jobs.values() for j in group]))
         done = {name: [next(flat) for _ in group] for name, group in jobs.items()}
     in_, us = done["tests"]
+    choices, us_choices = pd.DataFrame(done["choices"], index=list(DATA_CHOICES)), pd.DataFrame(done["us_choices"], index=list(US_CHOICES))
 
     right = in_["sites"].copy()
     right.columns = [f"{what}, grid {side}" for side, what in right.columns]
     tables = {
         "01_burden_by_state": burden(india, "state"),
         "01b_burden_by_site": burden(india, ["facility_id", "operator", "city", "state"]),
-        "02_our_estimates_against_reports": check(india),
+        "02_our_estimates_against_reports": done["check"][0],
+        "02b_measured_ratios": done["check"][1],
         "03_three_regions": three_regions(accounts),
         "04_what_each_number_reveals_india": reveals(in_),
         "04b_what_each_number_reveals_us": reveals(us),
         "05_size_limits": sizes(accounts),
         "05b_eu_size_check": eu_size_check(),
         "06_site_company_state_country": pd.DataFrame({"India": in_["totals"], "US": us["totals"]}).rename_axis("published").reset_index(),
-        "07_states_by_grid_reading": in_["states"].sort_values("regional grid", ascending=False).reset_index(),
+        "07_states_by_grid_reading": states_by_reading(india, grids).sort_values("regional grid", ascending=False).reset_index(),
         "08_right_sites_first": right.rename_axis("report").reset_index(),
-        "08b_shift_load": pd.DataFrame(done["shift"]),
-        "08c_where_to_build": pd.DataFrame(done["build"]),
-        "08d_cooling_or_power": pd.DataFrame(done["cooling"]),
+        "08b_where_to_build": pd.DataFrame(done["build"]),
+        "08c_cooling_or_power": pd.DataFrame(done["cooling"], index=towers).rename_axis("cooling").reset_index(),
         "09_laws_india": in_["laws"],
         "09b_laws_us": us["laws"],
         "10_robustness_headlines": done["headlines"][0].rename_axis("changed").reset_index(),
         "10b_robustness_reports": report_variants(done["variants"]),
+        "10c_data_choices": choices.rename_axis("changed").reset_index(),
+        "10d_data_choices_us": us_choices.rename_axis("changed").reset_index(),
     }
     write(tables, accounts)
     print(f"wrote {len(tables)} tables to {OUT}")

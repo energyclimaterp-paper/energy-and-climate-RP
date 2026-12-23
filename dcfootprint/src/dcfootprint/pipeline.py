@@ -71,6 +71,8 @@ def run() -> dict:
         build._write_results(acct)
         return acct
     account = stage("L2 account", _account)
+    if account is None:                                # the later stages would read the account of an earlier run
+        return {"status": status, "artifacts": art}
 
     # --- L4 incidence (exact coupling; consumed by L6 routing) + L2.5 calibration ---
     incidence = stage("L4 incidence", lambda: __import__("dcfootprint.geo.incidence", fromlist=["build_incidence"]).build_incidence(fac_geo))
@@ -214,13 +216,14 @@ def _write_report(account, cal, fc, rech, levers_df, gap_overlay, routing, scard
                  f"- peak basin overdraft queue: static {tl.loc['static','peak_basin_queue_m3']:,.0f} m3, greedy "
                  f"{tl.loc['greedy','peak_basin_queue_m3']:,.0f}, lyapunov {tl.loc['lyapunov','peak_basin_queue_m3']:,.0f}; "
                  f"lyapunov penalty is {tl.loc['lyapunov','penalty_gap_pct_vs_oracle']}% above the offline oracle at equal queue peaks.\n"
-                 f"- **Finding: routing alone cannot clear the overdraft.** The non-shiftable load by itself overdraws "
-                 f"every basin-month with AMD <= 0, a floor of {routing['fixed_floor']:,.0f} m3 peak overdraft that no "
-                 f"router can remove; lyapunov reaches {tl.loc['lyapunov','peak_basin_queue_m3']:,.0f} m3. Over the full year "
+                 + (f"- **Routing alone cannot clear the overdraft.** The load that can't move leaves a peak overdraft of "
+                    f"{routing['fixed_floor']:,.0f} m3 by itself, which no router can remove; " if routing["fixed_floor"] > 0 else
+                    "- The load that can't move stays within every basin's budget; ")
+                 + f"lyapunov reaches {tl.loc['lyapunov','peak_basin_queue_m3']:,.0f} m3. Over the full year "
                  f"the budget covers the load in {routing['n_basins'] - routing['unstabilisable']}/{routing['n_basins']} basins at "
                  f"alpha={routing['alpha']:g} (the overdraft is seasonal), falling to "
                  f"{routing['n_basins'] - int(bs['unstabilisable_basins'].max())}/{routing['n_basins']} at alpha={bs['budget_alpha'].min():g}. "
-                 f"Siting and capacity limits are needed, not only load shifting (routing_budget_sweep.csv). "
+                 f"See routing_budget_sweep.csv. "
                  f"*Synthetic demand; conditional on R-hat.*")
     if levers_df is not None:
         L.append("## L7 Levers — which lever pays\n" + "\n".join(
@@ -247,18 +250,14 @@ def _write_report(account, cal, fc, rech, levers_df, gap_overlay, routing, scard
     if unc:
         L.append(f"## L8 Uncertainty\n- scarcity-weighted water 90% interval ({unc['distribution']} draws, mode = point estimate): "
                  f"{unc['scarcity_m3eq_yr']['p05']:,.0f} - {unc['scarcity_m3eq_yr']['p95']:,.0f} m3-eq/yr; MC mean = "
-                 f"{unc['scarcity_mean_over_point']}x the point estimate (WUE band 0.7-2.5 L/kWh, mode 1.9).\n"
+                 f"{unc['scarcity_mean_over_point']}x the point estimate (ranges in config/parameters.yaml).\n"
                  f"- first-order Sobol: {unc['scarcity_sobol_first_order']}.\n"
                  f"- **Sensitivity variant, no hydro reservoir evaporation:** {unc['scarcity_at_hydro_0_m3eq_yr']:,.0f} m3-eq/yr. "
                  f"The primary figure keeps Macknick 2012's hydro evaporation; attributing multi-purpose reservoir "
                  f"evaporation wholly to power is contested in the literature.")
     meta = account.attrs.get("meta", {}) if account is not None else {}
-    basis = str(meta.get("carbon_basis", "generation"))
-    ci_caveat = ("- state CI is consumption-based (Electricity Maps regional, import-adjusted, lifecycle): the shift from Ember "
-                 "blends consumption-vs-generation with lifecycle-vs-direct; US/EU stay on Ember generation (direct).\n"
-                 if basis.startswith("consumption") else
-                 f"- state CI is Ember generation-based (R2; carbon_basis = {basis}): small grids that import power show "
-                 "unrepresentative CI.\n")
+    from dcfootprint.account.build import carbon_note
+    ci_caveat = "- " + carbon_note(str(meta.get("carbon_basis", "generation"))) + "\n"
     L.append("\n### Caveats\n- absolutes are calibrated ranges (util/PUE/WUE assumed); lead with relative/spatial results.\n"
              + ci_caveat +
              "- Q3 routing is a stylised controller (synthetic demand, budgets from AWARE AMD) — conditional on R-hat.\n"
@@ -268,7 +267,7 @@ def _write_report(account, cal, fc, rech, levers_df, gap_overlay, routing, scard
              f"(Operational rows: {meta.get('n_operational_total', '?')}; in account {meta.get('n_facilities', '?')}; "
              f"hyperscale regions excluded {meta.get('n_hyperscale_regions_excluded', '?')}; other rows without capacity "
              f"{meta.get('n_operational_uncosted_other', '?')}; costed but no basin {meta.get('n_operational_no_basin', '?')}.)\n"
-             "- Datacenter coordinates are city-centroids. GEM plant states are GADM 4.1-derived from coordinates, with 3 "
+             "- Every site is placed at its own locality (datasets/india_dc_facilities/geocodes.csv). GEM plant states are GADM 4.1-derived from coordinates, with 3 "
              "reviewed overrides; Lower Sileru hydro (Andhra Pradesh | Telangana) is unresolved and excluded from "
              "single-state views (config grid.gem_state_*).")
     (RES / "RESULTS_FULL.md").write_text("\n\n".join(L), encoding="utf-8")

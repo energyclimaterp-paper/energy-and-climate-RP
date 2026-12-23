@@ -1,19 +1,106 @@
-facility_name,latitude,longitude,precision,source_url
-Yotta NM1,18.9944,73.1139,locality,https://en.wikipedia.org/wiki/Panvel
-Sify Rabale DC Park (Mumbai 03),19.1442,73.0086,locality,https://en.wikipedia.org/wiki/Rabale
-Iron Mountain MUM-1 (Rabale),19.1442,73.0086,locality,https://en.wikipedia.org/wiki/Rabale
-Iron Mountain MUM-2 (Rabale),19.1442,73.0086,locality,https://en.wikipedia.org/wiki/Rabale
-Nxtra Airoli (MUM2),19.1494,72.9986,locality,https://en.wikipedia.org/wiki/Airoli
-Nxtra Mahape 1 (MUM3),19.1044,73.0033,locality,https://en.wikipedia.org/wiki/Koparkhairane
-Nxtra Mahape 2 (MUM4),19.1044,73.0033,locality,https://en.wikipedia.org/wiki/Koparkhairane
-NTT Navi Mumbai NAV1 (Mahape),19.1044,73.0033,locality,https://en.wikipedia.org/wiki/Koparkhairane
-Colt Mumbai 1 (Dighe),19.1811,72.9957,locality,"https://en.wikipedia.org/wiki/Digha,_Navi_Mumbai"
-Pi Vijayawada/Amaravati Campus,16.4300,80.5500,locality,https://en.wikipedia.org/wiki/Mangalagiri_-_Tadepalli
-Anant Raj Cloud (Panchkula),30.6996,76.8556,locality,https://en.wikipedia.org/wiki/Panchkula
-NxtGen HDDC (Bidadi),12.8670,77.4000,locality,https://en.wikipedia.org/wiki/Bidadi
-Nxtra Manesar (NCR3),28.3553,76.9327,locality,https://en.wikipedia.org/wiki/Manesar
-CtrlS Patna Edge DC1,25.5939,85.1375,locality,https://en.wikipedia.org/wiki/Patna
-CtrlS Patna Edge DC2,25.5939,85.1375,locality,https://en.wikipedia.org/wiki/Patna
-Yotta G1 (GIFT City),23.2230,72.6500,locality,https://en.wikipedia.org/wiki/Gandhinagar
-STT Ahmedabad 1 (GIFT City),23.2230,72.6500,locality,https://en.wikipedia.org/wiki/Gandhinagar
-CtrlS Lucknow Edge DC,26.8500,80.9500,locality,https://en.wikipedia.org/wiki/Lucknow
+facility_name,latitude,longitude,precision,place,source_url
+STT Mumbai 1 (Prabhadevi),19.0166,72.8295,locality,Prabhadevi,https://en.wikipedia.org/wiki/Prabhadevi
+STT Mumbai 2 (Andheri),19.119,72.847,locality,Andheri,https://en.wikipedia.org/wiki/Andheri
+STT Mumbai 3 (BKC),19.0761,72.8775,locality,Mumbai,https://en.wikipedia.org/wiki/Mumbai
+STT Chennai 1 (VSB),13.0825,80.275,locality,Chennai,https://en.wikipedia.org/wiki/Chennai
+STT Chennai 2 (Ambattur),13.1143,80.1548,locality,Ambattur,https://en.wikipedia.org/wiki/Ambattur
+STT Chennai 3 (Ambattur),13.1143,80.1548,locality,Ambattur,https://en.wikipedia.org/wiki/Ambattur
+STT Chennai 7 (Siruseri),12.835,80.2,locality,Siruseri,https://en.wikipedia.org/wiki/Siruseri
+STT Bengaluru 1 (Sanjay Nagar),12.9789,77.5917,locality,Bengaluru,https://en.wikipedia.org/wiki/Bengaluru
+STT Bengaluru 2 (KIADB),12.97,77.715,locality,Whitefield,"https://en.wikipedia.org/wiki/Whitefield,_Bengaluru"
+STT Bengaluru 3 (Whitefield),12.97,77.715,locality,Whitefield,"https://en.wikipedia.org/wiki/Whitefield,_Bengaluru"
+STT Noida 1,28.57,77.32,locality,Noida,https://en.wikipedia.org/wiki/Noida
+STT Delhi 1,28.6139,77.2089,locality,New Delhi,https://en.wikipedia.org/wiki/New_Delhi
+STT Delhi 2 (GK1),28.6139,77.2089,locality,New Delhi,https://en.wikipedia.org/wiki/New_Delhi
+STT Delhi 3 (GK),28.6139,77.2089,locality,New Delhi,https://en.wikipedia.org/wiki/New_Delhi
+STT Pune 1 (Dighi),18.5211,73.8553,locality,Pune,https://en.wikipedia.org/wiki/Pune
+STT Pune 2,18.5211,73.8553,locality,Pune,https://en.wikipedia.org/wiki/Pune
+STT Pune 3,18.5211,73.8553,locality,Pune,https://en.wikipedia.org/wiki/Pune
+STT Hyderabad 1 (HITEC),17.4416,78.3826,locality,HITEC City,https://en.wikipedia.org/wiki/HITEC_City
+STT Kolkata 1 (Ultadanga),22.5675,88.37,locality,Kolkata,https://en.wikipedia.org/wiki/Kolkata
+STT Kolkata 2 (New Town),22.5894,88.4748,locality,New Town,"https://en.wikipedia.org/wiki/New_Town,_Kolkata"
+STT Ahmedabad 1 (GIFT City),23.223,72.65,locality,Gandhinagar,https://en.wikipedia.org/wiki/Gandhinagar
+STT Noida 2,28.57,77.32,locality,Noida,https://en.wikipedia.org/wiki/Noida
+NTT Mumbai 5 (Chandivali),19.11,72.9,locality,Chandivali,https://en.wikipedia.org/wiki/Chandivali
+NTT Mumbai 6 (Andheri),19.119,72.847,locality,Andheri,https://en.wikipedia.org/wiki/Andheri
+NTT Mumbai 7 (Andheri),19.119,72.847,locality,Andheri,https://en.wikipedia.org/wiki/Andheri
+NTT Mumbai Vikhroli,19.11,72.94,locality,Vikhroli,https://en.wikipedia.org/wiki/Vikhroli
+NTT Mumbai Vikhroli IV,19.11,72.94,locality,Vikhroli,https://en.wikipedia.org/wiki/Vikhroli
+NTT Navi Mumbai NAV1 (Mahape),19.1044,73.0033,locality,Mahape,https://en.wikipedia.org/wiki/Koparkhairane
+NTT Bengaluru 2 (Electronic City),12.85,77.67,locality,Electronic City,https://en.wikipedia.org/wiki/Electronic_City
+NTT Bengaluru 3 (Bidrahalli),12.97,77.715,locality,Whitefield,"https://en.wikipedia.org/wiki/Whitefield,_Bengaluru"
+NTT Chennai 2 (Ambattur),13.1143,80.1548,locality,Ambattur,https://en.wikipedia.org/wiki/Ambattur
+NTT Mumbai BSE,19.0761,72.8775,locality,Mumbai,https://en.wikipedia.org/wiki/Mumbai
+NTT Chennai 1 (Velappanchavadi),13.0825,80.275,locality,Chennai,https://en.wikipedia.org/wiki/Chennai
+NTT Noida 1,28.57,77.32,locality,Noida,https://en.wikipedia.org/wiki/Noida
+NTT Bengaluru 4 Campus,13.23,77.7,locality,Devanahalli,https://en.wikipedia.org/wiki/Devanahalli
+NTT Kolkata 1,22.5894,88.4748,locality,New Town,"https://en.wikipedia.org/wiki/New_Town,_Kolkata"
+NTT Noida 2 (Tech Zone IV),28.47,77.51,locality,Greater Noida,https://en.wikipedia.org/wiki/Greater_Noida
+NTT Navi Mumbai NAV1B (Mahape),19.1044,73.0033,locality,Mahape,https://en.wikipedia.org/wiki/Koparkhairane
+NTT Mumbai 8 (Chandivali),19.119,72.847,locality,Andheri,https://en.wikipedia.org/wiki/Andheri
+Nxtra Chandivali (MUM1),19.11,72.9,locality,Chandivali,https://en.wikipedia.org/wiki/Chandivali
+Nxtra Airoli (MUM2),19.1494,72.9986,locality,Airoli,https://en.wikipedia.org/wiki/Airoli
+Nxtra Mahape 1 (MUM3),19.1044,73.0033,locality,Mahape,https://en.wikipedia.org/wiki/Koparkhairane
+Nxtra Kharadi (PUN1),18.5522,73.9436,locality,Kharadi,https://en.wikipedia.org/wiki/Kharadi
+Nxtra Hinjewadi 1 (PUN2),18.5946,73.7185,locality,Hinjawadi,https://en.wikipedia.org/wiki/Hinjawadi
+Nxtra Hinjewadi 2 (PUN3),18.5946,73.7185,locality,Hinjawadi,https://en.wikipedia.org/wiki/Hinjawadi
+Nxtra Whitefield (BLR1),12.97,77.715,locality,Whitefield,"https://en.wikipedia.org/wiki/Whitefield,_Bengaluru"
+Nxtra Santhome (CHE1),13.0825,80.275,locality,Chennai,https://en.wikipedia.org/wiki/Chennai
+Nxtra Siruseri 1 (CHE2),12.835,80.2,locality,Siruseri,https://en.wikipedia.org/wiki/Siruseri
+Nxtra Siruseri 2 (CHE3),12.835,80.2,locality,Siruseri,https://en.wikipedia.org/wiki/Siruseri
+Nxtra Noida Sec-62 (NCR1),28.57,77.32,locality,Noida,https://en.wikipedia.org/wiki/Noida
+Nxtra Noida Sec-81 (NCR2),28.57,77.32,locality,Noida,https://en.wikipedia.org/wiki/Noida
+Nxtra Manesar (NCR3),28.3553,76.9327,locality,Manesar,https://en.wikipedia.org/wiki/Manesar
+Nxtra Kolkata (KOL1),22.5894,88.4748,locality,New Town,"https://en.wikipedia.org/wiki/New_Town,_Kolkata"
+Nxtra Bhubaneshwar (BBR1),20.27,85.84,locality,Bhubaneswar,https://en.wikipedia.org/wiki/Bhubaneswar
+CtrlS Mumbai DC1/DC2 (Nine Zone),19.1044,73.0033,locality,Mahape,https://en.wikipedia.org/wiki/Koparkhairane
+CtrlS Mumbai DC3,19.1044,73.0033,locality,Mahape,https://en.wikipedia.org/wiki/Koparkhairane
+CtrlS Mumbai DC4,19.1044,73.0033,locality,Mahape,https://en.wikipedia.org/wiki/Koparkhairane
+CtrlS Mumbai DC5,19.1044,73.0033,locality,Mahape,https://en.wikipedia.org/wiki/Koparkhairane
+CtrlS Hyderabad DC1,17.3617,78.4747,locality,Hyderabad,https://en.wikipedia.org/wiki/Hyderabad
+CtrlS Hyderabad DC2,17.3617,78.4747,locality,Hyderabad,https://en.wikipedia.org/wiki/Hyderabad
+CtrlS Hyderabad DC3,17.3617,78.4747,locality,Hyderabad,https://en.wikipedia.org/wiki/Hyderabad
+CtrlS Noida DC1,28.57,77.32,locality,Noida,https://en.wikipedia.org/wiki/Noida
+CtrlS Bangalore DC1,12.85,77.67,locality,Electronic City,https://en.wikipedia.org/wiki/Electronic_City
+CtrlS Kolkata DC1,22.5894,88.4748,locality,New Town,"https://en.wikipedia.org/wiki/New_Town,_Kolkata"
+CtrlS Chennai DC Park,13.1143,80.1548,locality,Ambattur,https://en.wikipedia.org/wiki/Ambattur
+CtrlS Patna Edge DC1,25.5939,85.1375,locality,Patna,https://en.wikipedia.org/wiki/Patna
+CtrlS Lucknow Edge DC,26.85,80.95,locality,Lucknow,https://en.wikipedia.org/wiki/Lucknow
+CtrlS Patna Edge DC2,25.5939,85.1375,locality,Patna,https://en.wikipedia.org/wiki/Patna
+Sify Rabale DC Park (Mumbai 03),19.1442,73.0086,locality,Rabale,https://en.wikipedia.org/wiki/Rabale
+Sify Mumbai 02 (Airoli),19.1494,72.9986,locality,Airoli,https://en.wikipedia.org/wiki/Airoli
+Sify Mumbai 01 (Vashi),19.08,73.01,locality,Vashi,https://en.wikipedia.org/wiki/Vashi
+Sify Noida 01,28.57,77.32,locality,Noida,https://en.wikipedia.org/wiki/Noida
+Sify Noida 02 Campus,28.57,77.32,locality,Noida,https://en.wikipedia.org/wiki/Noida
+Sify Chennai 01,13.0825,80.275,locality,Chennai,https://en.wikipedia.org/wiki/Chennai
+Sify Chennai Campus (Siruseri),12.835,80.2,locality,Siruseri,https://en.wikipedia.org/wiki/Siruseri
+Sify Bangalore 01,12.85,77.67,locality,Electronic City,https://en.wikipedia.org/wiki/Electronic_City
+Sify Bangalore 02,12.85,77.67,locality,Electronic City,https://en.wikipedia.org/wiki/Electronic_City
+Sify Hyderabad 1,17.3617,78.4747,locality,Hyderabad,https://en.wikipedia.org/wiki/Hyderabad
+Sify Kolkata,22.5675,88.37,locality,Kolkata,https://en.wikipedia.org/wiki/Kolkata
+Sify Lucknow,26.85,80.95,locality,Lucknow,https://en.wikipedia.org/wiki/Lucknow
+Sify Chandigarh,30.699,76.693,locality,Mohali,https://en.wikipedia.org/wiki/Mohali
+AdaniConneX Chennai 1 (MAA),12.835,80.2,locality,Siruseri,https://en.wikipedia.org/wiki/Siruseri
+AdaniConneX Noida Campus,28.57,77.32,locality,Noida,https://en.wikipedia.org/wiki/Noida
+AdaniConneX Hyderabad Campus,17.3617,78.4747,locality,Hyderabad,https://en.wikipedia.org/wiki/Hyderabad
+AdaniConneX Pune Campus,18.5211,73.8553,locality,Pune,https://en.wikipedia.org/wiki/Pune
+Iron Mountain MUM-1 (Rabale),19.1442,73.0086,locality,Rabale,https://en.wikipedia.org/wiki/Rabale
+Iron Mountain MUM-2 (Rabale),19.1442,73.0086,locality,Rabale,https://en.wikipedia.org/wiki/Rabale
+Iron Mountain PUN-1 (Hinjewadi),18.5946,73.7185,locality,Hinjawadi,https://en.wikipedia.org/wiki/Hinjawadi
+Iron Mountain BLR-1,12.97,77.715,locality,Whitefield,"https://en.wikipedia.org/wiki/Whitefield,_Bengaluru"
+Iron Mountain HYD-1,17.4416,78.3826,locality,HITEC City,https://en.wikipedia.org/wiki/HITEC_City
+Iron Mountain NCR-1 (Noida),28.57,77.32,locality,Noida,https://en.wikipedia.org/wiki/Noida
+Iron Mountain NCR-2 (Noida),28.57,77.32,locality,Noida,https://en.wikipedia.org/wiki/Noida
+Yotta NM1,18.9944,73.1139,locality,Panvel,https://en.wikipedia.org/wiki/Panvel
+Yotta D1 Shakti (Greater Noida),28.47,77.51,locality,Greater Noida,https://en.wikipedia.org/wiki/Greater_Noida
+Yotta G1 (GIFT City),23.223,72.65,locality,Gandhinagar,https://en.wikipedia.org/wiki/Gandhinagar
+Colt Mumbai 1 (Dighe),19.1811,72.9957,locality,Dighe,"https://en.wikipedia.org/wiki/Digha,_Navi_Mumbai"
+PDG MU1,19.1494,72.9986,locality,Airoli,https://en.wikipedia.org/wiki/Airoli
+Digital Connexion MAA10 (Chennai),13.1143,80.1548,locality,Ambattur,https://en.wikipedia.org/wiki/Ambattur
+L&T Cloudfiniti (Mumbai/Chennai),12.9667,79.945,locality,Sriperumbudur,https://en.wikipedia.org/wiki/Sriperumbudur
+Bridge Data Centres BBY01,19.1811,72.9957,locality,Dighe,"https://en.wikipedia.org/wiki/Digha,_Navi_Mumbai"
+CapitaLand Navi Mumbai Tower 1,19.1811,72.9957,locality,Dighe,"https://en.wikipedia.org/wiki/Digha,_Navi_Mumbai"
+Anant Raj Cloud (Panchkula),30.6996,76.8556,locality,Panchkula,https://en.wikipedia.org/wiki/Panchkula
+Anant Raj Cloud (Manesar),28.3553,76.9327,locality,Manesar,https://en.wikipedia.org/wiki/Manesar
+Techno Digital Chennai DC,12.835,80.2,locality,Siruseri,https://en.wikipedia.org/wiki/Siruseri
+Cyfuture Noida DC,28.57,77.32,locality,Noida,https://en.wikipedia.org/wiki/Noida

@@ -26,14 +26,15 @@ OUTCOMES = ("carbon", "on-site water", "total water", "scarce water")
 
 
 # --------------------------------------------------------------------------- ranges
-def ranges(facility_type: str = "colocation", p: dict | None = None) -> dict[str, tuple]:
-    """{unknown: (low, most likely, high)}, relative to the account's value."""
+def ranges(facility_type: str = "colocation", p: dict | None = None, region: str | None = None) -> dict[str, tuple]:
+    """{unknown: (low, most likely, high)}, relative to the account's value (the tower share is the region's own)."""
+    from dcfootprint.account.wue import tower_share
     p = _cfg_params() if p is None else p
-    rel = lambda d: (d["band"][0] / d["default"], 1.0, d["band"][1] / d["default"])
+    rel = lambda d, mid=None: (d["band"][0] / (mid or d["default"]), 1.0, d["band"][1] / (mid or d["default"]))
     lo, hi = p["water_grid"]["ewif_band"]
     return {"use": rel(p["energy"]["utilisation"]["by_facility_type"][facility_type]),
             "pue": rel(p["energy"]["pue"]["by_facility_type"][facility_type]),
-            "water": rel(p["water_onsite"]["tower_share"]), "plants": (lo, 1.0, hi)}
+            "water": rel(p["water_onsite"]["tower_share"], tower_share(p, region)), "plants": (lo, 1.0, hi)}
 
 
 def _draw(rng, r, shape):
@@ -64,8 +65,8 @@ def site_table(account: pd.DataFrame, readings: dict[str, pd.DataFrame] | None =
     g = account.groupby("facility_id")
     s = g.agg(state=("state", "first"), city=("city", "first"), operator=("operator", "first"), type=("facility_type", "first"),
               mw=("capacity_mw", "first"), mwh=("e_grid_mwh", "sum"), carbon=("carbon_tco2", "sum"), onsite=("water_onsite_l", "sum"),
-              onsite_s=("water_scarcity_onsite_l_eq", "sum"), scarce=("water_scarcity_l_eq", "sum"))
-    s[["onsite", "onsite_s", "scarce"]] /= 1000.0
+              onsite_s=("water_scarcity_onsite_l_eq", "sum"), water=("water_phys_l", "sum"), scarce=("water_scarcity_l_eq", "sum"))
+    s[["onsite", "onsite_s", "water", "scarce"]] /= 1000.0
     if readings is None:
         a = account.assign(l_h=account["water_grid_hydro_l"], s_h=account["water_scarcity_grid_hydro_l_eq"])
         a["l"], a["s"] = a["water_grid_l"] - a["l_h"], a["water_scarcity_grid_l_eq"] - a["s_h"]
@@ -163,10 +164,12 @@ def share_left(sites: pd.DataFrame, power: dict, r: dict, error: float = 0.05, t
     return t
 
 
-def average(left: pd.DataFrame, weight: pd.Series) -> pd.Series:
-    """Average site, weighted by its share of the burden."""
-    w = weight / weight.sum()
-    return left.mul(w, axis=0).sum()
+BURDEN = {"carbon": "carbon", "on-site water": "onsite", "total water": "water", "scarce water": "scarce"}
+
+
+def average(left: pd.DataFrame, sites: pd.DataFrame) -> pd.Series:
+    """All sites together: each outcome weighted by the sites' shares of that same outcome, as in laws()."""
+    return pd.Series({k: float((left[k] * sites[BURDEN[k[0]]]).sum() / sites[BURDEN[k[0]]].sum()) for k in left.columns}).rename_axis(left.columns.names)
 
 
 # --------------------------------------------------------------------------- test 2: which sites?
@@ -265,7 +268,7 @@ def laws(sites: pd.DataFrame, power: dict, r: dict, left: pd.DataFrame, table: p
         caught = sites["mw"] >= row["limit_mw"]
         def gain(outcome, side, above, below):
             l = left[(outcome, side, above)].where(caught, left[(outcome, side, below)])
-            w = sites[{"carbon": "carbon", "on-site water": "onsite", "scarce water": "scarce"}[outcome]]
+            w = sites[BURDEN[outcome]]
             return 1.0 - float((l * w).sum() / w.sum())
         both = (row["reports"], row["below_limit"])
         rows.append({"rule": row["rule"], "limit_mw": row["limit_mw"], "sites": int(caught.sum()),

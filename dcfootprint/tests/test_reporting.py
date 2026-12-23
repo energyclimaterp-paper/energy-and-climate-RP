@@ -14,6 +14,7 @@ def made_up(n: int = 12, seed: int = 0):
     k = lambda lo, hi: mw[:, None] * rng.uniform(lo, hi, (n, 3))
     power = {"c": k(1500, 3000), "l": k(5e3, 1.2e4), "l_h": k(1e3, 8e3), "s": k(5e4, 6e5), "s_h": k(1e4, 3e5)}
     s["scarce"] = s["onsite_s"] + power["s"][:, 1] + power["s_h"][:, 1]
+    s["water"] = s["onsite"] + power["l"][:, 1] + power["l_h"][:, 1]
     return s, power
 
 
@@ -39,7 +40,7 @@ def test_a_reporting_error_keeps_some_of_the_range():
 
 def test_more_information_never_leaves_more(left):
     s, _, t = left
-    m = R.average(t, s["scarce"])
+    m = R.average(t, s)
     for o in R.OUTCOMES:
         for rep in R.REPORTS:
             v = [m[(o, side, rep)] for side in R.GRID_SIDE]
@@ -82,3 +83,12 @@ def test_a_lower_limit_never_reveals_less(left):
     rules = pd.DataFrame({"rule": ["low", "high"], "limit_mw": [1, 25], "reports": "both totals", "below_limit": "nothing", "public_sees": "nothing"})
     out = R.laws(s, power, R.ranges(), t, rules, default_reading=1).set_index("rule")
     assert (out.loc["low", ["carbon", "onsite", "scarce", "scarce_grid_settled"]] >= out.loc["high", ["carbon", "onsite", "scarce", "scarce_grid_settled"]]).all()
+
+
+def test_the_central_table_and_the_laws_weight_the_sites_alike(left):
+    """A law under which every site reports both totals removes exactly what the central table says both totals remove."""
+    s, power, t = left
+    law = pd.DataFrame([{"rule": "all", "limit_mw": 0, "reports": "both totals", "below_limit": "nothing", "public_sees": "nothing"}])
+    row, m = R.laws(s, power, R.ranges(), t, law).iloc[0], R.average(t, s)
+    for col, outcome in (("carbon", "carbon"), ("onsite", "on-site water"), ("scarce", "scarce water")):
+        assert row[col] == pytest.approx(1 - m[(outcome, "silent", "both totals")])

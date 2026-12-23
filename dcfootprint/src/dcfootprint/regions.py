@@ -65,6 +65,8 @@ def run_region(region: str) -> dict:
         summ.to_csv(res / f"{region.lower()}_account_summary.csv", index=False)
         return a
     account = stage(f"{region} L2 account", _account)
+    if account is None:                                # some later stages would fall back to India's account
+        return {"status": status, "artifacts": art}
 
     def _calibrate():
         m = dict(account.attrs.get("meta", {}))

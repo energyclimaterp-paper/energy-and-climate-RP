@@ -82,11 +82,15 @@ def _make_facility_ids(names: pd.Series, prefix: str = "in") -> pd.Series:
 # Load + normalise
 # --------------------------------------------------------------------------- #
 def load_india_master(path: str | Path | None = None) -> pd.DataFrame:
-    """Raw read of the hand-curated India facility master (194 rows)."""
-    path = Path(path) if path else _repo_root() / "datasets" / "india_dc_facilities" / "India_DC_Facilities_v0.xlsx"
+    """Raw read of the India facility list named in region_config.India.facility_list (v1: every running site
+    checked against its operator's page or filing on 23 Dec 2026; v0: the unchecked first version)."""
+    if path is None:
+        from dcfootprint.settings import params
+        path = _repo_root() / params()["region_config"]["India"]["facility_list"]
+    path = Path(path)
     if not path.exists():
         raise FileNotFoundError(f"India facility master not found: {path}")
-    return pd.read_excel(path)
+    return pd.read_excel(path) if path.suffix == ".xlsx" else pd.read_csv(path)
 
 
 def normalize_india(raw: pd.DataFrame) -> pd.DataFrame:
@@ -113,7 +117,7 @@ def normalize_india(raw: pd.DataFrame) -> pd.DataFrame:
     df["cea_grid_region"] = raw["cea_grid_region"]
     df["status"] = raw["status"]
     df["capacity_basis"] = raw.get("capacity_basis")
-    df["op_capacity_mw"] = pd.to_numeric(raw.get("op_capacity_mw"), errors="coerce")
+    df["op_capacity_mw"] = pd.to_numeric(raw["op_capacity_mw"], errors="coerce") if "op_capacity_mw" in raw else np.nan
     df["confidence"] = raw.get("confidence")
     df["area_sqft"] = pd.to_numeric(raw.get("area_sqft"), errors="coerce")
     df["operator_family"] = raw.get("operator_family")
@@ -217,13 +221,16 @@ def validate(df: pd.DataFrame) -> pd.DataFrame:
 def build(config: dict | None = None) -> pd.DataFrame:
     """Build the validated facility spine. `config` is accepted for DAG parity;
     paths currently resolve from the repo root."""
+    from dcfootprint.settings import params
     raw = load_india_master()
     fac = normalize_india(raw)
-    try:
+    if params()["region_config"]["India"].get("atlas_city_points", False):   # rounds 5-7: one point per city
         fac = attach_atlas_city_centroids(fac, atlas_city_centroids())
-    except (OSError, KeyError, ValueError) as e:  # ATLAS coords are a gap-filler, not a hard dependency
-        print(f"[facilities] WARNING: ATLAS geocode skipped ({e!r}); coordinates left null.")
-    fac = attach_site_geocodes(fac, raw, load_site_geocodes())
+    else:                                                                    # every site at its own locality
+        fac = attach_site_geocodes(fac, raw, load_site_geocodes())
+        lost = fac["status"].eq("Operational") & fac["capacity_mw"].notna() & fac["latitude"].isna()
+        if lost.any():
+            raise ValueError(f"running sites without a point in geocodes.csv: {fac.loc[lost, 'facility_id'].tolist()}")
     return validate(fac)
 
 
