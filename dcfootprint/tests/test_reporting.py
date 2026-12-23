@@ -62,10 +62,68 @@ def test_totals_shared_out_beat_nothing_only_with_detail():
     assert t["each site"] == 0 and t["company"] <= t["nothing"] + 0.02
 
 
+def test_a_site_that_says_where_it_is_can_be_judged_exactly():
+    s, _ = made_up(30)
+    t = R.without_place(s, {"country": pd.Series("x", index=s.index), "state": s["state"], "itself": pd.Series(s.index, index=s.index)})
+    assert np.allclose(t.loc["itself"], 0, atol=1e-12) and (t.loc["country", "scarce water"] > t.loc["state", "scarce water"] * 0.9) and t.loc["country", "scarce water"] > 0.05
+
+
 def test_size_limits_fall_as_the_limit_rises():
     s, _ = made_up(30)
     t = R.size_limits(s)
     assert (t[["share_of_sites", "power", "carbon", "scarce"]].diff().dropna() <= 1e-12).all().all()
+
+
+def test_a_second_method_gives_the_same_shares():
+    """The central calculation another way: a large pool of possible sites, each weighted by how well it fits the report."""
+    s, power = made_up(2)
+    r, rng, sd, n = R.ranges(), np.random.default_rng(4), 0.05 / 1.96, 40_000
+    ours = R.share_left(s, power, r, truths=1000, samples=600)
+    U, P, W, E = (rng.triangular(*r[k], n) for k in ("use", "pue", "water", "plants"))
+    H, g = rng.random(n), rng.integers(0, 3, n)
+
+    def spread(v, w=None):
+        w = np.ones(len(v)) if w is None else w
+        o = np.argsort(v)
+        c = np.cumsum(w[o]) / w.sum()
+        return v[o][np.searchsorted(c, 0.95)] - v[o][np.searchsorted(c, 0.05)]
+    for i in range(2):
+        carbon, scarce = U * P * power["c"][i][g], U * W * s["onsite_s"].iloc[i] + U * P * (power["s"][i][g] * E + power["s_h"][i][g] * H)
+        whole = spread(carbon), spread(scarce)
+        left = {(o, rep): [] for o in ("carbon", "scarce water") for rep in ("ratios", "electricity", "both totals")}
+        for j in range(500):
+            e1, e2 = 1 + rng.normal(0, sd, 2)
+            off = lambda v, e: np.exp(-0.5 * ((v / (v[j] * e) - 1) / sd) ** 2)
+            fits = {"ratios": off(P, e1) * off(W, e2), "electricity": off(U * P, e1), "both totals": off(U * P, e1) * off(U * W, e2)}
+            for rep, w in fits.items():
+                k = w > 1e-4
+                left[("carbon", rep)].append(spread(carbon[k], w[k]) / whole[0])
+                left[("scarce water", rep)].append(spread(scarce[k], w[k]) / whole[1])
+        for (o, rep), v in left.items():
+            assert np.mean(v) == pytest.approx(ours[(o, "silent", rep)].iloc[i], abs=0.04), (i, o, rep)
+
+
+@pytest.mark.parametrize("awkward", [{"link": -0.8}, {"size": np.array([0.3, 1.0, 1.0, 1.6])}, "flat"])
+def test_totals_beat_ratios_under_awkward_ranges(awkward):
+    s, power = made_up(4)
+    r = R.ranges()
+    r = {k: (lo, None, hi) for k, (lo, _, hi) in r.items()} if awkward == "flat" else r | awkward
+    m = R.average(R.share_left(s, power, r, truths=120, samples=500), s)
+    for o in ("carbon", "scarce water"):
+        assert m[(o, "silent", "nothing")] == pytest.approx(1.0) and m[(o, "silent", "ratios")] > m[(o, "silent", "both totals")] + 0.1
+
+
+def test_the_triangle_and_its_inverse_agree():
+    u = np.linspace(0.001, 0.999, 50)
+    for r in R.ranges().values():
+        assert np.allclose(R._cdf(R._ppf(u, r), r), u)
+
+
+def test_company_totals_tell_all_when_a_companys_sites_are_the_same():
+    s, power = made_up(30)
+    groups = {"country": pd.Series("x", index=s.index), "company": s["operator"]}
+    same, half, none = (R.totals_only(s, power, R.ranges(), groups, draws=300, alike=d)["company"] for d in (1.0, 0.5, 0.0))
+    assert same == pytest.approx(0, abs=1e-9) and same < half < none
 
 
 def test_contracts_matter_when_they_count_and_nobody_reports_them():

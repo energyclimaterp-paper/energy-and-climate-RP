@@ -144,6 +144,21 @@ the sites by their share of that outcome (carbon by carbon, scarce water by scar
 **If contracts count.** A rule may let renewable power bought by contract count as zero carbon. `if_contracts_count` repeats
 the test for a site's carbon under that rule, with the contracted share anywhere from 0 to 60 % (CtrlS 0.2 %, STT GDC
 58.9 %). Unless the share is reported too, both totals then leave about two-thirds of the range (table 10e).
+
+**How detailed.** `totals_only` asks how wrong one site's scarce water is when only country, state or company totals are
+published and have to be shared out by size (table 06). For company totals it matters how alike a company's sites are: the
+typical error in India is 19 % if they resemble one another no more than any two sites, and 13 % if half of the differences
+between sites are the company's. `without_place` does the same for a site that reports both totals but not where it is
+(table 06b): its scarce water is off by 52 % on average in India and by 99 % in the US. Knowing its state brings this down
+to 1.5 % and 8 %.
+
+**Awkward cases** (table 10b). The test assumes that an outsider knows a site's IT capacity, that the middle of each range is
+the most likely, and that a site's use level and PUE are unrelated. It is repeated without each of these: sizes as uncertain
+as in our first, unchecked list of India (28 of 78 were off by more than 2 %), flat ranges, and busy sites that are much more
+efficient (correlation -0.8). In every case ratios leave 86 to 98 % of a site's carbon range and both totals 17 to 36 %. A
+second method, a large pool of possible sites weighted by how well each fits the report, gives the same shares within 2
+points (`tests/test_reporting.py`).
+
 `right_sites` ranks sites as an official would with the same reports and counts how many of the ten heaviest it finds;
 `laws` applies each rule in [`config/laws.csv`](../dcfootprint/config/laws.csv) to a list of sites. Inside the model a
 complete set of perfect reports leaves nothing by construction; what matters is how much the incomplete ones leave.

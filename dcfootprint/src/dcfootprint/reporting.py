@@ -7,16 +7,21 @@ has a range in parameters.yaml, taken from reports or the literature. A report f
   share_left        range of a site's result after a report / range before it, for each set of reported numbers
   size_limits       what share of the burden lies in sites above each size limit
   totals_only       error for one site when only company, state or country totals are published
+  without_place     error for one site that reports both totals but not where it is
   right_sites       would an official who ranks sites by burden pick the right ones?
   laws              the same tests for each existing law (config/laws.csv)
   if_contracts_count  what a rule must also ask for if renewable power bought by contract counts as zero carbon
 
 Everything is relative to the account's own values: 1.0 = the account's assumption. Nothing here is fitted.
+
+The ranges can be made awkward on purpose (experiments/paper_tables.VARIANTS): flat instead of peaked, a listed size
+that is itself uncertain, or busy sites that are also more efficient.
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from scipy.special import ndtr, ndtri
 
 from dcfootprint.io.facilities import _repo_root
 from dcfootprint.settings import params as _cfg_params
@@ -39,13 +44,45 @@ def ranges(facility_type: str = "colocation", p: dict | None = None, region: str
 
 
 def _draw(rng, r, shape):
-    return rng.triangular(*r, shape)
+    lo, mode, hi = r
+    return rng.uniform(lo, hi, shape) if mode is None else rng.triangular(lo, mode, hi, shape)      # None = flat
 
 
 def _pdf(x, r):
     lo, mode, hi = r
+    if mode is None:
+        return ((x >= lo) & (x <= hi)) / (hi - lo)
     up = np.where((x >= lo) & (x <= mode), (x - lo) / max(mode - lo, 1e-12), 0.0)
     return np.where((x > mode) & (x <= hi), (hi - x) / max(hi - mode, 1e-12), up)
+
+
+def _cdf(x, r):
+    lo, mode, hi = r
+    x = np.clip(x, lo, hi)
+    return np.where(x < mode, (x - lo) ** 2 / ((hi - lo) * max(mode - lo, 1e-12)), 1 - (hi - x) ** 2 / ((hi - lo) * max(hi - mode, 1e-12)))
+
+
+def _ppf(u, r):
+    lo, mode, hi = r
+    return np.where(u < (mode - lo) / (hi - lo), lo + np.sqrt(u * (hi - lo) * (mode - lo)), hi - np.sqrt((1 - u) * (hi - lo) * (hi - mode)))
+
+
+def _pdf_use(x, r):
+    """Density of how hard a site runs; with r["size"], times how far its listed size is off (one of those factors)."""
+    if "size" not in r:
+        return _pdf(x, r["use"])
+    size, n = np.unique(np.round(r["size"], 3), return_counts=True)
+    return sum(k * _pdf(x / m, r["use"]) / m for m, k in zip(size, n)) / n.sum()
+
+
+def _scores(x, r):
+    return ndtri(np.clip(_cdf(x, r), 1e-9, 1 - 1e-9))
+
+
+def _link(U, P, r):
+    """How likely each pair of use and PUE is when the two are correlated (r["link"], on normal scores)."""
+    a, b, c = _scores(U, r["use"]), _scores(P, r["pue"]), r["link"]
+    return np.exp((2 * c * a * b - c ** 2 * (a ** 2 + b ** 2)) / (2 * (1 - c ** 2)))
 
 
 def _width(v: np.ndarray, w: np.ndarray | None = None) -> np.ndarray:
@@ -102,7 +139,8 @@ def india_readings(account: pd.DataFrame) -> dict[str, pd.DataFrame]:
 
 # --------------------------------------------------------------------------- test 1: which numbers?
 def _known(rep: str, U, P, W, u, p, w, r, err):
-    """Samples of (use, PUE, water) that agree with a report, and their weights. err = the report's own error."""
+    """Samples of (use, PUE, water) that agree with a report, and their weights. err = the report's own error. (For both
+    totals an exact weight would also hold 1/q; it changes no share by more than 0.0003.)"""
     e1, e2 = err
     q, on = u * p * e1, u * w * e2                                    # the two totals, as reported
     if rep == "nothing":
@@ -110,18 +148,19 @@ def _known(rep: str, U, P, W, u, p, w, r, err):
     if rep == "ratios":
         return U, p * e1, w * e2, None
     if rep == "electricity":
-        return q / P, P, W, _pdf(q / P, r["use"]) / P
+        return q / P, P, W, _pdf_use(q / P, r) / P
     if rep == "on-site water":
         ok = np.maximum(W, 1e-9)
-        return on / ok, P, W, _pdf(on / ok, r["use"]) / ok
-    return q / P, P, on * P / q, _pdf(q / P, r["use"]) * _pdf(on * P / q, r["water"])
+        return on / ok, P, W, _pdf_use(on / ok, r) / ok
+    return q / P, P, on * P / q, _pdf_use(q / P, r) * _pdf(on * P / q, r["water"])
 
 
 def share_left(sites: pd.DataFrame, power: dict, r: dict, error: float = 0.05, truths: int = 250, samples: int = 600,
                seed: int = 1) -> pd.DataFrame:
     """Per site: the 5-95 % range of each outcome after a report, as a share of the range before it.
     Columns (outcome, grid side, report). `error` = a report's own 95 % error (0.05 = +-5 %). Sites with the
-    same make-up (same city or grid, basin and type) share one run; every make-up has its own random draws."""
+    same make-up (same city or grid, basin and type) share one run; every make-up has its own random draws.
+    r may also hold "size" (factors by which a listed size can be off) or "link" (correlation of use and PUE)."""
     G = power["c"].shape[1]
     unit = np.column_stack([sites["onsite"], sites["onsite_s"], *(power[k] for k in ("c", "l", "l_h", "s", "s_h"))]) / sites["mwh"].to_numpy(float)[:, None]
     kinds = pd.Series([tuple(np.round(x, 9)) for x in unit], index=sites.index)
@@ -136,6 +175,13 @@ def share_left(sites: pd.DataFrame, power: dict, r: dict, error: float = 0.05, t
         u, p, w, e = (_draw(rng, r[k], (J, 1)) for k in ("use", "pue", "water", "plants"))
         h, gt = rng.random((J, 1)), rng.integers(0, G, (J, 1))
         err = 1.0 + rng.normal(0.0, error / 1.96, (2, J, N))
+        if "size" in r:
+            U, u = U * rng.choice(r["size"], (J, N)), u * rng.choice(r["size"], (J, 1))
+        if "link" in r:
+            p = _ppf(ndtr(r["link"] * _scores(u, r["use"]) + np.sqrt(1 - r["link"] ** 2) * rng.standard_normal((J, 1))), r["pue"])
+        known = {rep: _known(rep, U, P, W, u, p, w, r, err) for rep in REPORTS}
+        if "link" in r:
+            known = {rep: (a, b, d, _link(a, b, r) * (1.0 if wt is None else wt)) for rep, (a, b, d, wt) in known.items()}
 
         def outcomes(U, P, W, E, H, g, side="silent"):
             q = U * P                                                # carbon stops changing once the plants are known,
@@ -145,12 +191,12 @@ def share_left(sites: pd.DataFrame, power: dict, r: dict, error: float = 0.05, t
             if side == "silent":                                     # and on-site water never depends on the grid side
                 v["on-site water"] = U * W * on
             return v
-        before = {k: _width(v).mean() for k, v in outcomes(U, P, W, E, H, g).items()}
+        before = {k: _width(v, known["nothing"][3]).mean() for k, v in outcomes(U, P, W, E, H, g).items()}
         sides = {"silent": (E, H, g), "supplying plants": (E, H, gt), "plants' water use": (e, H, gt), "reservoir rule": (e, h, gt)}
         row = {}
         for side, grid in sides.items():
             for rep in REPORTS:
-                u_, p_, w_, wt = _known(rep, U, P, W, u, p, w, r, err)
+                u_, p_, w_, wt = known[rep]
                 if wt is not None:
                     keep = wt.sum(axis=1) > 0
                 for k, v in outcomes(u_, p_, w_, *grid, side).items():
@@ -188,6 +234,7 @@ def if_contracts_count(r: dict, share: tuple, error: float = 0.05, truths: int =
 
 
 BURDEN = {"carbon": "carbon", "on-site water": "onsite", "total water": "water", "scarce water": "scarce"}
+BURDEN_NAME = {v: k for k, v in BURDEN.items()}
 
 
 def average(left: pd.DataFrame, sites: pd.DataFrame) -> pd.Series:
@@ -219,11 +266,21 @@ def _fleet(sites, power, r, draws, seed, default_reading):
     return U, P, W, a, b, b0, mean
 
 
+def _alike(owner: pd.Series, degree: float, r: tuple, draws: int, seed: int) -> np.ndarray:
+    """Draws for all sites when a share `degree` of the differences between sites are differences between companies."""
+    rng, code = np.random.default_rng(seed), pd.factorize(owner)[0]
+    z = np.sqrt(degree) * rng.standard_normal((draws, code.max() + 1))[:, code] + np.sqrt(1 - degree) * rng.standard_normal((draws, len(code)))
+    return _ppf(ndtr(z), r)
+
+
 def totals_only(sites: pd.DataFrame, power: dict, r: dict, groups: dict[str, pd.Series], draws: int = 2000, seed: int = 7,
-                default_reading: int = 0) -> pd.Series:
+                default_reading: int = 0, alike: float = 0.0) -> pd.Series:
     """Typical error of ONE site's scarce water when only totals are published and have to be shared out by size
-    (the grid side taken as known, so the error is the lack of site detail alone)."""
+    (the grid side taken as known, so the error is the lack of site detail alone). `alike`: how much of the difference
+    between sites is the company's (0 = a company's sites resemble one another no more than any two sites)."""
     U, P, W, a, b, _, m = _fleet(sites, power, r, draws, seed, default_reading)
+    if alike:
+        U, P, W = (_alike(sites["operator"], alike, r[k], draws, seed + i) for i, k in enumerate(("use", "pue", "water"), 1))
     mw, w = sites["mw"].to_numpy(float), (sites["scarce"] / sites["scarce"].sum()).to_numpy()
     q, on = mw * U * P, mw * U * W
     truth = on * a / mw + q * b / mw
@@ -234,6 +291,18 @@ def totals_only(sites: pd.DataFrame, power: dict, r: dict, groups: dict[str, pd.
         share = mw / (T.T @ (T @ mw))
         out[name] = err((on @ T.T @ T) * share * a / mw + (q @ T.T @ T) * share * b / mw)
     return pd.Series(out | {"each site": 0.0})
+
+
+def without_place(sites: pd.DataFrame, groups: dict[str, pd.Series]) -> pd.DataFrame:
+    """Typical error of one site's carbon and scarce water when it reports both totals, but only its group (country or
+    state) is known: the group's average carbon, power-plant water and scarcity per unit then have to stand in."""
+    s, rows = sites.assign(offsite_s=sites["scarce"] - sites["onsite_s"]), {}
+    for name, key in groups.items():
+        g = s.groupby(pd.Series(key, index=s.index))[["mwh", "onsite", "carbon", "onsite_s", "offsite_s"]].transform("sum")
+        guess = {"carbon": s["mwh"] * g["carbon"] / g["mwh"],
+                 "scarce": s["mwh"] * g["offsite_s"] / g["mwh"] + s["onsite"] * (g["onsite_s"] / g["onsite"]).fillna(0.0)}
+        rows[name] = {BURDEN_NAME[k]: float(((v / s[k] - 1).abs() * s[k]).sum() / s[k].sum()) for k, v in guess.items()}
+    return pd.DataFrame(rows).T
 
 
 def right_sites(sites: pd.DataFrame, power: dict, r: dict, reports: dict[str, np.ndarray] | None = None, top: int = 10,

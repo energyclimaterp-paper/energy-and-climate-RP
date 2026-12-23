@@ -44,22 +44,29 @@ RENEWABLE_CREDITS = (1.0, 0.5, 0.0)
 # The reporting tests start from a world without reports, so in them no company has figures of its own.
 NO_REPORTS = {"water_onsite.wue_by_operator": {}, "energy.pue.by_operator": {}}
 
-# The central test again under other choices: name -> (changed settings, reporting error, grid readings).
+# Awkward ranges for the central test: how strongly busy sites are also more efficient (correlation of use and PUE; it is
+# known to be negative, -0.8 is extreme), and how much of the difference between sites is the company's.
+LINK, ALIKE = -0.8, 0.5
+
+# The central test again under other choices: name -> (changed settings, reporting error, grid readings, awkward ranges).
 _USE = "energy.utilisation.by_facility_type.colocation"
 _PUE = "energy.pue.by_facility_type.colocation"
 _TOWER = "water_onsite.tower_share"
 _PLANTS = "water_grid.ewif_band"
 _INDIA = "region_config.India."
 VARIANTS = {
-    "as in the paper": ({}, 0.05, None),
-    "perfect reports": ({}, 0.0, None),
-    "reports off by 10%": ({}, 0.10, None),
-    "only two grid readings": ({}, 0.05, ("own state", "regional grid")),
+    "as in the paper": ({}, 0.05, None, None),
+    "perfect reports": ({}, 0.0, None, None),
+    "reports off by 10%": ({}, 0.10, None, None),
+    "only two grid readings": ({}, 0.05, ("own state", "regional grid"), None),
     "round 7's assumed ranges": ({_USE: {"default": 0.33, "band": [0.22, 0.477]},            # 0.30-0.65 around 0.45, rescaled
                                   _PUE: {"default": 1.6, "band": [1.4, 1.9]},
                                   _TOWER: {"default": 0.61, "band": [0.225, 0.803]},          # 0.7-2.5 around 1.9, rescaled
-                                  _PLANTS: [0.8, 1.2]}, 0.05, None),
-    "wider use level (10-70%)": ({_USE: {"default": 0.33, "band": [0.10, 0.70]}}, 0.05, None),
+                                  _PLANTS: [0.8, 1.2]}, 0.05, None, None),
+    "wider use level (10-70%)": ({_USE: {"default": 0.33, "band": [0.10, 0.70]}}, 0.05, None, None),
+    "every value in the ranges equally likely": ({}, 0.05, None, "flat"),
+    "busy sites much more efficient": ({}, 0.05, None, "link"),
+    "sizes as uncertain as in our first list": ({}, 0.05, None, "size"),
 }
 
 # India's account again under other data choices: name -> changed settings. Each run builds the account from the raw files.
@@ -201,13 +208,28 @@ def measured() -> pd.DataFrame:
 
 
 # =========================================================================== 3 and 5 the reporting test and the laws
+def size_errors() -> np.ndarray:
+    """Real over listed IT power, for the sites that our first, unchecked list of India called running with a size."""
+    p = settings.params()
+    old = pd.read_excel(_repo_root() / "datasets" / "india_dc_facilities" / "India_DC_Facilities_v0.xlsx")
+    new = pd.read_csv(_repo_root() / p["region_config"]["India"]["facility_list"])
+    t = new.merge(old, on="facility_name", suffixes=("", "_listed"))
+    t = t[t["status"].eq("Operational") & t["status_listed"].eq("Operational")].dropna(subset=["capacity_mw", "capacity_mw_listed"])
+    it = lambda mw, kind: mw / np.where(kind.isin(p["energy"]["facility_power_capacity_bases"]), default(_PUE), 1.0)
+    return (it(t["capacity_mw"], t["capacity_basis"]) / it(t["capacity_mw_listed"], t["capacity_basis_listed"])).to_numpy(float)
+
+
 def reporting(region: str, a: pd.DataFrame, changes: dict | None = None, error: float = 0.05,
-              readings: tuple | None = None, full: bool = True) -> dict:
+              readings: tuple | None = None, awkward: str | None = None, full: bool = True) -> dict:
     """The central test for one region; with `full`, also the level of detail, the right sites and the laws.
     `a` is the account without any company's own figures (NO_REPORTS)."""
     if changes:
         with_settings(changes)
     r = R.ranges(region=region)
+    if awkward == "flat":
+        r = {k: (lo, None, hi) for k, (lo, _, hi) in r.items()}
+    elif awkward:
+        r[awkward] = LINK if awkward == "link" else size_errors()
     if region == "India":
         grids = R.india_readings(a)
         grids = {k: grids[k] for k in (readings or grids)}
@@ -222,6 +244,7 @@ def reporting(region: str, a: pd.DataFrame, changes: dict | None = None, error: 
         return out
     groups = {"country totals": pd.Series("x", index=sites.index), "state totals": sites["state"], "company totals": sites["operator"]}
     out["totals"] = R.totals_only(sites, power, r, groups, default_reading=own)
+    out["totals, alike"] = R.totals_only(sites, power, r, groups, default_reading=own, alike=ALIKE)
     out["sites"] = pd.concat({name: R.right_sites(sites, power, r, default_reading=own, grid_settled=settled)
                               for name, settled in (("silent", False), ("settled", True))}, axis=1)
     out["laws"] = R.laws(sites, power, r, left, R.load_laws(), default_reading=own)
@@ -353,6 +376,16 @@ def sizes(accounts: dict[str, pd.DataFrame]) -> pd.DataFrame:
     return one("India").join(one("US")).reset_index()
 
 
+def places(accounts: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """How wrong one site's figures are when it reports both totals, but not where it is."""
+    out = {}
+    for k in ("India", "US"):
+        s = R.site_table(accounts[k])[0]
+        t = R.without_place(s, {"country": pd.Series("x", index=s.index), "state": s["state"], "town": s["city"]})
+        out |= {f"{k}, {c}": t[c] for c in t}
+    return pd.DataFrame(out).rename_axis("what is known of its place").reset_index()
+
+
 def eu_size_check() -> pd.DataFrame:
     """The EU's own reports as an outside check: how much of the reported power sits in sites of 2 MW or more."""
     known, big = sum(n for *_, n in EU_CLASSES), sum(n for *_, n in EU_CLASSES[3:])
@@ -362,7 +395,8 @@ def eu_size_check() -> pd.DataFrame:
 
 
 def report_variants(results: list[dict]) -> pd.DataFrame:
-    want = {"ratios, carbon": ("carbon", "silent", "ratios"), "ratios, scarce water": ("scarce water", "silent", "ratios"),
+    want = {"ratios, carbon": ("carbon", "silent", "ratios"), "both totals, carbon": ("carbon", "silent", "both totals"),
+            "ratios, scarce water": ("scarce water", "silent", "ratios"),
             "electricity, scarce water": ("scarce water", "silent", "electricity"),
             "both totals, scarce water": ("scarce water", "silent", "both totals"),
             "both totals and supplying plants": ("scarce water", "supplying plants", "both totals"),
@@ -432,7 +466,9 @@ def main() -> None:
         "04b_what_each_number_reveals_us": reveals(us),
         "05_size_limits": sizes(accounts),
         "05b_eu_size_check": eu_size_check(),
-        "06_site_company_state_country": pd.DataFrame({"India": in_["totals"], "US": us["totals"]}).rename_axis("published").reset_index(),
+        "06_site_company_state_country": pd.DataFrame({"India": in_["totals"], "US": us["totals"], "India, a company's sites alike": in_["totals, alike"],
+                                                        "US, a company's sites alike": us["totals, alike"]}).rename_axis("published").reset_index(),
+        "06b_does_the_place_matter": places(accounts),
         "07_states_by_grid_reading": states_by_reading(india, grids).sort_values("regional grid", ascending=False).reset_index(),
         "08_right_sites_first": right.rename_axis("report").reset_index(),
         "08b_where_to_build": pd.DataFrame(done["build"]),
