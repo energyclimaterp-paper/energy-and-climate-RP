@@ -1,9 +1,9 @@
-rule,limit_mw,sites,carbon,onsite,scarce,scarce_grid_settled,scarce_public,right_sites,right_sites_grid_settled
-"Efficiency ratios only, every site",0,105,0.0512548,0.47694,0.0462459,0.365121,0.0462459,0.64715,0.7875
-California AB 1577,10,45,0.621544,0.104656,0.216563,0.669797,0,0.7279,0.9107
-California AB 2619,0,105,0.131913,0.944874,0.170129,0.548468,0,0.6854,0.84145
-"California, both laws",10,45,0.642891,0.944732,0.300046,0.866924,0,0.75565,1
-EU Regulation 2024/1364,0.5,100,0.741614,0.943592,0.330577,0.943985,0.0462037,0.75565,1
-"Germany, Energy Efficiency Act 2023",0.3,103,0.742263,0.944408,0.330854,0.944616,0.330854,0.75565,1
-"Both totals, published, from 5 MW",5,60,0.684962,0.86344,0.295635,0.875142,0.295635,0.75565,1
-"Both totals, published, from 10 MW",10,45,0.621612,0.782207,0.268349,0.819966,0.268349,0.75565,1
+rule,limit_mw,sites,carbon,onsite,scarce,scarce_grid_settled,scarce_public,right_sites,right_sites_grid_settled,asks_contract_share
+"Efficiency ratios only, every site",0,105,0.0512548,0.47694,0.0462459,0.365121,0.0462459,0.64715,0.7875,no
+California AB 1577,10,45,0.621544,0.104656,0.216563,0.669797,0,0.7279,0.9107,no
+California AB 2619,0,105,0.131913,0.944874,0.170129,0.548468,0,0.6854,0.84145,no
+"California, both laws",10,45,0.642891,0.944732,0.300046,0.866924,0,0.75565,1,no
+EU Regulation 2024/1364,0.5,100,0.741614,0.943592,0.330577,0.943985,0.0462037,0.75565,1,yes
+"Germany, Energy Efficiency Act 2023",0.3,103,0.742263,0.944408,0.330854,0.944616,0.330854,0.75565,1,yes
+"Both totals, published, from 5 MW",5,60,0.684962,0.86344,0.295635,0.875142,0.295635,0.75565,1,no
+"Both totals, published, from 10 MW",10,45,0.621612,0.782207,0.268349,0.819966,0.268349,0.75565,1,no

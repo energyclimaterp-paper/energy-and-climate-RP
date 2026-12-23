@@ -38,6 +38,14 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | Indian operators with both energies |  | 253 | 0.35 | 1.64 | 0.914 |
 | 770 EU data centres | 2023 | 3,739 | 0.316 | 1.36 | 0.601 |
 
+## 02c_carbon_against_reports
+
+| operator | period | reported_GWh | contracted_renewables | published_carbon_kt | covers | account_g_per_kWh | contracts left out / published | contracts at zero / published |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| nxtra | FY2024-25 | 772 | 0.32 | 382 | scope 2 | 727 | 1.47 | 1 |
+| ctrls | FY2023-24 | 390 | 0.0023 | 280 | scope 1 and 2 | 729 | 1.01 | 1.01 |
+| stt gdc | FY2024-25 | 879 | 0.589 | 268 | scope 1 and 2 | 681 | 2.23 | 0.918 |
+
 ## 03_three_regions
 
 | region | sites | it_mw | TWh | carbon_Mt | g_per_kWh | onsite_L_per_kWh | offsite_L_per_kWh | scarce_Leq_per_kWh | scarce_million_m3eq | power_plants_share_of_scarce | onsite_litres_in_capped_months |
@@ -172,29 +180,29 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 
 ## 09_laws_india
 
-| rule | limit_mw | sites | carbon | onsite | scarce | scarce_grid_settled | scarce_public | right_sites | right_sites_grid_settled |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Efficiency ratios only, every site | 0 | 105 | 0.0513 | 0.477 | 0.0462 | 0.365 | 0.0462 | 0.647 | 0.787 |
-| California AB 1577 | 10 | 45 | 0.622 | 0.105 | 0.217 | 0.67 | 0 | 0.728 | 0.911 |
-| California AB 2619 | 0 | 105 | 0.132 | 0.945 | 0.17 | 0.548 | 0 | 0.685 | 0.841 |
-| California, both laws | 10 | 45 | 0.643 | 0.945 | 0.3 | 0.867 | 0 | 0.756 | 1 |
-| EU Regulation 2024/1364 | 0.5 | 100 | 0.742 | 0.944 | 0.331 | 0.944 | 0.0462 | 0.756 | 1 |
-| Germany, Energy Efficiency Act 2023 | 0.3 | 103 | 0.742 | 0.944 | 0.331 | 0.945 | 0.331 | 0.756 | 1 |
-| Both totals, published, from 5 MW | 5 | 60 | 0.685 | 0.863 | 0.296 | 0.875 | 0.296 | 0.756 | 1 |
-| Both totals, published, from 10 MW | 10 | 45 | 0.622 | 0.782 | 0.268 | 0.82 | 0.268 | 0.756 | 1 |
+| rule | limit_mw | sites | carbon | onsite | scarce | scarce_grid_settled | scarce_public | right_sites | right_sites_grid_settled | asks_contract_share |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Efficiency ratios only, every site | 0 | 105 | 0.0513 | 0.477 | 0.0462 | 0.365 | 0.0462 | 0.647 | 0.787 | no |
+| California AB 1577 | 10 | 45 | 0.622 | 0.105 | 0.217 | 0.67 | 0 | 0.728 | 0.911 | no |
+| California AB 2619 | 0 | 105 | 0.132 | 0.945 | 0.17 | 0.548 | 0 | 0.685 | 0.841 | no |
+| California, both laws | 10 | 45 | 0.643 | 0.945 | 0.3 | 0.867 | 0 | 0.756 | 1 | no |
+| EU Regulation 2024/1364 | 0.5 | 100 | 0.742 | 0.944 | 0.331 | 0.944 | 0.0462 | 0.756 | 1 | yes |
+| Germany, Energy Efficiency Act 2023 | 0.3 | 103 | 0.742 | 0.944 | 0.331 | 0.945 | 0.331 | 0.756 | 1 | yes |
+| Both totals, published, from 5 MW | 5 | 60 | 0.685 | 0.863 | 0.296 | 0.875 | 0.296 | 0.756 | 1 | no |
+| Both totals, published, from 10 MW | 10 | 45 | 0.622 | 0.782 | 0.268 | 0.82 | 0.268 | 0.756 | 1 | no |
 
 ## 09b_laws_us
 
-| rule | limit_mw | sites | carbon | onsite | scarce | scarce_grid_settled | scarce_public | right_sites | right_sites_grid_settled |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Efficiency ratios only, every site | 0 | 204 | 0.0569 | 0.519 | 0.0608 | 0.259 | 0.0608 | 0.877 | 0.887 |
-| California AB 1577 | 10 | 90 | 0.783 | 0.093 | 0.339 | 0.663 | 0 | 0.926 | 0.948 |
-| California AB 2619 | 0 | 204 | 0.113 | 0.949 | 0.195 | 0.43 | 0 | 0.895 | 0.907 |
-| California, both laws | 10 | 90 | 0.798 | 0.949 | 0.435 | 0.869 | 0 | 0.946 | 1 |
-| EU Regulation 2024/1364 | 0.5 | 199 | 0.901 | 0.949 | 0.47 | 0.934 | 0.0608 | 0.946 | 1 |
-| Germany, Energy Efficiency Act 2023 | 0.3 | 203 | 0.901 | 0.949 | 0.47 | 0.934 | 0.47 | 0.946 | 1 |
-| Both totals, published, from 5 MW | 5 | 132 | 0.86 | 0.91 | 0.453 | 0.906 | 0.453 | 0.946 | 1 |
-| Both totals, published, from 10 MW | 10 | 90 | 0.783 | 0.834 | 0.408 | 0.835 | 0.408 | 0.946 | 0.999 |
+| rule | limit_mw | sites | carbon | onsite | scarce | scarce_grid_settled | scarce_public | right_sites | right_sites_grid_settled | asks_contract_share |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Efficiency ratios only, every site | 0 | 204 | 0.0569 | 0.519 | 0.0608 | 0.259 | 0.0608 | 0.877 | 0.887 | no |
+| California AB 1577 | 10 | 90 | 0.783 | 0.093 | 0.339 | 0.663 | 0 | 0.926 | 0.948 | no |
+| California AB 2619 | 0 | 204 | 0.113 | 0.949 | 0.195 | 0.43 | 0 | 0.895 | 0.907 | no |
+| California, both laws | 10 | 90 | 0.798 | 0.949 | 0.435 | 0.869 | 0 | 0.946 | 1 | no |
+| EU Regulation 2024/1364 | 0.5 | 199 | 0.901 | 0.949 | 0.47 | 0.934 | 0.0608 | 0.946 | 1 | yes |
+| Germany, Energy Efficiency Act 2023 | 0.3 | 203 | 0.901 | 0.949 | 0.47 | 0.934 | 0.47 | 0.946 | 1 | yes |
+| Both totals, published, from 5 MW | 5 | 132 | 0.86 | 0.91 | 0.453 | 0.906 | 0.453 | 0.946 | 1 | no |
+| Both totals, published, from 10 MW | 10 | 90 | 0.783 | 0.834 | 0.408 | 0.835 | 0.408 | 0.946 | 0.999 | no |
 
 ## 10_robustness_headlines
 
@@ -204,6 +212,7 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | plants use 35% more water | 4.16 | 800 | 0.823 | 0.83 | 0.896 | 0.914 |
 | power from the own state | 4.28 | 541 | 0.739 | 0.832 | 0.892 | 0.913 |
 | power from the national grid | 4.21 | 760 | 0.814 | 0.877 | 0.91 | 0.911 |
+| power lost in the wires counted | 5.02 | 805 | 0.824 | 0.828 | 0.895 | 0.914 |
 | on-site months at the scarcity cap left out | 4.16 | 561 | 0.981 | 0.816 | 0.893 | 0.914 |
 | 1,000 redrawn site lists, 5th percentile | 3.51 | 570 | 0.766 | 0.743 | 0.851 | 0.88 |
 | 1,000 redrawn site lists, 95th percentile | 4.87 | 826 | 0.822 | 0.905 | 0.928 | 0.939 |
@@ -245,3 +254,13 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | the list as published, without our corrections | 219 | 5,182 | 6.99 | 1,149 | 0.864 | 0.978 | 0.968 |
 | salt water and impossible reports counted | 204 | 3,497 | 4.85 | 763 | 0.873 | 0.96 | 0.954 |
 | no reservoir evaporation counted | 204 | 3,497 | 4.85 | 408 | 0.762 | 0.965 | 0.954 |
+
+## 10e_if_contracts_count
+
+| report | contracts left out | contracts count, share not reported | contracts count, share reported |
+| --- | --- | --- | --- |
+| nothing | 1 | 1 | 0.729 |
+| ratios | 0.946 | 0.974 | 0.69 |
+| electricity | 0.0978 | 0.654 | 0.0805 |
+| on-site water | 0.859 | 0.931 | 0.626 |
+| both totals | 0.0976 | 0.654 | 0.0804 |

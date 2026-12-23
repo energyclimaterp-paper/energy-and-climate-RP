@@ -1,0 +1,4 @@
+operator,period,reported_GWh,contracted_renewables,published_carbon_kt,covers,account_g_per_kWh,contracts left out / published,contracts at zero / published
+nxtra,FY2024-25,771.792,0.319872,381.615,scope 2,726.702,1.46971,0.99959
+ctrls,FY2023-24,389.655,0.0023,280.125,scope 1 and 2,729.495,1.01473,1.0124
+stt gdc,FY2024-25,878.788,0.589,267.996,scope 1 and 2,681.061,2.23327,0.917875
