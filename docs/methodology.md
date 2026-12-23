@@ -78,24 +78,45 @@ The India list states each MW figure on its own basis (`capacity_basis`): IT, cr
 Rows stated as total facility power (`operational_total`, 16 of the 71 account facilities, 240 MW) are converted with $C_f = C^{stated}_f / \mathrm{PUE}_f$, the same rule the US inventory applies (`account/energy.py`).
 Rounds 5 and 6 treated those rows as IT capacity, which overstated India's energy, carbon and on-site water by about 9%.
 
-**On-site WUE.** Facilities without a disclosed operator WUE take the cooling-tower WUE of their monthly wet-bulb temperature (Gupta et al. 2024; `account/wue.py`).
+**On-site WUE.** Facilities without a disclosed operator WUE take the cooling-tower WUE of their monthly wet-bulb temperature (Gupta et al. 2024; `account/wue.py`),
+times the tower share: not every site has cooling towers. The share, 0.48, comes from the reports of three Indian operators (0.72 L per IT kWh against a curve of 1.49).
+It was not fitted elsewhere, and the EU's reported water (0.49 of the curve) and LBNL's US average (about 0.43) agree with it.
 The fitted quadratic has its minimum at 9.3 °C wet-bulb, and below that it rises again, which is an extrapolation artefact.
 Below 9.3 °C the WUE is held at the minimum (1.17 L/kWh), which removes the spurious winter rise without crediting free-cooling hours.
 
 **Carbon basis.** India uses the consumption-based, import-adjusted intensity of the five regional grids from
-Electricity Maps (life-cycle). The US and EU use Ember generation-based intensities (direct). The India
+Electricity Maps (life-cycle), and its power-plant water is taken from the same regional grid (`grid.water_zone`; each state's own
+plants until round 7). The US uses eGRID plant rates with EIA generation (direct), the EU Ember's country values (life-cycle). The India
 generation-basis rerun is in [`results/generation_basis_check/`](../dcfootprint/results/generation_basis_check/).
 
 **EU.** Facility data are confidential, so the measured energy and water input reported by 21 member states
 replace equations (1), (2) and (4). IT energy uses the EU-average PUE of 1.36.
 
+### What a report reveals (`reporting.py`, the paper's central test)
+
+Six things about a site are unknown from outside: its use level, its PUE, its on-site water per IT kWh, which power
+plants supply it, how much water those plants use, and how reservoir evaporation is counted. Each has a range, taken
+from reports or the literature (table below). The test asks what is left of a site's 5–95 % range after a report:
+
+1. draw many possible sites from the ranges: their spread is the range before the report;
+2. pick one as the true site and let it report, for example, its total electricity (reports carry a ±5 % error);
+3. keep the possible sites that agree with the report and measure the range again;
+4. average over many true sites. The share left is the range after the report divided by the range before it.
+
+The grid side is settled in steps: which plants supply the site (its state's own, the regional grid or one national grid,
+equally likely), how much water they use, and how much reservoir evaporation is counted (any share, equally likely).
+`right_sites` ranks sites as an official would with the same reports and counts how many of the ten heaviest it finds;
+`laws` applies each rule in [`config/laws.csv`](../dcfootprint/config/laws.csv) to a list of sites. Inside the model a
+complete set of perfect reports leaves nothing by construction; what matters is how much the incomplete ones leave.
+
 ### Parameters (paper Table 2)
 
 | Parameter | Default | Monte Carlo band |
 |---|---|---|
-| Utilisation, colocation / hyperscale | 0.45 / 0.70 | 0.30–0.65 / 0.55–0.85 |
-| PUE, colocation / hyperscale | 1.6 / 1.2 | 1.4–1.9 / 1.1–1.4 (operator values override where disclosed) |
-| WUE (L/kWh IT) | 1.9 | 0.7–2.5 |
+| Use level (share of IT capacity), colocation / hyperscale | 0.31 / 0.47 (0.45 / 0.70 until round 7) | 0.15–0.55 / 0.30–0.70 |
+| PUE, colocation / hyperscale | 1.6 / 1.2 | 1.2–1.9 / 1.1–1.4 (operator values override where disclosed) |
+| Tower share: part of the cooling-tower curve that sites use on average | 0.48 (1.0 until round 7) | 0–1.05 |
+| WUE of the constant model (a sensitivity) | 1.9 L/kWh IT | 0.7–2.5 |
 | EWIF coal / gas / nuclear (L/MWh) | 2,600 / 750 / 2,540 | coefficient band |
 | EWIF hydro / solar / wind (L/MWh) | 17,000 / 100 / 0 | hydro multiplier 0–1 |
 | Inference share of operational load | 0.85 | 0.80–0.90 (scoping only) |

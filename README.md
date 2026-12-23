@@ -152,7 +152,18 @@ GitHub Actions runs the offline suite and Ruff on Python 3.11 and 3.12.
 
 Follow the instructions in [`data/README.md`](data/README.md) and place the required input files in `data/`.
 
-### 4. Run the Pipeline
+### 4. The Paper's Results, in One Command
+
+```bash
+PYTHONPATH=dcfootprint/src .venv/bin/python dcfootprint/experiments/paper_tables.py
+```
+
+It builds the three accounts from the raw data, checks them against operators' reports, tests what each reported number
+reveals, applies each reporting law, and writes every table to `dcfootprint/results/paper/` (about a minute). Any failure
+stops the run. The pipeline below also runs the siting, load-shifting and forecasting modules of the project's earlier
+phase; the paper uses three of them as examples of decisions that need the missing numbers.
+
+### 5. Run the Pipeline
 
 Execute these commands from the repository root.
 
@@ -174,7 +185,7 @@ Fresh runs write results to `dcfootprint/results/`. The frozen `round5_final/` s
 A failed stage leaves an exit status of 1, even if other stages produced artifacts. Do not use a partial run
 for paper tables; check the stage summary and start from a clean checkout to avoid mixing in older outputs.
 
-### 5. Generate the Figures
+### 6. Generate the Figures
 
 ```bash
 .venv/bin/python figures/scripts/fig1_framework.py
