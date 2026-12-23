@@ -112,6 +112,19 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | scarce water | on-site water | 0.805 | 0.805 | 0.776 | 0.57 |
 | scarce water | both totals | 0.53 | 0.53 | 0.466 | 0.066 |
 
+## 04c_one_site_as_an_example
+
+| site | it_mw | it reports | carbon, kt, from | carbon, kt, to | carbon, kt, range left | on-site water, million L, from | on-site water, million L, to | on-site water, million L, range left | scarce water, million m3-eq, from | scarce water, million m3-eq, to | scarce water, million m3-eq, range left |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| in-nxtra-kolkata-kol1 | 10 | nothing | 23.1 | 60.3 | 1 | 7.56 | 47.2 | 1 | 1.57 | 5.51 | 1 |
+| in-nxtra-kolkata-kol1 | 10 | ratios | 24.1 | 60.4 | 0.975 | 17.4 | 40.2 | 0.575 | 1.64 | 5.55 | 0.993 |
+| in-nxtra-kolkata-kol1 | 10 | electricity | 32.5 | 44.1 | 0.312 | 8.17 | 42.3 | 0.863 | 1.98 | 4.78 | 0.712 |
+| in-nxtra-kolkata-kol1 | 10 | electricity and PUE | 32.5 | 44.1 | 0.313 | 7.99 | 40.4 | 0.818 | 1.98 | 4.78 | 0.712 |
+| in-nxtra-kolkata-kol1 | 10 | on-site water | 25.6 | 57.8 | 0.867 | 26.2 | 28.5 | 0.058 | 1.71 | 5.31 | 0.916 |
+| in-nxtra-kolkata-kol1 | 10 | both totals | 32.5 | 44.1 | 0.312 | 26.2 | 28.5 | 0.0579 | 1.98 | 4.78 | 0.712 |
+| in-nxtra-kolkata-kol1 | 10 | both totals, and which plants supply it | 40.6 | 44.1 | 0.0947 | 26.2 | 28.5 | 0.0579 | 2.65 | 3.79 | 0.29 |
+| in-nxtra-kolkata-kol1 | 10 | both totals, and the whole grid side | 40.6 | 44.1 | 0.0947 | 26.2 | 28.5 | 0.0579 | 3 | 3.26 | 0.0655 |
+
 ## 05_size_limits
 
 | limit_mw | India sites | India share_of_sites | India power | India carbon | India onsite | India scarce | US sites | US share_of_sites | US power | US carbon | US onsite | US scarce |
