@@ -1,6 +1,6 @@
 jurisdiction,region,rule,type,effect,param,source,url
-India,Rajasthan,ZLD + recharge mandatory,hard,zld_mandate,1,POLICY_DEEP_DIVE; Rajasthan Data Centre Policy 2025,
-India,Gujarat,>=51% renewable energy,hard,re_share_min,0.51,POLICY_DEEP_DIVE; Viksit Gujarat Data Center Policy 2026-29,https://dst.gujarat.gov.in/Home/Policies
+India,Rajasthan,zero liquid discharge and recharge subsidised (not required),soft,zld_subsidy,,Rajasthan Data Centre Policy 2025 clauses 4.18.2 and 5.1.5,https://rising.rajasthan.gov.in/storage/app/public/files/pdf/rajasthan-data-centre-policy-2025.pdf
+India,Gujarat,>=51% renewable electricity for approved projects of 150 MW or more,hard,re_share_min,0.51,Viksit Gujarat Data Center Policy 2026-29 clauses 7.1 and 7.6,https://dst.gujarat.gov.in/Home/Policies
 EU,Germany,PUE<=1.2 new (2026),hard,pue_cap_new,1.2,POLICY_DEEP_DIVE; EnEfG,
 EU,Ireland,>=80% additional RE; locational test,hard,re_share_min,0.80,POLICY_DEEP_DIVE; CRU/2025236,
 EU,Netherlands,hyperscale ban (>10ha & >=70MW),hard,ban_new_above_mw,70,POLICY_DEEP_DIVE; Noord-Holland strategy,
