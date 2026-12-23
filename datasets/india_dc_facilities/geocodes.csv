@@ -1,1 +1,19 @@
 facility_name,latitude,longitude,precision,source_url
+Yotta NM1,18.9944,73.1139,locality,https://en.wikipedia.org/wiki/Panvel
+Sify Rabale DC Park (Mumbai 03),19.1442,73.0086,locality,https://en.wikipedia.org/wiki/Rabale
+Iron Mountain MUM-1 (Rabale),19.1442,73.0086,locality,https://en.wikipedia.org/wiki/Rabale
+Iron Mountain MUM-2 (Rabale),19.1442,73.0086,locality,https://en.wikipedia.org/wiki/Rabale
+Nxtra Airoli (MUM2),19.1494,72.9986,locality,https://en.wikipedia.org/wiki/Airoli
+Nxtra Mahape 1 (MUM3),19.1044,73.0033,locality,https://en.wikipedia.org/wiki/Koparkhairane
+Nxtra Mahape 2 (MUM4),19.1044,73.0033,locality,https://en.wikipedia.org/wiki/Koparkhairane
+NTT Navi Mumbai NAV1 (Mahape),19.1044,73.0033,locality,https://en.wikipedia.org/wiki/Koparkhairane
+Colt Mumbai 1 (Dighe),19.1811,72.9957,locality,"https://en.wikipedia.org/wiki/Digha,_Navi_Mumbai"
+Pi Vijayawada/Amaravati Campus,16.4300,80.5500,locality,https://en.wikipedia.org/wiki/Mangalagiri_-_Tadepalli
+Anant Raj Cloud (Panchkula),30.6996,76.8556,locality,https://en.wikipedia.org/wiki/Panchkula
+NxtGen HDDC (Bidadi),12.8670,77.4000,locality,https://en.wikipedia.org/wiki/Bidadi
+Nxtra Manesar (NCR3),28.3553,76.9327,locality,https://en.wikipedia.org/wiki/Manesar
+CtrlS Patna Edge DC1,25.5939,85.1375,locality,https://en.wikipedia.org/wiki/Patna
+CtrlS Patna Edge DC2,25.5939,85.1375,locality,https://en.wikipedia.org/wiki/Patna
+Yotta G1 (GIFT City),23.2230,72.6500,locality,https://en.wikipedia.org/wiki/Gandhinagar
+STT Ahmedabad 1 (GIFT City),23.2230,72.6500,locality,https://en.wikipedia.org/wiki/Gandhinagar
+CtrlS Lucknow Edge DC,26.8500,80.9500,locality,https://en.wikipedia.org/wiki/Lucknow
