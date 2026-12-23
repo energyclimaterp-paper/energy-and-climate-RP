@@ -1,4 +1,13 @@
-share of the state's renewables credited to the site,ten best places
-1,"Karnataka 4, Gujarat 4, Tamil Nadu 2"
-0.5,Karnataka 10
-0,Karnataka 10
+state,"own state, g CO2 per kWh","own state, L-eq per kWh","regional grid, g CO2 per kWh","regional grid, L-eq per kWh","national grid, g CO2 per kWh","national grid, L-eq per kWh"
+Maharashtra,755.177,37.5277,779.019,58.5674,718.894,124.186
+West Bengal,920.204,48.1605,912.824,67.5022,718.894,106.18
+Odisha,864.891,47.995,912.824,69.4173,718.894,108.095
+Gujarat,549.941,62.6257,779.019,77.5702,718.894,143.189
+Bihar,961.971,182.443,912.824,92.1578,718.894,130.836
+Telangana,819.112,139.563,623.858,127.606,718.894,128.96
+Tamil Nadu,588.446,137.923,623.858,135.2,718.894,136.555
+Karnataka,448.568,130.291,623.858,144.203,718.894,145.558
+Punjab,795.77,259.011,617.941,261.36,718.894,129.086
+Haryana,905.874,168.041,617.941,261.982,718.894,129.708
+Delhi,354.024,54.0503,617.941,262.119,718.894,129.845
+Uttar Pradesh,901.419,178.128,617.941,262.127,718.894,129.854

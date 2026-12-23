@@ -1,0 +1,7 @@
+region,report,grid silent,grid settled,sites where cooling really leads
+India,nothing,0.920841,0.943256,0.0791587
+India,ratios,0.923006,1,0.0791587
+India,both totals,0.923006,1,0.0791587
+US,nothing,0.980322,0.981092,0.0230261
+US,ratios,0.987587,1,0.0230261
+US,both totals,0.987587,1,0.0230261
