@@ -117,26 +117,27 @@ def site_table(account: pd.DataFrame, readings: dict[str, pd.DataFrame] | None =
     return s, power
 
 
-def india_readings(account: pd.DataFrame, year: int | None = None) -> dict[str, pd.DataFrame]:
+def india_readings(account: pd.DataFrame, year: int | None = None, monthly: bool = False, only: tuple | None = None) -> dict[str, pd.DataFrame]:
     """Three readings of which grid supplies an Indian site: its state's own plants, its regional grid (the
     account's choice) or one national grid. Carbon and water always from the same grid. `year`: another year's fuel mix
-    and station emissions, for the same sites and the same power plants."""
+    and station emissions, for the same sites and the same power plants. `monthly`: one row per site and month instead of the
+    year. `only`: the power comes from plants of these fuels alone (shifting.py: coal and gas follow demand)."""
     from dcfootprint.account.build import charged_ci, grid_tables
     year = year or int(_cfg_params()["region_config"]["India"]["account_year"])
     out = {}
     for name, zone, water in (("own state", "state", "zone"), ("regional grid", "state", "region"), ("national grid", "national", "zone")):
-        t = grid_tables(zone, year, "India", water)
+        t = grid_tables(zone, year, "India", water, only)
         ci = charged_ci(t["ci"], "India", year)[0] if name == "regional grid" else t["ci"]
         a = (account[["facility_id", "zone_id", "month", "e_grid_mwh"]]
              .merge(ci[["zone_id", "month", "ci_gco2_per_kwh"]], on=["zone_id", "month"], how="left", validate="many_to_one")
              .merge(t["grid_water"], on=["zone_id", "month"], how="left", validate="many_to_one"))
         e = a["e_grid_mwh"]
-        d = pd.DataFrame({"facility_id": a["facility_id"], "c": e * a["ci_gco2_per_kwh"] / 1000,
+        d = pd.DataFrame({"facility_id": a["facility_id"], "month": a["month"], "c": e * a["ci_gco2_per_kwh"] / 1000,
                           "l": e * (a["ewif_l_per_mwh"] - a["ewif_hydro_l_per_mwh"]) / 1000, "l_h": e * a["ewif_hydro_l_per_mwh"] / 1000,
                           "s": e * (a["sewif_l_eq_per_mwh"] - a["sewif_hydro_l_eq_per_mwh"]) / 1000, "s_h": e * a["sewif_hydro_l_eq_per_mwh"] / 1000})
         if d.isna().any().any():
             raise ValueError(f"no grid data for some sites under the reading {name!r}")
-        out[name] = d.groupby("facility_id").sum()
+        out[name] = d.set_index(["facility_id", "month"]) if monthly else d.drop(columns="month").groupby("facility_id").sum()
     return out
 
 

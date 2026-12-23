@@ -273,11 +273,14 @@ def _plant_month(year: int) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------- zone-month tables
-def subregion_month(year: int, basin_cf: pd.DataFrame | None = None, basins=None) -> pd.DataFrame:
+def subregion_month(year: int, basin_cf: pd.DataFrame | None = None, basins=None, only: tuple | None = None) -> pd.DataFrame:
     """[zone_id, month, ci_gco2_per_kwh, ci_source, gen_mwh, ewif_l_per_mwh, ewif_hydro_l_per_mwh,
     sewif_l_eq_per_mwh, sewif_hydro_l_eq_per_mwh] per eGRID subregion. Scope-2 scarcity weights
-    each plant's water by its own basin's monthly AWARE CF (basin_cf + basins required for it)."""
+    each plant's water by its own basin's monthly AWARE CF (basin_cf + basins required for it). `only`: plants of these
+    fuels alone (shifting.py)."""
     p = plant_month(year)
+    if only:
+        p = p[p["fuel"].isin(only)]
     p = p[p["subregion"].notna() & (p["subregion"] != "nan")]
     if basin_cf is not None:
         from dcfootprint.geo import join as gj

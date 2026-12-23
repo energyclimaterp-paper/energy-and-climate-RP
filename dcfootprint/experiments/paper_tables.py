@@ -3,7 +3,7 @@
     PYTHONPATH=dcfootprint/src python dcfootprint/experiments/paper_tables.py
 
 Stages: 1 accounts (India, US, EU) -> 2 check against operators' reports -> 3 what a report reveals
--> 4 decisions that need the missing numbers -> 5 laws -> 6 robustness -> 7 tables.
+-> 4 decisions that need the missing numbers, load shifting among them -> 5 laws -> 6 robustness -> 7 tables.
 
 Writes dcfootprint/results/paper/: one CSV per table, RESULTS.md, the three accounts and run_manifest.json.
 Any failure stops the run, and nothing is read from an earlier run. Every job runs in a process of its own, so a job
@@ -22,6 +22,7 @@ import yaml
 
 from dcfootprint import reporting as R
 from dcfootprint import settings
+from dcfootprint import shifting as M
 from dcfootprint.io.facilities import _repo_root
 
 OUT = _repo_root() / "dcfootprint" / "results" / "paper"
@@ -52,6 +53,10 @@ USE_KNOWN = {"15 to 55 % (the paper's range)": [0.15, 0.55], "24 to 44 %": [0.24
 # IT power running in India in the first half of 2026, by a market survey (Cushman & Wakefield), MW: our list has 71 % of it.
 MARKET_MW = 1789
 OTHER_YEARS = (2022, 2023)
+
+# Load shifting: the share of the computing that can move. Nobody reports it; published figures run from 7.5 % of all work (Meta's
+# offline data processing) to 40 % of all jobs (Google's jobs that may take a day), both in Acun et al. 2023 (ASPLOS).
+MOVABLE = (0.1, 0.2, 0.4)
 
 # The central test again under other choices: name -> (changed settings, reporting error, grid readings, awkward ranges).
 _USE = "energy.utilisation.by_facility_type.colocation"
@@ -298,6 +303,49 @@ def cooling_or_power(a: pd.DataFrame, grids: dict, towers: dict[str, pd.DataFram
     return pd.DataFrame(rows)
 
 
+def moving_load(a: pd.DataFrame, region: str) -> dict[str, pd.DataFrame]:
+    """Would it help to move part of the computing every month to the sites with the lowest burden (shifting.py)? The saving per share
+    that can move; the burden of a kWh of computing month by month; and the saving under other assumptions (own sites, 10 %)."""
+    views = M.views(a, region)
+    f = {k: M.fleet(a, v) for k, v in views.items()}
+    base, share = f["the account"], MOVABLE[0]
+    own, pool = M.own_sites(base), M.one_pool(base)
+    main = pd.DataFrame([{"region": region, "who shares": who, "share that can move": x, **M.move(base, x, g)}
+                         for who, g in (("an operator's own sites", own), ("all sites (upper limit)", pool)) for x in MOVABLE])
+
+    s = pd.DataFrame({"state": base["state"], "city": base["city"], "mw": base["mw"]})
+    towns = s.groupby(["state", "city"])["mw"].sum().sort_values(ascending=False).reset_index().drop_duplicates("state").head(7)
+    rows = []
+    for t in towns.itertuples():
+        i = np.flatnonzero((s["state"] == t.state) & (s["city"] == t.city))
+        e = base["computing"][i]
+        per = lambda x: (x[i] * e).sum(axis=0) / e.sum(axis=0)
+        rows.append({"region": region, "city": t.city, "state": t.state, **{f"month {m + 1}": v for m, v in enumerate(per(M.scarce(base)))},
+                     "year": (M.scarce(base)[i] * e).sum() / e.sum(), "g CO2 per kWh of computing": 1000 * (base["carbon"][i] * e).sum() / e.sum()})
+
+    use = default(_USE)
+    fuller = lambda x: base | {"limit": base["limit"] * x / float(settings.params()["routing"]["max_util"])}
+    cases = {"as in the table above": M.move(base, share, own)}
+    cases |= {f"power really from the {k}": M.move(f[k], share, own, planned_on=base) for k in ("own state", "national grid") if k in f}
+    cases |= {"the extra power comes from coal and gas plants alone": M.move(f["coal and gas plants only"], share, own, planned_on=base),
+              "planned on last year's grid": M.move(base, share, own, planned_on=f["last year's grid"]),
+              "moved once for the whole year": M.move(base, share, own, yearly=True),
+              "moved for scarce water alone": M.move(base, share, own, carbon=0.0), "moved for carbon alone": M.move(base, share, own, water=0.0)}
+    cases |= {f"every site runs at {u:.0%}": M.move(M.fleet(a, views["the account"], u / use), share, own) for u in (0.15, 0.55)}
+    cases |= {f"sites may fill up to {x:.0%}": M.move(fuller(x), share, own) for x in (0.8, 1.0)}
+    names = {"greedy": "all sites, the simple rule", "lyapunov": "all sites, the Lyapunov controller", "oracle": "all sites, a perfect plan"}
+    checks = M.controller(a, share).rename(index=names)
+    other = pd.concat([pd.DataFrame(cases).T, checks]).rename_axis("changed").reset_index()
+    return {"main": main, "months": pd.DataFrame(rows), "other": other.assign(region=region)}
+
+
+def what_must_be_known(a: pd.DataFrame, region: str) -> pd.DataFrame:
+    """How well a planner can move load with what sites report. `a` is the account without any company's own figures."""
+    v = M.views(a, region)
+    grids = [M.fleet(a, v[k]) for k in ("the account", "own state", "national grid") if k in v]
+    return M.must_know(grids, MOVABLE[0], region=region).reset_index().assign(region=region)
+
+
 # =========================================================================== 6 robustness
 def headlines(a: pd.DataFrame) -> dict:
     """The statements the paper makes about where the burden sits."""
@@ -485,6 +533,8 @@ def main() -> None:
     grids = R.india_readings(india)
     jobs = {"tests": [("reporting", "India", silent), ("reporting", "US", us_silent)],
             "build": [("where_to_build", silent)],
+            "moving": [("moving_load", india, "India"), ("moving_load", accounts["US"], "US")],
+            "must": [("what_must_be_known", silent, "India"), ("what_must_be_known", us_silent, "US")],
             "check": [("check",), ("measured",)],
             "towers": [("account_under", DATA_CHOICES["cooling towers at every site"])],
             "headlines": [("headline_variants", india, grids)],
@@ -520,6 +570,10 @@ def main() -> None:
         "08b_where_to_build": done["build"][0],
         "08c_cooling_or_power": cooling_or_power(india, grids, {"cooling towers at every site": done["towers"][0]}),
         "08d_what_to_fix_at_a_site": pd.concat({"India": in_["fix"], "US": us["fix"]}, names=["region", "report"]).reset_index(),
+        "08e_moving_load": pd.concat([x["main"] for x in done["moving"]]),
+        "08f_moving_load_by_month": pd.concat([x["months"] for x in done["moving"]]),
+        "08g_moving_load_other_assumptions": pd.concat([x["other"] for x in done["moving"]]).set_index(["region", "changed"]).reset_index(),
+        "08h_what_must_be_known_to_move_load": pd.concat(done["must"]).set_index(["region", "who shares", "a planner knows"]).reset_index(),
         "09_laws_india": in_["laws"],
         "09b_laws_us": us["laws"],
         "10_robustness_headlines": done["headlines"][0].rename_axis("changed").reset_index(),
