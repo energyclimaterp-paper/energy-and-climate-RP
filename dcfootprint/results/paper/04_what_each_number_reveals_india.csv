@@ -2,20 +2,24 @@ outcome,report,silent,supplying plants,plants' water use,reservoir rule
 carbon,nothing,1,0.945632,0.945632,0.945632
 carbon,ratios,0.948745,0.891739,0.891739,0.891739
 carbon,electricity,0.257565,0.0940249,0.0940249,0.0940249
+carbon,electricity and PUE,0.257783,0.0941884,0.0941884,0.0941884
 carbon,on-site water,0.868087,0.804214,0.804214,0.804214
 carbon,both totals,0.257489,0.0938299,0.0938299,0.0938299
 on-site water,nothing,1,1,1,1
 on-site water,ratios,0.52306,0.52306,0.52306,0.52306
 on-site water,electricity,0.873435,0.873435,0.873435,0.873435
+on-site water,electricity and PUE,0.854581,0.854581,0.854581,0.854581
 on-site water,on-site water,0.0551257,0.0551257,0.0551257,0.0551257
 on-site water,both totals,0.0552813,0.0552813,0.0552813,0.0552813
 total water,nothing,1,0.935092,0.907959,0.825422
 total water,ratios,0.952614,0.885231,0.857234,0.768489
 total water,electricity,0.607812,0.484016,0.413487,0.223946
+total water,electricity and PUE,0.605692,0.481299,0.410821,0.21986
 total water,on-site water,0.814298,0.7318,0.690975,0.581717
 total water,both totals,0.56672,0.427877,0.331308,0.0693489
 scarce water,nothing,1,0.788779,0.770721,0.698284
 scarce water,ratios,0.953754,0.733708,0.714475,0.634879
 scarce water,electricity,0.732271,0.440341,0.393972,0.239918
+scarce water,electricity and PUE,0.729215,0.436705,0.390275,0.234833
 scarce water,on-site water,0.829871,0.581397,0.553178,0.451532
 scarce water,both totals,0.669052,0.353313,0.283332,0.0551501

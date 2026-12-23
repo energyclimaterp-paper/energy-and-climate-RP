@@ -61,21 +61,25 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | carbon | nothing | 1 | 0.946 | 0.946 | 0.946 |
 | carbon | ratios | 0.949 | 0.892 | 0.892 | 0.892 |
 | carbon | electricity | 0.258 | 0.094 | 0.094 | 0.094 |
+| carbon | electricity and PUE | 0.258 | 0.0942 | 0.0942 | 0.0942 |
 | carbon | on-site water | 0.868 | 0.804 | 0.804 | 0.804 |
 | carbon | both totals | 0.257 | 0.0938 | 0.0938 | 0.0938 |
 | on-site water | nothing | 1 | 1 | 1 | 1 |
 | on-site water | ratios | 0.523 | 0.523 | 0.523 | 0.523 |
 | on-site water | electricity | 0.873 | 0.873 | 0.873 | 0.873 |
+| on-site water | electricity and PUE | 0.855 | 0.855 | 0.855 | 0.855 |
 | on-site water | on-site water | 0.0551 | 0.0551 | 0.0551 | 0.0551 |
 | on-site water | both totals | 0.0553 | 0.0553 | 0.0553 | 0.0553 |
 | total water | nothing | 1 | 0.935 | 0.908 | 0.825 |
 | total water | ratios | 0.953 | 0.885 | 0.857 | 0.768 |
 | total water | electricity | 0.608 | 0.484 | 0.413 | 0.224 |
+| total water | electricity and PUE | 0.606 | 0.481 | 0.411 | 0.22 |
 | total water | on-site water | 0.814 | 0.732 | 0.691 | 0.582 |
 | total water | both totals | 0.567 | 0.428 | 0.331 | 0.0693 |
 | scarce water | nothing | 1 | 0.789 | 0.771 | 0.698 |
 | scarce water | ratios | 0.954 | 0.734 | 0.714 | 0.635 |
 | scarce water | electricity | 0.732 | 0.44 | 0.394 | 0.24 |
+| scarce water | electricity and PUE | 0.729 | 0.437 | 0.39 | 0.235 |
 | scarce water | on-site water | 0.83 | 0.581 | 0.553 | 0.452 |
 | scarce water | both totals | 0.669 | 0.353 | 0.283 | 0.0552 |
 
@@ -86,21 +90,25 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | carbon | nothing | 1 | 1 | 1 | 1 |
 | carbon | ratios | 0.943 | 0.943 | 0.943 | 0.943 |
 | carbon | electricity | 0.099 | 0.099 | 0.099 | 0.099 |
+| carbon | electricity and PUE | 0.0991 | 0.0991 | 0.0991 | 0.0991 |
 | carbon | on-site water | 0.887 | 0.887 | 0.887 | 0.887 |
 | carbon | both totals | 0.0988 | 0.0988 | 0.0988 | 0.0988 |
 | on-site water | nothing | 1 | 1 | 1 | 1 |
 | on-site water | ratios | 0.481 | 0.481 | 0.481 | 0.481 |
 | on-site water | electricity | 0.894 | 0.894 | 0.894 | 0.894 |
+| on-site water | electricity and PUE | 0.88 | 0.88 | 0.88 | 0.88 |
 | on-site water | on-site water | 0.0506 | 0.0506 | 0.0506 | 0.0506 |
 | on-site water | both totals | 0.0506 | 0.0506 | 0.0506 | 0.0506 |
 | total water | nothing | 1 | 1 | 0.991 | 0.663 |
 | total water | ratios | 0.955 | 0.955 | 0.945 | 0.603 |
 | total water | electricity | 0.734 | 0.734 | 0.716 | 0.213 |
+| total water | electricity and PUE | 0.732 | 0.732 | 0.714 | 0.21 |
 | total water | on-site water | 0.85 | 0.85 | 0.836 | 0.466 |
 | total water | both totals | 0.667 | 0.667 | 0.628 | 0.0542 |
 | scarce water | nothing | 1 | 1 | 0.979 | 0.815 |
 | scarce water | ratios | 0.939 | 0.939 | 0.917 | 0.741 |
 | scarce water | electricity | 0.61 | 0.61 | 0.566 | 0.267 |
+| scarce water | electricity and PUE | 0.607 | 0.607 | 0.563 | 0.263 |
 | scarce water | on-site water | 0.805 | 0.805 | 0.776 | 0.57 |
 | scarce water | both totals | 0.53 | 0.53 | 0.466 | 0.066 |
 
@@ -167,26 +175,31 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | India | scarce water | known | nothing | 0.625 | 0.864 | 0.57 | 0.768 | 0.951 | 0.852 |
 | India | scarce water | known | ratios | 0.638 | 0.873 | 0.568 | 0.785 | 0.959 | 0.867 |
 | India | scarce water | known | electricity | 0.722 | 0.913 | 0.563 | 0.911 | 0.993 | 0.962 |
+| India | scarce water | known | electricity and PUE | 0.723 | 0.914 | 0.565 | 0.914 | 0.994 | 0.961 |
 | India | scarce water | known | on-site water | 0.677 | 0.893 | 0.566 | 0.841 | 0.977 | 0.901 |
 | India | scarce water | known | both totals | 0.747 | 0.92 | 0.563 | 1 | 1 | 1 |
 | India | carbon | known | nothing | 0.732 | 0.939 | 1 | 0.759 | 0.952 | 1 |
 | India | carbon | known | ratios | 0.75 | 0.947 | 1 | 0.773 | 0.958 | 1 |
 | India | carbon | known | electricity | 0.899 | 0.989 | 1 | 1 | 1 | 1 |
+| India | carbon | known | electricity and PUE | 0.899 | 0.989 | 1 | 1 | 1 | 1 |
 | India | carbon | known | on-site water | 0.762 | 0.953 | 1 | 0.788 | 0.963 | 1 |
 | India | carbon | known | both totals | 0.899 | 0.989 | 1 | 1 | 1 | 1 |
 | India | scarce water | as uncertain as in our first list | nothing | 0.474 | 0.742 | 0.439 | 0.572 | 0.817 | 0.715 |
 | India | scarce water | as uncertain as in our first list | ratios | 0.485 | 0.752 | 0.442 | 0.585 | 0.827 | 0.721 |
 | India | scarce water | as uncertain as in our first list | electricity | 0.722 | 0.913 | 0.563 | 0.911 | 0.993 | 0.962 |
+| India | scarce water | as uncertain as in our first list | electricity and PUE | 0.723 | 0.914 | 0.565 | 0.914 | 0.994 | 0.961 |
 | India | scarce water | as uncertain as in our first list | on-site water | 0.677 | 0.893 | 0.566 | 0.841 | 0.977 | 0.901 |
 | India | scarce water | as uncertain as in our first list | both totals | 0.747 | 0.92 | 0.563 | 1 | 1 | 1 |
 | US | scarce water | known | nothing | 0.873 | 0.981 | 0.891 | 0.877 | 0.983 | 0.899 |
 | US | scarce water | known | ratios | 0.877 | 0.983 | 0.891 | 0.886 | 0.985 | 0.908 |
 | US | scarce water | known | electricity | 0.927 | 0.994 | 0.892 | 0.948 | 0.997 | 0.966 |
+| US | scarce water | known | electricity and PUE | 0.927 | 0.994 | 0.893 | 0.949 | 0.997 | 0.968 |
 | US | scarce water | known | on-site water | 0.894 | 0.987 | 0.891 | 0.907 | 0.99 | 0.928 |
 | US | scarce water | known | both totals | 0.946 | 0.996 | 0.895 | 1 | 1 | 1 |
 | US | carbon | known | nothing | 0.709 | 0.937 | 1 | 0.709 | 0.937 | 1 |
 | US | carbon | known | ratios | 0.73 | 0.945 | 1 | 0.73 | 0.945 | 1 |
 | US | carbon | known | electricity | 1 | 1 | 1 | 1 | 1 | 1 |
+| US | carbon | known | electricity and PUE | 1 | 1 | 1 | 1 | 1 | 1 |
 | US | carbon | known | on-site water | 0.743 | 0.95 | 1 | 0.743 | 0.95 | 1 |
 | US | carbon | known | both totals | 1 | 1 | 1 | 1 | 1 | 1 |
 
@@ -232,29 +245,33 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 
 ## 09_laws_india
 
-| rule | limit_mw | sites | carbon | onsite | scarce | scarce_grid_settled | scarce_public | right_sites | reached | right_sites_grid_settled | asks_contract_share |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Efficiency ratios only, every site | 0 | 105 | 0.0513 | 0.477 | 0.0462 | 0.365 | 0.0462 | 0.638 | 0.873 | 0.785 | no |
-| California AB 1577 | 10 | 45 | 0.622 | 0.105 | 0.217 | 0.67 | 0 | 0.722 | 0.913 | 0.911 | no |
-| California AB 2619 | 0 | 105 | 0.132 | 0.945 | 0.17 | 0.548 | 0 | 0.677 | 0.893 | 0.841 | no |
-| California, both laws | 10 | 45 | 0.643 | 0.945 | 0.3 | 0.867 | 0 | 0.747 | 0.92 | 1 | no |
-| EU Regulation 2024/1364 | 0.5 | 100 | 0.742 | 0.944 | 0.331 | 0.944 | 0.0462 | 0.747 | 0.92 | 1 | yes |
-| Germany, Energy Efficiency Act 2023 | 0.3 | 103 | 0.742 | 0.944 | 0.331 | 0.945 | 0.331 | 0.747 | 0.92 | 1 | yes |
-| Both totals, published, from 5 MW | 5 | 60 | 0.685 | 0.863 | 0.296 | 0.875 | 0.296 | 0.747 | 0.92 | 1 | no |
-| Both totals, published, from 10 MW | 10 | 45 | 0.622 | 0.782 | 0.268 | 0.82 | 0.268 | 0.747 | 0.92 | 1 | no |
+| rule | limit_mw | limit_basis | sites | carbon | onsite | scarce | scarce_grid_settled | scarce_public | right_sites | reached | right_sites_grid_settled | asks_contract_share |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Karnataka's incentives 2026-31 | 0 | IT | 105 | 0.0513 | 0.477 | 0.0462 | 0.365 | 0 | 0.638 | 0.873 | 0.785 | no |
+| NITI Aayog framework, if a state adopts it | 0 | IT | 105 | 0.743 | 0.945 | 0.331 | 0.945 | 0 | 0.747 | 0.92 | 1 | yes |
+| California AB 1577 | 10 | total | 56 | 0.67 | 0.13 | 0.238 | 0.709 | 0 | 0.723 | 0.914 | 0.914 | no |
+| California AB 2619 | 0 | IT | 105 | 0.132 | 0.945 | 0.17 | 0.548 | 0 | 0.677 | 0.893 | 0.841 | no |
+| California, both laws | 10 | total | 56 | 0.683 | 0.945 | 0.312 | 0.897 | 0 | 0.747 | 0.92 | 1 | no |
+| EU Regulation 2024/1364 | 0.5 | IT | 100 | 0.742 | 0.944 | 0.331 | 0.944 | 0.0462 | 0.747 | 0.92 | 1 | yes |
+| Germany, Energy Efficiency Act 2023 | 0.3 | total | 104 | 0.742 | 0.945 | 0.331 | 0.945 | 0.331 | 0.747 | 0.92 | 1 | yes |
+| New Jersey P.L. 2026, c. 75 | 0 | IT | 105 | 0.743 | 0.945 | 0.331 | 0.945 | 0.331 | 0.747 | 0.92 | 1 | no |
+| Both totals, published, from 5 MW | 5 | IT | 60 | 0.685 | 0.863 | 0.296 | 0.875 | 0.296 | 0.747 | 0.92 | 1 | no |
+| Both totals, published, from 10 MW | 10 | IT | 45 | 0.622 | 0.782 | 0.268 | 0.82 | 0.268 | 0.747 | 0.92 | 1 | no |
 
 ## 09b_laws_us
 
-| rule | limit_mw | sites | carbon | onsite | scarce | scarce_grid_settled | scarce_public | right_sites | reached | right_sites_grid_settled | asks_contract_share |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Efficiency ratios only, every site | 0 | 204 | 0.0569 | 0.519 | 0.0608 | 0.259 | 0.0608 | 0.877 | 0.983 | 0.886 | no |
-| California AB 1577 | 10 | 90 | 0.783 | 0.093 | 0.339 | 0.663 | 0 | 0.927 | 0.994 | 0.948 | no |
-| California AB 2619 | 0 | 204 | 0.113 | 0.949 | 0.195 | 0.43 | 0 | 0.894 | 0.987 | 0.907 | no |
-| California, both laws | 10 | 90 | 0.798 | 0.949 | 0.435 | 0.869 | 0 | 0.946 | 0.996 | 0.999 | no |
-| EU Regulation 2024/1364 | 0.5 | 199 | 0.901 | 0.949 | 0.47 | 0.934 | 0.0608 | 0.946 | 0.996 | 1 | yes |
-| Germany, Energy Efficiency Act 2023 | 0.3 | 203 | 0.901 | 0.949 | 0.47 | 0.934 | 0.47 | 0.946 | 0.996 | 1 | yes |
-| Both totals, published, from 5 MW | 5 | 132 | 0.86 | 0.91 | 0.453 | 0.906 | 0.453 | 0.946 | 0.996 | 1 | no |
-| Both totals, published, from 10 MW | 10 | 90 | 0.783 | 0.834 | 0.408 | 0.835 | 0.408 | 0.946 | 0.996 | 0.999 | no |
+| rule | limit_mw | limit_basis | sites | carbon | onsite | scarce | scarce_grid_settled | scarce_public | right_sites | reached | right_sites_grid_settled | asks_contract_share |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Karnataka's incentives 2026-31 | 0 | IT | 204 | 0.0569 | 0.519 | 0.0608 | 0.259 | 0 | 0.877 | 0.983 | 0.886 | no |
+| NITI Aayog framework, if a state adopts it | 0 | IT | 204 | 0.901 | 0.949 | 0.47 | 0.934 | 0 | 0.946 | 0.996 | 1 | yes |
+| California AB 1577 | 10 | total | 111 | 0.827 | 0.111 | 0.364 | 0.697 | 0 | 0.927 | 0.994 | 0.949 | no |
+| California AB 2619 | 0 | IT | 204 | 0.113 | 0.949 | 0.195 | 0.43 | 0 | 0.894 | 0.987 | 0.907 | no |
+| California, both laws | 10 | total | 111 | 0.837 | 0.949 | 0.45 | 0.898 | 0 | 0.946 | 0.996 | 1 | no |
+| EU Regulation 2024/1364 | 0.5 | IT | 199 | 0.901 | 0.949 | 0.47 | 0.934 | 0.0608 | 0.946 | 0.996 | 1 | yes |
+| Germany, Energy Efficiency Act 2023 | 0.3 | total | 203 | 0.901 | 0.949 | 0.47 | 0.934 | 0.47 | 0.946 | 0.996 | 1 | yes |
+| New Jersey P.L. 2026, c. 75 | 0 | IT | 204 | 0.901 | 0.949 | 0.47 | 0.934 | 0.47 | 0.946 | 0.996 | 1 | no |
+| Both totals, published, from 5 MW | 5 | IT | 132 | 0.86 | 0.91 | 0.453 | 0.906 | 0.453 | 0.946 | 0.996 | 1 | no |
+| Both totals, published, from 10 MW | 10 | IT | 90 | 0.783 | 0.834 | 0.408 | 0.835 | 0.408 | 0.946 | 0.996 | 0.999 | no |
 
 ## 10_robustness_headlines
 
@@ -317,5 +334,6 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | nothing | 1 | 1 | 0.729 |
 | ratios | 0.946 | 0.974 | 0.69 |
 | electricity | 0.0978 | 0.654 | 0.0805 |
+| electricity and PUE | 0.0982 | 0.654 | 0.0808 |
 | on-site water | 0.859 | 0.931 | 0.626 |
 | both totals | 0.0976 | 0.654 | 0.0804 |
