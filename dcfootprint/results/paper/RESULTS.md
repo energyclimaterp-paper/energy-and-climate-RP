@@ -243,6 +243,100 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | US | ratios | 0.988 | 1 | 0.023 |
 | US | both totals | 0.988 | 1 | 0.023 |
 
+## 08e_moving_load
+
+| region | who shares | share that can move | scarce water saved % | carbon saved % | litres saved % | scarce water saved, million m3-eq |
+| --- | --- | --- | --- | --- | --- | --- |
+| India | an operator's own sites | 0.1 | 5.07 | 0.0364 | -0.265 | 35.1 |
+| India | an operator's own sites | 0.2 | 10 | 0.0212 | -0.422 | 69.5 |
+| India | an operator's own sites | 0.4 | 19.6 | -0.217 | -0.438 | 135 |
+| India | all sites (upper limit) | 0.1 | 6.57 | 0.499 | -0.599 | 45.5 |
+| India | all sites (upper limit) | 0.2 | 12.9 | 0.769 | -1.08 | 89.2 |
+| India | all sites (upper limit) | 0.4 | 25 | 0.572 | -1.06 | 173 |
+| US | an operator's own sites | 0.1 | 5.02 | 0.865 | 1.27 | 37.4 |
+| US | an operator's own sites | 0.2 | 10 | 1.56 | 2.63 | 74.6 |
+| US | an operator's own sites | 0.4 | 20 | 2.45 | 5.82 | 149 |
+| US | all sites (upper limit) | 0.1 | 9.27 | 2.39 | 1.91 | 69.1 |
+| US | all sites (upper limit) | 0.2 | 18.5 | 4.27 | 5.18 | 138 |
+| US | all sites (upper limit) | 0.4 | 37.2 | 6.83 | 13.3 | 278 |
+
+## 08f_moving_load_by_month
+
+| region | city | state | month 1 | month 2 | month 3 | month 4 | month 5 | month 6 | month 7 | month 8 | month 9 | month 10 | month 11 | month 12 | year | g CO2 per kWh of computing |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| India | Navi Mumbai | Maharashtra | 109 | 199 | 199 | 199 | 200 | 40.1 | 10.4 | 10.1 | 10.9 | 33.3 | 34.7 | 95.7 | 94.7 | 1,228 |
+| India | Chennai | Tamil Nadu | 233 | 253 | 279 | 243 | 96.2 | 103 | 294 | 406 | 375 | 231 | 44.3 | 56.5 | 218 | 998 |
+| India | Noida | Uttar Pradesh | 655 | 663 | 489 | 756 | 968 | 130 | 79.5 | 25.2 | 17 | 357 | 296 | 678 | 426 | 1,011 |
+| India | Bengaluru | Karnataka | 219 | 238 | 265 | 227 | 179 | 177 | 324 | 419 | 397 | 234 | 45 | 57.8 | 232 | 1,009 |
+| India | Hyderabad | Telangana | 145 | 163 | 186 | 146 | 95.5 | 103 | 342 | 434 | 412 | 335 | 59.3 | 71.5 | 208 | 977 |
+| India | Kolkata | West Bengal | 180 | 275 | 269 | 216 | 149 | 18.9 | 2.29 | 1.64 | 1.88 | 3.53 | 12.8 | 167 | 108 | 1,454 |
+| India | Manesar | Haryana | 644 | 651 | 481 | 746 | 956 | 129 | 77.9 | 24.7 | 16.6 | 350 | 290 | 666 | 419 | 989 |
+| US | Santa Clara | California | 6.91 | 6.25 | 6.13 | 19.8 | 85 | 450 | 426 | 337 | 147 | 52.6 | 58.1 | 34.1 | 136 | 291 |
+| US | Hillsboro | Oregon | 46.3 | 39.7 | 37.9 | 40.2 | 45.1 | 58.4 | 76 | 114 | 116 | 84.6 | 52.4 | 44 | 63 | 435 |
+| US | West Jordan | Utah | 47.3 | 40.4 | 38.1 | 40.5 | 45.4 | 59.9 | 128 | 164 | 144 | 88.3 | 55.8 | 46 | 75 | 435 |
+| US | Plano | Texas | 9.55 | 12 | 7.12 | 9.8 | 10.7 | 14.5 | 15.4 | 20.4 | 17.3 | 12 | 7.95 | 8.88 | 12.1 | 507 |
+| US | Sterling | Virginia | 2.02 | 1.81 | 1.7 | 1.85 | 2.72 | 2.88 | 4.55 | 6.25 | 6.23 | 5.11 | 3.51 | 2.07 | 3.4 | 453 |
+| US | Quincy | Washington | 46.3 | 39.7 | 37.9 | 40.2 | 45.1 | 58.4 | 76 | 114 | 116 | 84.6 | 52.4 | 44 | 63 | 435 |
+| US | Aurora | Illinois | 2.28 | 2.22 | 1.91 | 1.9 | 2.19 | 3.23 | 4.11 | 5.91 | 6.49 | 5.74 | 4.76 | 3.26 | 3.67 | 643 |
+
+## 08g_moving_load_other_assumptions
+
+| region | changed | scarce water saved % | carbon saved % | litres saved % | scarce water saved, million m3-eq | highest water debt of a basin, m3 |
+| --- | --- | --- | --- | --- | --- | --- |
+| India | as in the table above | 5.07 | 0.0364 | -0.265 | 35.1 |  |
+| India | power really from the own state | 5.83 | -0.16 | 0.41 | 31.6 |  |
+| India | power really from the national grid | 1.22 | 0 | -0.025 | 9.28 |  |
+| India | the extra power comes from coal and gas plants alone | 4.45 | -0.0209 | 0.0699 | 25.3 |  |
+| India | planned on last year's grid | 4.78 | 0.25 | -0.865 | 33.1 |  |
+| India | moved once for the whole year | 4.2 | -0.789 | 1.07 | 29 |  |
+| India | moved for scarce water alone | 5.38 | -0.87 | 0.362 | 37.3 |  |
+| India | moved for carbon alone | -8.28 | 1.24 | -1.49 | -57.3 |  |
+| India | every site runs at 15% | 5.08 | 0.0604 | -0.369 | 16 |  |
+| India | every site runs at 55% | 4.96 | -0.0236 | -0.167 | 57.2 |  |
+| India | sites may fill up to 80% | 5.07 | 0.0344 | -0.241 | 35.1 |  |
+| India | sites may fill up to 100% | 5.08 | 0.0381 | -0.289 | 35.1 |  |
+| India | all sites, the simple rule | 6.57 | 0.5 |  |  | 312,612 |
+| India | all sites, the Lyapunov controller | 6.4 | 0.48 |  |  | 312,612 |
+| India | all sites, a perfect plan | 6.57 | 0.5 |  |  | 312,612 |
+| US | as in the table above | 5.02 | 0.865 | 1.27 | 37.4 |  |
+| US | the extra power comes from coal and gas plants alone | 4.2 | 0.78 | 0.641 | 24.7 |  |
+| US | planned on last year's grid | 5.01 | 0.809 | 1.11 | 37.4 |  |
+| US | moved once for the whole year | 4.93 | 0.381 | 1.16 | 36.8 |  |
+| US | moved for scarce water alone | 5.28 | -0.652 | 1.94 | 39.4 |  |
+| US | moved for carbon alone | -4.08 | 2.04 | -1.02 | -30.4 |  |
+| US | every site runs at 15% | 5.05 | 0.943 | 1.24 | 17.1 |  |
+| US | every site runs at 55% | 5 | 0.721 | 1.34 | 62.1 |  |
+| US | sites may fill up to 80% | 5.01 | 0.836 | 1.29 | 37.4 |  |
+| US | sites may fill up to 100% | 5.03 | 0.892 | 1.25 | 37.5 |  |
+| US | all sites, the simple rule | 9.27 | 2.39 |  |  | 314,402 |
+| US | all sites, the Lyapunov controller | 9.27 | 2.39 |  |  | 314,402 |
+| US | all sites, a perfect plan | 9.27 | 2.39 |  |  | 314,402 |
+
+## 08h_what_must_be_known_to_move_load
+
+| region | who shares | a planner knows | scarce water saved % | 5th percentile | 95th percentile | draws in which it backfires | share of the best plan |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| India | own sites | nothing | 4.05 | 1.09 | 6.04 | 0 | 0.858 |
+| India | own sites | ratios | 4.36 | 1.52 | 6.31 | 0 | 0.923 |
+| India | own sites | both totals | 4.23 | 1.29 | 6.24 | 0 | 0.895 |
+| India | own sites | grid side | 4.35 | 1.25 | 6.75 | 0 | 0.922 |
+| India | own sites | ratios and grid side | 4.72 | 1.86 | 7.03 | 0 | 1 |
+| India | one pool | nothing | 5.22 | 1.58 | 7.43 | 0 | 0.857 |
+| India | one pool | ratios | 5.63 | 2.28 | 7.77 | 0 | 0.925 |
+| India | one pool | both totals | 5.35 | 1.8 | 7.54 | 0 | 0.879 |
+| India | one pool | grid side | 5.62 | 1.63 | 8.52 | 0 | 0.924 |
+| India | one pool | ratios and grid side | 6.09 | 2.71 | 8.63 | 0 | 1 |
+| US | own sites | nothing | 4.97 | 4.46 | 5.41 | 0 | 0.985 |
+| US | own sites | ratios | 5.03 | 4.53 | 5.47 | 0 | 0.997 |
+| US | own sites | both totals | 5.01 | 4.51 | 5.44 | 0 | 0.993 |
+| US | own sites | grid side | 4.98 | 4.49 | 5.43 | 0 | 0.987 |
+| US | own sites | ratios and grid side | 5.04 | 4.57 | 5.48 | 0 | 1 |
+| US | one pool | nothing | 9.67 | 9.59 | 9.73 | 0 | 0.997 |
+| US | one pool | ratios | 9.69 | 9.62 | 9.75 | 0 | 1 |
+| US | one pool | both totals | 9.68 | 9.61 | 9.74 | 0 | 0.999 |
+| US | one pool | grid side | 9.67 | 9.61 | 9.73 | 0 | 0.998 |
+| US | one pool | ratios and grid side | 9.69 | 9.64 | 9.75 | 0 | 1 |
+
 ## 09_laws_india
 
 | rule | limit_mw | limit_basis | sites | carbon | onsite | scarce | scarce_grid_settled | scarce_public | right_sites | reached | right_sites_grid_settled | asks_contract_share |
