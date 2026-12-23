@@ -66,3 +66,6 @@ Load shifting, siting for 2030 and 2050, forecasting and the groundwater overlay
 - **Compute Atlas** doesn't say whether a size is IT or total power. The code reads it from the record's notes or from our
   checks; where neither says, it takes IT power (`region_config.US.unspecified_capacity_basis`).
 - Credit Ember and GEM (CC BY 4.0) and Compute Atlas (CC BY 4.0).
+- The Global Datacenter Atlas is no longer used, but the older result snapshots hold values derived from it. Its licence asks for
+  this credit wherever they are shown: "Data centers (c) Ringmast4r - Global-Data-Center-Map,
+  https://github.com/Ringmast4r/Global-Data-Center-Map".
