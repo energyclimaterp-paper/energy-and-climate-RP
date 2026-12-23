@@ -11,11 +11,15 @@ energy:
   # E_IT = capacity_MW * utilisation * hours(month); E_grid = E_IT * PUE
   utilisation:            # IT load factor (no per-facility data -> modeled, by type)
     by_facility_type:
-      hyperscale: {default: 0.70, band: [0.55, 0.85]}
-      colocation: {default: 0.45, band: [0.30, 0.65]}
+      # Measured levels (fixed 2026-12-23, before the run that uses them). Colocation: the 770 EU data centres that
+      # report by law run at 0.32 of their IT capacity, 0.14-0.54 across the 13 countries with 10 MW or more (EU first
+      # technical report 2025, Tables 24-25); three Indian operators' reports imply 0.25-0.37. Hyperscale: Meta's two
+      # mature sites, 0.48 and 0.46 (Environmental Data Index 2025). Was 0.45 and 0.70 (round 7, assumed).
+      hyperscale: {default: 0.47, band: [0.30, 0.70]}
+      colocation: {default: 0.31, band: [0.15, 0.55]}
       enterprise: {default: 0.40, band: [0.25, 0.60]}
       unknown:    {default: 0.55, band: [0.40, 0.75]}   # fallback = global mid
-    source: "modeled (no per-facility utilisation dataset exists; DATA.md E4)"
+    source: "EU data-centre report 2025 (Tables 24-25); operators' reports (config/reported_footprints.csv)"
   # Stated capacities that are TOTAL FACILITY power, not IT capacity. The India list tags each MW
   # figure (datasets/india_dc_facilities, Notes & Method: "mixes IT, critical-IT and total-facility
   # bases"); operational_total rows are converted with the facility PUE, C_IT = C / PUE (account/energy.py),
@@ -24,13 +28,15 @@ energy:
   pue:
     by_facility_type:
       hyperscale: {default: 1.2, band: [1.1, 1.4]}
-      colocation: {default: 1.6, band: [1.4, 1.9]}
+      # Uptime Institute 2024 survey: Asia-Pacific 1.61, world 1.56. Lower end: EU sites above 10 MW report 1.21.
+      colocation: {default: 1.6, band: [1.2, 1.9]}
       enterprise: {default: 1.7, band: [1.5, 2.0]}
       unknown:    {default: 1.55, band: [1.2, 1.9]}
     by_operator:          # override where disclosed (fleet averages, DATA.md §D)
       microsoft: 1.17
       meta: 1.08
       aws: 1.14
+      amazon: 1.14        # the facility lists write "Amazon Web Services"
       google: 1.09
   # Facility type (sets utilisation and PUE). Inferred from the operator, not from code: an operator in
   # this registry is hyperscale; optionally, any single facility at or above hyperscale_min_mw of stated
@@ -67,6 +73,7 @@ water_onsite:             # scope-1 WUE (L per kWh IT), fleet-average -> wide ba
     microsoft: 0.27
     meta: 0.19
     aws: 0.12
+    amazon: 0.12          # the facility lists write "Amazon Web Services"
     # google: publishes NO fleet WUE -> derive + flag (DATA.md §D)
 
 water_grid:               # scope-2 EWIF = sum(fuel_share * macknick_coeff)
