@@ -590,7 +590,7 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | the regional grid of 2023 | 4.23 | 689 | 0.795 | 0.829 | 0.895 | 0.915 |
 | power lost in the wires counted | 5.02 | 805 | 0.824 | 0.828 | 0.895 | 0.914 |
 | on-site months at the scarcity cap left out | 4.16 | 561 | 0.981 | 0.816 | 0.893 | 0.914 |
-| with the sites that publish no size, filling the market | 5.87 | 972 | 0.791 | 0.761 | 0.925 | 0.939 |
+| with the sites that publish no size, filling the market | 5.87 | 976 | 0.792 | 0.752 | 0.925 | 0.939 |
 | 1,000 redrawn site lists, 5th percentile | 3.51 | 570 | 0.766 | 0.743 | 0.851 | 0.88 |
 | 1,000 redrawn site lists, 95th percentile | 4.87 | 826 | 0.822 | 0.905 | 0.928 | 0.939 |
 | one operator left out, lowest | 3.35 | 562 | 0.777 | 0.801 | 0.885 | 0.907 |
@@ -652,6 +652,26 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | salt water and impossible reports counted | 204 | 3,497 | 4.85 | 763 | 0.873 | 0.96 | 0.954 |
 | no reservoir evaporation counted | 204 | 3,497 | 4.85 | 408 | 0.762 | 0.965 | 0.954 |
 | highest scarcity factor 10 instead of 100 | 204 | 3,497 | 4.85 | 168 | 0.883 | 0.961 | 0.954 |
+
+## 10g_do_the_findings_hold
+
+| region | finding | the account | other grids and years, lowest | other grids and years, highest | redrawn lists, 5th percentile | redrawn lists, 95th percentile | one operator left out, lowest | one operator left out, highest | other data choices, lowest | other data choices, highest |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| India | power plants' share of scarce water | 0.796 | 0.739 | 0.814 | 0.766 | 0.822 | 0.777 | 0.819 | 0.686 | 1 |
+| India | sites of 5 MW or more: scarce water | 0.895 | 0.892 | 0.91 | 0.851 | 0.928 | 0.885 | 0.913 | 0.893 | 0.902 |
+| India | sites of 5 MW or more: carbon | 0.914 | 0.911 | 0.915 | 0.88 | 0.939 | 0.907 | 0.93 | 0.914 | 0.914 |
+| India | four states' share | 0.83 | 0.829 | 0.877 | 0.743 | 0.905 | 0.801 | 0.873 | 0.816 | 0.85 |
+| India | ratios, carbon | 0.949 | 0.949 | 0.951 | 0.947 | 0.951 | 0.948 | 0.949 | 0.948 | 0.952 |
+| India | both totals, carbon | 0.257 | 0.266 | 0.29 | 0.236 | 0.284 | 0.247 | 0.262 | 0.246 | 0.26 |
+| India | ratios, scarce water | 0.954 | 0.949 | 0.961 | 0.947 | 0.96 | 0.952 | 0.955 | 0.935 | 0.98 |
+| India | both totals, scarce water | 0.669 | 0.64 | 0.71 | 0.635 | 0.702 | 0.661 | 0.676 | 0.584 | 0.762 |
+| US | power plants' share of scarce water | 0.87 | 0.877 | 0.877 | 0.859 | 0.883 | 0.866 | 0.875 | 0.762 | 0.883 |
+| US | sites of 5 MW or more: scarce water | 0.96 | 0.96 | 0.96 | 0.936 | 0.977 | 0.954 | 0.969 | 0.946 | 0.978 |
+| US | sites of 5 MW or more: carbon | 0.954 | 0.954 | 0.954 | 0.941 | 0.967 | 0.948 | 0.961 | 0.936 | 0.968 |
+| US | ratios, carbon | 0.943 | 0.943 | 0.943 | 0.942 | 0.944 | 0.943 | 0.943 | 0.943 | 0.943 |
+| US | both totals, carbon | 0.0988 | 0.0988 | 0.0988 | 0.0985 | 0.0991 | 0.0987 | 0.0988 | 0.0988 | 0.0992 |
+| US | ratios, scarce water | 0.939 | 0.943 | 0.943 | 0.934 | 0.945 | 0.938 | 0.941 | 0.882 | 0.95 |
+| US | both totals, scarce water | 0.53 | 0.551 | 0.551 | 0.491 | 0.576 | 0.508 | 0.545 | 0.291 | 0.622 |
 
 ## 10e_if_contracts_count
 
