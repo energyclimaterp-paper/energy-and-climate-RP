@@ -84,8 +84,12 @@ The checked sites hold 78 % of the account's IT power. A building counts once a 
 $C_f = C^{stated}_f / \mathrm{PUE}_f$ (`account/energy.py`, `io/us_facilities.py`). Where a US source doesn't say which kind
 it means (99 of 204 sites), the size is read as IT capacity; reading it as total power lowers US carbon by 13 %.
 
-**Use level.** Sites run far below their capacity. The 770 EU sites that report by law use 32 % of their IT capacity, CtrlS
-34 % and STT GDC India 36 % (IT energy over IT capacity in service). The account uses 33 %.
+**Use level.** Sites run far below their capacity. The EU's 770 reporting sites use 32 % of their IT capacity, CtrlS
+34 % and STT GDC India 35 % (IT energy over IT capacity in service). The account uses 33 %. Other studies assume 40 % for
+India (TERI and Grundfos 2026, p. 8), 50 % (Shehabi et al. 2024, p. 7) or 75 % (Guidi et al. 2024, section S.1.4.1) for the
+US. The comparison with operators' reports (table 02) tries 45 % with cooling towers at every site, about 1.5 L per IT kWh
+in India, as the assumption of someone without reports. That is on the careful side: Siddik et al. (2021) take 1.8 L for the
+US, TERI and Grundfos (p. 20) give 1.5 to 2.5 L for India.
 
 **On-site water.** Facilities without a figure of their own take the cooling-tower WUE of their monthly wet-bulb
 temperature (Gupta et al. 2024; `account/wue.py`) times the tower share, because not every site has cooling towers. The
@@ -99,7 +103,7 @@ without crediting free-cooling hours.
 - Coal, gas and nuclear plants within 5 km of the coast cool with sea water and use no fresh water (`io/gem.sea_cooled`).
   Against the water type US plants report, this is right for 96 % of the generation. In India it finds 31.4 GW of coal
   plants; a survey of 154 GW counts 31 GW (CSE 2021).
-- India's coal plants use 3,080 L per MWh sent out: NTPC, a quarter of the country's coal power, FY 2022–23. Other fuels
+- India's coal plants use 3,080 L per MWh sent out: NTPC, about 30 % of the country's coal power, FY 2022–23. Other fuels
   take the medians of Macknick et al. (2012).
 - Ember gives India's electricity as generated; it is converted to electricity sent out with CEA's net figures.
 - US plants report their cooling water to the EIA. Saline and brackish water counts as zero, and a reported intensity above
@@ -111,6 +115,13 @@ without crediting free-cooling hours.
 kWh; India's stations emit about 980, so those sources put India about 15 % too low (`grid.carbon_basis: consumption`
 keeps Electricity Maps as a check). The same regional grid supplies the water (`grid.water_zone`). The US uses eGRID
 plant rates with EIA generation (burning fuel only), the EU Ember's country values (life-cycle).
+
+**Why the regional grid, in India.** Official sources point in different directions. The CEA has counted the country as one
+grid since the regional grids were joined in December 2013 (user guide of its database, version 22, p. 1). But the Ministry
+of Power's guidelines allot 85 % of the output of central stations to states of their own region (press release of 27 May
+2013, for contracts signed until January 2011), and these stations make 38 % of the net generation in the CEA's list
+(2024–25). The regional grid is the reference case, the middle one of three readings. Each state's own plants and one
+national grid are tested beside it in every table that depends on them.
 
 **EU.** Facility data are confidential, so the measured energy and water input reported by 21 member states
 replace equations (1), (2) and (4). IT energy uses the EU-average PUE of 1.36 (`region_config.EU.reported_pue`).

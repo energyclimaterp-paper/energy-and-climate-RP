@@ -29,7 +29,9 @@ OUT = _repo_root() / "dcfootprint" / "results" / "paper"
 REGIONS = ("India", "US", "EU")
 FOUR_STATES = ["Tamil Nadu", "Karnataka", "Maharashtra", "Uttar Pradesh"]
 
-# What an outsider assumes without any report: the values of round 7 (45 % use, cooling towers at every site).
+# What an outsider assumes without any report: 45 % use, between the 40 % that TERI and Grundfos (2026, p. 8) take for India
+# and the 50 % of the US national report (Shehabi et al. 2024, p. 7; Guidi et al. 2024 take 75 %), and cooling towers at every
+# site: about 1.5 L per IT kWh, the low end of what the same Indian paper gives (1.5 to 2.5, p. 20; Siddik et al. 2021: 1.8).
 ASSUMED = {"use": 0.45, "tower_share": 1.0}
 
 # EU first technical report (2025), Table 15: sites per size class as (MW from, MW to, sites).
