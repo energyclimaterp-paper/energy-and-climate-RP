@@ -66,6 +66,12 @@ OTHER_GRIDS = {"India": [{"own": "own state"}, {"own": "national grid"}, *({"yea
 # as most studies of load shifting assume.
 MOVABLE = (0.1, 0.2, 0.4, 1.0)
 
+# How much more a site may take than it runs itself. No source gives a limit (contracts for power, cooling and network would set it),
+# so several stand side by side. The sites above stressed groundwater take none: India's guidelines allow existing industries no
+# increase of groundwater use where it is over-used (S.O. 3289(E) of 24 Sept 2020, 4.1). Classes of the Central Ground Water Board.
+MORE = (0.5, 0.25, 0.1)
+SHUT = {"over-used groundwater": ("over-exploited",), "groundwater that is 70% used or more": ("over-exploited", "critical", "semi-critical")}
+
 # What moving itself costs: moving data was up to 12.7 % of a job's carbon in Attenni et al. (2025, table 7), so 15 % on top.
 EXTRA = {"moving costs 15% more computing": 0.15, "every job that moves is computed twice": 1.0}
 
@@ -322,10 +328,27 @@ def cooling_or_power(a: pd.DataFrame, grids: dict, towers: dict[str, pd.DataFram
     return pd.DataFrame(rows)
 
 
+def groundwater(a: pd.DataFrame, sites: pd.Index) -> pd.Series:
+    """The Central Ground Water Board's class of the groundwater under each Indian site (decisions/equity.py). A site without one stops the run."""
+    from dcfootprint.decisions.equity import attach_gw_stage
+    one = a.drop_duplicates("facility_id")[["facility_id", "operator", "city", "state"]].reset_index(drop=True)
+    s = attach_gw_stage(one).set_index("facility_id")["gw_category"].reindex(sites)
+    if not s.isin(["safe", "semi-critical", "critical", "over-exploited"]).all():
+        raise ValueError("no groundwater class for some sites")
+    return s
+
+
+def monthly_plan(region: str, f: dict, x: np.ndarray) -> pd.DataFrame:
+    """What every site takes from others (+) or gives to them (-) in each month of a plan `x`, in MWh of computing."""
+    return pd.DataFrame({"region": region, "facility_id": f["sites"], "operator": f["operator"], "place": M.place(f), "state": f["state"],
+                         "computing before, MWh a year": f["computing"].sum(axis=1), **{f"month {m + 1}": (x - f["computing"])[:, m] for m in range(12)}})
+
+
 def moving_load(a: pd.DataFrame, region: str) -> dict[str, pd.DataFrame]:
     """Would it help to move part of the computing every month to the sites with the lowest burden (shifting.py)? The saving per share
     that can move; the burden of a kWh of computing month by month; the saving under other assumptions; other rules on the same sites,
-    and whether their results hold; the weights; the usual measures; and which states carry more afterwards (own sites, 10 %)."""
+    and whether their results hold; the weights; the usual measures; which states carry more afterwards; and where the computing goes,
+    by operator and by site (own sites, 10 %)."""
     views = M.views(a, region)
     f = {k: M.fleet(a, v) for k, v in views.items()}
     base, share = f["the account"], MOVABLE[0]
@@ -352,6 +375,10 @@ def moving_load(a: pd.DataFrame, region: str) -> dict[str, pd.DataFrame]:
     cases |= {name: M.move(base, share, own, extra=x) for name, x in EXTRA.items()}
     cases |= {f"every site runs at {u:.0%}": M.move(M.fleet(a, use=u / use), share, own) for u in (0.15, 0.55)}
     cases |= {f"sites may fill up to {x:.0%}": M.move(fuller(x), share, own) for x in (0.8, 1.0)}
+    cases |= {f"no site takes more than {x:.0%} on top of its own": M.move(M.at_most(base, x), share, own) for x in MORE}
+    if region == "India":
+        shut = {name: groundwater(a, base["sites"]).isin(classes).to_numpy() for name, classes in SHUT.items()}
+        cases |= {f"the {i.sum()} sites above {name} take none": M.move(M.at_most(base, 0, i), share, own) for name, i in shut.items()}
     checks = M.controller(a, share).rename(index=lambda x: f"all sites, {x}")
     other = pd.concat([pd.DataFrame(cases).T, checks]).rename_axis("changed").reset_index()
 
@@ -368,7 +395,19 @@ def moving_load(a: pd.DataFrame, region: str) -> dict[str, pd.DataFrame]:
     states = t.sort_values("scarce water before, million m3-eq", ascending=False).reset_index()
     return {"main": main, "months": pd.DataFrame(rows), "other": other.assign(region=region), "rules": rules.assign(region=region),
             "hold": hold.join(M.other_lists(base, share)), "weights": pd.DataFrame(weights),
-            "usual": M.usual(base, share, PUE_LIMITS, WUE_LIMIT).rename_axis("measure").reset_index().assign(region=region), "states": states.assign(region=region)}
+            "usual": M.usual(base, share, PUE_LIMITS, WUE_LIMIT).rename_axis("measure").reset_index().assign(region=region), "states": states.assign(region=region),
+            "goes": M.who_takes(base, after[M.OURS], own).rename_axis("who").reset_index().assign(region=region), "plan": monthly_plan(region, base, after[M.OURS])}
+
+
+def between_countries(a: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """The EU, as an upper limit: its reports name no sites, so computing moves between whole countries, as if one company ran them all."""
+    f, share = M.fleet(a), MOVABLE[0]
+    pool = M.one_pool(f)
+    x = M.fill(M.cost(f), f["computing"], f["limit"], share, pool)
+    rules = pd.concat([M.by_rule(f, s, pool).add_prefix(f"all sites, {how}: ") for how, s in (("10%", share), ("everything", 1.0))], axis=1)
+    return {"main": pd.DataFrame([{"region": "EU", "who shares": "all countries (upper limit)", "share that can move": s, **M.move(f, s, pool)} for s in MOVABLE]),
+            "rules": rules.rename_axis("a rule that looks at").reset_index().assign(region="EU"),
+            "goes": M.who_takes(f, x, pool).assign(who="all countries (upper limit)", region="EU"), "plan": monthly_plan("EU", f, x)}
 
 
 def what_must_be_known(a: pd.DataFrame, region: str) -> dict[str, pd.DataFrame]:
@@ -597,7 +636,7 @@ def write(tables: dict[str, pd.DataFrame], accounts: dict[str, pd.DataFrame]) ->
     md = ["# The paper's results tables\n", "Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.\n"]
     for name, t in tables.items():
         t.to_csv(OUT / f"{name}.csv", index=False, float_format="%.6g", lineterminator="\n")
-        if name != "01b_burden_by_site":
+        if name not in ("01b_burden_by_site", "08o_monthly_plan_by_site"):
             md += [f"\n## {name}\n", as_markdown(t)]
     (OUT / "RESULTS.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
     for region, a in accounts.items():
@@ -621,6 +660,7 @@ def main() -> None:
     jobs = {"tests": [("reporting", "India", silent), ("reporting", "US", us_silent)],
             "build": [("where_to_build", silent)],
             "moving": [("moving_load", india, "India"), ("moving_load", accounts["US"], "US")],
+            "eu": [("between_countries", accounts["EU"])],
             "must": [("what_must_be_known", silent, "India"), ("what_must_be_known", us_silent, "US")],
             "check": [("check",), ("measured",)],
             "towers": [("account_under", DATA_CHOICES["cooling towers at every site"])],
@@ -636,7 +676,7 @@ def main() -> None:
         done = {name: [next(flat) for _ in group] for name, group in jobs.items()}
     in_, us = done["tests"]
     choices, us_choices = (pd.DataFrame([h for h, *_ in done[k]], index=list(names)) for k, names in (("choices", DATA_CHOICES), ("us_choices", US_CHOICES)))
-    regions = lambda part, of="moving": pd.concat([x[part] for x in done[of]])
+    regions = lambda part, *of: pd.concat([x[part] for k in of or ("moving",) for x in done[k]])
     leading = lambda t, *names: t.set_index([*names]).reset_index()                       # these columns first
     hold = [do_the_rules_hold(m, w, [r for _, r, _ in done[k]]).assign(region=region)
             for region, m, w, k in zip(("India", "US"), done["moving"], done["must"], ("choices", "us_choices"))]
@@ -665,15 +705,17 @@ def main() -> None:
         "08b_where_to_build": done["build"][0],
         "08c_cooling_or_power": cooling_or_power(india, grids, {"cooling towers at every site": done["towers"][0]}),
         "08d_what_to_fix_at_a_site": pd.concat({"India": in_["fix"], "US": us["fix"]}, names=["region", "report"]).reset_index(),
-        "08e_moving_load": regions("main"),
+        "08e_moving_load": regions("main", "moving", "eu"),
         "08f_moving_load_by_month": regions("months"),
         "08g_moving_load_other_assumptions": leading(regions("other"), "region", "changed"),
         "08h_what_must_be_known_to_move_load": leading(regions("must", "must"), "region", "who shares", "a planner knows"),
-        "08i_rules_compared": leading(regions("rules"), "region", "a rule that looks at"),
+        "08i_rules_compared": leading(regions("rules", "moving", "eu"), "region", "a rule that looks at"),
         "08j_do_the_rules_hold": leading(pd.concat(hold), "region", "a rule that looks at", "burden"),
         "08k_weights_of_water_and_carbon": regions("weights"),
         "08l_against_the_usual_measures": leading(regions("usual"), "region", "measure"),
         "08m_which_states_carry_more": leading(regions("states"), "region", "state"),
+        "08n_where_the_computing_goes": leading(regions("goes", "moving", "eu"), "region", "who"),
+        "08o_monthly_plan_by_site": regions("plan", "moving", "eu"),
         "09_laws_india": in_["laws"],
         "09b_laws_us": us["laws"],
         "10_robustness_headlines": done["headlines"][0].rename_axis("changed").reset_index(),

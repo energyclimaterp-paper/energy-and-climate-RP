@@ -112,6 +112,40 @@ def test_twice_the_same_sites_save_the_same_share():
         assert np.allclose(M.by_rule(f, 0.2, M.own_sites(f)).loc[name], M.by_rule(twice, 0.2, M.own_sites(twice)).loc[name])
 
 
+def test_a_limit_on_what_a_site_may_take():
+    """The tighter the limit, the less is saved; with none allowed nothing moves; a closed site never runs more than it did."""
+    f = made_up(seed=12)
+    pool, last = M.one_pool(f), np.inf
+    for extra in (9.0, 0.5, 0.1, 0.0):
+        g = M.at_most(f, extra)
+        x = M.fill(M.cost(g, carbon=0.0), g["computing"], g["limit"], 0.3, pool)
+        assert (x <= np.minimum(f["limit"], (1 + extra) * f["computing"]) + 1e-9).all()
+        now = M.move(g, 0.3, pool, carbon=0.0)["scarce water saved %"]
+        assert now <= last + 1e-9
+        last = now
+    assert last == pytest.approx(0) and np.allclose(M.move(M.at_most(f, 9.0), 0.3, pool)["carbon saved %"], M.move(f, 0.3, pool)["carbon saved %"])
+    shut = np.array([True, False, False, False, True, False])
+    x = M.fill(M.cost(f), f["computing"], M.at_most(f, 0, shut)["limit"], 0.3, pool)
+    assert (x[shut] <= f["computing"][shut] + 1e-9).all() and (x[~shut] > f["computing"][~shut] + 1).any()
+
+
+def test_who_takes_the_computing():
+    """Operator a has one site in p and two in q, b has one site: in January q takes the 30 MWh that leave p, in February p takes 10 from q."""
+    f = made_up(4) | {"operator": np.array(["a", "a", "a", "b"]), "city": np.array(["p", "q", "q", "p"]), "computing": np.full((4, 12), 100.0)}
+    x = f["computing"].copy()
+    x[:, 0], x[:, 1] = [70, 120, 110, 100], [110, 60, 130, 100]
+    x[:, 2] = [100, 90, 110, 100]                                        # from one site in q to the other: nothing changes place
+    t = M.who_takes(f, x, M.own_sites(f))
+    assert list(t.index) == ["a"] and t.loc["a", ["month 1", "month 2", "month 3"]].tolist() == ["q 100%", "p 100%", ""]
+    assert t.loc["a", "changes place, % of its computing"] == pytest.approx(100 * (30 + 10) / 3600)
+
+
+def test_the_name_of_a_place():
+    f = {"city": np.array(["Franklin", "Franklin", "Austin", None], object), "state": np.array(["Tennessee", "Wisconsin", "Texas", "France"], object)}
+    assert M.place(f).tolist() == ["Franklin, Tennessee", "Franklin, Wisconsin", "Austin", "France"]
+    assert M.place(f | {"city": np.array([None] * 4, object)}).tolist() == f["state"].tolist()
+
+
 def test_moving_can_cost_more_than_it_saves():
     f = made_up()
     saved = [M.move(f, 0.3, M.one_pool(f), extra=x)["scarce water saved %"] for x in (0, 0.15, 50)]

@@ -12,6 +12,8 @@ Nobody reports how much of a site's computing can move, so results are given per
                year's grid, and if the extra power came from the region's coal and gas plants alone
   RULES        what other studies steer by, and the paper's rule with one part left out, for the same sites
   move         what a rule saves; scored on another view than it was planned on, if asked
+  at_most      the same sites, but with a limit on the computing that they may take from others
+  who_takes    which places take the computing, month by month
   other_lists, other_sites    does each rule's result hold for other lists of sites, and for other possible sites?
   must_know    how much of the best plan's saving a planner reaches with what sites report
   usual        lower PUE and less cooling water on the same yardsticks
@@ -121,6 +123,21 @@ def pick(f: dict, i: np.ndarray) -> dict:
     return {k: v[i] for k, v in f.items()}
 
 
+def at_most(f: dict, extra: float, sites=slice(None)) -> dict:
+    """The same fleet, in which some sites (all unless given) may take at most `extra` on top of the computing that they run in a
+    month: 0.25 = a quarter more, 0 = nothing from other sites."""
+    limit = f["limit"].copy()
+    limit[sites] = np.minimum(limit[sites], (1 + extra) * f["computing"][sites])
+    return f | {"limit": limit}
+
+
+def place(f: dict) -> np.ndarray:
+    """Where a site stands: its city, with the state where two states have a city of that name; the state (or country) if no city is known."""
+    s = pd.DataFrame({"city": f["city"], "state": f["state"]}, dtype=object)
+    states = s.groupby("city")["state"].nunique()
+    return np.array([state if pd.isna(city) else f"{city}, {state}" if states[city] > 1 else city for city, state in s.itertuples(index=False)], dtype=object)
+
+
 def scarce(f: dict) -> np.ndarray:
     return f["scarce_on"] + f["scarce_grid"] + f["scarce_dams"]
 
@@ -194,6 +211,23 @@ def move(f: dict, share: float, group: np.ndarray, planned_on: dict | None = Non
     """What a rule saves. planned_on = another fleet whose costs set the order."""
     s = saved(f, fill(cost(planned_on or f, **rule), f["computing"], f["limit"], share, group), extra)
     return s | {"scarce water saved, million m3-eq": s[SAVED[0]] / 100 * (f["computing"] * scarce(f)).sum() / 1e6}
+
+
+def who_takes(f: dict, x: np.ndarray, group: np.ndarray) -> pd.DataFrame:
+    """Which places take the computing that a plan `x` moves: per group and month those that run more than before, each with its share
+    of what arrives. Groups in which nothing changes place are left out."""
+    months = [f"month {m + 1}" for m in range(12)]
+    change, before = (pd.DataFrame(v, columns=months).groupby([group, place(f)]).sum() for v in (x - f["computing"], f["computing"]))
+    rows = {}
+    for g, d in change.groupby(level=0):
+        total = before.loc[g].to_numpy().sum()
+        up = d.droplevel(0).where(lambda v: v > 1e-9 * total, 0.0)
+        if up.to_numpy().any():
+            here = group == g
+            names = lambda v: ", ".join(f"{k} {s:.0%}" for k, s in (v / v.sum()).sort_values(ascending=False, kind="stable").items() if s >= 0.005) if v.any() else ""
+            rows[g] = {"sites or countries": int(here.sum()), "it_mw": f["mw"][here].sum(), "changes place, % of its computing": 100 * up.to_numpy().sum() / total,
+                       **{m: names(up[m]) for m in months}}
+    return pd.DataFrame(rows).T
 
 
 def by_rule(f: dict, share: float, group: np.ndarray) -> pd.DataFrame:

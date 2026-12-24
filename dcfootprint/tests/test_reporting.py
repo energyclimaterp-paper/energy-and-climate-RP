@@ -189,6 +189,15 @@ def test_the_pue_adds_little_once_the_electricity_is_known(left):
     assert m[("carbon", "silent", "electricity and PUE")] == pytest.approx(m[("carbon", "silent", "electricity")], abs=0.02)
 
 
+def test_two_returns_side_by_side(left):
+    """What two offices hold together is never less than what either holds, and a site below the limit still counts with its water."""
+    s, power, t = left
+    mine = R.load_laws().set_index("rule").loc[["India's electricity statistics (Central Electricity Authority, Format 21)", "India's environmental statement (Environment Rules 1986, Form V)",
+                                                "India, both returns side by side"]].reset_index().assign(limit_mw=[20, 0, 20])
+    out = R.laws(s, power, R.ranges(), t, mine, default_reading=1)[["carbon", "onsite", "scarce"]]
+    assert (out.iloc[2] >= out.iloc[:2].max() - 0.01).all() and 0 < (s["total_mw"] >= 20).sum() < len(s)
+
+
 def test_the_central_table_and_the_laws_weight_the_sites_alike(left):
     """A law under which every site reports both totals removes exactly what the central table says both totals remove."""
     s, power, t = left
