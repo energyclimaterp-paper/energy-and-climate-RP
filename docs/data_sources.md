@@ -19,12 +19,12 @@ These are the inputs that `experiments/paper_tables.py` opens (traced on 23 Dece
 | Which fuels make the power (EU) | Ember Europe, monthly, current release | 2023, by country, life-cycle carbon | https://ember-energy.org/data/monthly-electricity-data/ |
 | What Indian power stations emit | CEA CO₂ Baseline Database V22 | FY 2023–24 and 2024–25, by station | https://cea.nic.in |
 | What US power plants emit | EPA eGRID2023 (rev2): plants, subregion map | 2023, by plant | https://www.epa.gov/egrid/detailed-data |
-| What US power plants generate | EIA-923; EIA-860 for the places of new plants | 2024, monthly, by plant | https://www.eia.gov/electricity/data/eia923/ |
-| How much water US plants use | EIA thermoelectric cooling water data | 2024, monthly, by plant | https://www.eia.gov/electricity/data/water/ |
+| What US power plants generate | EIA-923; EIA-860 for the places of new plants | 2024, monthly, by plant | https://www.eia.gov/electricity/data/eia923/ ; our copies came from Catalyst Cooperative's archives, https://doi.org/10.5281/zenodo.24649295 (EIA-923) and https://doi.org/10.5281/zenodo.22710654 (EIA-860) |
+| How much water US plants use | EIA thermoelectric cooling water data | 2024, monthly, by plant | https://www.eia.gov/electricity/data/water/ ; our copies came from https://doi.org/10.5281/zenodo.17563682 |
 | Where the plants are (India, EU) | GEM Global Integrated Power Tracker, September 2026 | plants that ran in the account year | https://globalenergymonitor.org/projects/global-integrated-power-tracker/ |
 | Which plants cool with sea water | Natural Earth coastline, 1:10m | world | https://www.naturalearthdata.com |
 | How hot and humid each site is | NASA POWER wet-bulb temperature | 2024, monthly | https://power.larc.nasa.gov |
-| How scarce the water is | AWARE 2.0 | monthly, 9,406 river basins | https://doi.org/10.1111/jiec.70023 |
+| How scarce the water is | AWARE 2.0 | monthly, 9,406 river basins | https://doi.org/10.5281/zenodo.15133241 (the factors), https://doi.org/10.1111/jiec.70023 (the paper) |
 | Which state a plant is in | GADM 4.1 | India | https://gadm.org |
 | What each law asks | Official texts of the laws | [`laws.csv`](../dcfootprint/config/laws.csv) | in the file |
 
@@ -46,8 +46,8 @@ The controller for load shifting, siting for 2030 and 2050, forecasting and the 
 | Dataset | Used for | Source |
 |---|---|---|
 | Global Datacenter Atlas | one point per Indian city, replaced by a point per site | https://github.com/Ringmast4r/Global-Data-Center-Map |
-| CGWB groundwater resources, 2024 | stage of groundwater extraction | https://cgwb.gov.in |
-| CEA National Electricity Plan 2022–32 | India's grid carbon in 2030 and 2050 | https://cea.nic.in/national-electricity-plan/ |
+| CGWB groundwater resources, 2024 | stage of groundwater extraction | https://cgwb.gov.in/cgwbpnm/publication-detail/1326 |
+| CEA National Electricity Plan 2022–32 | India's grid carbon in 2030 and 2050 | https://mnre.gov.in/static/uploads/2025/07/a69f4cf1b3e24624e356ccad19af44f2.pdf (CEA's own page no longer opens) |
 | NREL Cambium 2022 | US grid carbon in 2030 and 2050 | https://doi.org/10.2172/1915250 |
 | EU Reference Scenario 2020 | EU grid carbon in 2030 and 2050 | https://doi.org/10.2833/35750 |
 | WRI Aqueduct 4.0 | water stress in 2030 and 2050 | https://doi.org/10.46830/writn.23.00061 |

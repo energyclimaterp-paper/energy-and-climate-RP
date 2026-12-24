@@ -228,7 +228,7 @@ within their ranges: the 5th to 95th percentile, and the share of the sets in wh
 | carbon | Sukprasert et al. 2024 | +8.2 %; −1.2 % | +5.4 to −1.2 % | 66 % | +4.1 %; −2.0 % | 99.5 % |
 | cooling water in litres (WUE) | what sites publish | +8.4 %; −0.6 % | +3.0 to −2.1 % | 32 % | +4.3 %; +0.1 % | 57 % |
 | litres, power plants included | Li et al. 2024 | −3.0 %; +0.2 % | +2.4 to −3.1 % | 36 % | −2.2 %; +0.1 % | 2 % |
-| litres and carbon | Attenni et al. 2025 | +0.9 %; −0.8 % | +1.8 to −1.5 % | 47 % | −1.3 %; −0.5 % | 70 % |
+| litres and carbon | Attenni et al. 2026 | +0.9 %; −0.8 % | +1.8 to −1.5 % | 47 % | −1.3 %; −0.5 % | 70 % |
 | litres by the site's own yearly scarcity, and carbon | WaterWise (Jiang et al. 2025) | −2.1 %; +1.0 % | +0.4 to −2.3 % | 13 % | +2.3 %; −1.7 % | 22 % |
 | the power plants' scarce water and carbon, 29 to 71 | GreenDirector (Iglesias Blanco et al. 2026) | −3.5 %; −0.5 % | −0.1 to −3.7 % | 4 % | −3.3 %; −1.6 % | 0 % |
 | **scarce water where and when it is used, and carbon** | the idea of Talukder et al. 2026 | **−5.1 %; 0.0 %** | **−1.8 to −6.4 %** | **0 %** | **−5.0 %; −0.9 %** | **0 %** |
