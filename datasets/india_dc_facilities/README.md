@@ -19,11 +19,12 @@ Every running site was compared with its operator's page, a filing or, where nei
 | size and kind of power confirmed | 50 |
 | corrected (size, kind of power, city or status); ten of them turned out not to run | 61 |
 | new sites | 4 |
-| running, but no size published | 27 |
+| running, but no size found (two of them are counted within a neighbouring row) | 27 |
 | not running (being built, announced or uncertain), not checked again | 56 |
 
-**105 running sites have a size, 1,264 MW of IT power in all**: about 71 % of the 1,789 MW that a market survey counts
-in India (Cushman & Wakefield, first half of 2026). Where an operator publishes its total running capacity (NTT, CtrlS,
+**105 running sites have a size, 1,264 MW of IT power in all.** A market survey counts 1,789 MW in the seven largest
+markets (Cushman & Wakefield, first half of 2026), where the list has 1,232 MW. For 94 sites the size was read at the
+operator's page or in a filing, for 11 at a trade source. Where an operator publishes its total running capacity (NTT, CtrlS,
 Sify, AdaniConneX, Iron Mountain, Anant Raj), its sites add up to it within 2 %; a test checks this.
 
 ## Columns of `india_dc_facilities_v1.csv`
@@ -42,8 +43,8 @@ Sify, AdaniConneX, Iron Mountain, Anant Raj), its sites add up to it within 2 %;
 
 - Yotta, Techno Digital, PDG and Digital Connexion publish design or first-phase figures, not a running total.
 - CtrlS's and Sify's sites are scaled to the running capacity the company reports; Iron Mountain's small sites share its total.
-- 27 running sites publish no size and are not in the account. Ten cloud regions (Amazon, Microsoft, Google and others) are
-  among them: their operators publish no size by region.
+- For 25 running entries no published size was found, and they are not in the account. Ten cloud regions (Amazon, Microsoft,
+  Google and others) are among them: their operators publish no size by region.
 
 ## Licence
 

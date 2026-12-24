@@ -74,7 +74,7 @@ first operational one) counts only from that month, and one not yet operating in
 with operational entries alone (an expansion, an acquisition, a listing date) gives no start date. The India
 list has no dates.
 
-**Site lists.** India: every running site was checked against its operator's page or filing, and each operator's sites
+**Site lists.** India: every running site was checked against its operator's page, a filing or, for 11 of them, a trade source, and each operator's sites
 add up to the running capacity it publishes ([`datasets/india_dc_facilities/`](../datasets/india_dc_facilities/)).
 US: Compute Atlas, colocation sites only, like India's list. Its sizes were checked at the source for 112 sites
 ([`config/us_site_checks.csv`](../dcfootprint/config/us_site_checks.csv)): 15 left out, 33 corrected, 64 confirmed.
@@ -302,8 +302,8 @@ Every row marked "ablation" is a config entry whose default reproduces round 7; 
 ## Calibration and uncertainty (Section 4.6)
 
 - Totals are compared with CEEW/JLL (India operational capacity, 1.5–1.8 GW), LBNL (US energy, 176 TWh) and the
-  estimated number of EU datacenters. The checked list holds about 71 % of the 1,789 MW that a market survey counts in
-  India (Cushman & Wakefield, first half of 2026). Calibration checks totals, not their spatial distribution.
+  estimated number of EU datacenters. The checked list holds 1,264 MW; a market survey counts 1,789 MW in India's
+  seven largest markets (Cushman & Wakefield, first half of 2026), where the list has 1,232 MW. Calibration checks totals, not their spatial distribution.
 - 4,000 Monte Carlo draws, each assumed parameter on a triangular distribution (mode = default, support = band).
   For the EU only the off-site water coefficients and the hydro multiplier vary.
 - Sobol indices of total scarcity-weighted water: first order $S_i = \mathrm{Var}[\mathrm{E}(Y \mid X_i)] / \mathrm{Var}(Y)$ and total $S_{T,i}$, from a Saltelli design with $2^{15}$ base samples (Saltelli et al. 2010 for $S_i$, Jansen 1999 for $S_{T,i}$) and bootstrap 90% intervals (`uncertainty/monte_carlo.sobol_saltelli`).

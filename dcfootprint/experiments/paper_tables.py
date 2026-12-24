@@ -52,7 +52,7 @@ LINK, ALIKE = -0.8, 0.5
 USE_KNOWN = {"15 to 55 % (the paper's range)": [0.15, 0.55], "24 to 44 %": [0.24, 0.44], "28 to 38 %": [0.28, 0.38], "31 to 35 %": [0.31, 0.35],
              "32 to 34 %": [0.32, 0.34]}
 
-# IT power running in India in the first half of 2026, by a market survey (Cushman & Wakefield), MW: our list has 71 % of it.
+# Power running in India's seven largest markets in the first half of 2026, by a market survey (Cushman & Wakefield), MW. Our list has 1,264.
 MARKET_MW = 1789
 OTHER_YEARS = (2022, 2023)
 

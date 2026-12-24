@@ -12,19 +12,19 @@ These are the inputs that `experiments/paper_tables.py` opens (traced on 23 Dece
 | Question it answers | Dataset | Coverage | Source |
 |---|---|---|---|
 | Which sites, how big (India) | India datacenter list v1 (this study) | 105 running sites with a size, checked December 2026 | [`datasets/india_dc_facilities/`](../datasets/india_dc_facilities/) |
-| Which sites, how big (US) | Compute Atlas v1.34.0, with this study's checks | 204 colocation sites | https://github.com/ek33450505/compute-atlas ; [`us_site_checks.csv`](../dcfootprint/config/us_site_checks.csv) |
+| Which sites, how big (US) | Compute Atlas v1.34.0, with this study's checks | 204 colocation sites | https://www.compute-atlas.com (the GitHub page with release 1.34.0 no longer exists, December 2026) ; [`us_site_checks.csv`](../dcfootprint/config/us_site_checks.csv) |
 | What sites report (EU) | First technical report on EU data centres (EED) | 2023, 21 countries, 770 sites | https://doi.org/10.2833/3168794 |
 | What sites report (India) | Reports of Nxtra, CtrlS and STT GDC India; ICRA for capacity in service | FY 2023–24 and 2024–25 | [`reported_footprints.csv`](../dcfootprint/config/reported_footprints.csv), each figure with its page |
-| Which fuels make the power (India) | Ember India, monthly | 2024, by state | https://ember-energy.org/data/monthly-electricity-data/ |
+| Which fuels make the power (India) | Ember India, monthly | 2024, by state (the file ends in November 2025) | https://ember-energy.org/data/india-electricity-data/ |
 | Which fuels make the power (EU) | Ember Europe, monthly, current release | 2023, by country, life-cycle carbon | https://ember-energy.org/data/monthly-electricity-data/ |
 | What Indian power stations emit | CEA CO₂ Baseline Database V22 | FY 2023–24 and 2024–25, by station | https://cea.nic.in |
-| What US power plants emit | EPA eGRID2023 (rev2): plants, subregion map | 2023, by plant | https://www.epa.gov/egrid/download-data |
+| What US power plants emit | EPA eGRID2023 (rev2): plants, subregion map | 2023, by plant | https://www.epa.gov/egrid/detailed-data |
 | What US power plants generate | EIA-923; EIA-860 for the places of new plants | 2024, monthly, by plant | https://www.eia.gov/electricity/data/eia923/ |
 | How much water US plants use | EIA thermoelectric cooling water data | 2024, monthly, by plant | https://www.eia.gov/electricity/data/water/ |
 | Where the plants are (India, EU) | GEM Global Integrated Power Tracker, September 2026 | plants that ran in the account year | https://globalenergymonitor.org/projects/global-integrated-power-tracker/ |
 | Which plants cool with sea water | Natural Earth coastline, 1:10m | world | https://www.naturalearthdata.com |
 | How hot and humid each site is | NASA POWER wet-bulb temperature | 2024, monthly | https://power.larc.nasa.gov |
-| How scarce the water is | AWARE 2.0 | monthly, 11,661 river basins | https://doi.org/10.1111/jiec.70023 |
+| How scarce the water is | AWARE 2.0 | monthly, 9,406 river basins | https://doi.org/10.1111/jiec.70023 |
 | Which state a plant is in | GADM 4.1 | India | https://gadm.org |
 | What each law asks | Official texts of the laws | [`laws.csv`](../dcfootprint/config/laws.csv) | in the file |
 
@@ -35,7 +35,7 @@ Institute 2024).
 **Checks only:** Electricity Maps (a second estimate of India's grid carbon, table 10c), CEA's official national average,
 EIA's water types (the sea-cooling rule), Epoch AI (sizes of US AI campuses).
 
-**One or two tables only:** where to build (08b) also reads Aqueduct 4.0. Load shifting (08g) reads AWARE's intermediate variables, the water
+**One table only:** load shifting (08g) reads AWARE's intermediate variables, the water
 left in each basin and month, for the controller it is compared with; the published scarcity factors follow from them within 0.5 % in all
 112,872 basin-months. It also reads the 2023 files of EIA-923 and of the cooling water, for a plan made on last year's grid.
 
