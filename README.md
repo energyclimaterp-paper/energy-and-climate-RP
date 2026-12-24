@@ -22,7 +22,7 @@ The pipeline builds a monthly account of energy, carbon, and water for every dat
 The paper's results on the checked data are in [`dcfootprint/results/paper/RESULTS.md`](dcfootprint/results/paper/RESULTS.md):
 105 Indian sites, 204 US colocation sites and 21 EU countries. In December 2026 every running Indian site and the larger
 US sites were checked at the source, and the power plants' carbon and water were corrected ([`docs/methodology.md`](docs/methodology.md)).
-Load shifting was rebuilt on these data (tables 08e to 08h): its earlier figures below, a trade-off in India among them, no longer hold.
+Load shifting was rebuilt on these data (tables 08e to 08m): its earlier figures below, a trade-off in India among them, no longer hold.
 **The figures below are from the project's earlier rounds and are kept as a record; don't quote them.**
 
 ## Earlier Rounds

@@ -188,11 +188,12 @@ arithmetic: Germany's asks for electricity, PUE and WUE (water = WUE x electrici
 each site's emissions with its CUE, PUE and WUE (IT electricity = emissions / CUE). Inside the model a
 complete set of perfect reports leaves nothing by construction; what matters is how much the incomplete ones leave.
 
-### Would moving computing help? (`shifting.py`, tables 08e to 08h)
+### Would moving computing help? (`shifting.py`, tables 08e to 08m)
 
 Every month, the part of each site's computing that can move goes to the sites with the lowest burden per unit of computing that still have
 room (at most 90 % full). Burden is scarce water plus carbon, each over its average. Computing moves among an operator's own sites or, as
-an upper limit, among all sites of a country; it never leaves the country. India and the US; the EU publishes no site locations.
+an upper limit, among all sites of a country; it never leaves the country, and among sites of equal burden it stays where it is. India and
+the US; the EU publishes no site locations.
 
 **Nobody reports how much of a site's computing can move**, so the result is given per share that can. Published figures run from 7.5 % of
 all work (offline data processing at Meta) to 40 % of all jobs (jobs at Google that may take a day; both in Acun et al. 2023). In
@@ -203,20 +204,65 @@ colocation the customers own the servers (Ren and Islam 2014), so even an operat
 | India, own sites; all sites | −5.1 %; −6.6 % | 0.0 %; −0.5 % |
 | US, own sites; all sites | −5.0 %; −9.3 % | −0.9 %; −2.4 % |
 
+**Compared with what other studies steer by** (tables 08i and 08j: the same sites, months and limits; only what the rule looks at changes;
+own sites, 10 % can move). "Possible Indias" and "rises in" come from 600 possible sets of sites, whose use level, PUE and water differ
+within their ranges: the 5th to 95th percentile, and the share of the sets in which scarce water rises.
+
+| A rule that looks at | As in | India: scarce water; carbon | Possible Indias | Rises in | US: scarce water; carbon | Rises in |
+|---|---|---|---|---|---|---|
+| carbon | Sukprasert et al. 2024 | +8.2 %; −1.2 % | +5.4 to −1.2 % | 66 % | +4.1 %; −2.0 % | 99.5 % |
+| cooling water in litres (WUE) | what sites publish | +8.4 %; −0.6 % | +3.0 to −2.1 % | 32 % | +4.3 %; +0.1 % | 57 % |
+| litres, power plants included | Li et al. 2024 | −3.0 %; +0.2 % | +2.4 to −3.1 % | 36 % | −2.2 %; +0.1 % | 2 % |
+| litres and carbon | Attenni et al. 2025 | +0.9 %; −0.8 % | +1.8 to −1.5 % | 47 % | −1.3 %; −0.5 % | 70 % |
+| litres by the site's own yearly scarcity, and carbon | WaterWise (Jiang et al. 2025) | −2.1 %; +1.0 % | +0.4 to −2.3 % | 13 % | +2.3 %; −1.7 % | 22 % |
+| the power plants' scarce water and carbon, 29 to 71 | GreenDirector (Iglesias Blanco et al. 2026) | −3.5 %; −0.5 % | −0.1 to −3.7 % | 4 % | −3.3 %; −1.6 % | 0 % |
+| **scarce water where and when it is used, and carbon** | the idea of Talukder et al. 2026 | **−5.1 %; 0.0 %** | **−1.8 to −6.4 %** | **0 %** | **−5.0 %; −0.9 %** | **0 %** |
+
+These are the rules' signals on our sites, not the studies' own results: their systems also handle delays, prices and jobs.
+
+**The paper's rule with one part left out** (table 08i)
+
+| Left out or changed | India: scarce water; carbon | US: scarce water; carbon |
+|---|---|---|
+| nothing | −5.1 %; 0.0 % | −5.0 %; −0.9 % |
+| scarcity (plain litres) | +0.9 %; −0.8 % | −1.3 %; −0.5 % |
+| the power plants' water | −3.0 %; −0.6 % | −3.0 %; −1.4 % |
+| reservoir evaporation | −3.6 %; −0.4 % | −4.7 %; −1.0 % |
+| the months (one value a year) | −4.2 %; +0.8 % | −4.9 %; −0.4 % |
+| the cooling water | −4.6 %; +0.1 % | −5.0 %; −0.9 % |
+| carbon | −5.4 %; +0.9 % | −5.3 %; +0.7 % |
+| scarce water | +8.2 %; −1.2 % | +4.1 %; −2.0 % |
+
+- **Carbon and water needn't be traded against each other.** With the weights of the EU's environmental footprint (29 to 71) both fall: scarce
+  water by 4.3 % and carbon by 0.6 % in India, 4.4 % and 1.3 % in the US, and scarce water in every possible set of sites.
+- **Does it hold?** (table 08j) Yes for the paper's rule in every case: other readings of the grid and other years, other data choices, 1,000
+  redrawn lists of sites, each operator left out, 600 possible sets of sites. The saving lies between 1.4 and 6.4 % in India and between
+  2.8 and 5.5 % in the US. **Its size leans on the scarcity factor:** capped at 10 instead of 100, a limit that AWARE's authors considered
+  (Boulay et al. 2018), it is 2.4 % in India and 4.0 % in the US.
+- **Where the carbon rule doesn't harm water:** if the extra power comes from coal and gas plants alone, it lowers India's scarce water by 3 %
+  (in the US that rises by 1.9 %). If one national grid supplies India, it has nothing to choose by.
+- **There is about four times as much to gain for scarce water as for carbon.** If everything could move among all sites, India's scarce water
+  could fall by 60 % at most and its carbon by 14 %; in the US by 96 and 25 % (table 08i).
 - **It follows the seasons.** A kWh of computing in Noida costs 968 litres-equivalent of scarce water in May and 17 in September, in Chennai
-  96 in May and 406 in August (table 08f). Moving once for the whole year saves less water (4.2 %) and adds 0.8 % carbon.
-- **Moving for carbon alone backfires on water:** India's scarce water rises by 8.3 % for 1.2 % less carbon, that of the US by 4.1 % for 2.0 %.
+  96 in May and 406 in August (table 08f).
+- **Against the usual measures** (table 08l): moving 10 % saves as much of India's scarce water as a PUE lower by 0.10 at every site, which
+  would also cut carbon by 6.4 %. No water for cooling at all would save 20 %, and nothing once PUE rose by 0.41.
 - **No forecast is needed:** planned on last year's grid the saving is 4.8 % instead of 5.1 % (US 5.0 %).
 - **The extra power** may come only from the plants that follow demand. With coal and gas plants alone the saving is 4.5 % (US 4.2 %).
   For India these plants' average carbon agrees with CEA's official operating margin within 2 % (`tests/test_shifting.py`).
 - **Which plants supply the sites** decides how much is saved: 1.2 % if one national grid does, 5.8 % if each state's own plants do.
+- **Moving has a cost** of its own, the power for sending data. With 15 % more computing for every job that moves (the most that Attenni et
+  al. found) scarce water still falls by 4.7 %, but India's carbon rises by 0.9 % (US: −4.8 % and −0.1 %).
+- **No state is left much worse off** (table 08m). Telangana's scarce water rises by 9 %, that of all others falls. Steered by carbon, Uttar
+  Pradesh would carry 23 % more.
 - **Site reports add little.** With nothing reported a planner reaches 86 % of the best plan's saving in India and more than 98 % in the US
   (table 08h, 600 possible fleets as in the tests above). It never backfired.
 - **The simple rule is enough.** The Lyapunov controller of the earlier phase (below), which also watches each basin's water, saves 6.4 %
-  among all of India's sites against the rule's 6.6 %, the same in the US, and leaves the same water debt in the driest basins.
+  among all of India's sites against the rule's 6.6 %, whatever its own setting V, and the same in the US. It leaves the same water debt in
+  the driest basins.
 
 The rule equals the optimum of a linear programme and the controller module's own simple rule (`tests/test_shifting.py`). What it leaves
-out: the power and the time it takes to move data and work, contracts, and laws on where data may be kept.
+out: shifting within the day, the time it takes to move data and work, contracts, and laws on where data may be kept.
 
 ### Parameters (paper Table 2)
 
