@@ -169,6 +169,15 @@ def test_fuel_shares_add_up_again():
     assert _only(s, None) is s
 
 
+def test_the_highest_scarcity_factor(monkeypatch):
+    from dcfootprint.geo import join
+    months = {c: [0.5, 100.0] for c in join._CF_MONTHS}
+    basins = pd.DataFrame({"basin_id": [1, 2], "geometry": None, **months})
+    assert join.basin_monthly_cf(basins)["cf"].max() == 100
+    monkeypatch.setattr(join, "_cfg_params", lambda: {"scarcity": {"cap": 10}})
+    assert set(join.basin_monthly_cf(basins)["cf"]) == {0.5, 10.0}
+
+
 HAVE = all((_repo_root() / "data" / d).exists() for d in ("cea", "ember", "gem", "aware", "eia", "egrid"))
 
 

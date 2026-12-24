@@ -198,7 +198,9 @@ scarcity:
   # R9: AWARE CF = 100 is the CAP (maximum scarcity / arid-undefined), not a measured value. The account
   # multiplies it as given; validation/diagnostics.scarcity_cap_diagnostics counts the facility-months
   # and the share of scarcity-weighted water at the cap (reported with every account; India round 7:
-  # 373 of 852 facility-months). Alternative treatments are tested in the audit ablations.
+  # 373 of 852 facility-months). Alternative treatments are tested in the audit ablations. AWARE's authors also
+  # considered a cap of 10 and found it too influential (Boulay et al. 2018, Int J LCA 23:368-378): a lower number here caps
+  # every factor, on site and at the power plants (tables 10c, 10d and 08j).
   cap: 100
   cap_semantics: "100 = capped max scarcity; counted and reported by validation/diagnostics.scarcity_cap_diagnostics"
   drought_caveat: "AWARE = 12-month CLIMATOLOGY (no year) -> misses drought-year events (R10)"

@@ -91,6 +91,7 @@ VARIANTS = {
 
 # India's account again under other data choices: name -> changed settings. Each run builds the account from the raw files.
 _NO_OWN = {"water_onsite.wue_by_operator": {}}
+CAP = "highest scarcity factor 10 instead of 100"                    # AWARE's authors considered 10 (Boulay et al. 2018)
 DATA_CHOICES = {
     "the account": {},
     "no site uses water for cooling": {_INDIA + "tower_share": 0.0, **_NO_OWN},
@@ -102,6 +103,7 @@ DATA_CHOICES = {
     "plants of today instead of 2024": {"grid.gem_in_account_year": False},
     "electricity generated instead of sent out": {_INDIA + "net_per_gross": None},
     "carbon from Electricity Maps": {"grid.carbon_basis": "consumption"},
+    CAP: {"scarcity.cap": 10},
 }
 US_CHOICES = {
     "the account": {},
@@ -109,6 +111,7 @@ US_CHOICES = {
     "the list as published, without our corrections": {"region_config.US.site_checks_path": None},
     "salt water and impossible reports counted": {"water_grid.sea_cooled_within_km": None, "water_grid.reported_max_l_per_mwh": None},
     "no reservoir evaporation counted": {"water_grid.hydro_multiplier": 0.0},
+    CAP: {"scarcity.cap": 10},
 }
 
 
@@ -345,10 +348,10 @@ def moving_load(a: pd.DataFrame, region: str) -> dict[str, pd.DataFrame]:
     checks = M.controller(a, share).rename(index=lambda x: f"all sites, {x}")
     other = pd.concat([pd.DataFrame(cases).T, checks]).rename_axis("changed").reset_index()
 
-    three = {"own sites, 10%": M.by_rule(base, share, own), "all sites, 10%": M.by_rule(base, share, pool), "own sites, everything": M.by_rule(base, 1.0, own)}
-    rules = pd.concat([x.add_prefix(f"{k}: ") for k, x in three.items()], axis=1).rename_axis("a rule that looks at").reset_index()
+    ways = {f"{who}, {how}": M.by_rule(base, x, g) for how, x in (("10%", share), ("everything", 1.0)) for who, g in (("own sites", own), ("all sites", pool))}
+    rules = pd.concat([x.add_prefix(f"{k}: ") for k, x in ways.items()], axis=1).rename_axis("a rule that looks at").reset_index()
     grids = pd.concat([M.by_rule(v, share, own).stack() for k, v in f.items() if k != "the account"], axis=1)
-    hold = pd.DataFrame({"the account": three["own sites, 10%"].stack(), "other grids and years, lowest": grids.min(axis=1), "other grids and years, highest": grids.max(axis=1)})
+    hold = pd.DataFrame({"the account": ways["own sites, 10%"].stack(), "other grids and years, lowest": grids.min(axis=1), "other grids and years, highest": grids.max(axis=1)})
     weights = [{"region": region, "weight of scarce water": w, **{f"{who}: {k}": v for who, g in (("own sites", own), ("all sites", pool))
                 for k, v in list(M.move(base, share, g, water=w, carbon=1 - w).items())[:2]}} for w in np.linspace(0, 1, 11).round(1)]
 
