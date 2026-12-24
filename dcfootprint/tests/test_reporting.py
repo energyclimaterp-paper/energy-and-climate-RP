@@ -33,6 +33,12 @@ def test_reporting_everything_leaves_nothing(left):
     assert np.allclose(t[("scarce water", "silent", "nothing")], 1)
 
 
+def test_the_first_step_alone_gives_the_same_shares(left):
+    s, power, t = left
+    one = R.share_left(s, power, R.ranges(), error=0.0, truths=120, samples=500, steps=1)
+    assert set(one.columns.get_level_values("grid side")) == {"silent"} and one.equals(t[one.columns])
+
+
 def test_a_reporting_error_keeps_some_of_the_range():
     s, power = made_up(3)
     t = R.share_left(s, power, R.ranges(), error=0.10, truths=60, samples=400)

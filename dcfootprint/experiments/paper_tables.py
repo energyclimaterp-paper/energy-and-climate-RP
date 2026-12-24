@@ -56,6 +56,11 @@ USE_KNOWN = {"15 to 55 % (the paper's range)": [0.15, 0.55], "24 to 44 %": [0.24
 MARKET_MW = 1789
 OTHER_YEARS = (2022, 2023)
 
+# Do the findings hold? (table 10g) The shares that ratios and both totals leave, and the other grids and years. India's three readings
+# of the grid are inside the reporting test already, so there "own" only changes how the sites are weighted.
+LEFT = {f"{rep}, {o}": (o, "silent", rep) for o in ("carbon", "scarce water") for rep in ("ratios", "both totals")}
+OTHER_GRIDS = {"India": [{"own": "own state"}, {"own": "national grid"}, *({"year": y} for y in OTHER_YEARS)], "US": [{"year": 2023}]}
+
 # Load shifting: the share of the computing that can move. Nobody reports it; published figures run from 7.5 % of all work (Meta's
 # offline data processing) to 40 % of all jobs (Google's jobs that may take a day), both in Acun et al. 2023 (ASPLOS). 1 = everything,
 # as most studies of load shifting assume.
@@ -402,21 +407,69 @@ def account_under(changes: dict, region: str = "India") -> pd.DataFrame:
     return account(region)
 
 
-def data_choice(changes: dict, region: str = "India") -> tuple[dict, pd.Series]:
-    """The headline statements, and what every rule of load shifting saves, under other data choices."""
+def data_choice(changes: dict, region: str = "India") -> tuple[dict, pd.Series, np.ndarray]:
+    """The headline statements, what every rule of load shifting saves, and the findings, under other data choices."""
     a = account_under(changes, region)
     h, f = headlines(a), M.fleet(a)
     if region == "US":
         h.pop("four states' share")
         h = {"sites": a["facility_id"].nunique(), "IT MW": a.drop_duplicates("facility_id")["capacity_mw"].sum()} | h
-    return h, M.by_rule(f, MOVABLE[0], M.own_sites(f)).stack()
+    return h, M.by_rule(f, MOVABLE[0], M.own_sites(f)).stack(), quotients(findings(region, a, account_under(NO_REPORTS, region)))
+
+
+def sites_on(region: str, a: pd.DataFrame, own: str = "regional grid", year: int | None = None) -> tuple[pd.DataFrame, dict]:
+    """The sites with their burden on the grid `own`, with another year's grid if asked, and the power side for the reporting test."""
+    if region == "India":
+        grids = R.india_readings(a, year)
+    elif year is None:
+        return R.site_table(a)
+    else:                                                                # views() holds the year before the account's
+        grids = {own: M.views(a, region)["last year's grid"].groupby(level=0).sum()}
+    s, power = R.site_table(a, grids)
+    g = grids[own]
+    return s.assign(carbon=g["c"], scarce=s["onsite_s"] + g["s"] + g["s_h"]), power
+
+
+def findings(region: str, a: pd.DataFrame, silent: pd.DataFrame, **grid) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """What the paper says about the account `a` and, on `silent` (the account without any company's own figures), about reports.
+    Two tables with one row per site: a finding is the sum of its column in the first over the sum in the second."""
+    s, _ = sites_on(region, a, **grid)
+    big = s["mw"] >= 5
+    t = {"power plants' share of scarce water": (s["scarce"] - s["onsite_s"], s["scarce"]),
+         "sites of 5 MW or more: scarce water": (s["scarce"] * big, s["scarce"]), "sites of 5 MW or more: carbon": (s["carbon"] * big, s["carbon"])}
+    if region == "India":
+        t["four states' share"] = (s["scarce"] * s["state"].isin(FOUR_STATES), s["scarce"])
+    s, power = sites_on(region, silent, **grid)
+    with np.errstate(invalid="ignore"):                                  # where no site uses cooling water, its range is zero before and after
+        left = R.share_left(s, power, R.ranges(region=region), steps=1)
+    t |= {k: (left[v] * s[R.BURDEN[v[0]]], s[R.BURDEN[v[0]]]) for k, v in LEFT.items()}
+    return pd.DataFrame({k: x for k, (x, _) in t.items()}), pd.DataFrame({k: x for k, (_, x) in t.items()})
+
+
+def quotients(t: tuple[pd.DataFrame, pd.DataFrame], which=slice(None)) -> np.ndarray:
+    """The findings for some of the sites; a site may come more than once."""
+    return t[0].to_numpy()[which].sum(axis=0) / t[1].to_numpy()[which].sum(axis=0)
+
+
+def do_the_findings_hold(region: str, a: pd.DataFrame, silent: pd.DataFrame) -> pd.DataFrame:
+    """Each finding on the account, on other grids and years, for 1,000 redrawn lists of sites and with each operator left out."""
+    ids = a["facility_id"].unique()                                      # in the order of table 10, so the redrawn lists are the same
+    t = tuple(x.loc[ids] for x in findings(region, a, silent))
+    who, rng = a.drop_duplicates("facility_id")["operator"].to_numpy(), np.random.default_rng(3)
+    grids = np.array([quotients(findings(region, a, silent, **g)) for g in OTHER_GRIDS[region]])
+    redrawn = np.array([quotients(t, rng.choice(len(ids), len(ids))) for _ in range(1000)])
+    without = np.array([quotients(t, who != o) for o in pd.unique(who)])
+    return pd.DataFrame({"the account": quotients(t), "other grids and years, lowest": grids.min(axis=0), "other grids and years, highest": grids.max(axis=0),
+                         "redrawn lists, 5th percentile": np.quantile(redrawn, 0.05, axis=0), "redrawn lists, 95th percentile": np.quantile(redrawn, 0.95, axis=0),
+                         "one operator left out, lowest": without.min(axis=0), "one operator left out, highest": without.max(axis=0)},
+                        index=t[0].columns.rename("finding"))
 
 
 def sites_without_a_size(year: pd.DataFrame) -> pd.DataFrame:
     """The running sites that publish no size, as large as it takes to fill the market, each like the average MW of its state
-    (of all of India where the list has no other site in that state)."""
+    (of all of India where the list has no other site in that state). Two more rows are counted with a neighbour."""
     v = pd.read_csv(_repo_root() / settings.params()["region_config"]["India"]["facility_list"])
-    v = v[v["status"].eq("Operational") & v["capacity_mw"].isna()].reset_index(drop=True)
+    v = v[v["check"].eq("no size published")].reset_index(drop=True)
     cols = ["carbon_tco2", "water_scarcity_onsite_l_eq", "water_scarcity_grid_l_eq"]
     per_mw = lambda t: t[cols].sum() / t["capacity_mw"].sum()
     by_state = {k: per_mw(t) for k, t in year.groupby("state")}
@@ -527,8 +580,7 @@ def report_variants(results: list[dict]) -> pd.DataFrame:
 def use_known(results: list[dict]) -> pd.DataFrame:
     """How much ratios and totals leave when the use level is known better and better (each case against its own start)."""
     keys = [(region, width) for region in ("India", "US") for width in USE_KNOWN]
-    want = {f"{rep}, {o}": (o, "silent", rep) for o in ("carbon", "scarce water") for rep in ("ratios", "both totals")}
-    return pd.DataFrame([{"region": region, "use level known to lie at": width} | {k: float(x["left"][v]) for k, v in want.items()}
+    return pd.DataFrame([{"region": region, "use level known to lie at": width} | {k: float(x["left"][v]) for k, v in LEFT.items()}
                          for (region, width), x in zip(keys, results)])
 
 
@@ -573,6 +625,7 @@ def main() -> None:
             "check": [("check",), ("measured",)],
             "towers": [("account_under", DATA_CHOICES["cooling towers at every site"])],
             "headlines": [("headline_variants", india, grids)],
+            "hold": [("do_the_findings_hold", "India", india, silent), ("do_the_findings_hold", "US", accounts["US"], us_silent)],
             "choices": [("data_choice", c) for c in DATA_CHOICES.values()],
             "us_choices": [("data_choice", c, "US") for c in US_CHOICES.values()],
             "variants": [("reporting", "India", silent, *v, False) for v in VARIANTS.values()],
@@ -582,11 +635,13 @@ def main() -> None:
         flat = iter(pool.map(_run, [j for group in jobs.values() for j in group]))
         done = {name: [next(flat) for _ in group] for name, group in jobs.items()}
     in_, us = done["tests"]
-    choices, us_choices = (pd.DataFrame([h for h, _ in done[k]], index=list(names)) for k, names in (("choices", DATA_CHOICES), ("us_choices", US_CHOICES)))
+    choices, us_choices = (pd.DataFrame([h for h, *_ in done[k]], index=list(names)) for k, names in (("choices", DATA_CHOICES), ("us_choices", US_CHOICES)))
     regions = lambda part, of="moving": pd.concat([x[part] for x in done[of]])
     leading = lambda t, *names: t.set_index([*names]).reset_index()                       # these columns first
-    hold = [do_the_rules_hold(m, w, [r for _, r in done[k]]).assign(region=region)
+    hold = [do_the_rules_hold(m, w, [r for _, r, _ in done[k]]).assign(region=region)
             for region, m, w, k in zip(("India", "US"), done["moving"], done["must"], ("choices", "us_choices"))]
+    held = [t.assign(**{f"other data choices, {which}": of([x for *_, x in done[k]], axis=0) for which, of in (("lowest", np.min), ("highest", np.max))}, region=region)
+            for region, t, k in zip(("India", "US"), done["hold"], ("choices", "us_choices"))]
 
     right = pd.concat({"India": in_["sites"], "US": us["sites"]}, names=["region"])
     right.columns = [f"{what}, {side}" for side, what in right.columns]
@@ -626,6 +681,7 @@ def main() -> None:
         "10f_how_well_must_the_use_level_be_known": use_known(done["use"]),
         "10c_data_choices": choices.rename_axis("changed").reset_index(),
         "10d_data_choices_us": us_choices.rename_axis("changed").reset_index(),
+        "10g_do_the_findings_hold": leading(pd.concat(held).reset_index(), "region", "finding"),
         "10e_if_contracts_count": R.if_contracts_count(R.ranges(region="India"), settings.params()["grid"]["contract_share_band"]).reset_index(),
     }
     write(tables, accounts)

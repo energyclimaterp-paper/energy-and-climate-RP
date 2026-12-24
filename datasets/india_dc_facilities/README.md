@@ -19,7 +19,8 @@ Every running site was compared with its operator's page, a filing or, where nei
 | size and kind of power confirmed | 50 |
 | corrected (size, kind of power, city or status); ten of them turned out not to run | 61 |
 | new sites | 4 |
-| running, but no size found (two of them are counted within a neighbouring row) | 27 |
+| running, but no size found | 25 |
+| running, and counted within a neighbouring row | 2 |
 | not running (being built, announced or uncertain), not checked again | 56 |
 
 **105 running sites have a size, 1,264 MW of IT power in all.** A market survey counts 1,789 MW in the seven largest
@@ -36,7 +37,7 @@ Sify, AdaniConneX, Iron Mountain, Anant Raj), its sites add up to it within 2 %;
 | `status` | Operational, Under-construction, Announced or Uncertain |
 | `capacity_mw`, `capacity_basis` | running capacity, and what it is: `operational_IT` or `operational_total` (total facility power, which the code divides by the PUE) |
 | `printed_mw` | the figure as printed at the source, where it differs from `capacity_mw` |
-| `check`, `checked_on`, `check_source_url`, `check_note` | result of the check (match, corrected, new, no size), date, source and what it says |
+| `check`, `checked_on`, `check_source_url`, `check_note` | result of the check (match, corrected, new, no size published, counted with a neighbour), date, source and what it says |
 | `source_url`, `notes`, `area_sqft`, `confidence` | from the first version |
 
 ## Limits

@@ -180,10 +180,14 @@ which power plants supply a site, because that is then most of what is left. Rep
 (a use level known to lie at 24 to 44 %, busy sites much more efficient, reports off by 10 %) ratios still leave 98 % of the
 carbon range and both totals 73 % (table 10b, last row).
 
-**Totals and shares** (table 10) are also worked out with the fuel mix and station emissions of 2022 and 2023, and with the 27
+**Totals and shares** (table 10) are also worked out with the fuel mix and station emissions of 2022 and 2023, and with the 25
 running sites that publish no size: as large as it takes to reach the 1,789 MW a market survey counts, each like the average
 MW of its state. India's carbon would then be 5.9 instead of 4.2 Mt. The share of the four largest
-states falls from 83 to 76 %; the other shares move by three points or less.
+states falls from 83 to 75 %; the other shares move by about three points or less.
+
+**The same checks for every part** (tables 08j and 10g). What the paper says about the account and about reports, and what each rule of
+load shifting saves, is worked out again on other grids and years, under other data choices, for 1,000 redrawn lists of sites and with each
+operator left out, for India and the US.
 
 **Would it change a decision?** `right_sites` ranks sites as an official would with the same reports. It counts how many of
 the ten heaviest are found and how much of their burden the ten chosen sites carry (`reached`), for scarce water and for

@@ -163,11 +163,12 @@ def _known(rep: str, U, P, W, u, p, w, r, err):
 
 
 def share_left(sites: pd.DataFrame, power: dict, r: dict, error: float = 0.05, truths: int = 250, samples: int = 600,
-               seed: int = 1) -> pd.DataFrame:
+               seed: int = 1, steps: int = len(GRID_SIDE)) -> pd.DataFrame:
     """Per site: the 5-95 % range of each outcome after a report, as a share of the range before it.
     Columns (outcome, grid side, report). `error` = a report's own 95 % error (0.05 = +-5 %). Sites with the
     same make-up (same city or grid, basin and type) share one run; every make-up has its own random draws.
-    r may also hold "size" (factors by which a listed size can be off) or "link" (correlation of use and PUE)."""
+    r may also hold "size" (factors by which a listed size can be off) or "link" (correlation of use and PUE).
+    `steps` = how many steps of the grid side to go through (1 = only while it is silent, which is four times as fast)."""
     G = power["c"].shape[1]
     unit = np.column_stack([sites["onsite"], sites["onsite_s"], *(power[k] for k in ("c", "l", "l_h", "s", "s_h"))]) / sites["mwh"].to_numpy(float)[:, None]
     kinds = pd.Series([tuple(np.round(x, 9)) for x in unit], index=sites.index)
@@ -201,17 +202,17 @@ def share_left(sites: pd.DataFrame, power: dict, r: dict, error: float = 0.05, t
         before = {k: _width(v, known["nothing"][3]).mean() for k, v in outcomes(U, P, W, E, H, g).items()}
         sides = {"silent": (E, H, g), "supplying plants": (E, H, gt), "plants' water use": (e, H, gt), "reservoir rule": (e, h, gt)}
         row = {}
-        for side, grid in sides.items():
+        for side in GRID_SIDE[:steps]:
             for rep in REPORTS:
                 u_, p_, w_, wt = known[rep]
                 if wt is not None:
                     keep = wt.sum(axis=1) > 0
-                for k, v in outcomes(u_, p_, w_, *grid, side).items():
+                for k, v in outcomes(u_, p_, w_, *sides[side], side).items():
                     v = np.broadcast_to(v, (J, N))
                     row[(k, side, rep)] = (_width(v) if wt is None else _width(v[keep], wt[keep])).mean() / before[k]
         for rep in REPORTS:
-            row |= {("on-site water", s, rep): row[("on-site water", "silent", rep)] for s in GRID_SIDE[1:]}
-            row |= {("carbon", s, rep): row[("carbon", "supplying plants", rep)] for s in GRID_SIDE[2:]}
+            row |= {("on-site water", s, rep): row[("on-site water", "silent", rep)] for s in GRID_SIDE[1:steps]}
+            row |= {("carbon", s, rep): row[("carbon", "supplying plants", rep)] for s in GRID_SIDE[2:steps]}
         out[kind] = row
     t = pd.DataFrame([out[k] for k in kinds], index=sites.index)
     t.columns = pd.MultiIndex.from_tuples(t.columns, names=["outcome", "grid side", "report"])
