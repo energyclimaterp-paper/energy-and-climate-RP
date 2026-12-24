@@ -1,29 +1,31 @@
 region,changed,scarce water saved %,carbon saved %,litres saved %,"scarce water saved, million m3-eq","highest water debt of a basin, m3"
 India,as in the table above,5.07396,0.0364285,-0.265114,35.127,
-India,power really from the own state,5.83034,-0.159786,0.409844,31.5589,
+India,power really from the own state,5.82837,-0.300674,0.25793,31.5482,
 India,power really from the national grid,1.22174,0,-0.0250487,9.28397,
 India,the extra power comes from coal and gas plants alone,4.44765,-0.0208848,0.0699187,25.2646,
 India,planned on last year's grid,4.78493,0.250158,-0.865285,33.1261,
-India,moved once for the whole year,4.19609,-0.788593,1.06632,29.0495,
-India,moved for scarce water alone,5.38125,-0.869572,0.36221,37.2544,
-India,moved for carbon alone,-8.27967,1.24377,-1.48529,-57.3202,
+India,moving costs 15% more computing,4.67257,-0.851068,-1.23516,32.3482,
+India,every job that moves is computed twice,2.39804,-5.88022,-6.73209,16.6017,
 India,every site runs at 15%,5.0755,0.0603994,-0.369039,15.9717,
 India,every site runs at 55%,4.95695,-0.0236213,-0.16687,57.195,
 India,sites may fill up to 80%,5.07076,0.0344409,-0.241105,35.1049,
 India,sites may fill up to 100%,5.07721,0.0381473,-0.289336,35.1496,
 India,"all sites, the simple rule",6.57,0.5,,,312612
-India,"all sites, the Lyapunov controller",6.4,0.48,,,312612
+India,"all sites, the Lyapunov controller, V = 0.01",6.4,0.48,,,312612
+India,"all sites, the Lyapunov controller, V = 1",6.4,0.48,,,312612
+India,"all sites, the Lyapunov controller, V = 100",6.43,0.6,,,312612
 India,"all sites, a perfect plan",6.57,0.5,,,312612
 US,as in the table above,5.01916,0.864861,1.27086,37.4422,
 US,the extra power comes from coal and gas plants alone,4.19615,0.780436,0.640944,24.6586,
 US,planned on last year's grid,5.01078,0.809364,1.10602,37.3797,
-US,moved once for the whole year,4.93234,0.381089,1.15759,36.7945,
-US,moved for scarce water alone,5.28326,-0.652411,1.94064,39.4123,
-US,moved for carbon alone,-4.07776,2.04487,-1.02104,-30.4195,
+US,moving costs 15% more computing,4.85362,0.142489,0.608144,36.2073,
+US,every job that moves is computed twice,3.91555,-3.95095,-3.14722,29.2094,
 US,every site runs at 15%,5.05352,0.942922,1.2393,17.1357,
 US,every site runs at 55%,4.99543,0.720811,1.33511,62.1086,
 US,sites may fill up to 80%,5.01242,0.835565,1.29188,37.3919,
 US,sites may fill up to 100%,5.02661,0.891968,1.25401,37.4977,
 US,"all sites, the simple rule",9.27,2.39,,,314402
-US,"all sites, the Lyapunov controller",9.27,2.39,,,314402
+US,"all sites, the Lyapunov controller, V = 0.01",9.27,2.39,,,314402
+US,"all sites, the Lyapunov controller, V = 1",9.27,2.39,,,314402
+US,"all sites, the Lyapunov controller, V = 100",9.27,2.39,,,314402
 US,"all sites, a perfect plan",9.27,2.39,,,314402

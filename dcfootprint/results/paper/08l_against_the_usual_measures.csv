@@ -1,0 +1,15 @@
+region,measure,scarce water saved %,carbon saved %
+India,10% of the computing moves among own sites,5.07396,0.0364285
+India,PUE lower by 0.10 at every site,5.07396,6.41388
+India,PUE at most 1.5 at every site,5.50093,6.4486
+India,PUE at most 1.3 at every site,15.2242,18.6797
+India,cooling water at most 1.3 L per kWh at every site,0.793298,0
+India,"no water for cooling, PUE unchanged",20.444,0
+India,"no water for cooling, PUE higher by 0.41",2.22045e-14,-25.8428
+US,10% of the computing moves among own sites,5.01916,0.864861
+US,PUE lower by 0.09 at every site,5.01916,5.76816
+US,PUE at most 1.5 at every site,5.43843,6.25
+US,PUE at most 1.3 at every site,16.3153,18.75
+US,cooling water at most 1.3 L per kWh at every site,0,0
+US,"no water for cooling, PUE unchanged",12.9851,0
+US,"no water for cooling, PUE higher by 0.24",1.11022e-14,-14.9228

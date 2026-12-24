@@ -1,21 +1,21 @@
 region,who shares,a planner knows,scarce water saved %,5th percentile,95th percentile,draws in which it backfires,share of the best plan
-India,own sites,nothing,4.04897,1.08568,6.04048,0,0.857542
+India,own sites,nothing,4.04283,1.10952,6.04685,0,0.856242
 India,own sites,ratios,4.35896,1.51675,6.31184,0,0.923197
 India,own sites,both totals,4.22541,1.28924,6.24258,0,0.894912
-India,own sites,grid side,4.35438,1.25304,6.75169,0,0.922225
+India,own sites,grid side,4.3455,1.25279,6.7223,0,0.920345
 India,own sites,ratios and grid side,4.7216,1.85985,7.02967,0,1
-India,one pool,nothing,5.21643,1.58226,7.42976,0,0.857204
+India,one pool,nothing,5.21546,1.57218,7.41527,0,0.857045
 India,one pool,ratios,5.6315,2.2775,7.76905,0,0.925413
 India,one pool,both totals,5.35096,1.79717,7.54311,0,0.879313
-India,one pool,grid side,5.62167,1.62658,8.51981,0,0.923798
+India,one pool,grid side,5.62059,1.6364,8.50977,0,0.92362
 India,one pool,ratios and grid side,6.08539,2.7078,8.63444,0,1
-US,own sites,nothing,4.96586,4.46026,5.41304,0,0.984796
+US,own sites,nothing,4.96569,4.45263,5.41718,0,0.984763
 US,own sites,ratios,5.02951,4.53412,5.46793,0,0.997419
 US,own sites,both totals,5.00927,4.50715,5.43687,0,0.993404
-US,own sites,grid side,4.97605,4.48871,5.43251,0,0.986817
+US,own sites,grid side,4.9757,4.49053,5.43072,0,0.986747
 US,own sites,ratios and grid side,5.04253,4.57271,5.47955,0,1
-US,one pool,nothing,9.66654,9.58903,9.72895,0,0.997189
+US,one pool,nothing,9.66653,9.5912,9.73012,0,0.997188
 US,one pool,ratios,9.69022,9.6209,9.74699,0,0.999631
 US,one pool,both totals,9.68134,9.61268,9.74119,0,0.998716
-US,one pool,grid side,9.67005,9.60833,9.72978,0,0.997551
+US,one pool,grid side,9.67001,9.60739,9.73078,0,0.997547
 US,one pool,ratios and grid side,9.69379,9.63572,9.74806,0,1

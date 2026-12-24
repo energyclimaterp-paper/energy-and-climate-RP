@@ -2,12 +2,16 @@ region,who shares,share that can move,scarce water saved %,carbon saved %,litres
 India,an operator's own sites,0.1,5.07396,0.0364285,-0.265114,35.127
 India,an operator's own sites,0.2,10.0381,0.0212247,-0.422359,69.4936
 India,an operator's own sites,0.4,19.552,-0.216734,-0.438187,135.359
+India,an operator's own sites,1,45.8778,-2.13466,2.22162,317.612
 India,all sites (upper limit),0.1,6.5715,0.499103,-0.599441,45.4945
 India,all sites (upper limit),0.2,12.8805,0.768776,-1.08451,89.172
 India,all sites (upper limit),0.4,25.0104,0.572326,-1.05904,173.147
+India,all sites (upper limit),1,58.4114,-2.35886,4.0743,404.383
 US,an operator's own sites,0.1,5.01916,0.864861,1.27086,37.4422
 US,an operator's own sites,0.2,9.99713,1.55802,2.63287,74.5771
 US,an operator's own sites,0.4,19.9958,2.44508,5.81509,149.166
+US,an operator's own sites,1,42.4762,4.21833,13.7314,316.866
 US,all sites (upper limit),0.1,9.26907,2.38981,1.90967,69.1459
 US,all sites (upper limit),0.2,18.5241,4.27282,5.18425,138.187
 US,all sites (upper limit),0.4,37.2071,6.83183,13.3198,277.559
+US,all sites (upper limit),1,91.1161,6.15414,38.6305,679.713
