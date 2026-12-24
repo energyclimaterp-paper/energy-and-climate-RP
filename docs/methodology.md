@@ -248,7 +248,7 @@ These are the rules' signals on our sites, not the studies' own results: their s
 - **Against the usual measures** (table 08l): moving 10 % saves as much of India's scarce water as a PUE lower by 0.10 at every site, which
   would also cut carbon by 6.4 %. No water for cooling at all would save 20 %, and nothing once PUE rose by 0.41.
 - **No forecast is needed:** planned on last year's grid the saving is 4.8 % instead of 5.1 % (US 5.0 %).
-- **The extra power** may come only from the plants that follow demand. With coal and gas plants alone the saving is 4.5 % (US 4.2 %).
+- **The extra power** may come only from the plants that follow demand. With coal and gas plants alone the saving is 4.4 % (US 4.2 %).
   For India these plants' average carbon agrees with CEA's official operating margin within 2 % (`tests/test_shifting.py`).
 - **Which plants supply the sites** decides how much is saved: 1.2 % if one national grid does, 5.8 % if each state's own plants do.
 - **Moving has a cost** of its own, the power for sending data. With 15 % more computing for every job that moves (the most that Attenni et
