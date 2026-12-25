@@ -15,3 +15,7 @@ US,all sites (upper limit),0.1,9.26907,2.38981,1.90967,69.1459
 US,all sites (upper limit),0.2,18.5241,4.27282,5.18425,138.187
 US,all sites (upper limit),0.4,37.2071,6.83183,13.3198,277.559
 US,all sites (upper limit),1,91.1161,6.15414,38.6305,679.713
+EU,all countries (upper limit),0.1,6.13504,8.01331,-4.37896,7.88852
+EU,all countries (upper limit),0.2,12.7126,15.2879,-6.00119,16.3461
+EU,all countries (upper limit),0.4,22.713,29.3891,-7.92822,29.2048
+EU,all countries (upper limit),1,40.7054,74.0564,-18.5994,52.3396

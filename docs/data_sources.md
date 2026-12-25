@@ -37,7 +37,8 @@ EIA's water types (the sea-cooling rule), Epoch AI (sizes of US AI campuses).
 
 **One table only:** load shifting (08g) reads AWARE's intermediate variables, the water
 left in each basin and month, for the controller it is compared with; the published scarcity factors follow from them within 0.5 % in all
-112,872 basin-months. It also reads the 2023 files of EIA-923 and of the cooling water, for a plan made on last year's grid.
+112,872 basin-months. It also reads the 2023 files of EIA-923 and of the cooling water, for a plan made on last year's grid, and the
+Central Ground Water Board's assessment of 2024 (below), for a plan in which sites above over-used groundwater take no computing.
 
 ## Only in the project's earlier phase
 
@@ -46,7 +47,7 @@ The controller for load shifting, siting for 2030 and 2050, forecasting and the 
 | Dataset | Used for | Source |
 |---|---|---|
 | Global Datacenter Atlas | one point per Indian city, replaced by a point per site | https://github.com/Ringmast4r/Global-Data-Center-Map |
-| CGWB groundwater resources, 2024 | stage of groundwater extraction | https://cgwb.gov.in/cgwbpnm/publication-detail/1326 |
+| CGWB groundwater resources, 2024 | stage of groundwater extraction (now also table 08g) | https://cgwb.gov.in/cgwbpnm/publication-detail/1326 |
 | CEA National Electricity Plan 2022–32 | India's grid carbon in 2030 and 2050 | https://mnre.gov.in/static/uploads/2025/07/a69f4cf1b3e24624e356ccad19af44f2.pdf (CEA's own page no longer opens) |
 | NREL Cambium 2022 | US grid carbon in 2030 and 2050 | https://doi.org/10.2172/1915250 |
 | EU Reference Scenario 2020 | EU grid carbon in 2030 and 2050 | https://doi.org/10.2833/35750 |

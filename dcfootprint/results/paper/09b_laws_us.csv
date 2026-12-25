@@ -1,6 +1,9 @@
 rule,limit_mw,limit_basis,sites,carbon,onsite,scarce,scarce_grid_settled,scarce_public,right_sites,reached,right_sites_grid_settled,asks_contract_share
 Karnataka's incentives 2026-31,0,IT,204,0.0568589,0.51897,0.0608018,0.258542,0,0.877317,0.982613,0.8856,no
 "NITI Aayog framework, if a state adopts it",0,IT,204,0.901234,0.94942,0.469801,0.934031,0,0.945533,0.996491,1,yes
+"India's electricity statistics (Central Electricity Authority, Format 21)",0.5,total,203,0.900948,0.106134,0.389574,0.732903,0,0.926617,0.994152,0.94805,yes
+"India's environmental statement (Environment Rules 1986, Form V)",0,IT,204,0.113284,0.949431,0.195319,0.430353,0,0.894417,0.986941,0.90655,no
+"India, both returns side by side",0.5,total,203,0.901167,0.94942,0.4698,0.934029,0,0.945533,0.996491,1,yes
 California AB 1577,10,total,111,0.82679,0.110972,0.36447,0.697453,0,0.926917,0.994245,0.9485,no
 California AB 2619,0,IT,204,0.113284,0.949431,0.195319,0.430353,0,0.894417,0.986941,0.90655,no
 "California, both laws",10,total,111,0.836514,0.949416,0.450454,0.89774,0,0.945533,0.996491,1,no

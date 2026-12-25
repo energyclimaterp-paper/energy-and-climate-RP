@@ -200,15 +200,18 @@ share of fossil plants, while the account takes the whole regional grid.
 `laws` applies each rule in [`config/laws.csv`](../dcfootprint/config/laws.csv) to a list of sites, each with its size
 limit on the power it counts (IT power, or the whole building's: Germany and California). Two rules give the totals only by
 arithmetic: Germany's asks for electricity, PUE and WUE (water = WUE x electricity / PUE), and NITI Aayog's framework for
-each site's emissions with its CUE, PUE and WUE (IT electricity = emissions / CUE). Inside the model a
-complete set of perfect reports leaves nothing by construction; what matters is how much the incomplete ones leave.
+each site's emissions with its CUE, PUE and WUE (IT electricity = emissions / CUE). Two rules are general and weren't made for
+data centres: India's electricity authority asks every user of 0.5 MW or more for its yearly electricity, in confidence, and its
+pollution boards ask permit holders for their yearly water. They stand in the file one by one and side by side, like California's two
+laws. That the first covers data centres is our reading of its text. If the two offices shared their files, they would know as much
+as New Jersey's authority; the public would learn nothing. Inside the model a complete set of perfect reports leaves nothing by construction; what matters is how much the incomplete ones leave.
 
-### Would moving computing help? (`shifting.py`, tables 08e to 08m)
+### Would moving computing help? (`shifting.py`, tables 08e to 08o)
 
 Every month, the part of each site's computing that can move goes to the sites with the lowest burden per unit of computing that still have
-room (at most 90 % full). Burden is scarce water plus carbon, each over its average. Computing moves among an operator's own sites or, as
+room (at most 90 % full; Zheng et al. 2020 let servers fill up to between 65 and 90 %). Burden is scarce water plus carbon, each over its average. Computing moves among an operator's own sites or, as
 an upper limit, among all sites of a country; it never leaves the country, and among sites of equal burden it stays where it is. India and
-the US; the EU publishes no site locations.
+the US. The EU's reports name no sites, so there it moves between whole countries, as if one company ran them all: an upper limit too.
 
 **Nobody reports how much of a site's computing can move**, so the result is given per share that can. Published figures run from 7.5 % of
 all work (offline data processing at Meta) to 40 % of all jobs (jobs at Google that may take a day; both in Acun et al. 2023). In
@@ -218,6 +221,13 @@ colocation the customers own the servers (Ren and Islam 2014), so even an operat
 |---|---|---|
 | India, own sites; all sites | −5.1 %; −6.6 % | 0.0 %; −0.5 % |
 | US, own sites; all sites | −5.0 %; −9.3 % | −0.9 %; −2.4 % |
+| EU, all countries (upper limit) | −6.1 % | −8.0 % |
+
+**Where it goes** (table 08n by operator and month, 08o by site). The result is a plan by the month for sites that exist: which of an
+operator's cities should take the computing that can move. STT GDC India, for example, would send it to Mumbai and Hyderabad in January,
+to Pune from February to April, to Chennai in May, to Mumbai in June and July, to Noida and Delhi in August and September, mostly to
+Kolkata in October, and to Chennai in November and December. The plan doesn't steer single requests, says nothing about where to build,
+and leaves out what moving costs. Nine of the 17 Indian operators have sites in more than one city; for the others nothing changes.
 
 **Compared with what other studies steer by** (tables 08i and 08j: the same sites, months and limits; only what the rule looks at changes;
 own sites, 10 % can move). "Possible Indias" and "rises in" come from 600 possible sets of sites, whose use level, PUE and water differ
@@ -262,6 +272,16 @@ These are the rules' signals on our sites, not the studies' own results: their s
   96 in May and 406 in August (table 08f).
 - **Against the usual measures** (table 08l): moving 10 % saves as much of India's scarce water as a PUE lower by 0.10 at every site, which
   would also cut carbon by 6.4 %. No water for cooling at all would save 20 %, and nothing once PUE rose by 0.41.
+- **If a site may take less** (table 08g). Filled up to 65 instead of 90 %, the lower limit of Zheng et al. (2020), the sites save nearly as much.
+  A site's contracts for power, cooling and network may allow less. We found no figure for that, so three limits stand side by side: with at
+  most 50, 25 or 10 % on top of what a site runs itself, the saving is 4.9, 4.7 and 4.3 % in India and 5.0, 4.7 and 3.8 % in the US.
+- **Groundwater** (table 08g). India's guidelines allow existing industries no increase of groundwater use where it is over-used. If the 26
+  sites above such groundwater take no computing, the saving is 4.9 %, and the same if all 45 sites above groundwater that is 70 % used or
+  more take none (India's carbon rises by 0.1 and 0.4 %). The class is the district's or, where the data have no district table (Uttar
+  Pradesh among them), the state's. A site above such groundwater doesn't necessarily draw from it.
+- **Between the EU's countries** (tables 08e, 08i, 08n) both fall. Steered by carbon alone, scarce water falls by 1.0 % instead of 6.1 %.
+  The computing would go to France, and from June to October to Finland, Sweden and Denmark. Greece, Hungary and Malta (0.1 % of the power)
+  report more electricity than their IT power can use; they can give computing but take none.
 - **No forecast is needed:** planned on last year's grid the saving is 4.8 % instead of 5.1 % (US 5.0 %).
 - **The extra power** may come only from the plants that follow demand. With coal and gas plants alone the saving is 4.4 % (US 4.2 %).
   For India these plants' average carbon agrees with CEA's official operating margin within 2 % (`tests/test_shifting.py`).

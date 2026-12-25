@@ -276,6 +276,10 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | US | all sites (upper limit) | 0.2 | 18.5 | 4.27 | 5.18 | 138 |
 | US | all sites (upper limit) | 0.4 | 37.2 | 6.83 | 13.3 | 278 |
 | US | all sites (upper limit) | 1 | 91.1 | 6.15 | 38.6 | 680 |
+| EU | all countries (upper limit) | 0.1 | 6.14 | 8.01 | -4.38 | 7.89 |
+| EU | all countries (upper limit) | 0.2 | 12.7 | 15.3 | -6 | 16.3 |
+| EU | all countries (upper limit) | 0.4 | 22.7 | 29.4 | -7.93 | 29.2 |
+| EU | all countries (upper limit) | 1 | 40.7 | 74.1 | -18.6 | 52.3 |
 
 ## 08f_moving_load_by_month
 
@@ -309,8 +313,14 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | India | every job that moves is computed twice | 2.4 | -5.88 | -6.73 | 16.6 |  |
 | India | every site runs at 15% | 5.08 | 0.0604 | -0.369 | 16 |  |
 | India | every site runs at 55% | 4.96 | -0.0236 | -0.167 | 57.2 |  |
+| India | sites may fill up to 65% | 5.04 | 0.0199 | -0.212 | 34.9 |  |
 | India | sites may fill up to 80% | 5.07 | 0.0344 | -0.241 | 35.1 |  |
 | India | sites may fill up to 100% | 5.08 | 0.0381 | -0.289 | 35.1 |  |
+| India | no site takes more than 50% on top of its own | 4.91 | -0.0422 | -0.134 | 34 |  |
+| India | no site takes more than 25% on top of its own | 4.73 | -0.143 | 0.0799 | 32.8 |  |
+| India | no site takes more than 10% on top of its own | 4.35 | -0.316 | 0.408 | 30.1 |  |
+| India | the 26 sites above over-used groundwater take none | 4.94 | -0.111 | -0.354 | 34.2 |  |
+| India | the 45 sites above groundwater that is 70% used or more take none | 4.94 | -0.39 | 0.626 | 34.2 |  |
 | India | all sites, the simple rule | 6.57 | 0.5 |  |  | 312,612 |
 | India | all sites, the Lyapunov controller, V = 0.01 | 6.4 | 0.48 |  |  | 312,612 |
 | India | all sites, the Lyapunov controller, V = 1 | 6.4 | 0.48 |  |  | 312,612 |
@@ -323,8 +333,12 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | US | every job that moves is computed twice | 3.92 | -3.95 | -3.15 | 29.2 |  |
 | US | every site runs at 15% | 5.05 | 0.943 | 1.24 | 17.1 |  |
 | US | every site runs at 55% | 5 | 0.721 | 1.34 | 62.1 |  |
+| US | sites may fill up to 65% | 5 | 0.792 | 1.32 | 37.3 |  |
 | US | sites may fill up to 80% | 5.01 | 0.836 | 1.29 | 37.4 |  |
 | US | sites may fill up to 100% | 5.03 | 0.892 | 1.25 | 37.5 |  |
+| US | no site takes more than 50% on top of its own | 5 | 0.659 | 1.38 | 37.3 |  |
+| US | no site takes more than 25% on top of its own | 4.69 | 0.479 | 1.55 | 35 |  |
+| US | no site takes more than 10% on top of its own | 3.85 | 0.205 | 1.19 | 28.7 |  |
 | US | all sites, the simple rule | 9.27 | 2.39 |  |  | 314,402 |
 | US | all sites, the Lyapunov controller, V = 0.01 | 9.27 | 2.39 |  |  | 314,402 |
 | US | all sites, the Lyapunov controller, V = 1 | 9.27 | 2.39 |  |  | 314,402 |
@@ -388,6 +402,20 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | US | without reservoir evaporation | 4.68 | 0.985 | 1.15 | 8.38 | 2.81 | 1.34 | 41.1 | 4.2 | 14.3 | 86 | 7.77 | 39.1 |
 | US | scarce water and carbon, weighted 29 to 71 | 4.38 | 1.29 | -0.394 | 8.87 | 2.65 | 0.518 | 36.6 | 8.41 | 1.46 | 77.5 | 15.2 | 15.2 |
 | US | scarce water and carbon, weighted 10 to 90 | 2.43 | 1.71 | -1.32 | 6.6 | 3.3 | -0.747 | 19.8 | 12 | -12.7 | 49.9 | 21.4 | -6.37 |
+| EU | scarce water and carbon (the paper's rule) |  |  |  | 6.14 | 8.01 | -4.38 |  |  |  | 40.7 | 74.1 | -18.6 |
+| EU | carbon |  |  |  | 1 | 8.51 | -8.94 |  |  |  | 3.82 | 82.3 | -32.1 |
+| EU | cooling water in litres (WUE) |  |  |  | 3.7 | 6.13 | -4.11 |  |  |  | 8.91 | 65.4 | -36.8 |
+| EU | litres |  |  |  | 8.27 | 2.44 | 6.64 |  |  |  | 36.3 | -34.7 | 35.9 |
+| EU | litres and carbon |  |  |  | 8.02 | 4.03 | 5.75 |  |  |  | 19.1 | 73 | -3.9 |
+| EU | litres by the site's own yearly scarcity, and carbon |  |  |  | 6.2 | 6.74 | -0.973 |  |  |  | 22.6 | 77.2 | -17.5 |
+| EU | the power plants' scarce water and carbon, 29 to 71 |  |  |  | 5.64 | 8.17 | -5.2 |  |  |  | 16.1 | 81.5 | -25.6 |
+| EU | scarce water |  |  |  | 8.63 | -2.09 | 5.74 |  |  |  | 67.6 | 5.23 | 20.5 |
+| EU | without the months |  |  |  | 1.39 | 8.35 | -8.67 |  |  |  | 4.46 | 82 | -31.7 |
+| EU | without the power plants' water |  |  |  | 4.05 | 8.3 | -9.34 |  |  |  | 13.6 | 81.6 | -35.6 |
+| EU | without the cooling water |  |  |  | 6.34 | 7.89 | -3.41 |  |  |  | 43.9 | 71.3 | -17.1 |
+| EU | without reservoir evaporation |  |  |  | 3.88 | 8.29 | -10.2 |  |  |  | 39.4 | 70.5 | -29.4 |
+| EU | scarce water and carbon, weighted 29 to 71 |  |  |  | 5.64 | 8.17 | -5.2 |  |  |  | 20 | 80.8 | -24.7 |
+| EU | scarce water and carbon, weighted 10 to 90 |  |  |  | 3.92 | 8.41 | -9.31 |  |  |  | 12.9 | 82 | -33.3 |
 
 ## 08j_do_the_rules_hold
 
@@ -548,12 +576,59 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | US | Arkansas | 1 | 0.0146 | 0 | 0 |
 | US | Michigan | 2 | 0.0118 | 0 | 0 |
 
+## 08n_where_the_computing_goes
+
+| region | who | sites or countries | it_mw | changes place, % of its computing | month 1 | month 2 | month 3 | month 4 | month 5 | month 6 | month 7 | month 8 | month 9 | month 10 | month 11 | month 12 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| India | AdaniConneX | 4 | 94.6 | 7.15 | Hyderabad 100% | Pune 100% | Pune 100% | Pune 100% | Hyderabad 100% | Pune 100% | Noida 100% | Noida 100% | Noida 100% | Pune 100% | Chennai 100% | Chennai 100% |
+| India | Anant Raj | 2 | 28 | 5 | Panchkula 100% | Panchkula 100% | Panchkula 100% | Panchkula 100% | Panchkula 100% | Manesar 100% | Manesar 100% | Manesar 100% | Manesar 100% | Manesar 100% | Manesar 100% | Panchkula 100% |
+| India | CtrlS | 14 | 162 | 7.49 | Hyderabad 100% | Hyderabad 100% | Hyderabad 100% | Hyderabad 100% | Chennai 100% | Navi Mumbai 100% | Navi Mumbai 100% | Noida 93%, Navi Mumbai 4%, Lucknow 3% | Noida 93%, Navi Mumbai 4%, Lucknow 3% | Kolkata 100% | Chennai 100% | Chennai 100% |
+| India | Iron Mountain | 7 | 13.3 | 7.61 | Hyderabad 100% | Pune 100% | Pune 100% | Pune 100% | Hyderabad 100% | Navi Mumbai 100% | Navi Mumbai 100% | Noida 100% | Noida 100% | Navi Mumbai 100% | Bengaluru 82%, Hyderabad 18% | Bengaluru 82%, Hyderabad 18% |
+| India | NTT GDC India | 17 | 240 | 6.42 | Mumbai 60%, Navi Mumbai 40% | Mumbai 60%, Navi Mumbai 40% | Mumbai 60%, Navi Mumbai 40% | Bengaluru 100% | Chennai 100% | Mumbai 60%, Navi Mumbai 40% | Mumbai 60%, Navi Mumbai 40% | Greater Noida 94%, Noida 6% | Greater Noida 94%, Noida 6% | Kolkata 100% | Chennai 100% | Chennai 100% |
+| India | Nxtra by Airtel | 15 | 114 | 8.03 | Navi Mumbai 86%, Mumbai 14% | Pune 100% | Pune 100% | Pune 100% | Chennai 100% | Navi Mumbai 86%, Mumbai 14% | Navi Mumbai 86%, Mumbai 14% | Manesar 100% | Manesar 100% | Kolkata 100% | Chennai 100% | Bengaluru 83%, Chennai 17% |
+| India | STT GDC India | 22 | 195 | 8.11 | Mumbai 61%, Hyderabad 39% | Pune 100% | Pune 100% | Pune 100% | Chennai 100% | Mumbai 100% | Mumbai 100% | Noida 76%, Delhi 24% | Noida 76%, Delhi 24% | Kolkata 90%, Mumbai 10% | Chennai 100% | Chennai 100% |
+| India | Sify | 13 | 136 | 7.74 | Hyderabad 100% | Hyderabad 100% | Hyderabad 100% | Hyderabad 100% | Hyderabad 80%, Chennai 20% | Navi Mumbai 100% | Navi Mumbai 100% | Noida 100% | Noida 100% | Navi Mumbai 83%, Kolkata 17% | Chennai 100% | Bengaluru 81%, Chennai 19% |
+| India | Yotta | 3 | 83 | 4.18 | Navi Mumbai 100% | Navi Mumbai 100% | Navi Mumbai 100% | Navi Mumbai 100% | Navi Mumbai 100% | Navi Mumbai 100% | Navi Mumbai 100% | Greater Noida 100% | Greater Noida 100% | Navi Mumbai 100% | Navi Mumbai 100% | Navi Mumbai 100% |
+| US | 365 Data Centers | 4 | 26.9 | 7.48 | Marlborough 100% | Marlborough 100% | Marlborough 100% | Marlborough 100% | Marlborough 100% | Marlborough 100% | Marlborough 100% | Marlborough 100% | Carlstadt 100% | Carlstadt 100% | Carlstadt 89%, Bridgewater 11% | Marlborough 100% |
+| US | Aligned Data Centers | 4 | 216 | 7.22 | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% |
+| US | Ark Data Centers (formerly Involta) | 3 | 2.06 | 4.11 | Akron 100% | Akron 100% | Akron 100% | Marion 100% | Akron 100% | Akron 100% | Akron 100% | Akron 100% | Akron 100% | Akron 100% | Akron 100% | Akron 100% |
+| US | Centersquare (Cyxtera/Evoque) | 3 | 22.8 | 4.01 | Irvine 100% | Irvine 100% | Irvine 100% | Irvine 100% | Irvine 100% | Mesa 100% | Mesa 100% | Irvine 100% | Irvine 100% | Irvine 100% | Irvine 100% | Irvine 100% |
+| US | Cogent Communications | 3 | 6.38 | 8.82 | New Orleans 100% | New Orleans 100% | New Orleans 100% | New Orleans 100% | New Orleans 100% | New Orleans 100% | New Orleans 100% | New Orleans 100% | New Orleans 100% | New Orleans 100% | New Orleans 100% | New Orleans 100% |
+| US | Cologix | 4 | 28.6 | 5.01 | Santa Clara 100% | Santa Clara 100% | Santa Clara 100% | Santa Clara 100% | Columbus 100% | Columbus 100% | Columbus 100% | Columbus 100% | Columbus 100% | Columbus 100% | Columbus 100% | Santa Clara 100% |
+| US | CyrusOne | 8 | 263 | 8.41 | Somerset 79%, Totowa 21% | Sterling 100% | Somerset 79%, Totowa 21% | Sterling 100% | Somerset 56%, Totowa 44% | Somerset 56%, Totowa 44% | Sterling 100% | Somerset 56%, Totowa 44% | Somerset 56%, Totowa 44% | Sterling 100% | Somerset 79%, Totowa 21% | Somerset 79%, Totowa 21% |
+| US | DartPoints | 3 | 5 | 5 | Greenville 100% | Greenville 100% | Greenville 100% | Greenville 100% | Greenville 100% | Greenville 100% | Greenville 100% | Greenville 100% | Greenville 100% | Greenville 100% | Greenville 100% | Greenville 100% |
+| US | Data Holdings LLC | 2 | 7.25 | 1.97 | Milwaukee 100% | Milwaukee 100% | Milwaukee 100% | Eau Claire 100% | Milwaukee 100% | Milwaukee 100% | Milwaukee 100% | Milwaukee 100% | Milwaukee 100% | Milwaukee 100% | Milwaukee 100% | Milwaukee 100% |
+| US | DataBank | 24 | 118 | 8.3 | Orangeburg 100% | Orangeburg 100% | Orangeburg 100% | Orangeburg 100% | Orangeburg 100% | Orangeburg 100% | Orangeburg 100% | Orangeburg 100% | Orangeburg 100% | Orangeburg 100% | Orangeburg 100% | Orangeburg 100% |
+| US | Digital Fortress | 2 | 3.9 | 5.38 | Piscataway 100% | Piscataway 100% | Piscataway 100% | Piscataway 100% | Piscataway 100% | Piscataway 100% | Piscataway 100% | Piscataway 100% | Piscataway 100% | Piscataway 100% | Piscataway 100% | Piscataway 100% |
+| US | Digital Realty | 2 | 17.1 | 1.87 | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% |
+| US | EdgeConneX | 4 | 11.8 | 4.48 | Elk Grove Village 100% | Elk Grove Village 100% | Elk Grove Village 100% | Elk Grove Village 100% | West Valley City 100% | Elk Grove Village 100% | Elk Grove Village 100% | Elk Grove Village 100% | Elk Grove Village 100% | Elk Grove Village 100% | Elk Grove Village 100% | Elk Grove Village 100% |
+| US | Element Critical | 3 | 17 | 6.02 | Austin 100% | Austin 100% | Austin 100% | Austin 100% | Austin 100% | Austin 100% | Austin 100% | Wood Dale 100% | Wood Dale 100% | Wood Dale 100% | Austin 100% | Austin 100% |
+| US | Evocative | 2 | 10 | 5.63 | Somerville 100% | Somerville 100% | Somerville 100% | Somerville 100% | Somerville 100% | Somerville 100% | Somerville 100% | Somerville 100% | Secaucus 100% | Secaucus 100% | Secaucus 100% | Somerville 100% |
+| US | Expedient | 8 | 21.1 | 8.67 | Baltimore 71%, Owings Mills 29% | Baltimore 71%, Owings Mills 29% | Baltimore 71%, Owings Mills 29% | Baltimore 71%, Owings Mills 29% | Baltimore 71%, Owings Mills 29% | Baltimore 71%, Owings Mills 29% | Baltimore 71%, Owings Mills 29% | Baltimore 71%, Owings Mills 29% | Baltimore 71%, Owings Mills 29% | Baltimore 71%, Owings Mills 29% | Baltimore 71%, Owings Mills 29% | Baltimore 71%, Owings Mills 29% |
+| US | Flexential | 16 | 211 | 9 | Plano 79%, Charlotte 21% | Plano 79%, Charlotte 21% | Plano 79%, Charlotte 21% | Plano 79%, Charlotte 21% | Plano 79%, Charlotte 21% | Plano 79%, Charlotte 21% | Plano 79%, Charlotte 21% | Douglasville 78%, Charlotte 22% | Douglasville 78%, Charlotte 22% | Plano 79%, Charlotte 21% | Plano 79%, Charlotte 21% | Plano 79%, Charlotte 21% |
+| US | H5 Data Centers | 3 | 60.8 | 7.15 | La Vista 100% | La Vista 100% | La Vista 100% | La Vista 100% | La Vista 100% | La Vista 100% | La Vista 100% | La Vista 100% | La Vista 100% | La Vista 100% | La Vista 100% | La Vista 100% |
+| US | Iron Mountain | 6 | 102 | 5.88 | Edison 71%, Northborough 29% | Northborough 56%, Manassas 44% | Edison 71%, Northborough 29% | Northborough 56%, Manassas 44% | Edison 71%, Northborough 29% | Edison 71%, Northborough 29% | Northborough 56%, Manassas 44% | Edison 71%, Northborough 29% | Edison 100% | Manassas 100% | Edison 100% | Edison 71%, Northborough 29% |
+| US | NTT Global Data Centers | 9 | 231 | 8.1 | Sacramento 100% | Santa Clara 100% | Sacramento 100% | Sacramento 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% | Ashburn 100% |
+| US | Novva Data Centers | 3 | 205 | 4.15 | West Jordan 100% | West Jordan 100% | West Jordan 100% | West Jordan 100% | West Jordan 100% | West Jordan 100% | West Jordan 100% | West Jordan 100% | West Jordan 100% | West Jordan 100% | West Jordan 100% | West Jordan 100% |
+| US | Prime Data Centers | 2 | 41 | 6.03 | Vernon 100% | Vernon 100% | Vernon 100% | Vernon 100% | Dallas 100% | Dallas 100% | Dallas 100% | Dallas 100% | Dallas 100% | Dallas 100% | Dallas 100% | Dallas 100% |
+| US | QTS Data Centers | 8 | 238 | 7.68 | Santa Clara 65%, Sacramento 35% | Santa Clara 65%, Sacramento 35% | Santa Clara 65%, Sacramento 35% | Santa Clara 65%, Sacramento 35% | Piscataway 100% | Piscataway 100% | Sterling 100% | Piscataway 100% | Piscataway 100% | Sterling 100% | Piscataway 100% | East Windsor 100% |
+| US | STACK Infrastructure | 9 | 405 | 8.21 | Santa Clara 100% | Santa Clara 100% | Santa Clara 100% | Santa Clara 100% | Sterling 95%, Plano 5% | Sterling 95%, Plano 5% | Sterling 95%, Plano 5% | Sterling 80%, Alpharetta 20% | Sterling 84%, Elk Grove Village 16% | Sterling 95%, Plano 5% | Sterling 95%, Plano 5% | Sterling 95%, Plano 5% |
+| US | Sabey Data Centers | 2 | 45.6 | 7.1 | New York 100% | New York 100% | New York 100% | New York 100% | Quincy 100% | New York 100% | New York 100% | New York 100% | New York 100% | New York 100% | New York 100% | New York 100% |
+| US | Serverfarm | 2 | 38.8 | 4.91 | El Segundo 100% | El Segundo 100% | El Segundo 100% | El Segundo 100% | Chicago 100% | Chicago 100% | Chicago 100% | Chicago 100% | Chicago 100% | Chicago 100% | Chicago 100% | El Segundo 100% |
+| US | Skybox Datacenters | 2 | 44.8 | 4.6 | Katy 100% | Katy 100% | Katy 100% | Katy 100% | Katy 100% | Katy 100% | Katy 100% | Elk Grove Village 100% | Elk Grove Village 100% | Elk Grove Village 100% | Katy 100% | Katy 100% |
+| US | Stream Data Centers | 2 | 62.4 | 3.42 | Garland 100% | Garland 100% | Garland 100% | Garland 100% | Garland 100% | Garland 100% | Garland 100% | Garland 100% | Elk Grove Village 100% | Garland 100% | Garland 100% | Garland 100% |
+| US | Vantage Data Centers | 4 | 280 | 4.56 | Santa Clara 100% | Santa Clara 100% | Santa Clara 100% | Santa Clara 100% | Quincy 100% | Quincy 100% | Quincy 100% | Quincy 100% | Quincy 100% | Santa Clara 100% | Santa Clara 100% | Santa Clara 100% |
+| EU | all countries (upper limit) | 21 | 3,739 | 8.53 | France 100% | France 100% | France 100% | France 100% | France 100% | Finland 52%, Sweden 48% | Finland 100% | Finland 52%, Sweden 48% | Finland 52%, Sweden 48% | Denmark 54%, Sweden 46% | France 100% | France 100% |
+
 ## 09_laws_india
 
 | rule | limit_mw | limit_basis | sites | carbon | onsite | scarce | scarce_grid_settled | scarce_public | right_sites | reached | right_sites_grid_settled | asks_contract_share |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Karnataka's incentives 2026-31 | 0 | IT | 105 | 0.0513 | 0.477 | 0.0462 | 0.365 | 0 | 0.638 | 0.873 | 0.785 | no |
 | NITI Aayog framework, if a state adopts it | 0 | IT | 105 | 0.743 | 0.945 | 0.331 | 0.945 | 0 | 0.747 | 0.92 | 1 | yes |
+| India's electricity statistics (Central Electricity Authority, Format 21) | 0.5 | total | 102 | 0.742 | 0.126 | 0.268 | 0.76 | 0 | 0.722 | 0.913 | 0.911 | yes |
+| India's environmental statement (Environment Rules 1986, Form V) | 0 | IT | 105 | 0.132 | 0.945 | 0.17 | 0.548 | 0 | 0.677 | 0.893 | 0.841 | no |
+| India, both returns side by side | 0.5 | total | 102 | 0.742 | 0.945 | 0.331 | 0.945 | 0 | 0.747 | 0.92 | 1 | yes |
 | California AB 1577 | 10 | total | 56 | 0.67 | 0.13 | 0.238 | 0.709 | 0 | 0.723 | 0.914 | 0.914 | no |
 | California AB 2619 | 0 | IT | 105 | 0.132 | 0.945 | 0.17 | 0.548 | 0 | 0.677 | 0.893 | 0.841 | no |
 | California, both laws | 10 | total | 56 | 0.683 | 0.945 | 0.312 | 0.897 | 0 | 0.747 | 0.92 | 1 | no |
@@ -569,6 +644,9 @@ Written by `dcfootprint/experiments/paper_tables.py`. Shares are fractions of 1.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Karnataka's incentives 2026-31 | 0 | IT | 204 | 0.0569 | 0.519 | 0.0608 | 0.259 | 0 | 0.877 | 0.983 | 0.886 | no |
 | NITI Aayog framework, if a state adopts it | 0 | IT | 204 | 0.901 | 0.949 | 0.47 | 0.934 | 0 | 0.946 | 0.996 | 1 | yes |
+| India's electricity statistics (Central Electricity Authority, Format 21) | 0.5 | total | 203 | 0.901 | 0.106 | 0.39 | 0.733 | 0 | 0.927 | 0.994 | 0.948 | yes |
+| India's environmental statement (Environment Rules 1986, Form V) | 0 | IT | 204 | 0.113 | 0.949 | 0.195 | 0.43 | 0 | 0.894 | 0.987 | 0.907 | no |
+| India, both returns side by side | 0.5 | total | 203 | 0.901 | 0.949 | 0.47 | 0.934 | 0 | 0.946 | 0.996 | 1 | yes |
 | California AB 1577 | 10 | total | 111 | 0.827 | 0.111 | 0.364 | 0.697 | 0 | 0.927 | 0.994 | 0.949 | no |
 | California AB 2619 | 0 | IT | 204 | 0.113 | 0.949 | 0.195 | 0.43 | 0 | 0.894 | 0.987 | 0.907 | no |
 | California, both laws | 10 | total | 111 | 0.837 | 0.949 | 0.45 | 0.898 | 0 | 0.946 | 0.996 | 1 | no |

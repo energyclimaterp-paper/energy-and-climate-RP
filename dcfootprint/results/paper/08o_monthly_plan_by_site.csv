@@ -1,0 +1,331 @@
+region,facility_id,operator,place,state,"computing before, MWh a year",month 1,month 2,month 3,month 4,month 5,month 6,month 7,month 8,month 9,month 10,month 11,month 12
+India,in-adaniconnex-chennai-1-maa,AdaniConneX,Chennai,Tamil Nadu,49278.2,-417.384,-390.456,-417.384,-403.92,-417.384,-403.92,-417.384,-417.384,-403.92,-417.384,1843.78,1905.24
+India,in-adaniconnex-hyderabad-campus,AdaniConneX,Hyderabad,Telangana,55655.4,1851.22,-440.986,-471.398,-456.192,1851.22,-456.192,-471.398,-471.398,-456.192,-471.398,-456.192,-471.398
+India,in-adaniconnex-noida-campus,AdaniConneX,Noida,Uttar Pradesh,57974.4,-491.04,-459.36,-491.04,-475.2,-491.04,-475.2,1831.58,1831.58,1772.5,-491.04,-475.2,-491.04
+India,in-adaniconnex-pune-campus,AdaniConneX,Pune,Maharashtra,111311,-942.797,1290.8,1379.82,1335.31,-942.797,1335.31,-942.797,-942.797,-912.384,1379.82,-912.384,-942.797
+India,in-anant-raj-cloud-manesar,Anant Raj,Manesar,Haryana,60873.1,-515.592,-482.328,-515.592,-498.96,-515.592,166.32,171.864,171.864,166.32,171.864,166.32,-515.592
+India,in-anant-raj-cloud-panchkula,Anant Raj,Panchkula,Haryana,20291,515.592,482.328,515.592,498.96,515.592,-166.32,-171.864,-171.864,-166.32,-171.864,-166.32,515.592
+India,in-bridge-data-centres-bby01,Bridge Data Centres,Navi Mumbai,Maharashtra,57974.4,0,0,0,0,0,0,0,0,0,0,0,0
+India,in-capitaland-navi-mumbai-tower-1,CapitaLand/Ascendas,Navi Mumbai,Maharashtra,97686.9,0,0,0,0,0,0,0,0,0,0,0,0
+India,in-colt-mumbai-1-dighe,Colt DCS,Navi Mumbai,Maharashtra,63771.8,0,0,0,0,0,0,0,0,0,0,0,0
+India,in-ctrls-bangalore-dc1,CtrlS,Bengaluru,Karnataka,22146.2,-187.577,-175.476,-187.577,-181.526,-187.577,-181.526,-187.577,-187.577,-181.526,-187.577,-181.526,-187.577
+India,in-ctrls-chennai-dc-park,CtrlS,Chennai,Tamil Nadu,122674,-1039.04,-972.006,-1039.04,-1005.52,2938.63,-1005.52,-1039.04,-1039.04,-1005.52,-1039.04,2843.83,2938.63
+India,in-ctrls-hyderabad-dc1,CtrlS,Hyderabad,Telangana,10232.5,818.046,765.269,818.046,791.658,-86.6686,-83.8728,-86.6686,-86.6686,-83.8728,-86.6686,-83.8728,-86.6686
+India,in-ctrls-hyderabad-dc2,CtrlS,Hyderabad,Telangana,12609.4,1008.07,943.037,1008.07,975.555,-106.801,-103.356,-106.801,-106.801,-103.356,-106.801,-103.356,-106.801
+India,in-ctrls-hyderabad-dc3,CtrlS,Hyderabad,Telangana,22146.2,1770.5,1656.28,1770.5,1713.39,-187.577,-181.526,-187.577,-187.577,-181.526,-187.577,-181.526,-187.577
+India,in-ctrls-kolkata-dc1,CtrlS,Kolkata,West Bengal,27248,-230.789,-215.899,-230.789,-223.344,-230.789,-223.344,-230.789,-230.789,-223.344,3746.88,-223.344,-230.789
+India,in-ctrls-lucknow-edge-dc,CtrlS,Lucknow,Uttar Pradesh,492.782,-4.17384,-3.90456,-4.17384,-4.0392,-4.17384,-4.0392,-4.17384,72.0936,69.768,-4.17384,-4.0392,-4.17384
+India,in-ctrls-mumbai-dc1-dc2-nine-zone,CtrlS,Navi Mumbai,Maharashtra,68148.9,-577.218,-539.978,-577.218,-558.598,-577.218,737.384,761.963,26.3837,25.5326,-577.218,-558.598,-577.218
+India,in-ctrls-mumbai-dc3,CtrlS,Navi Mumbai,Maharashtra,17044.5,-144.366,-135.052,-144.366,-139.709,-144.366,184.424,190.572,6.59873,6.38587,-144.366,-139.709,-144.366
+India,in-ctrls-mumbai-dc4,CtrlS,Navi Mumbai,Maharashtra,62699.3,-531.06,-496.798,-531.06,-513.929,-531.06,678.418,701.032,24.2739,23.4909,-531.06,-513.929,-531.06
+India,in-ctrls-mumbai-dc5,CtrlS,Navi Mumbai,Maharashtra,54524.9,-461.823,-432.028,-461.823,-446.926,-461.823,589.97,609.636,21.1092,20.4283,-461.823,-446.926,-461.823
+India,in-ctrls-noida-dc1,CtrlS,Noida,Uttar Pradesh,13624,-115.394,-107.95,-115.394,-111.672,-115.394,-111.672,-115.394,1993.18,1928.88,-115.394,-111.672,-115.394
+India,in-ctrls-patna-edge-dc1,CtrlS,Patna,Bihar,1246.45,-10.5574,-9.87624,-10.5574,-10.2168,-10.5574,-10.2168,-10.5574,-10.5574,-10.2168,-10.5574,-10.2168,-10.5574
+India,in-ctrls-patna-edge-dc2,CtrlS,Patna,Bihar,34784.6,-294.624,-275.616,-294.624,-285.12,-294.624,-285.12,-294.624,-294.624,-285.12,-294.624,-285.12,-294.624
+India,in-cyfuture-noida-dc,Cyfuture,Noida,Uttar Pradesh,7246.8,0,0,0,0,0,0,0,0,0,0,0,0
+India,in-digital-connexion-maa10-chennai,Digital Connexion,Chennai,Tamil Nadu,57974.4,0,0,0,0,0,0,0,0,0,0,0,0
+India,in-iron-mountain-blr-1,Iron Mountain,Bengaluru,Karnataka,1652.27,-13.9946,-13.0918,-13.9946,-13.5432,-13.9946,-13.5432,-13.9946,-13.9946,-13.5432,-13.9946,233.928,241.726
+India,in-iron-mountain-hyd-1,Iron Mountain,Hyderabad,Telangana,2289.99,307.391,-18.1447,-19.3961,-18.7704,307.391,-18.7704,-19.3961,-19.3961,-18.7704,-19.3961,50.004,51.6708
+India,in-iron-mountain-mum-1-rabale,Iron Mountain,Navi Mumbai,Maharashtra,6667.06,-56.4696,-52.8264,-56.4696,-54.648,-56.4696,32.9863,34.0859,-56.4696,-54.648,34.0859,-54.648,-56.4696
+India,in-iron-mountain-mum-2-rabale,Iron Mountain,Navi Mumbai,Maharashtra,17392.3,-147.312,-137.808,-147.312,-142.56,-147.312,86.0513,88.9197,-147.312,-142.56,88.9197,-142.56,-147.312
+India,in-iron-mountain-ncr-1-noida,Iron Mountain,Noida,Uttar Pradesh,4811.88,-40.7563,-38.1269,-40.7563,-39.4416,-40.7563,-39.4416,-40.7563,223.862,216.64,-40.7563,-39.4416,-40.7563
+India,in-iron-mountain-ncr-2-noida,Iron Mountain,Noida,Uttar Pradesh,1130.5,-9.57528,-8.95752,-9.57528,-9.2664,-9.57528,-9.2664,-9.57528,52.594,50.8974,-9.57528,-9.2664,-9.57528
+India,in-iron-mountain-pun-1-hinjewadi,Iron Mountain,Pune,Maharashtra,4637.95,-39.2832,268.955,287.504,278.23,-39.2832,-38.016,-39.2832,-39.2832,-38.016,-39.2832,-38.016,-39.2832
+India,in-l-t-cloudfiniti-mumbai-chennai,L&T Cloudfiniti,Sriperumbudur,Tamil Nadu,86961.6,0,0,0,0,0,0,0,0,0,0,0,0
+India,in-ntt-bengaluru-2-electronic-city,NTT GDC India,Bengaluru,Karnataka,13044.2,-110.484,-103.356,-110.484,551.916,-110.484,-106.92,-110.484,-110.484,-106.92,-110.484,-106.92,-110.484
+India,in-ntt-bengaluru-3-bidrahalli,NTT GDC India,Bengaluru,Karnataka,34784.6,-294.624,-275.616,-294.624,1471.78,-294.624,-285.12,-294.624,-294.624,-285.12,-294.624,-285.12,-294.624
+India,in-ntt-bengaluru-4-campus,NTT GDC India,Bengaluru,Karnataka,64931.3,-549.965,-514.483,-549.965,2747.32,-549.965,-532.224,-549.965,-549.965,-532.224,-549.965,-532.224,-549.965
+India,in-ntt-chennai-1-velappanchavadi,NTT GDC India,Chennai,Tamil Nadu,5797.44,-49.104,-45.936,-49.104,-47.52,557.609,-47.52,-49.104,-49.104,-47.52,-49.104,539.621,557.609
+India,in-ntt-chennai-2-ambattur,NTT GDC India,Chennai,Tamil Nadu,50437.7,-427.205,-399.643,-427.205,-413.424,4851.2,-413.424,-427.205,-427.205,-413.424,-427.205,4694.71,4851.2
+India,in-ntt-kolkata-1,NTT GDC India,Kolkata,West Bengal,18551.8,-157.133,-146.995,-157.133,-152.064,-157.133,-152.064,-157.133,-157.133,-152.064,2714.11,-152.064,-157.133
+India,in-ntt-mumbai-5-chandivali,NTT GDC India,Mumbai,Maharashtra,36234,179.956,168.346,179.956,-297,-306.9,174.151,179.956,-306.9,-297,-57.5726,-297,-306.9
+India,in-ntt-mumbai-6-andheri,NTT GDC India,Mumbai,Maharashtra,55655.4,276.412,258.579,276.412,-456.192,-471.398,267.496,276.412,-471.398,-456.192,-88.4315,-456.192,-471.398
+India,in-ntt-mumbai-7-andheri,NTT GDC India,Mumbai,Maharashtra,74207.2,368.55,344.772,368.55,-608.256,-628.531,356.661,368.55,-628.531,-608.256,-117.909,-608.256,-628.531
+India,in-ntt-mumbai-8-chandivali,NTT GDC India,Mumbai,Maharashtra,80294.5,398.782,373.054,398.782,-658.152,-680.09,385.918,398.782,-680.09,-658.152,-127.581,-658.152,-680.09
+India,in-ntt-mumbai-bse,NTT GDC India,Mumbai,Maharashtra,869.616,4.31894,4.0403,4.31894,-7.128,-7.3656,4.17962,4.31894,-7.3656,-7.128,-1.38174,-7.128,-7.3656
+India,in-ntt-mumbai-vikhroli,NTT GDC India,Mumbai,Maharashtra,6956.93,34.5515,32.3224,34.5515,-57.024,-58.9248,33.437,34.5515,-58.9248,-57.024,-11.0539,-57.024,-58.9248
+India,in-ntt-mumbai-vikhroli-iv,NTT GDC India,Mumbai,Maharashtra,8696.16,43.1894,40.403,43.1894,-71.28,-73.656,41.7962,43.1894,-73.656,-71.28,-13.8174,-71.28,-73.656
+India,in-ntt-navi-mumbai-nav1-mahape,NTT GDC India,Navi Mumbai,Maharashtra,86961.6,431.894,404.03,431.894,-712.8,-736.56,417.962,431.894,-736.56,-712.8,-138.174,-712.8,-736.56
+India,in-ntt-navi-mumbai-nav1b-mahape,NTT GDC India,Navi Mumbai,Maharashtra,88121.1,437.653,409.417,437.653,-722.304,-746.381,423.535,437.653,-746.381,-722.304,-140.017,-722.304,-746.381
+India,in-ntt-noida-1,NTT GDC India,Noida,Uttar Pradesh,4348.08,-36.828,-34.452,-36.828,-35.64,-36.828,-35.64,-36.828,332.531,321.804,-36.828,-35.64,-36.828
+India,in-ntt-noida-2-tech-zone-iv,NTT GDC India,Greater Noida,Uttar Pradesh,64931.3,-549.965,-514.483,-549.965,-532.224,-549.965,-532.224,-549.965,4965.79,4805.6,-549.965,-532.224,-549.965
+India,in-nxtra-airoli-mum2,Nxtra by Airtel,Navi Mumbai,Maharashtra,20291,504.925,-160.776,-171.864,-166.32,-171.864,488.637,504.925,-171.864,-166.32,-171.864,-166.32,-171.864
+India,in-nxtra-bhubaneshwar-bbr1,Nxtra by Airtel,Bhubaneswar,Odisha,5217.7,-44.1936,-41.3424,-44.1936,-42.768,-44.1936,-42.768,-44.1936,-44.1936,-42.768,-44.1936,-42.768,-44.1936
+India,in-nxtra-chandivali-mum1,Nxtra by Airtel,Mumbai,Maharashtra,11594.9,288.528,-91.872,-98.208,-95.04,-98.208,279.221,288.528,-98.208,-95.04,-98.208,-95.04,-98.208
+India,in-nxtra-hinjewadi-1-pun2,Nxtra by Airtel,Pune,Maharashtra,49278.2,-417.384,1358.17,1451.84,1405.01,-417.384,-403.92,-417.384,-417.384,-403.92,-417.384,-403.92,-417.384
+India,in-nxtra-hinjewadi-2-pun3,Nxtra by Airtel,Pune,Maharashtra,11594.9,-98.208,319.57,341.61,330.59,-98.208,-95.04,-98.208,-98.208,-95.04,-98.208,-95.04,-98.208
+India,in-nxtra-kharadi-pun1,Nxtra by Airtel,Pune,Maharashtra,13044.2,-110.484,359.517,384.311,371.914,-110.484,-106.92,-110.484,-110.484,-106.92,-110.484,-106.92,-110.484
+India,in-nxtra-kolkata-kol1,Nxtra by Airtel,Kolkata,West Bengal,28987.2,-245.52,-229.68,-245.52,-237.6,-245.52,-237.6,-245.52,-245.52,-237.6,2558.32,-237.6,-245.52
+India,in-nxtra-mahape-1-mum3,Nxtra by Airtel,Navi Mumbai,Maharashtra,52177,1298.38,-413.424,-441.936,-427.68,-441.936,1256.49,1298.38,-441.936,-427.68,-441.936,-427.68,-441.936
+India,in-nxtra-manesar-ncr3,Nxtra by Airtel,Manesar,Haryana,36234,-306.9,-287.1,-306.9,-297,-306.9,-297,-306.9,2496.94,2416.39,-306.9,-297,-306.9
+India,in-nxtra-noida-sec-62-ncr1,Nxtra by Airtel,Noida,Uttar Pradesh,13044.2,-110.484,-103.356,-110.484,-106.92,-110.484,-106.92,-110.484,-110.484,-106.92,-110.484,-106.92,-110.484
+India,in-nxtra-noida-sec-81-ncr2,Nxtra by Airtel,Noida,Uttar Pradesh,10145.5,-85.932,-80.388,-85.932,-83.16,-85.932,-83.16,-85.932,-85.932,-83.16,-85.932,-83.16,-85.932
+India,in-nxtra-santhome-che1,Nxtra by Airtel,Chennai,Tamil Nadu,5797.44,-49.104,-45.936,-49.104,-47.52,848.16,-47.52,-49.104,-49.104,-47.52,-49.104,820.8,848.16
+India,in-nxtra-siruseri-1-che2,Nxtra by Airtel,Chennai,Tamil Nadu,11594.9,-98.208,-91.872,-98.208,-95.04,283.107,-95.04,-98.208,-98.208,-95.04,-98.208,273.974,-98.208
+India,in-nxtra-siruseri-2-che3,Nxtra by Airtel,Chennai,Tamil Nadu,46379.5,-392.832,-367.488,-392.832,-380.16,1132.43,-380.16,-392.832,-392.832,-380.16,-392.832,1095.9,-392.832
+India,in-nxtra-whitefield-blr1,Nxtra by Airtel,Bengaluru,Karnataka,15653.1,-132.581,-124.027,-132.581,-128.304,-132.581,-128.304,-132.581,-132.581,-128.304,-132.581,-128.304,1773.99
+India,in-pdg-mu1,Princeton Digital Group,Navi Mumbai,Maharashtra,139139,0,0,0,0,0,0,0,0,0,0,0,0
+India,in-sify-bangalore-01,Sify,Bengaluru,Karnataka,9101.98,-77.0933,-72.1195,-77.0933,-74.6064,-77.0933,-74.6064,-77.0933,-77.0933,-74.6064,-77.0933,-74.6064,858.284
+India,in-sify-bangalore-02,Sify,Bengaluru,Karnataka,13218.2,-111.957,-104.734,-111.957,-108.346,-111.957,-108.346,-111.957,-111.957,-108.346,-111.957,-108.346,1246.43
+India,in-sify-chandigarh,Sify,Mohali,Punjab,9072.99,-76.8478,-71.8898,-76.8478,-74.3688,-76.8478,-74.3688,-76.8478,-76.8478,-74.3688,-76.8478,-74.3688,-76.8478
+India,in-sify-chennai-01,Sify,Chennai,Tamil Nadu,6754.02,-57.2062,-53.5154,-57.2062,-55.3608,988.106,-55.3608,-57.2062,-57.2062,-55.3608,-57.2062,956.232,988.106
+India,in-sify-chennai-campus-siruseri,Sify,Chennai,Tamil Nadu,56670,-479.992,-449.024,-479.992,-464.508,-479.992,-464.508,-479.992,-479.992,-464.508,-479.992,1755.26,-479.992
+India,in-sify-hyderabad-1,Sify,Hyderabad,Telangana,27190,3108.77,2908.21,3108.77,3008.49,2063.46,-222.869,-230.298,-230.298,-222.869,-230.298,-222.869,-230.298
+India,in-sify-kolkata,Sify,Kolkata,West Bengal,2029.1,-17.1864,-16.0776,-17.1864,-16.632,-17.1864,-16.632,-17.1864,-17.1864,-16.632,296.856,-16.632,-17.1864
+India,in-sify-lucknow,Sify,Lucknow,Uttar Pradesh,9072.99,-76.8478,-71.8898,-76.8478,-74.3688,-76.8478,-74.3688,-76.8478,-76.8478,-74.3688,-76.8478,-74.3688,-76.8478
+India,in-sify-mumbai-01-vashi,Sify,Navi Mumbai,Maharashtra,724.68,-6.138,-5.742,-6.138,-5.94,-6.138,6.29073,6.50043,-6.138,-5.94,5.31177,-5.94,-6.138
+India,in-sify-mumbai-02-airoli,Sify,Navi Mumbai,Maharashtra,7652.62,-64.8173,-60.6355,-64.8173,-62.7264,-64.8173,66.4302,68.6445,-64.8173,-62.7264,56.0923,-62.7264,-64.8173
+India,in-sify-noida-01,Sify,Noida,Uttar Pradesh,20696.9,-175.301,-163.992,-175.301,-169.646,-175.301,-169.646,-175.301,816.832,790.483,-175.301,-169.646,-175.301
+India,in-sify-noida-02-campus,Sify,Noida,Uttar Pradesh,48959.4,-414.683,-387.93,-414.683,-401.306,-414.683,-401.306,-414.683,1932.25,1869.92,-414.683,-401.306,-414.683
+India,in-sify-rabale-dc-park-mumbai-03,Sify,Navi Mumbai,Maharashtra,183083,-1550.7,-1450.66,-1550.7,-1500.68,-1550.7,1589.29,1642.27,-1550.7,-1500.68,1341.97,-1500.68,-1550.7
+India,in-stt-ahmedabad-1-gift-city,STT GDC India,Gandhinagar,Gujarat,11594.9,-98.208,-91.872,-98.208,-95.04,-98.208,-95.04,-98.208,-98.208,-95.04,-98.208,-95.04,-98.208
+India,in-stt-bengaluru-1-sanjay-nagar,STT GDC India,Bengaluru,Karnataka,1739.23,-14.7312,-13.7808,-14.7312,-14.256,-14.7312,-14.256,-14.7312,-14.7312,-14.256,-14.7312,-14.256,-14.7312
+India,in-stt-bengaluru-2-kiadb,STT GDC India,Bengaluru,Karnataka,11594.9,-98.208,-91.872,-98.208,-95.04,-98.208,-95.04,-98.208,-98.208,-95.04,-98.208,-95.04,-98.208
+India,in-stt-bengaluru-3-whitefield,STT GDC India,Bengaluru,Karnataka,52177,-441.936,-413.424,-441.936,-427.68,-441.936,-427.68,-441.936,-441.936,-427.68,-441.936,-427.68,-441.936
+India,in-stt-chennai-1-vsb,STT GDC India,Chennai,Tamil Nadu,8696.16,-73.656,-68.904,-73.656,-71.28,252.439,-71.28,-73.656,-73.656,-71.28,-73.656,244.296,252.439
+India,in-stt-chennai-2-ambattur,STT GDC India,Chennai,Tamil Nadu,75366.7,-638.352,-597.168,-638.352,-617.76,2187.81,-617.76,-638.352,-638.352,-617.76,-638.352,2117.23,2187.81
+India,in-stt-chennai-3-ambattur,STT GDC India,Chennai,Tamil Nadu,43480.8,-368.28,-344.52,-368.28,-356.4,1262.2,-356.4,-368.28,-368.28,-356.4,-368.28,1221.48,1262.2
+India,in-stt-chennai-7-siruseri,STT GDC India,Chennai,Tamil Nadu,20870.8,-176.774,-165.37,-176.774,-171.072,-176.774,-171.072,-176.774,-176.774,-171.072,-176.774,-171.072,-176.774
+India,in-stt-delhi-1,STT GDC India,Delhi,Delhi,2608.85,-22.0968,-20.6712,-22.0968,-21.384,-22.0968,-21.384,-22.0968,62.3043,60.2945,-22.0968,-21.384,-22.0968
+India,in-stt-delhi-2-gk1,STT GDC India,Delhi,Delhi,2898.72,-24.552,-22.968,-24.552,-23.76,-24.552,-23.76,-24.552,69.227,66.9939,-24.552,-23.76,-24.552
+India,in-stt-delhi-3-gk,STT GDC India,Delhi,Delhi,29277.1,-247.975,-231.977,-247.975,-239.976,-247.975,-239.976,-247.975,699.193,676.638,-247.975,-239.976,-247.975
+India,in-stt-hyderabad-1-hitec,STT GDC India,Hyderabad,Telangana,11594.9,1696.32,-91.872,-98.208,-95.04,-98.208,-95.04,-98.208,-98.208,-95.04,-98.208,-95.04,-98.208
+India,in-stt-kolkata-1-ultadanga,STT GDC India,Kolkata,West Bengal,8696.16,-73.656,-68.904,-73.656,-71.28,-73.656,-71.28,-73.656,-73.656,-71.28,1272.24,-71.28,-73.656
+India,in-stt-kolkata-2-new-town,STT GDC India,Kolkata,West Bengal,17392.3,-147.312,-137.808,-147.312,-142.56,-147.312,-142.56,-147.312,-147.312,-142.56,2544.48,-142.56,-147.312
+India,in-stt-mumbai-1-prabhadevi,STT GDC India,Mumbai,Maharashtra,11594.9,755.564,-91.872,-98.208,-95.04,-98.208,1227.37,1268.29,-98.208,-95.04,114.661,-95.04,-98.208
+India,in-stt-mumbai-2-andheri,STT GDC India,Mumbai,Maharashtra,2898.72,188.891,-22.968,-24.552,-23.76,-24.552,306.843,317.072,-24.552,-23.76,28.6653,-23.76,-24.552
+India,in-stt-mumbai-3-bkc,STT GDC India,Mumbai,Maharashtra,26088.5,1700.02,-206.712,-220.968,-213.84,-220.968,2761.59,2853.64,-220.968,-213.84,257.987,-213.84,-220.968
+India,in-stt-noida-1,STT GDC India,Noida,Uttar Pradesh,49278.2,-417.384,-390.456,-417.384,-403.92,-417.384,-403.92,-417.384,1176.86,1138.9,-417.384,-403.92,-417.384
+India,in-stt-noida-2,STT GDC India,Noida,Uttar Pradesh,63771.8,-540.144,-505.296,-540.144,-522.72,-540.144,-522.72,-540.144,1522.99,1473.87,-540.144,-522.72,-540.144
+India,in-stt-pune-1-dighi,STT GDC India,Pune,Maharashtra,26088.5,-220.968,825.788,882.739,854.263,-220.968,-213.84,-220.968,-220.968,-213.84,-220.968,-213.84,-220.968
+India,in-stt-pune-2,STT GDC India,Pune,Maharashtra,43480.8,-368.28,1376.31,1471.23,1423.77,-368.28,-356.4,-368.28,-368.28,-356.4,-368.28,-356.4,-368.28
+India,in-stt-pune-3,STT GDC India,Pune,Maharashtra,43480.8,-368.28,1376.31,1471.23,1423.77,-368.28,-356.4,-368.28,-368.28,-356.4,-368.28,-356.4,-368.28
+India,in-techno-digital-chennai-dc,Techno Digital,Chennai,Tamil Nadu,65221.2,0,0,0,0,0,0,0,0,0,0,0,0
+India,in-yotta-d1-shakti-greater-noida,Yotta,Greater Noida,Uttar Pradesh,86961.6,-736.56,-689.04,-736.56,-712.8,-736.56,-712.8,-736.56,1301.26,1259.28,-736.56,-712.8,-736.56
+India,in-yotta-g1-gift-city,Yotta,Gandhinagar,Gujarat,2898.72,-24.552,-22.968,-24.552,-23.76,-24.552,-23.76,-24.552,-24.552,-23.76,-24.552,-23.76,-24.552
+India,in-yotta-nm1,Yotta,Navi Mumbai,Maharashtra,150733,761.112,712.008,761.112,736.56,761.112,736.56,761.112,-1276.7,-1235.52,761.112,736.56,761.112
+US,us-1623-farnam-omaha-ne,1623 Farnam,Omaha,Nebraska,14493.6,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-165-halsey-street-newark-nj,Tishman Real Estate,"Newark, New Jersey",New Jersey,144936,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-365-data-centers-bridgewater-nj,365 Data Centers,Bridgewater,New Jersey,6667.06,-56.4696,-52.8264,-56.4696,-54.648,-56.4696,-54.648,-56.4696,-56.4696,-54.648,-56.4696,17.6327,-56.4696
+US,us-365-data-centers-carlstadt-nj,365 Data Centers,Carlstadt,New Jersey,52177,-441.936,-413.424,-441.936,-427.68,-441.936,-427.68,-441.936,-441.936,210.276,217.285,137.995,-441.936
+US,us-365-data-centers-commack-ny,365 Data Centers,Commack,New York,10870.2,-92.07,-86.13,-92.07,-89.1,-92.07,-89.1,-92.07,-92.07,-89.1,-92.07,-89.1,-92.07
+US,us-365datacenters-marlborough-ma,365 Data Centers,Marlborough,Massachusetts,8116.42,590.476,552.38,590.476,571.428,590.476,571.428,590.476,590.476,-66.528,-68.7456,-66.528,590.476
+US,us-60-hudson-street-ny,"Multi-tenant carrier hotel (Hudson Interxchange, Digital Realty, DataBank, Equinix, and 100+ telecom tenants)",New York,New York,27175.5,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-ainet-one-market-center-baltimore-md,AiNET,Baltimore,Maryland,144936,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-aligned-dfw-01-tx,Aligned Data Centers,Plano,Texas,173923,-1473.12,-1378.08,-1473.12,-1425.6,-1473.12,-1425.6,-1473.12,-1473.12,-1425.6,-1473.12,-1425.6,-1473.12
+US,us-aligned-iad-01-va,Aligned Data Centers,Ashburn,Virginia,173923,3830.11,3583.01,3830.11,3706.56,3830.11,3706.56,3830.11,3830.11,3706.56,3830.11,3706.56,3830.11
+US,us-aligned-ord-01-il,Aligned Data Centers,Northlake,Illinois,139139,-1178.5,-1102.46,-1178.5,-1140.48,-1178.5,-1140.48,-1178.5,-1178.5,-1140.48,-1178.5,-1140.48,-1178.5
+US,us-aligned-west-jordan-ut,Aligned Data Centers,West Jordan,Utah,139139,-1178.5,-1102.46,-1178.5,-1140.48,-1178.5,-1140.48,-1178.5,-1178.5,-1140.48,-1178.5,-1140.48,-1178.5
+US,us-ark-data-centers-akron-i-summit-county-oh,Ark Data Centers (formerly Involta),Akron,Ohio,1811.7,9.94356,9.30204,9.94356,-14.85,9.94356,9.6228,9.94356,9.94356,9.6228,9.94356,9.6228,9.94356
+US,us-ark-data-centers-akron-ii-summit-county-oh,Ark Data Centers (formerly Involta),Akron,Ohio,1811.7,9.94356,9.30204,9.94356,-14.85,9.94356,9.6228,9.94356,9.94356,9.6228,9.94356,9.6228,9.94356
+US,us-ark-data-centers-marion-ia,Ark Data Centers (formerly Involta),Marion,Iowa,2347.96,-19.8871,-18.6041,-19.8871,29.7,-19.8871,-19.2456,-19.8871,-19.8871,-19.2456,-19.8871,-19.2456,-19.8871
+US,us-att-redwood-city-ca,AT&T,Redwood City,California,11594.9,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-centersquare-lax3-irvine-ca,Centersquare (Cyxtera/Evoque),Irvine,California,26668.2,122.096,114.219,122.096,118.158,122.096,-218.592,-225.878,122.096,118.158,122.096,118.158,122.096
+US,us-centersquare-lax5-irvine-ca,Centersquare (Cyxtera/Evoque),Irvine,California,16232.8,74.3196,69.5248,74.3196,71.9222,74.3196,-133.056,-137.491,74.3196,71.9222,74.3196,71.9222,74.3196
+US,us-centersquare-ord2-elk-grove-village-il,Centersquare (Csquare),Elk Grove Village,Illinois,36813.7,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-centersquare-phx3-az,Centersquare (Cyxtera/Evoque),Mesa,Arizona,23189.8,-196.416,-183.744,-196.416,-190.08,-196.416,351.648,363.37,-196.416,-190.08,-196.416,-190.08,-196.416
+US,us-centersquare-shakopee-mn,Centersquare (fka Cyxtera / Evoque; site originally built by Compass Datacenters),Shakopee,Minnesota,6956.93,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-chirisa-volo-data-center-il,Chirisa Technology Parks,Volo,Illinois,25363.8,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-cobalt-cheyenne-las-vegas-nv,Cobalt Data Centers,Las Vegas,Nevada,15943,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-cogent-650-poydras-new-orleans-la,Cogent Communications,New Orleans,Louisiana,2174.04,138.105,129.195,138.105,133.65,138.105,133.65,138.105,138.105,133.65,138.105,133.65,138.105
+US,us-cogent-akron-summit-county-oh,Cogent Communications,Akron,Ohio,9058.5,-76.725,-71.775,-76.725,-74.25,-76.725,-74.25,-76.725,-76.725,-74.25,-76.725,-74.25,-76.725
+US,us-cogent-cheyenne-114-w-10th-wy,Cogent Communications,Cheyenne,Wyoming,7246.8,-61.38,-57.42,-61.38,-59.4,-61.38,-59.4,-61.38,-61.38,-59.4,-61.38,-59.4,-61.38
+US,us-colocrossing-buf1-buffalo-ny,ColoCrossing,Buffalo,New York,2608.85,0,0,0,2.84217e-14,0,2.84217e-14,0,0,2.84217e-14,0,2.84217e-14,0
+US,us-colocsx-jacksonville-fl,ColoCSX (CSX Transportation),Jacksonville,Florida,17392.3,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-cologix-cedar-falls-ia,Cologix,Cedar Falls,Iowa,2898.72,-24.552,-22.968,-24.552,-23.76,-24.552,-23.76,-24.552,-24.552,-23.76,-24.552,-23.76,-24.552
+US,us-cologix-col3-columbus-oh,Cologix,Columbus,Ohio,52177,-441.936,-413.424,-441.936,-427.68,260.251,251.856,260.251,260.251,251.856,260.251,251.856,-441.936
+US,us-cologix-des-moines-ia,Cologix,Des Moines,Iowa,1739.23,-14.7312,-13.7808,-14.7312,-14.256,-14.7312,-14.256,-14.7312,-14.7312,-14.256,-14.7312,-14.256,-14.7312
+US,us-cologix-sv1-ca,Cologix,Santa Clara,California,26088.5,481.219,450.173,481.219,465.696,-220.968,-213.84,-220.968,-220.968,-213.84,-220.968,-213.84,481.219
+US,us-compass-goodyear-campus-az,Compass Datacenters,Goodyear,Arizona,208708,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-connect-data-centers-albuquerque-nm,Connect Data Centers (Oppidan Investment Company),Albuquerque,New Mexico,28987.2,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-coresite-ch2-chicago-il,CoreSite,Chicago,Illinois,52177,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-cspire-starkville-ms,C Spire,Starkville,Mississippi,4348.08,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-csquare-sfo1-ca,Csquare,Santa Clara,California,32465.7,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-csquare-sfo2-ca,Csquare,Santa Clara,California,40872,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-csquare-sfo3-ca,Csquare,Sunnyvale,California,9275.9,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-csquare-sfo4-ca,Csquare,Santa Clara,California,35654.3,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-cyrusone-chi1-chi3-aurora-il,CyrusOne,Aurora,Illinois,330454,-2798.93,-2618.35,-2798.93,-2708.64,-2798.93,-2708.64,-2798.93,-2798.93,-2708.64,-2798.93,-2708.64,-2798.93
+US,us-cyrusone-cin2-cincinnati-oh,CyrusOne,Cincinnati,Ohio,31885.9,-270.072,-252.648,-270.072,-261.36,-270.072,-261.36,-270.072,-270.072,-261.36,-270.072,-261.36,-270.072
+US,us-cyrusone-cin6-florence-boone-ky,CyrusOne,Florence,Kentucky,14493.6,-122.76,-114.84,-122.76,-118.8,-122.76,-118.8,-122.76,-122.76,-118.8,-122.76,-118.8,-122.76
+US,us-cyrusone-nva1-nva2-nva3-sterling-va,CyrusOne,Sterling,Virginia,127544,-1080.29,2898.02,-1080.29,2997.95,-1080.29,-1045.44,3097.88,-1080.29,-1045.44,3097.88,-1045.44,-1080.29
+US,us-cyrusone-nva8-sterling-va,CyrusOne,Sterling,Virginia,69569.3,-589.248,1580.74,-589.248,1635.25,-589.248,-570.24,1689.76,-589.248,-570.24,1689.76,-570.24,-589.248
+US,us-cyrusone-nym1-somerset-nj,CyrusOne,Somerset,New Jersey,66670.6,4556.51,-528.264,4556.51,-546.48,3200.69,3097.44,-564.696,3200.69,3097.44,-564.696,4409.53,4556.51
+US,us-cyrusone-nym2-totowa-nj,CyrusOne,Totowa,New Jersey,17392.3,1188.66,-137.808,1188.66,-142.56,2544.48,2462.4,-147.312,2544.48,2462.4,-147.312,1150.31,1188.66
+US,us-cyrusone-pnw1-quincy-wa,CyrusOne,Quincy,Washington,104354,-883.872,-826.848,-883.872,-855.36,-883.872,-855.36,-883.872,-883.872,-855.36,-883.872,-855.36,-883.872
+US,us-dartpoints-btr1-baton-rouge-la,DartPoints,Baton Rouge,Louisiana,1449.36,-12.276,-11.484,-12.276,-11.88,-12.276,-11.88,-12.276,-12.276,-11.88,-12.276,-11.88,-12.276
+US,us-dartpoints-btr2-baton-rouge-la,DartPoints,Baton Rouge,Louisiana,5797.44,-49.104,-45.936,-49.104,-47.52,-49.104,-47.52,-49.104,-49.104,-47.52,-49.104,-47.52,-49.104
+US,us-dartpoints-greenville-sc,DartPoints,Greenville,South Carolina,7246.8,61.38,57.42,61.38,59.4,61.38,59.4,61.38,61.38,59.4,61.38,59.4,61.38
+US,us-data-holdings-eau-claire-wi,Data Holdings LLC,Eau Claire,Wisconsin,2898.72,-24.552,-22.968,-24.552,148.5,-24.552,-23.76,-24.552,-24.552,-23.76,-24.552,-23.76,-24.552
+US,us-data-holdings-milwaukee-wi,Data Holdings LLC,Milwaukee,Wisconsin,18117,24.552,22.968,24.552,-148.5,24.552,23.76,24.552,24.552,23.76,24.552,23.76,24.552
+US,us-data-suites-murfreesboro-tn,Data Suites,Murfreesboro,Tennessee,5797.44,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-databank-bos1-boston-ma,DataBank,Boston,Massachusetts,1449.36,-12.276,-11.484,-12.276,-11.88,-12.276,-11.88,-12.276,-12.276,-11.88,-12.276,-11.88,-12.276
+US,us-databank-brooklyn-park-mn,DataBank,Brooklyn Park,Minnesota,26088.5,-220.968,-206.712,-220.968,-213.84,-220.968,-213.84,-220.968,-220.968,-213.84,-220.968,-213.84,-220.968
+US,us-databank-bwi1-baltimore-md,DataBank,Baltimore,Maryland,1739.23,-14.7312,-13.7808,-14.7312,-14.256,-14.7312,-14.256,-14.7312,-14.7312,-14.256,-14.7312,-14.256,-14.7312
+US,us-databank-cleveland-cle1-oh,DataBank,Cleveland,Ohio,1159.49,-9.8208,-9.1872,-9.8208,-9.504,-9.8208,-9.504,-9.8208,-9.8208,-9.504,-9.8208,-9.504,-9.8208
+US,us-databank-den2-centennial-co,DataBank,Centennial,Colorado,11594.9,-98.208,-91.872,-98.208,-95.04,-98.208,-95.04,-98.208,-98.208,-95.04,-98.208,-95.04,-98.208
+US,us-databank-den5-centennial-co,DataBank,Centennial,Colorado,46379.5,-392.832,-367.488,-392.832,-380.16,-392.832,-380.16,-392.832,-392.832,-380.16,-392.832,-380.16,-392.832
+US,us-databank-downtown-minneapolis-msp4-mn,DataBank,Minneapolis,Minnesota,2258.1,-19.126,-17.8921,-19.126,-18.509,-19.126,-18.509,-19.126,-19.126,-18.509,-19.126,-18.509,-19.126
+US,us-databank-east-twin-cities-eagan-mn,DataBank,Eagan,Minnesota,14493.6,-122.76,-114.84,-122.76,-118.8,-122.76,-118.8,-122.76,-122.76,-118.8,-122.76,-118.8,-122.76
+US,us-databank-ewr2-piscataway-nj,DataBank,Piscataway,New Jersey,8696.16,-73.656,-68.904,-73.656,-71.28,-73.656,-71.28,-73.656,-73.656,-71.28,-73.656,-71.28,-73.656
+US,us-databank-las1-las-vegas-nv,DataBank,Las Vegas,Nevada,9710.71,-82.2492,-76.9428,-82.2492,-79.596,-82.2492,-79.596,-82.2492,-82.2492,-79.596,-82.2492,-79.596,-82.2492
+US,us-databank-lenexa-ks,DataBank,Lenexa,Kansas,36958.7,-313.038,-292.842,-313.038,-302.94,-313.038,-302.94,-313.038,-313.038,-302.94,-313.038,-302.94,-313.038
+US,us-databank-lga3-orangeburg-ny,DataBank,Orangeburg,New York,57974.4,2405.33,2250.15,2405.33,2327.74,2405.33,2327.74,2405.33,2405.33,2327.74,2405.33,2327.74,2405.33
+US,us-databank-mem1-memphis-tn,DataBank,Memphis,Tennessee,1304.42,-11.0484,-10.3356,-11.0484,-10.692,-11.0484,-10.692,-11.0484,-11.0484,-10.692,-11.0484,-10.692,-11.0484
+US,us-databank-mia1-miami-fl,DataBank,Miami,Florida,4637.95,-39.2832,-36.7488,-39.2832,-38.016,-39.2832,-38.016,-39.2832,-39.2832,-38.016,-39.2832,-38.016,-39.2832
+US,us-databank-ord3-mount-prospect-il,DataBank,Mount Prospect,Illinois,7826.54,-66.2904,-62.0136,-66.2904,-64.152,-66.2904,-64.152,-66.2904,-66.2904,-64.152,-66.2904,-64.152,-66.2904
+US,us-databank-ord4-oak-brook-il,DataBank,Oak Brook,Illinois,25363.8,-214.83,-200.97,-214.83,-207.9,-214.83,-207.9,-214.83,-214.83,-207.9,-214.83,-207.9,-214.83
+US,us-databank-overland-park-ks,DataBank,Overland Park,Kansas,5797.44,-49.104,-45.936,-49.104,-47.52,-49.104,-47.52,-49.104,-49.104,-47.52,-49.104,-47.52,-49.104
+US,us-databank-pit1-pittsburgh-pa,DataBank,Pittsburgh,Pennsylvania,5507.57,-46.6488,-43.6392,-46.6488,-45.144,-46.6488,-45.144,-46.6488,-46.6488,-45.144,-46.6488,-45.144,-46.6488
+US,us-databank-pit2-summit-park-pittsburgh-pa,DataBank,Pittsburgh,Pennsylvania,14493.6,-122.76,-114.84,-122.76,-118.8,-122.76,-118.8,-122.76,-122.76,-118.8,-122.76,-118.8,-122.76
+US,us-databank-san1-san-diego-ca,DataBank,San Diego,California,20870.8,-176.774,-165.37,-176.774,-171.072,-176.774,-171.072,-176.774,-176.774,-171.072,-176.774,-171.072,-176.774
+US,us-databank-slc1-salt-lake-city-ut,DataBank,Salt Lake City,Utah,2898.72,-24.552,-22.968,-24.552,-23.76,-24.552,-23.76,-24.552,-24.552,-23.76,-24.552,-23.76,-24.552
+US,us-databank-sna1-irvine-ca,DataBank,Irvine,California,7652.62,-64.8173,-60.6355,-64.8173,-62.7264,-64.8173,-62.7264,-64.8173,-64.8173,-62.7264,-64.8173,-62.7264,-64.8173
+US,us-databank-sna2-irvine-ca,DataBank,Irvine,California,23189.8,-196.416,-183.744,-196.416,-190.08,-196.416,-190.08,-196.416,-196.416,-190.08,-196.416,-190.08,-196.416
+US,us-databank-west-twin-cities-edina-mn,DataBank,Edina,Minnesota,3913.27,-33.1452,-31.0068,-33.1452,-32.076,-33.1452,-32.076,-33.1452,-33.1452,-32.076,-33.1452,-32.076,-33.1452
+US,us-dc-blox-birmingham-al,DC BLOX,Birmingham,Alabama,14493.6,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-digital-fortress-pnj-piscataway-nj,Digital Fortress,Piscataway,New Jersey,5217.7,51.5592,48.2328,51.5592,49.896,51.5592,49.896,51.5592,51.5592,49.896,51.5592,49.896,51.5592
+US,us-digital-fortress-ptl-portland-or,Digital Fortress,Portland,Oregon,6087.31,-51.5592,-48.2328,-51.5592,-49.896,-51.5592,-49.896,-51.5592,-51.5592,-49.896,-51.5592,-49.896,-51.5592
+US,us-digital-realty-acc3-va,Digital Realty,Ashburn,Virginia,40292.2,78.5664,73.4976,78.5664,76.032,78.5664,76.032,78.5664,78.5664,76.032,78.5664,76.032,78.5664
+US,us-digital-realty-phx-tempe-az,Digital Realty,Tempe,Arizona,9275.9,-78.5664,-73.4976,-78.5664,-76.032,-78.5664,-76.032,-78.5664,-78.5664,-76.032,-78.5664,-76.032,-78.5664
+US,us-edgeconnex-chi02-il,EdgeConneX,Elk Grove Village,Illinois,20291,116.622,109.098,116.622,112.86,-171.864,112.86,116.622,116.622,112.86,116.622,112.86,116.622
+US,us-edgeconnex-den01-denver-co,EdgeConneX,Englewood,Colorado,8696.16,-73.656,-68.904,-73.656,-71.28,-73.656,-71.28,-73.656,-73.656,-71.28,-73.656,-71.28,-73.656
+US,us-edgeconnex-edclas01-las-vegas-nv,EdgeConneX,Las Vegas,Nevada,2174.04,-18.414,-17.226,-18.414,-17.82,-18.414,-17.82,-18.414,-18.414,-17.82,-18.414,-17.82,-18.414
+US,us-edgeconnex-west-valley-city-ut,EdgeConneX,West Valley City,Utah,2898.72,-24.552,-22.968,-24.552,-23.76,263.934,-23.76,-24.552,-24.552,-23.76,-24.552,-23.76,-24.552
+US,us-edgecore-mesa-az,EdgeCore Digital Infrastructure,Mesa,Arizona,75366.7,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-edged-atlanta-tilford-yard-ga,Edged Energy (Endeavour),Atlanta,Georgia,78265.4,9.09495e-13,9.09495e-13,9.09495e-13,9.09495e-13,9.09495e-13,9.09495e-13,9.09495e-13,9.09495e-13,9.09495e-13,9.09495e-13,9.09495e-13,9.09495e-13
+US,us-edged-columbus-new-albany-oh,Edged (an Endeavour company),New Albany,Ohio,69569.3,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-edged-dallas-irving-tx,Edged Energy,Irving,Texas,69569.3,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-edged-mesa-az,Edged US,Mesa,Arizona,104354,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-element-critical-austin-one-tx,Element Critical,Austin,Texas,14493.6,294.624,275.616,294.624,285.12,294.624,285.12,294.624,-122.76,-118.8,-122.76,285.12,294.624
+US,us-element-critical-chicago-one-il,Element Critical,Wood Dale,Illinois,20291,-171.864,-160.776,-171.864,-166.32,-171.864,-166.32,-171.864,71.61,69.3,71.61,-166.32,-171.864
+US,us-element-critical-chicago-two-il,Element Critical,Wood Dale,Illinois,14493.6,-122.76,-114.84,-122.76,-118.8,-122.76,-118.8,-122.76,51.15,49.5,51.15,-118.8,-122.76
+US,us-evocative-bos1-somerville-ma,Evocative,Somerville,Massachusetts,10870.2,153.45,143.55,153.45,148.5,153.45,148.5,153.45,153.45,-89.1,-92.07,-89.1,153.45
+US,us-evocative-ewr1-secaucus-nj,Evocative,Secaucus,New Jersey,18117,-153.45,-143.55,-153.45,-148.5,-153.45,-148.5,-153.45,-153.45,89.1,92.07,89.1,-153.45
+US,us-expedient-baltimore-tide-point-md,Expedient,Baltimore,Maryland,5797.44,320.93,300.225,320.93,310.577,320.93,310.577,320.93,320.93,310.577,320.93,310.577,320.93
+US,us-expedient-bwi1-owings-mills-md,Expedient,Owings Mills,Maryland,2318.98,128.372,120.09,128.372,124.231,128.372,124.231,128.372,128.372,124.231,128.372,124.231,128.372
+US,us-expedient-cmh1-upper-arlington-oh,Expedient,Upper Arlington,Ohio,4637.95,-39.2832,-36.7488,-39.2832,-38.016,-39.2832,-38.016,-39.2832,-39.2832,-38.016,-39.2832,-38.016,-39.2832
+US,us-expedient-cmh2-dublin-oh,Expedient,Dublin,Ohio,13913.9,-117.85,-110.246,-117.85,-114.048,-117.85,-114.048,-117.85,-117.85,-114.048,-117.85,-114.048,-117.85
+US,us-expedient-cmh3-lewis-center-oh,Expedient,Lewis Center,Ohio,20291,-171.864,-160.776,-171.864,-166.32,-171.864,-166.32,-171.864,-171.864,-166.32,-171.864,-166.32,-171.864
+US,us-expedient-memphis-tn,Expedient,Memphis,Tennessee,4348.08,-36.828,-34.452,-36.828,-35.64,-36.828,-35.64,-36.828,-36.828,-35.64,-36.828,-35.64,-36.828
+US,us-expedient-mke1-milwaukee-franklin-wi,Expedient,"Franklin, Wisconsin",Wisconsin,4637.95,-39.2832,-36.7488,-39.2832,-38.016,-39.2832,-38.016,-39.2832,-39.2832,-38.016,-39.2832,-38.016,-39.2832
+US,us-expedient-pit1-green-tree-pittsburgh-south-pa,Expedient,Pittsburgh,Pennsylvania,5217.7,-44.1936,-41.3424,-44.1936,-42.768,-44.1936,-42.768,-44.1936,-44.1936,-42.768,-44.1936,-42.768,-44.1936
+US,us-fiberstate-draper-ut,FiberState,Draper,Utah,11594.9,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-flexential-atlanta-douglasville-1-ga,Flexential,Douglasville,Georgia,65221.2,-552.42,-516.78,-552.42,-534.6,-552.42,-534.6,-552.42,3568.79,3453.67,-552.42,-534.6,-552.42
+US,us-flexential-charlotte-south-clt01-02-03-nc,Flexential,Charlotte,North Carolina,6840.98,1000.83,936.259,1000.83,968.544,1000.83,968.544,1000.83,1000.83,968.544,1000.83,968.544,1000.83
+US,us-flexential-cottonwood-heights-ut,Flexential,Cottonwood Heights,Utah,5797.44,-49.104,-45.936,-49.104,-47.52,-49.104,-47.52,-49.104,-49.104,-47.52,-49.104,-47.52,-49.104
+US,us-flexential-dallas-plano-tx,Flexential,Plano,Texas,52177,3679.27,3441.9,3679.27,3560.59,3679.27,3560.59,3679.27,-441.936,-427.68,3679.27,3560.59,3679.27
+US,us-flexential-denver-englewood-co,Flexential,Englewood,Colorado,52177,-441.936,-413.424,-441.936,-427.68,-441.936,-427.68,-441.936,-441.936,-427.68,-441.936,-427.68,-441.936
+US,us-flexential-las-vegas-north-las04-nv,Flexential,North Las Vegas,Nevada,26088.5,-220.968,-206.712,-220.968,-213.84,-220.968,-213.84,-220.968,-220.968,-213.84,-220.968,-213.84,-220.968
+US,us-flexential-minneapolis-chaska-msp01-mn,Flexential,Chaska,Minnesota,26088.5,-220.968,-206.712,-220.968,-213.84,-220.968,-213.84,-220.968,-220.968,-213.84,-220.968,-213.84,-220.968
+US,us-flexential-nashville-cool-springs-tn,Flexential,"Franklin, Tennessee",Tennessee,9130.97,-77.3388,-72.3492,-77.3388,-74.844,-77.3388,-74.844,-77.3388,-77.3388,-74.844,-77.3388,-74.844,-77.3388
+US,us-flexential-nashville-franklin-tn,Flexential,"Franklin, Tennessee",Tennessee,17392.3,-147.312,-137.808,-147.312,-142.56,-147.312,-142.56,-147.312,-147.312,-142.56,-147.312,-142.56,-147.312
+US,us-flexential-phoenix-deer-valley-az,Flexential,Phoenix,Arizona,14551.6,-123.251,-115.299,-123.251,-119.275,-123.251,-119.275,-123.251,-123.251,-119.275,-123.251,-119.275,-123.251
+US,us-flexential-portland-hillsboro-1-pdx01-or,Flexential,Hillsboro,Oregon,15363.2,-130.126,-121.73,-130.126,-125.928,-130.126,-125.928,-130.126,-130.126,-125.928,-130.126,-125.928,-130.126
+US,us-flexential-portland-hillsboro-2-or,Flexential,Hillsboro,Oregon,52177,-441.936,-413.424,-441.936,-427.68,-441.936,-427.68,-441.936,-441.936,-427.68,-441.936,-427.68,-441.936
+US,us-flexential-portland-hillsboro-3-or,Flexential,Hillsboro,Oregon,104354,-883.872,-826.848,-883.872,-855.36,-883.872,-855.36,-883.872,-883.872,-855.36,-883.872,-855.36,-883.872
+US,us-flexential-portland-hillsboro-4-pdx04-or,Flexential,Hillsboro,Oregon,52177,-441.936,-413.424,-441.936,-427.68,-441.936,-427.68,-441.936,-441.936,-427.68,-441.936,-427.68,-441.936
+US,us-flexential-portland-hillsboro-5-or,Flexential,Hillsboro,Oregon,104354,-883.872,-826.848,-883.872,-855.36,-883.872,-855.36,-883.872,-883.872,-855.36,-883.872,-855.36,-883.872
+US,us-flexential-salt-lake-city-downtown-ut,Flexential,Salt Lake City,Utah,7681.61,-65.0628,-60.8652,-65.0628,-62.964,-65.0628,-62.964,-65.0628,-65.0628,-62.964,-65.0628,-62.964,-65.0628
+US,us-h5-data-centers-chandler-az,H5 Data Centers,Chandler,Arizona,75366.7,-638.352,-597.168,-638.352,-617.76,-638.352,-617.76,-638.352,-638.352,-617.76,-638.352,-617.76,-638.352
+US,us-h5-denver-greenwood-village-co,H5 Data Centers,Greenwood Village,Colorado,50727.6,-429.66,-401.94,-429.66,-415.8,-429.66,-415.8,-429.66,-429.66,-415.8,-429.66,-415.8,-429.66
+US,us-h5-la-vista-ne,H5 Data Centers,La Vista,Nebraska,50147.9,1068.01,999.108,1068.01,1033.56,1068.01,1033.56,1068.01,1068.01,1033.56,1068.01,1033.56,1068.01
+US,us-hines-hayward-exchange-92-ca,Hines,Hayward,California,89679.1,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-ip-pathways-urbandale-ia,IP Pathways,Urbandale,Iowa,14493.6,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-iron-mountain-azs-1-az,Iron Mountain,Scottsdale,Arizona,16812.6,-142.402,-133.214,-142.402,-137.808,-142.402,-137.808,-142.402,-142.402,-137.808,-142.402,-137.808,-142.402
+US,us-iron-mountain-den1-denver-co,Iron Mountain Data Centers,Denver,Colorado,41741.6,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-iron-mountain-miamisburg-oh,Iron Mountain,Miamisburg,Ohio,4058.21,-34.3728,-32.1552,-34.3728,-33.264,-34.3728,-33.264,-34.3728,-34.3728,-33.264,-34.3728,-33.264,-34.3728
+US,us-iron-mountain-nje1-edison-nj,Iron Mountain,Edison,New Jersey,86961.6,1239.21,-689.04,1239.21,-712.8,1239.21,1199.23,-736.56,1239.21,1720.22,-736.56,1720.22,1239.21
+US,us-iron-mountain-va-4-va,Iron Mountain,Manassas,Virginia,92759,-785.664,189.173,-785.664,195.696,-785.664,-760.32,202.219,-785.664,-760.32,471.398,-760.32,-785.664
+US,us-iron-mountain-va-6-va,Iron Mountain,Manassas,Virginia,92759,-785.664,189.173,-785.664,195.696,-785.664,-760.32,202.219,-785.664,-760.32,471.398,-760.32,-785.664
+US,us-ironmountain-bos1-northborough-ma,Iron Mountain,Northborough,Massachusetts,3478.46,508.896,476.064,508.896,492.48,508.896,492.48,508.896,508.896,-28.512,-29.4624,-28.512,508.896
+US,us-jackson-technical-enguard-tulsa-ok,Jackson Technical,Tulsa,Oklahoma,1159.49,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-lightedge-chaska-mn,LightEdge (GI Partners),Chaska,Minnesota,10435.4,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-lumen-ogden-ut,Lumen,Ogden,Utah,8696.16,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-lumen-salt-lake-city-ut,Lumen,Salt Lake City,Utah,17392.3,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-lumen-sunnyvale-1-ca,Lumen Technologies,Sunnyvale,California,17392.3,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-lunavi-cheyenne-wy,Lunavi,Cheyenne,Wyoming,11594.9,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-markley-boston-summer-street-ma,Markley Group,Boston,Massachusetts,86961.6,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-nautilus-stockton-1-ca,Nautilus Data Technologies,Stockton,California,18841.7,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-njfx-wall-township-nj,NJFX,Wall Township,New Jersey,34784.6,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-nova-innova-data-center-albuquerque-nm,"NOVA Corporation (Diné Development Corporation, Navajo Nation); operated by Innava Data Solutions",Albuquerque,New Mexico,23189.8,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-novva-colorado-springs-co,Novva Data Centers,Colorado Springs,Colorado,72468,-613.8,-574.2,-613.8,-594,-613.8,-594,-613.8,-613.8,-594,-613.8,-594,-613.8
+US,us-novva-las-vegas-nicco-way-nv,Novva Data Centers,North Las Vegas,Nevada,173923,-1473.12,-1378.08,-1473.12,-1425.6,-1473.12,-1425.6,-1473.12,-1473.12,-1425.6,-1473.12,-1425.6,-1473.12
+US,us-novva-west-jordan-ut,Novva Data Centers,West Jordan,Utah,347846,2086.92,1952.28,2086.92,2019.6,2086.92,2019.6,2086.92,2086.92,2019.6,2086.92,2019.6,2086.92
+US,us-ntt-ashburn-va1-data-center-va,NTT Global Data Centers,Ashburn,Virginia,36523.9,-309.355,-289.397,-309.355,-299.376,911.172,881.78,911.172,911.172,881.78,911.172,881.78,911.172
+US,us-ntt-ashburn-va2-data-center-va,NTT Global Data Centers,Ashburn,Virginia,40582.1,-343.728,-321.552,-343.728,-332.64,1012.41,979.755,1012.41,1012.41,979.755,1012.41,979.755,1012.41
+US,us-ntt-ashburn-va5-data-center-va,NTT Global Data Centers,Ashburn,Virginia,92759,-785.664,-734.976,-785.664,-760.32,2314.09,2239.44,2314.09,2314.09,2239.44,2314.09,2239.44,2314.09
+US,us-ntt-chicago-ch1-data-center-il,NTT Global Data Centers,Itasca,Illinois,104354,-883.872,-826.848,-883.872,-855.36,-883.872,-855.36,-883.872,-883.872,-855.36,-883.872,-855.36,-883.872
+US,us-ntt-chicago-ch2-data-center-il,NTT Global Data Centers,Itasca,Illinois,104354,-883.872,-826.848,-883.872,-855.36,-883.872,-855.36,-883.872,-883.872,-855.36,-883.872,-855.36,-883.872
+US,us-ntt-hillsboro-hi1-data-center-or,NTT Global Data Centers,Hillsboro,Oregon,104354,-883.872,-826.848,-883.872,-855.36,-883.872,-855.36,-883.872,-883.872,-855.36,-883.872,-855.36,-883.872
+US,us-ntt-phoenix-ph1-data-center-az,NTT Global Data Centers,Mesa,Arizona,104354,-883.872,-826.848,-883.872,-855.36,-883.872,-855.36,-883.872,-883.872,-855.36,-883.872,-855.36,-883.872
+US,us-ntt-sacramento-ca1-data-center-ca,NTT Global Data Centers,Sacramento,California,36523.9,5343.41,-289.397,5343.41,5171.04,-309.355,-299.376,-309.355,-309.355,-299.376,-309.355,-299.376,-309.355
+US,us-ntt-silicon-valley-sv1-data-center-ca,NTT Global Data Centers,Santa Clara,California,46379.5,-369.173,4942.71,-369.173,-357.264,-392.832,-380.16,-392.832,-392.832,-380.16,-392.832,-380.16,-392.832
+US,us-oppidan-des-moines-ia,Oppidan,Des Moines,Iowa,14493.6,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-otava-metro-detroit-westland-mi,Otava,Westland,Michigan,3478.46,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-pittock-block-portland-or,1547 Critical Systems Realty,Portland,Oregon,23189.8,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-prime-dfw01-01-tx,Prime Data Centers,Dallas,Texas,23189.8,-196.416,-183.744,-196.416,-190.08,810.216,784.08,810.216,810.216,784.08,810.216,784.08,810.216
+US,us-prime-lax01-vernon-ca,Prime Data Centers,Vernon,California,95657.8,196.416,183.744,196.416,190.08,-810.216,-784.08,-810.216,-810.216,-784.08,-810.216,-784.08,-810.216
+US,us-qts-ashburn-1-va,QTS Data Centers,Sterling,Virginia,159430,-1350.36,-634.752,-1350.36,-656.64,-1350.36,-1306.8,4480.74,-1350.36,-1306.8,4480.74,-1306.8,-1350.36
+US,us-qts-colorado-springs-co,QTS Data Centers,Colorado Springs,Colorado,40582.1,-343.728,-321.552,-343.728,-332.64,-343.728,-332.64,-343.728,-343.728,-332.64,-343.728,-332.64,-343.728
+US,us-qts-east-windsor-nj,QTS Data Centers,East Windsor,New Jersey,202910,-1046.81,-1607.76,-1046.81,-1663.2,-1718.64,-1663.2,-1718.64,-1718.64,-1663.2,-1718.64,-1663.2,4112.46
+US,us-qts-hillsboro-1-or,QTS Data Centers,Hillsboro,Oregon,57974.4,-491.04,-459.36,-491.04,-475.2,-491.04,-475.2,-491.04,-491.04,-475.2,-491.04,-475.2,-491.04
+US,us-qts-mia1-sweetwater-fl,QTS Data Centers,Sweetwater,Florida,5797.44,-49.104,-45.936,-49.104,-47.52,-49.104,-47.52,-49.104,-49.104,-47.52,-49.104,-47.52,-49.104
+US,us-qts-piscataway-1-nj,QTS Data Centers,Piscataway,New Jersey,188417,-1595.88,-1492.92,-1595.88,-1544.4,4235.22,4098.6,-1595.88,4235.22,4098.6,-1595.88,4098.6,-1595.88
+US,us-qts-sacramento-ca,QTS Data Centers,Sacramento,California,11594.9,1696.32,1586.88,1696.32,1641.6,-98.208,-95.04,-98.208,-98.208,-95.04,-98.208,-95.04,-98.208
+US,us-qts-santa-clara-1-ca,QTS Data Centers,Santa Clara,California,21740.4,3180.6,2975.4,3180.6,3078,-184.14,-178.2,-184.14,-184.14,-178.2,-184.14,-178.2,-184.14
+US,us-radiusdc-miami-i-sweetwater-fl,RadiusDC,Sweetwater,Florida,9275.9,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-raeden-detroit-carrier-hotel-mi,Raeden,Detroit,Michigan,1159.49,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-ritter-communications-data-technology-center-jonesboro-ar,Ritter Communications,Jonesboro,Arkansas,2174.04,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-rsa-dexter-avenue-montgomery-al,The Retirement Systems of Alabama,Montgomery,Alabama,5797.44,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-sabey-intergate-manhattan-ny,Sabey Data Centers,New York,New York,32610.6,843.975,789.525,843.975,816.75,-276.21,816.75,843.975,843.975,816.75,843.975,816.75,843.975
+US,us-sabey-intergate-quincy-campus-wa,Sabey Data Centers,Quincy,Washington,99643.5,-843.975,-789.525,-843.975,-816.75,276.21,-816.75,-843.975,-843.975,-816.75,-843.975,-816.75,-843.975
+US,us-scalematrix-san-diego-ca,ScaleMatrix,San Diego,California,14493.6,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-serverfarm-ch1-chicago-il,Serverfarm,Chicago,Illinois,62322.5,-527.868,-493.812,-527.868,-510.84,424.75,411.048,424.75,424.75,411.048,424.75,411.048,-527.868
+US,us-serverfarm-lax1-el-segundo-ca,Serverfarm,El Segundo,California,50147.9,527.868,493.812,527.868,510.84,-424.75,-411.048,-424.75,-424.75,-411.048,-424.75,-411.048,527.868
+US,us-serverfarm-titan-moses-lake-wa,Serverfarm LLC,Moses Lake,Washington,63771.8,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-skybox-chicago-i-il,Skybox Datacenters,Elk Grove Village,Illinois,54351,-460.35,-430.65,-460.35,-445.5,-460.35,-445.5,-460.35,638.352,617.76,638.352,-445.5,-460.35
+US,us-skybox-houston-one-tx,Skybox Datacenters,Katy,Texas,75366.7,460.35,430.65,460.35,445.5,460.35,445.5,460.35,-638.352,-617.76,-638.352,445.5,460.35
+US,us-stack-chi01-il,STACK Infrastructure,Elk Grove Village,Illinois,115949,-982.08,-918.72,-982.08,-950.4,-982.08,-950.4,-982.08,-982.08,1291.68,-982.08,-950.4,-982.08
+US,us-stack-dfw01-plano-tx,STACK Infrastructure,Plano,Texas,231898,-1964.16,-1837.44,-1964.16,-1900.8,352.656,341.28,352.656,-1964.16,-1900.8,352.656,341.28,352.656
+US,us-stack-nal01-new-albany-oh,STACK Infrastructure,New Albany,Ohio,173923,-1473.12,-1378.08,-1473.12,-1425.6,-1473.12,-1425.6,-1473.12,-1473.12,-1425.6,-1473.12,-1425.6,-1473.12
+US,us-stack-nva01a-va,STACK Infrastructure,Sterling,Virginia,49278.2,-417.384,-390.456,-417.384,-403.92,7209.36,6976.8,7209.36,7209.36,6976.8,7209.36,6976.8,7209.36
+US,us-stack-por01-or,STACK Infrastructure,Hillsboro,Oregon,127544,-1080.29,-1010.59,-1080.29,-1045.44,-1080.29,-1045.44,-1080.29,-1080.29,-1045.44,-1080.29,-1045.44,-1080.29
+US,us-stack-por02-or,STACK Infrastructure,Hillsboro,Oregon,69569.3,-589.248,-551.232,-589.248,-570.24,-589.248,-570.24,-589.248,-589.248,-570.24,-589.248,-570.24,-589.248
+US,us-stack-por03-or,STACK Infrastructure,Hillsboro,Oregon,208708,-1767.74,-1653.7,-1767.74,-1710.72,-1767.74,-1710.72,-1767.74,-1767.74,-1710.72,-1767.74,-1710.72,-1767.74
+US,us-stack-svy02-ca,STACK Infrastructure,Santa Clara,California,139139,8765.06,8199.58,8765.06,8482.32,-1178.5,-1140.48,-1178.5,-1178.5,-1140.48,-1178.5,-1140.48,-1178.5
+US,us-stream-chicago-i-orda-elk-grove-village-il,Stream Data Centers,Elk Grove Village,Illinois,56162.7,-475.695,-445.005,-475.695,-460.35,-475.695,-460.35,-475.695,-475.695,1021.68,-475.695,-460.35,-475.695
+US,us-stream-data-centers-dfwa-dfw-vii-tx,Stream Data Centers,Garland,Texas,124645,475.695,445.005,475.695,460.35,475.695,460.35,475.695,475.695,-1021.68,475.695,460.35,475.695
+US,us-switch-tahoe-reno-1-the-citadel-campus-nv,Switch,McCarran,Nevada,235521,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-t5-atlanta-i-ga,STACK Infrastructure,Alpharetta,Georgia,57974.4,-491.04,-459.36,-491.04,-475.2,-491.04,-475.2,-491.04,1825.78,-475.2,-491.04,-475.2,-491.04
+US,us-t5-minneapolis-1001-third-avenue-mn,T5 Data Centers (asset owned by a Cloud Capital / Arcapita joint venture since January 2026),Minneapolis,Minnesota,60873.1,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-t5-silicon-valley-newark-ca,T5 Data Centers,"Newark, California",California,49278.2,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-us-signal-wi01-madison-wi,US Signal,Madison,Wisconsin,434.808,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-us-signal-wi02-fitchburg-wi,US Signal,Fitchburg,Wisconsin,17392.3,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-valorc3-oklahoma-city-ok,ValorC3 Data Centers,Oklahoma City,Oklahoma,3623.4,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-valorc3-st-george-ut,ValorC3,St. George,Utah,11594.9,0,0,0,0,0,0,0,0,0,0,0,0
+US,us-vantage-santa-clara-i-ca1-ca,Vantage Data Centers,Santa Clara,California,223201,560.149,524.011,560.149,542.08,-1890.5,-1829.52,-1890.5,-1890.5,-1829.52,560.149,542.08,560.149
+US,us-vantage-santa-clara-ii-ca2-ca,Vantage Data Centers,Santa Clara,California,217404,545.6,510.4,545.6,528,-1841.4,-1782,-1841.4,-1841.4,-1782,545.6,528,545.6
+US,us-vantage-santa-clara-iii-ca3-ca,Vantage Data Centers,Santa Clara,California,185518,465.579,435.541,465.579,450.56,-1571.33,-1520.64,-1571.33,-1571.33,-1520.64,465.579,450.56,465.579
+US,us-vantage-wa13-quincy-wa,Vantage Data Centers,Quincy,Washington,185518,-1571.33,-1469.95,-1571.33,-1520.64,5303.23,5132.16,5303.23,5303.23,5132.16,-1571.33,-1520.64,-1571.33
+US,us-voonami-orem-ut,Voonami,Orem,Utah,5797.44,0,0,0,0,0,0,0,0,0,0,0,0
+EU,eu-austria,11 reporting datacentres,Austria,Austria,81691.2,-693.815,-626.672,-693.815,-671.434,-693.815,-671.434,-693.815,-693.815,-671.434,-693.815,-671.434,-693.815
+EU,eu-belgium,16 reporting datacentres,Belgium,Belgium,787463,-6688.04,-6040.81,-6688.04,-6472.3,-6688.04,-6472.3,-6688.04,-6688.04,-6472.3,-6688.04,-6472.3,-6688.04
+EU,eu-bulgaria,3 reporting datacentres,Bulgaria,Bulgaria,14808.8,-125.774,-113.602,-125.774,-121.716,-125.774,-121.716,-125.774,-125.774,-121.716,-125.774,-121.716,-125.774
+EU,eu-croatia,1 reporting datacentres,Croatia,Croatia,5669.12,-48.1487,-43.4891,-48.1487,-46.5955,-48.1487,-46.5955,-48.1487,-48.1487,-46.5955,-48.1487,-46.5955,-48.1487
+EU,eu-denmark,17 reporting datacentres,Denmark,Denmark,537706,-4566.82,-4124.87,-4566.82,-4419.5,-4566.82,-4419.5,-4566.82,-4566.82,-4419.5,42596.8,-4419.5,-4566.82
+EU,eu-finland,25 reporting datacentres,Finland,Finland,802338,-6814.38,-6154.92,-6814.38,-6594.56,-6814.38,39047.6,78947.2,40349.2,39047.6,-6814.38,-6594.56,-6814.38
+EU,eu-france,133 reporting datacentres,France,France,1.77713e+06,72885.7,65832.2,72885.7,70534.5,72885.7,-14606.6,-15093.5,-15093.5,-14606.6,-15093.5,70534.5,72885.7
+EU,eu-germany,335 reporting datacentres,Germany,Germany,3.38862e+06,-28780.1,-25994.9,-28780.1,-27851.7,-28780.1,-27851.7,-28780.1,-28780.1,-27851.7,-28780.1,-27851.7,-28780.1
+EU,eu-greece,6 reporting datacentres,Greece,Greece,27132.4,-230.439,-208.139,-230.439,-223.006,-230.439,-223.006,-230.439,-230.439,-223.006,-230.439,-223.006,-230.439
+EU,eu-hungary,1 reporting datacentres,Hungary,Hungary,4794.12,-40.7172,-36.7768,-40.7172,-39.4037,-40.7172,-39.4037,-40.7172,-40.7172,-39.4037,-40.7172,-39.4037,-40.7172
+EU,eu-ireland,18 reporting datacentres,Ireland,Ireland,1.03806e+06,-8816.39,-7963.19,-8816.39,-8531.99,-8816.39,-8531.99,-8816.39,-8816.39,-8531.99,-8816.39,-8531.99,-8816.39
+EU,eu-italy,23 reporting datacentres,Italy,Italy,257529,-2187.24,-1975.57,-2187.24,-2116.68,-2187.24,-2116.68,-2187.24,-2187.24,-2116.68,-2187.24,-2116.68,-2187.24
+EU,eu-latvia,1 reporting datacentres,Latvia,Latvia,4632.35,-39.3433,-35.5359,-39.3433,-38.0741,-39.3433,-38.0741,-39.3433,-39.3433,-38.0741,-39.3433,-38.0741,-39.3433
+EU,eu-lithuania,3 reporting datacentres,Lithuania,Lithuania,13235.3,-112.409,-101.531,-112.409,-108.783,-112.409,-108.783,-112.409,-112.409,-108.783,-112.409,-108.783,-112.409
+EU,eu-luxembourg,2 reporting datacentres,Luxembourg,Luxembourg,39132.4,-332.357,-300.193,-332.357,-321.636,-332.357,-321.636,-332.357,-332.357,-321.636,-332.357,-321.636,-332.357
+EU,eu-malta,1 reporting datacentres,Malta,Malta,5845.59,-49.6475,-44.8429,-49.6475,-48.0459,-49.6475,-48.0459,-49.6475,-49.6475,-48.0459,-49.6475,-48.0459,-49.6475
+EU,eu-netherlands,85 reporting datacentres,Netherlands,Netherlands,422699,-3590.04,-3242.62,-3590.04,-3474.23,-3590.04,-3474.23,-3590.04,-3590.04,-3474.23,-3590.04,-3474.23,-3590.04
+EU,eu-poland,36 reporting datacentres,Poland,Poland,203346,-1727.04,-1559.91,-1727.04,-1671.33,-1727.04,-1671.33,-1727.04,-1727.04,-1671.33,-1727.04,-1671.33,-1727.04
+EU,eu-portugal,4 reporting datacentres,Portugal,Portugal,35845.6,-304.442,-274.98,-304.442,-294.621,-304.442,-294.621,-304.442,-304.442,-294.621,-304.442,-294.621,-304.442
+EU,eu-spain,42 reporting datacentres,Spain,Spain,443846,-3769.65,-3404.84,-3769.65,-3648.05,-3769.65,-3648.05,-3769.65,-3769.65,-3648.05,-3769.65,-3648.05,-3769.65
+EU,eu-sweden,7 reporting datacentres,Sweden,Sweden,467301,-3968.86,-3584.78,-3968.86,-3840.83,-3968.86,35658.1,-1751.37,36846.7,35658.1,36846.7,-3840.83,-3968.86
