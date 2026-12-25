@@ -281,7 +281,7 @@ regions:
 routing:
   solver: price_decomposition   # price_decomposition (agents, routing/agents.py) | central_lp (verification)
   flexible_share: 0.3       # fraction of load that can move between facilities
-  max_util: 0.90            # a facility can run up to this utilisation
+  max_util: 0.90            # a facility can run up to this utilisation: the upper limit of Zheng et al. 2020 (Joule), who take 65 to 90 %
   V: 1.0                    # drift-plus-penalty weight (swept in v_sweep)
   v_sweep: [0.1, 1.0, 10.0]
   lambda: 1.0               # scarcity water vs carbon weight (both normalised to mean 1)

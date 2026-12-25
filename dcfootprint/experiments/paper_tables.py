@@ -66,10 +66,14 @@ OTHER_GRIDS = {"India": [{"own": "own state"}, {"own": "national grid"}, *({"yea
 # as most studies of load shifting assume.
 MOVABLE = (0.1, 0.2, 0.4, 1.0)
 
-# How much more a site may take than it runs itself. No source gives a limit (contracts for power, cooling and network would set it),
-# so several stand side by side. The sites above stressed groundwater take none: India's guidelines allow existing industries no
-# increase of groundwater use where it is over-used (S.O. 3289(E) of 24 Sept 2020, 4.1). Classes of the Central Ground Water Board.
+# How full a site may get when work comes in from elsewhere. The setting is 90 % of its IT power; Zheng, Chien and Suh (2020, Joule) let
+# servers fill up to between 65 and 90 %. MORE is a tighter limit, on top of what a site runs itself: its contracts for power, cooling and
+# network would set it, and we found no figure for it, so three stand side by side.
+FULL = (0.65, 0.8, 1.0)
 MORE = (0.5, 0.25, 0.1)
+
+# Sites above stressed groundwater take none: India's guidelines allow existing industries no increase of groundwater use where it is
+# over-used (S.O. 3289(E) of 24 Sept 2020, 4.1). Classes of the Central Ground Water Board.
 SHUT = {"over-used groundwater": ("over-exploited",), "groundwater that is 70% used or more": ("over-exploited", "critical", "semi-critical")}
 
 # What moving itself costs: moving data was up to 12.7 % of a job's carbon in Attenni et al. (2025, table 7), so 15 % on top.
@@ -374,7 +378,7 @@ def moving_load(a: pd.DataFrame, region: str) -> dict[str, pd.DataFrame]:
               "planned on last year's grid": M.move(base, share, own, planned_on=f["last year's grid"])}
     cases |= {name: M.move(base, share, own, extra=x) for name, x in EXTRA.items()}
     cases |= {f"every site runs at {u:.0%}": M.move(M.fleet(a, use=u / use), share, own) for u in (0.15, 0.55)}
-    cases |= {f"sites may fill up to {x:.0%}": M.move(fuller(x), share, own) for x in (0.8, 1.0)}
+    cases |= {f"sites may fill up to {x:.0%}": M.move(fuller(x), share, own) for x in FULL}
     cases |= {f"no site takes more than {x:.0%} on top of its own": M.move(M.at_most(base, x), share, own) for x in MORE}
     if region == "India":
         shut = {name: groundwater(a, base["sites"]).isin(classes).to_numpy() for name, classes in SHUT.items()}
