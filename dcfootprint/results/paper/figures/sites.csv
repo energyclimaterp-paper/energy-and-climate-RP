@@ -1,0 +1,71 @@
+city,sites,mw,latitude,longitude,region
+Navi Mumbai,29,513.98,19.1163,72.9836,India
+Chennai,16,246.3,12.9973,80.1496,India
+Noida,19,199.68,28.5104,77.2982,India
+Pune,8,104.5,18.5383,73.8295,India
+Bengaluru,11,82.81,13.0116,77.6993,India
+Hyderabad,7,48.89,17.3695,78.4657,India
+Kolkata,6,35.5,22.5871,88.4639,India
+Patna,2,12.43,25.5939,85.1375,India
+Panchkula,2,10.13,30.6994,76.8054,India
+Gandhinagar,2,5,23.223,72.65,India
+Lucknow,2,3.3,26.85,80.95,India
+Bhubaneswar,1,1.8,20.27,85.84,India
+Aurora,16,403.525,41.9218,-88.0167,US
+Santa Clara,15,395.238,37.3993,-121.981,US
+Sterling,11,336.5,38.9684,-77.4663,US
+Hillsboro,12,319.4,45.5528,-122.923,US
+Plano,6,233,32.9806,-96.7088,US
+Mesa,9,218.02,33.4019,-111.97,US
+East Windsor,8,207.1,40.4329,-74.4683,US
+West Jordan,9,186.65,40.5837,-112.009,US
+Quincy,4,156.375,47.231,-119.754,US
+Newark,7,120.875,40.8073,-74.0936,US
+New Albany,6,115.4,40.0905,-82.8631,US
+McCarran,1,81.25,39.5141,-119.476,US
+North Las Vegas,5,78.6,36.2502,-115.074,US
+Vernon,6,75.74,33.8778,-118.136,US
+Englewood,6,72.9,39.6247,-104.879,US
+Atlanta,3,69.5,33.8372,-84.4262,US
+Baltimore,4,53.4,39.293,-76.6216,US
+Minneapolis,8,52.129,44.9421,-93.3713,US
+Colorado Springs,2,39,38.9804,-104.826,US
+Boston,5,38.25,42.3563,-71.1181,US
+Katy,1,26,29.8029,-95.7553,US
+La Vista,2,22.3,41.1866,-96.0442,US
+Albuquerque,2,18,35.049,-106.689,US
+Sacramento,2,16.6,38.6495,-121.488,US
+Cincinnati,2,16,39.0643,-84.5484,US
+Lenexa,2,14.75,38.9325,-94.7613,US
+San Diego,2,12.2,32.9268,-117.098,US
+Franklin,3,11.15,35.9174,-86.7469,US
+Des Moines,3,10.6,41.606,-93.6921,US
+Pittsburgh,3,8.7,40.441,-80.1082,US
+Milwaukee,2,7.85,43.0069,-87.9589,US
+Sweetwater,3,6.8,25.7857,-80.3377,US
+Cheyenne,2,6.5,41.1169,-104.792,US
+Stockton,1,6.5,37.9633,-121.368,US
+Fitchburg,2,6.15,42.9967,-89.4225,US
+Jacksonville,1,6,30.1988,-81.5812,US
+Austin,1,5,30.3428,-97.6962,US
+Birmingham,1,5,33.5007,-86.8208,US
+Akron,4,4.775,41.1142,-81.5329,US
+St. George,1,4,37.1099,-113.583,US
+Commack,1,3.75,40.8242,-73.2929,US
+Ogden,1,3,41.223,-111.974,US
+Greenville,1,2.5,34.8075,-82.3435,US
+Baton Rouge,2,2.5,30.452,-91.1156,US
+Charlotte,1,2.36,35.1354,-80.9368,US
+Montgomery,1,2,32.378,-86.303,US
+Memphis,2,1.95,35.0952,-89.7916,US
+Westland,2,1.6,42.3305,-83.328,US
+Starkville,1,1.5,33.4709,-88.7928,US
+Miamisburg,1,1.4,39.6428,-84.2866,US
+Oklahoma City,1,1.25,35.4676,-97.5164,US
+Eau Claire,1,1,44.8113,-91.4985,US
+Cedar Falls,1,1,42.5347,-92.4453,US
+Buffalo,1,0.9,42.893,-78.8753,US
+Marion,1,0.81,42.0341,-91.5871,US
+New Orleans,1,0.75,29.9496,-90.0699,US
+Jonesboro,1,0.75,35.8154,-90.6894,US
+Tulsa,1,0.4,36.1509,-95.9856,US

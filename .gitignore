@@ -24,3 +24,6 @@ venv/
 .ruff_cache/
 .DS_Store
 Thumbs.db
+
+# the PDFs of the paper's figures are drawn anew by experiments/paper_figures.py; PNG and CSV are versioned
+dcfootprint/results/paper/figures/*.pdf

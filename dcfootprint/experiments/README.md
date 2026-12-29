@@ -1,7 +1,7 @@
 # experiments/
 
 Scripts outside the main pipeline: verification checks, tables for the paper and the forecasting benchmark.
-Only `paper_tables.py` is needed for the paper's results. Run them from the repository root, for example
+Only `paper_tables.py` and `paper_figures.py` are needed for the paper's results. Run them from the repository root, for example
 `PYTHONPATH=dcfootprint/src python dcfootprint/experiments/method_rerank.py`.
 
 ## The paper's results
@@ -9,6 +9,7 @@ Only `paper_tables.py` is needed for the paper's results. Run them from the repo
 | Script | What it does |
 |---|---|
 | `paper_tables.py` | builds the three accounts from the raw data and writes every results table → `results/paper/` (about a minute) |
+| `paper_figures.py [names]` | draws the paper's charts and maps from these tables and the input data (Matplotlib, Seaborn, GeoPandas, Cartopy), each as PDF and PNG with the values it shows as CSV → `results/paper/figures/` (about two minutes, most of it for the 600 versions of the load-shifting test, which are kept) |
 
 ## Verification
 

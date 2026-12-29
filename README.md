@@ -169,7 +169,8 @@ PYTHONPATH=dcfootprint/src .venv/bin/python dcfootprint/experiments/paper_tables
 
 It builds the three accounts from the raw data, checks them against operators' reports, tests what each reported number
 reveals, applies each reporting law, and writes every table to `dcfootprint/results/paper/` (about a minute). Any failure
-stops the run. The pipeline below also runs the siting, load-shifting and forecasting modules of the project's earlier
+stops the run. `paper_figures.py`, in the same folder, then draws the charts and maps from these tables into
+`dcfootprint/results/paper/figures/`, with the values behind each of them as CSV. The pipeline below also runs the siting, load-shifting and forecasting modules of the project's earlier
 phase; the paper uses three of them as examples of decisions that need the missing numbers.
 
 ### 5. Run the Pipeline

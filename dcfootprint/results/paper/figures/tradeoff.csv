@@ -1,0 +1,15 @@
+rule,"scarce water, mean","carbon, mean","scarce water, 5%","carbon, 5%","scarce water, 95%","carbon, 95%",region
+carbon,1.5957,-2.00298,-1.23829,-3.22681,5.39381,-0.983621,India
+litres and carbon,-0.0661223,-1.63989,-1.48144,-2.67887,1.78345,-0.908052,India
+cooling water in litres (WUE),-0.190094,-0.0554171,-2.12765,-0.823493,3.0288,0.69118,India
+litres,-0.411064,-1.29836,-3.10298,-2.22645,2.39977,-0.536166,India
+"litres by the site's own yearly scarcity, and carbon",-1.08065,-0.640072,-2.32326,-1.93722,0.359289,0.405537,India
+"the power plants' scarce water and carbon, 29 to 71",-1.72566,-1.73027,-3.7001,-3.01488,-0.0643557,-0.970497,India
+scarce water and carbon (the paper's rule),-4.34284,-0.95331,-6.36575,-1.29171,-1.82538,-0.652303,India
+carbon,2.41376,-2.25118,0.900132,-2.44618,3.80446,-2.0564,US
+litres and carbon,0.715927,-1.39826,-1.17617,-2.03157,2.68463,-0.854375,US
+cooling water in litres (WUE),0.524769,0.0408576,-2.01159,-0.701511,3.70607,0.866925,US
+litres,-1.86704,-0.244862,-2.83284,-1.15784,-0.397952,0.274812,US
+"litres by the site's own yearly scarcity, and carbon",-0.915053,-1.8375,-2.31473,-2.12118,1.10769,-1.53368,US
+"the power plants' scarce water and carbon, 29 to 71",-2.38256,-1.96278,-3.37051,-2.24099,-0.975578,-1.72756,US
+scarce water and carbon (the paper's rule),-4.7554,-1.15285,-5.20039,-1.37122,-4.27687,-0.941853,US
