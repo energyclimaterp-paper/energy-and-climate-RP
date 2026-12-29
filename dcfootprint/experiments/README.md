@@ -9,7 +9,7 @@ Only `paper_tables.py` and `paper_figures.py` are needed for the paper's results
 | Script | What it does |
 |---|---|
 | `paper_tables.py` | builds the three accounts from the raw data and writes every results table → `results/paper/` (about a minute) |
-| `paper_figures.py [names]` | draws the paper's charts and maps from these tables and the input data (Matplotlib, Seaborn, GeoPandas, Cartopy), each as PDF and PNG with the values it shows as CSV → `results/paper/figures/` (about two minutes, most of it for the 600 versions of the load-shifting test, which are kept) |
+| `paper_figures.py [names]` | draws the paper's charts (Matplotlib, Seaborn) and maps (Cartopy, GeoPandas) from these tables and the input data, each as PDF and PNG with the values it shows as CSV → `results/paper/figures/` (about two minutes, most of it for the 600 versions of the load-shifting test, which are kept) |
 
 ## Verification
 

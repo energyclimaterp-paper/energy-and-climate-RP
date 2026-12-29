@@ -39,6 +39,8 @@ data/
 ├── climate/        nasa_power_t2mwet_<year>.parquet          (written on first run from the NASA POWER API, no key:
 │                                                             wet-bulb per facility and per siting cell)
 ├── natural_earth/  ne_10m_coastline.shp (+ .shx .dbf .prj)   (which power plants cool with sea water)
+│                   SR_LR.tif, ne_50m_lakes.shp, ne_50m_rivers_lake_centerlines.shp   (terrain, lakes and rivers of the
+│                                                             paper's maps, from naturalearthdata.com; only paper_figures.py reads them)
 └── electricitymaps.key                                       (your API key; never commit it)
 ```
 
