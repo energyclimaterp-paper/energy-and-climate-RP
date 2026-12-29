@@ -1,0 +1,19 @@
+result,test,main,value
+(a) Scarce water of the account (million m³-eq),highest factor 10 instead of 100,692,125
+(a) Scarce water of the account (million m³-eq),sites without a known size added,692,976
+(a) Scarce water of the account (million m³-eq),no evaporation from reservoirs,692,450
+(a) Scarce water of the account (million m³-eq),plants of the own state,692,541
+(a) Scarce water of the account (million m³-eq),no site uses water for cooling,692,551
+(a) Scarce water of the account (million m³-eq),power lost in the wires counted,692,805
+(b) Uncertainty about scarce water that both totals leave (%),utilisation 32 to 34%,67,87
+(b) Uncertainty about scarce water that both totals leave (%),reservoirs up to 68 L per kWh,67,86
+(b) Uncertainty about scarce water that both totals leave (%),published sizes uncertain,67,52
+(b) Uncertainty about scarce water that both totals leave (%),narrower ranges for all values,67,81
+(b) Uncertainty about scarce water that both totals leave (%),only own state and region,67,55
+(b) Uncertainty about scarce water that both totals leave (%),all values equally likely,67,57
+(c) Change in carbon emissions by the combined rule (%),every moved job runs twice,-1,5.1
+(c) Change in carbon emissions by the combined rule (%),empty servers still draw 30% of their power,-1,1.2
+(c) Change in carbon emissions by the combined rule (%),moved jobs need 15% more computing,-1,0
+(c) Change in carbon emissions by the combined rule (%),10% of the weight on scarce water,-1,-1.9
+(c) Change in carbon emissions by the combined rule (%),90% of the weight on scarce water,-1,-0.2
+(c) Change in carbon emissions by the combined rule (%),at most 10% more at any site,-1,-0.2

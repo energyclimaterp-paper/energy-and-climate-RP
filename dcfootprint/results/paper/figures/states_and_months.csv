@@ -1,0 +1,61 @@
+row,column,value,panel
+Uttar Pradesh,own state,24.251,a
+Maharashtra,own state,20.3683,a
+Tamil Nadu,own state,29.2622,a
+Karnataka,own state,9.29223,a
+Uttar Pradesh,region,27.9511,a
+Maharashtra,region,24.6118,a
+Tamil Nadu,region,22.4299,a
+Karnataka,region,8.04561,a
+Uttar Pradesh,country,12.5675,a
+Maharashtra,country,47.104,a
+Tamil Nadu,country,20.6382,a
+Karnataka,country,7.39911,a
+1,India,10.6229,b
+2,India,11.9689,b
+3,India,11.8215,b
+4,India,12.8014,b
+5,India,13.2081,b
+6,India,3.49793,b
+7,India,5.32304,b
+8,India,6.20855,b
+9,India,5.57391,b
+10,India,7.01198,b
+11,India,3.57232,b
+12,India,8.38932,b
+1,US,5.21981,b
+2,US,4.53318,b
+3,US,5.36274,b
+4,US,5.62705,b
+5,US,7.72741,b
+6,US,13.299,b
+7,US,14.152,b
+8,US,14.1957,b
+9,US,10.1759,b
+10,US,7.59798,b
+11,US,6.48219,b
+12,US,5.6271,b
+1,EU,2.62587,b
+2,EU,2.7761,b
+3,EU,2.79249,b
+4,EU,3.62849,b
+5,EU,4.98293,b
+6,EU,10.2562,b
+7,EU,13.5278,b
+8,EU,17.6743,b
+9,EU,16.3141,b
+10,EU,13.2669,b
+11,EU,7.16505,b
+12,EU,4.98974,b
+1,"electricity, India",8.46995,b
+2,"electricity, India",7.9235,b
+3,"electricity, India",8.46995,b
+4,"electricity, India",8.19672,b
+5,"electricity, India",8.46995,b
+6,"electricity, India",8.19672,b
+7,"electricity, India",8.46995,b
+8,"electricity, India",8.46995,b
+9,"electricity, India",8.19672,b
+10,"electricity, India",8.46995,b
+11,"electricity, India",8.19672,b
+12,"electricity, India",8.46995,b

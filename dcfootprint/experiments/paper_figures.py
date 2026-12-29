@@ -28,6 +28,7 @@ import shapely.ops
 from cartopy.feature import ShapelyFeature
 from cartopy.mpl.path import shapely_to_path
 from matplotlib.colors import LinearSegmentedColormap, LogNorm, to_rgb
+from matplotlib.legend_handler import HandlerTuple
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, PathPatch
 from matplotlib.ticker import FuncFormatter
@@ -39,7 +40,7 @@ NATURAL_EARTH = ROOT.parent / "data" / "natural_earth"
 
 WIDTH = 390.0                                                          # the text width of the paper, in points
 WATER, CARBON, POWER, INK = "#2a9d8f", "#c8323c", "#e9c46a", "#1a1a1a"
-WATER_LIGHT, CARBON_LIGHT, GREY, GREY_LIGHT = "#a5d6cf", "#efb6b9", "#8a8a8a", "#cfcfcf"
+WATER_LIGHT, CARBON_LIGHT, POWER_LIGHT, GREY, GREY_LIGHT = "#a5d6cf", "#efb6b9", "#f6e6bf", "#8a8a8a", "#cfcfcf"
 TEALS = LinearSegmentedColormap.from_list("teals", [(0, "#f7fbfa"), (0.33, "#d3ece8"), (0.55, "#9fd3cb"), (0.76, "#3aa396"), (1, "#0f4f48")])
 LOOK = {"font.family": "Arial", "font.size": 8, "axes.titlesize": 8.5, "axes.titleweight": "bold", "axes.titlelocation": "left", "axes.titlepad": 3.5,
         "axes.labelsize": 8, "axes.labelpad": 2.5, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "axes.linewidth": 0.8, "xtick.major.width": 0.8,
@@ -49,6 +50,12 @@ LOOK = {"font.family": "Arial", "font.size": 8, "axes.titlesize": 8.5, "axes.tit
         "text.color": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "axes.edgecolor": INK, "mathtext.default": "regular", "pdf.fonttype": 42}
 SIGNED = FuncFormatter(lambda x, _: "0" if abs(x) < 1e-9 else f"{x:+g}".replace("-", "\u2212"))
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def number(x: float, digits: int = 0) -> str:
+    """Rounded as in the text of the paper, halves away from zero."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return f"{Decimal(repr(round(float(x), 9))).quantize(Decimal(1).scaleb(-digits), ROUND_HALF_UP):f}"
 
 
 def table(name: str) -> pd.DataFrame:
@@ -352,7 +359,7 @@ def on_bars(ax, y: float = 1.0, digits: int = 0, **more) -> None:
     """The value of each bar above it."""
     for bar in ax.patches:
         if bar.get_height() > 0:
-            ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + y, f"{bar.get_height():.{digits}f}", ha="center", va="bottom", **({"fontsize": 7, "path_effects": HALO, "zorder": 5} | more))
+            ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + y, number(bar.get_height(), digits), ha="center", va="bottom", **({"fontsize": 7, "path_effects": HALO, "zorder": 5} | more))
 
 
 def burden() -> None:
@@ -382,14 +389,16 @@ def burden() -> None:
     o = table("02_our_estimates_against_reports").set_index("operator").loc[["ctrls", "stt gdc"]]
     rows = [(what, name, o.loc[k, f"{what}, assumed / reported"], o.loc[k, f"{what}, averages / reported"])
             for what in ("electricity", "on-site water") for k, name in (("ctrls", "CtrlS"), ("stt gdc", "STT"))]
-    d = pd.DataFrame([(i, k, v) for i, (_, _, usual, ours) in enumerate(rows) for k, v in (("usual values", usual), ("our values", ours))], columns=["x", "kind", "value"])
-    sns.barplot(d, x="x", y="value", hue="kind", ax=c, palette=[GREY, GREY_LIGHT], saturation=1, width=0.8, edgecolor="white", linewidth=0.6)
+    for i, (what, _, usual, ours) in enumerate(rows):
+        dark, pale = (POWER, POWER_LIGHT) if what == "electricity" else (WATER, WATER_LIGHT)
+        c.bar([i - 0.2, i + 0.2], [usual, ours], width=0.4, color=[dark, pale], edgecolor="white", linewidth=0.6)
     on_bars(c, 0.06, 1, fontsize=6.5)
     c.axhline(1, color=INK, linewidth=0.8, linestyle=(0, (4, 2)))
-    c.set(ylim=(0, 4.6), yticks=range(5), xticks=range(4), xticklabels=[n for _, n, *_ in rows], xlabel="", ylabel="estimate / report", title="(c) Two operators")
+    c.set(xlim=(-0.5, 3.5), ylim=(0, 4.6), yticks=range(5), xticks=range(4), xticklabels=[n for _, n, *_ in rows], xlabel="", ylabel="estimate / report", title="(c) Two operators")
     for x, what in ((0.5, "electricity"), (2.5, "on-site water")):
         c.text(x, -0.115, what, transform=c.get_xaxis_transform(), ha="center", va="top", fontsize=7.5)
-    c.legend(loc="upper left", title=None)
+    c.legend(handles=[(Patch(color=POWER), Patch(color=WATER)), (Patch(color=POWER_LIGHT), Patch(color=WATER_LIGHT))], labels=["usual values", "our values"], loc="upper left",
+             handler_map={tuple: HandlerTuple(ndivide=None, pad=0.0)}, handlelength=1.6)
     long = lambda d, panel: d.stack().rename("value").reset_index().set_axis(["row", "column", "value"], axis=1).assign(panel=panel)
     save(fig, "burden", pd.concat([long(r[["scarce_Leq_per_kWh", "plants"]], "a"), long(g, "b"),
                                    pd.DataFrame([(f"{n.replace('STT', 'STT GDC')}, {w}", k, v) for w, n, u, m in rows for k, v in (("usual values", u), ("our values", m))], columns=["row", "column", "value"]).assign(panel="c")]))
@@ -506,7 +515,295 @@ def months() -> None:
     save(fig, "months", v.reset_index().melt("city", var_name="month", value_name="L-eq per kWh").assign(goes=lambda d: d["city"].replace("Delhi", "Noida") == d["month"].map(most)))
 
 
-FIGURES = {"sites": sites_map, "burden": burden, "remaining": remaining, "tradeoff": tradeoff, "months": months, "states": states_map}
+# =========================================================================== the charts of the appendix
+DASH = {"color": INK, "linewidth": 0.8, "linestyle": (0, (4, 2)), "zorder": 1}
+US_TONE = "#8fb0b9"                                                    # beside SITE for India
+
+
+def states_and_months() -> None:
+    """Which state of India comes first in each case of supply, and how the scarce water of a year is spread over its months."""
+    high, wide = 118, 164
+    fig, box = page(12 + high + 13)
+    a, b = box(30, 12, wide, high), box(WIDTH - wide - 1, 12, wide, high)
+    g = table("07_states_by_grid_reading").set_index("state")[["own state", "regional grid", "national grid"]] * 100
+    g = g.loc[["Uttar Pradesh", "Maharashtra", "Tamil Nadu", "Karnataka"]].set_axis(["own state", "region", "country"], axis=1)
+    sns.barplot(g.rename_axis("state").reset_index().melt("state"), x="variable", y="value", hue="state", ax=a, palette=[SITE, WATER, WATER_LIGHT, GREY_LIGHT], saturation=1, width=0.84, edgecolor="white", linewidth=0.6)
+    for bar in a.patches:
+        if bar.get_height() in g.max().to_numpy():
+            a.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.8, f"{bar.get_height():.0f}", ha="center", va="bottom", fontsize=7.5)
+    a.set(ylim=(0, 66), yticks=range(0, 61, 20), xlabel="", ylabel="share of the scarce water (%)", title="(a) States, by supplying plants")
+    a.legend(loc="upper left", title=None, ncols=2)
+    m = {r: pd.read_parquet(RESULTS / f"account_{r.lower()}.parquet").groupby("month")[["water_scarcity_l_eq", "e_grid_mwh"]].sum() for r in ("India", "US", "EU")}
+    m = pd.DataFrame({r: 100 * d["water_scarcity_l_eq"] / d["water_scarcity_l_eq"].sum() for r, d in m.items()} | {"electricity, India": 100 * m["India"]["e_grid_mwh"] / m["India"]["e_grid_mwh"].sum()})
+    for r, colour, marker in (("India", SITE, "o"), ("US", WATER, "s"), ("EU", "#8ccbc1", "^")):
+        b.plot(m.index, m[r], color=colour, marker=marker, markersize=3.6, linewidth=1.3, label=r)
+    b.plot(m.index, m["electricity, India"], label="electricity, India", **DASH)
+    b.set(xlim=(0.6, 12.4), ylim=(0, 23), xticks=range(1, 13), xticklabels=[x[0] for x in MONTHS], ylabel="share of the year (%)", title="(b) Scarce water by month")
+    b.legend(loc="upper left", ncols=2)
+    save(fig, "states_and_months", pd.concat([g.reset_index().melt("state", var_name="column").assign(panel="a").rename(columns={"state": "row"}), m.reset_index().melt("month", var_name="column").assign(panel="b").rename(columns={"month": "row"})]))
+
+
+def how_it_works() -> None:
+    """All versions of one site that agree with a report (the draws behind table 04c): which reports narrow them, and by how much."""
+    import paper_tables as P
+    from dcfootprint import reporting as R
+    a = P.account_under(P.NO_REPORTS, "India")
+    grids = R.india_readings(a)
+    s, power = R.site_table(a, grids)
+    e = table("04c_one_site_as_an_example")
+    k, own, r = s.index.get_loc(e["site"].iloc[0]), list(grids).index("regional grid"), R.ranges(region="India")
+    site, (c, sc, sh) = s.iloc[k], (power[x][k] for x in ("c", "s", "s_h"))
+    rng, shape = np.random.default_rng(1), (1, 400_000)                 # as in reporting.one_site
+    U, Q, L, E = (R._draw(rng, r[x], shape) for x in ("use", "pue", "water", "plants"))
+    H, g, known = rng.random(shape), rng.integers(0, power["c"].shape[1], shape), np.full(shape, own)
+    err = 1.0 + rng.normal(0.0, 0.05 / 1.96, (2, *shape))
+    rows = [("no report", "nothing", False), ("PUE and WUE", "ratios", False), ("both totals", "both totals", False), ("both totals, grid side known", "both totals", True)]
+    tall = 30
+    fig, box = page(12 + 4 * tall + 25)
+    values = []
+    for n, (outcome, colour, pale, unit, lim, col) in enumerate((("(a) Carbon emissions", CARBON, CARBON_LIGHT, "kt a year", (18, 68), "carbon, kt"),
+                                                                ("(b) Scarce water", WATER, WATER_LIGHT, "million m³-eq a year", (1, 6.7), "scarce water, million m3-eq"))):
+        edges = np.linspace(*lim, 201)
+        for i, (name, rep, settled) in enumerate(rows):
+            u, q, w, weight = R._known(rep, U, Q, L, 1.0, 1.0, 1.0, r, err)
+            x, h, z = (np.ones(shape), np.ones(shape), known) if settled else (E, H, g)
+            v = (u * q * c[z] / 1e3 if n == 0 else (u * w * site["onsite_s"] + u * q * (sc[z] * x + sh[z] * h)) / 1e6)[0]
+            count, _ = np.histogram(v, edges, weights=None if weight is None else weight[0])
+            count = count / count.max()
+            line = e.set_index("it reports").loc[rep + (", and the whole grid side" if settled else "")]
+            lo, hi, left = line[f"{col}, from"], line[f"{col}, to"], line[f"{col}, range left"]
+            ax = box(2 + n * 197, 12 + i * tall, 190, tall)
+            mid = (edges[1:] + edges[:-1]) / 2
+            ax.fill_between(mid, count, step="mid", color=pale, linewidth=0)
+            inside = (mid >= lo) & (mid <= hi)
+            ax.fill_between(mid, count, where=inside, step="mid", color=colour, linewidth=0)
+            ax.set(xlim=lim, ylim=(0, 1.55), yticks=[])
+            ax.text(0.985, 0.88, f"{name}: {100 * left:.0f}%", transform=ax.transAxes, ha="right", va="top", fontsize=7.5)
+            if i == 0:
+                ax.set_title(outcome)
+            if i < 3:
+                ax.tick_params(labelbottom=False, length=0)
+            else:
+                ax.set_xlabel(unit)
+            values.append(pd.DataFrame({"outcome": col, "report": name, "from": edges[:-1], "to": edges[1:], "relative frequency": count, "middle 90% from": lo, "middle 90% to": hi, "range left": left}))
+    save(fig, "how_it_works", pd.concat(values))
+
+
+def use_known() -> None:
+    """How much ratios and totals leave when the utilisation is known better and better."""
+    d = table("10f_how_well_must_the_use_level_be_known")
+    d["known"] = d["use level known to lie at"].str.replace(" to ", "\u2013").str.extract(r"^(\S+)")[0]
+    wide_open = table("10h_all_tests").query("test == 'utilisation 10 to 70%'").set_index(["region", "measure"])["value"] / 100
+    first = pd.DataFrame([{"region": r, "known": "10\u201370"} | {f"{a}, {o}": wide_open[r, f"{a} leave, {o}, %"] for a in ("ratios", "both totals") for o in ("carbon", "scarce water")} for r in ("India", "US")])
+    d = pd.concat([first, d.drop(columns="use level known to lie at")])
+    high, wide = 128, 176
+    fig, box = page(12 + high + 23)
+    for n, (outcome, title, colour) in enumerate((("carbon", "(a) Carbon emissions", CARBON), ("scarce water", "(b) Scarce water", WATER))):
+        ax = box(28 + n * (wide + 8), 12, wide, high)
+        for region, line, face in (("India", "-", None), ("US", (0, (3, 1.6)), "white")):
+            for what, c in (("ratios", GREY), ("both totals", colour)):
+                x = d[d["region"] == region]
+                ax.plot(x["known"], 100 * x[f"{what}, {outcome}"], color=c, linestyle=line, linewidth=1.3, marker="o", markersize=4, markerfacecolor=face or c, markeredgecolor=c)
+        ax.set(xlim=(-0.4, 5.4), ylim=(0, 126), yticks=range(0, 101, 25), xlabel="utilisation known to lie at (%)", ylabel="uncertainty left (%)" if n == 0 else "", title=title)
+        ax.legend(handles=[Line2D([], [], color=GREY, linewidth=1.8, label="PUE and WUE"), Line2D([], [], color=colour, linewidth=1.8, label="both totals")] if n == 0 else
+                  [Line2D([], [], color=INK, marker="o", markersize=4, linewidth=1.3, label="India"), Line2D([], [], color=INK, linestyle=(0, (3, 1.6)), marker="o", markersize=4, markerfacecolor="white", linewidth=1.3, label="US")], loc="upper right", ncols=2, handlelength=2.0)
+        if n:
+            ax.set_yticklabels([])
+    save(fig, "use_known", d)
+
+
+def sites_found() -> None:
+    """How many of the ten Indian sites with the most scarce water an official finds, and how much of that water their choice carries."""
+    d = table("08_right_sites_first").query("region == 'India' and burden == 'scarce water' and sizes == 'known'").set_index("report").loc[["nothing", "ratios", "electricity", "both totals"]]
+    high, wide = 118, 164
+    fig, box = page(12 + high + 21)
+    names, values = [REPORTS[k] for k in d.index], []
+    for n, (column, scale, top, step, label, title) in enumerate((("right_sites", 10, 13, 2, "sites found of the ten", "(a) Sites found"), ("reached", 100, 130, 20, "share of their scarce water (%)", "(b) Scarce water covered"))):
+        ax = box(30 if n == 0 else WIDTH - wide - 1, 12, wide, high)
+        x = pd.concat([pd.DataFrame({"report": names, "value": scale * d[f"{column}, grid {k}"].to_numpy(), "side": s}) for k, s in (("silent", "grid side unknown"), ("settled", "grid side known"))])
+        sns.barplot(x, x="report", y="value", hue="side", ax=ax, palette=[WATER_LIGHT, WATER], saturation=1, width=0.8, edgecolor="white", linewidth=0.6)
+        on_bars(ax, 0.1 * scale / 10, 1 if n == 0 else 0)
+        ax.set(ylim=(0, top), yticks=np.arange(0, scale + 1, step), xlabel="", ylabel=label, title=title)
+        ax.legend(loc="upper left", title=None, ncols=2)
+        values.append(x.assign(panel="ab"[n]))
+    save(fig, "sites_found", pd.concat(values))
+
+
+def size_limits() -> None:
+    """How much of the sites and of their burden a rule covers that starts at a certain size."""
+    d = table("05_size_limits").set_index("limit_mw")
+    high, wide = 118, 176
+    fig, box = page(12 + high + 23)
+    for n, (region, title) in enumerate((("India", "(a) India"), ("US", "(b) United States"))):
+        ax = box(28 + n * (wide + 8), 12, wide, high)
+        ax.axvline(5, **DASH)
+        for column, colour, marker, label in (("share_of_sites", GREY, "s", "sites"), ("carbon", CARBON, "o", "carbon emissions"), ("scarce", WATER, "^", "scarce water")):
+            x = 100 * d[f"{region} {column}"]
+            ax.plot(x.index, x, color=colour, marker=marker, markersize=3.8, linewidth=1.3, label=label)
+            ax.text(5.35, x[5] + (4 if column == "carbon" else -4 if column == "scarce" else 0), f"{x[5]:.0f}", color=colour if column != "share_of_sites" else INK, fontsize=7.5, va="center", path_effects=HALO, zorder=6)
+        ax.set(xscale="log", xlim=(0.26, 135), ylim=(0, 108), yticks=range(0, 101, 25), xlabel="smallest size that has to report (MW)", ylabel="share covered (%)" if n == 0 else "", title=title)
+        ax.set_xticks([0.5, 1, 2, 5, 10, 25, 50, 100], ["0.5", "1", "2", "5", "10", "25", "50", "100"]); ax.minorticks_off()
+        if n:
+            ax.set_yticklabels([])
+        else:
+            ax.legend(loc="lower left")
+    save(fig, "size_limits", d.reset_index())
+
+
+def by_supply() -> None:
+    """Change of scarce water in all 600 versions, by the power plants that supply the sites."""
+    d = pd.concat([versions(r).assign(country=r) for r in ("India", "US")])
+    d = d[d["rule"].isin(["carbon", WAYS[-1]])].replace({"rule": {"carbon": "carbon alone", WAYS[-1]: "combined rule"}})
+    case = {"own state": "India,\nplants of the state", "the account": "India,\nplants of the region", "national grid": "India,\nplants of the country"}
+    d["case"] = np.where(d["country"] == "US", "US", d["grid"].map(case))
+    order, high = [*case.values(), "US"], 118
+    fig, box = page(3 + high + 22)
+    ax = box(30, 3, WIDTH - 31, high)
+    ax.axhline(0, **DASH)
+    look = {"x": "case", "y": "scarce water", "hue": "rule", "order": order, "hue_order": ["carbon alone", "combined rule"], "palette": [CARBON, WATER], "dodge": True, "ax": ax}
+    np.random.seed(5)
+    sns.stripplot(d, **look, size=2.6, alpha=0.35, jitter=0.17, linewidth=0, rasterized=True, legend=False, zorder=2)
+    for i, name in enumerate(order):
+        for k, rule in ((-0.2, "carbon alone"), (0.2, "combined rule")):
+            m = d[(d["case"] == name) & (d["rule"] == rule)]["scarce water"].mean()
+            ax.plot([i + k - 0.17, i + k + 0.17], [m, m], color=INK, linewidth=1.3, solid_capstyle="butt", zorder=5)
+            ax.text(i + k + 0.185, m, number(abs(m), 1).join(("+" if m > 0 else "\u2212", "")), fontsize=7.5, va="center", path_effects=HALO, zorder=6)
+    ax.set(xlim=(-0.5, 3.62), ylim=(-9, 9), yticks=range(-8, 9, 4), xlabel="", ylabel="change in scarce water (%)")
+    ax.yaxis.set_major_formatter(SIGNED)
+    ax.legend(handles=[circle(20, CARBON, "carbon alone"), circle(20, WATER, "combined rule"), Line2D([], [], color=INK, linewidth=1.3, label="average")], loc="lower right", ncols=3, handletextpad=0.3)
+    save(fig, "by_supply", d.groupby(["case", "rule"], sort=False)["scarce water"].describe().reset_index())
+
+
+def planners() -> None:
+    """The combined rule beside the Lyapunov controller and a plan with perfect knowledge, all sites of a country as one pool (table 08g)."""
+    from dcfootprint.routing import lyapunov
+    names = {"status_quo": "no moving", "greedy": "combined rule", "lyapunov": "controller", "oracle": "perfect plan"}
+    d = []
+    for region in ("India", "US"):
+        a = pd.read_parquet(RESULTS / f"account_{region.lower()}.parquet")
+        c = lyapunov.compare(a.assign(ci_hat=a["ci_gco2_per_kwh"]), seeds=1, legal=False, overrides={"flexible_share": 0.1, "demand_noise": 0.0, "V": 1.0})
+        d.append(c[c["policy"].isin(names)].assign(region=region))
+    d = pd.concat(d).assign(plan=lambda x: x["policy"].map(names), debt=lambda x: x["peak_basin_queue_m3"] / 1000)
+    known = table("08g_moving_load_other_assumptions").set_index(["region", "changed"])
+    for region in ("India", "US"):                                      # the same run as in the result table
+        for policy, row in (("greedy", "the simple rule"), ("lyapunov", "the Lyapunov controller, V = 1"), ("oracle", "a perfect plan")):
+            x, y = d[(d["region"] == region) & (d["policy"] == policy)].iloc[0], known.loc[(region, f"all sites, {row}")]
+            if not np.allclose([x["scarcity_saving_pct_vs_status_quo"], x["carbon_saving_pct_vs_status_quo"], x["peak_basin_queue_m3"]], y[["scarce water saved %", "carbon saved %", "highest water debt of a basin, m3"]].astype(float), rtol=1e-5):
+                raise ValueError(f"{region}, {policy}: not the values of table 08g")
+    colours = {"no moving": GREY_LIGHT, "combined rule": WATER, "controller": POWER, "perfect plan": SITE}
+    high, wide = 112, 98
+    fig, box = page(12 + high + 13)
+    for n, (column, top, step, digits, label, title) in enumerate((("scarcity_saving_pct_vs_status_quo", 15.5, 3, 1, "saving (%)", "(a) Scarce water"),
+                                                                   ("carbon_saving_pct_vs_status_quo", 3.4, 1, 1, "saving (%)", "(b) Carbon emissions"),
+                                                                   ("debt", 510, 100, 0, "thousand m³", "(c) Highest water debt"))):
+        ax = box((30, 30 + wide + 32, WIDTH - wide - 1)[n], 12, wide, high)
+        plans = list(names.values())[0 if n == 2 else 1:]
+        sns.barplot(d[d["plan"].isin(plans)], x="region", y=column, hue="plan", hue_order=plans, ax=ax, palette=[colours[x] for x in plans], saturation=1, width=0.84, edgecolor="white", linewidth=0.6)
+        if n < 2:
+            on_bars(ax, top / 90, digits, fontsize=6.5)
+        else:                                                           # the three plans reach the same value, so it is named once
+            for i, r in enumerate(("India", "US")):
+                x = d[d["region"] == r].set_index("plan")["debt"]
+                if not np.allclose(x[plans[1:]], x[plans[1]]):
+                    raise ValueError("the plans differ, so each needs its number")
+                for at, v in ((i - 0.315, x[plans[0]]), (i + 0.105, x[plans[1]])):
+                    ax.text(at, v + 6, number(v), ha="center", va="bottom", fontsize=6.5)
+        ax.set(ylim=(0, top), yticks=np.arange(0, (12.1, 3.1, 401)[n], step), xlabel="", ylabel=label, title=title)
+        if n == 0:
+            ax.legend(loc="upper left", title=None)
+        elif n == 2:
+            ax.legend(handles=[Patch(color=GREY_LIGHT, label="no moving")], loc="upper left")
+        else:
+            ax.get_legend().remove()
+    save(fig, "planners", d[["region", "plan", "scarcity_saving_pct_vs_status_quo", "carbon_saving_pct_vs_status_quo", "debt"]])
+
+
+def measures() -> None:
+    """What moving a tenth of the computing saves beside measures at the sites, in the account."""
+    d = table("08l_against_the_usual_measures")
+    names = {"10% of the computing moves among own sites": "10% of\ncomputing\nmoves", "PUE at most 1.5 at every site": "PUE at\nmost 1.5", "PUE at most 1.3 at every site": "PUE at\nmost 1.3",
+             "cooling water at most 1.3 L per kWh at every site": "WUE at\nmost 1.3", "no water for cooling, PUE unchanged": "no\ncooling\nwater"}
+    d = d[d["measure"].isin(names)].assign(name=lambda x: x["measure"].map(names))
+    high, wide = 122, 176
+    fig, box = page(12 + high + 30)
+    for n, (column, title) in enumerate((("scarce water saved %", "(a) Scarce water"), ("carbon saved %", "(b) Carbon emissions"))):
+        ax = box(28 + n * (wide + 8), 12, wide, high)
+        sns.barplot(d, x="name", y=column, hue="region", order=list(names.values()), ax=ax, palette=[SITE, US_TONE], saturation=1, width=0.8, edgecolor="white", linewidth=0.6)
+        for bar in ax.patches[:10]:
+            ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.35, number(bar.get_height(), 1), ha="center", va="bottom", fontsize=6.5)
+        ax.set(ylim=(0, 27), yticks=range(0, 21, 5), xlabel="", ylabel="saving (%)" if n == 0 else "", title=title)
+        if n:
+            ax.set_yticklabels([])
+        ax.legend(loc="upper left", title=None, ncols=2)
+    save(fig, "measures", d.drop(columns="name"))
+
+
+# title, measure in 10h_all_tests.csv, colour, limits, ticks, and the value at which the finding would turn over (if there is one)
+FINDINGS = [("(a) Power plants", "power plants, % of scarce water", WATER, (40, 106), (40, 60, 80, 100), 50), ("(b) Sites from 5 MW", "sites from 5 MW, % of scarce water", WATER, (40, 106), (40, 60, 80, 100), 50),
+            ("(c) Left by both totals", "both totals leave, scarce water, %", WATER, (0, 106), (0, 50, 100), None), ("(d) Left by the grid side", "grid side leaves, scarce water, %", WATER, (0, 106), (0, 50, 100), None),
+            ("(e) Combined rule, water", "combined rule, change in scarce water, %", WATER, (-6.5, 2), (-6, -4, -2, 0), 0), ("(f) Lead of the totals", None, CARBON, (-10, 106), (0, 50, 100), 0),
+            ("(g) Left by both", "both totals and grid side leave, scarce water, %", WATER, (0, 106), (0, 50, 100), None), ("(h) Carbon alone, water", "carbon alone, change in scarce water, %", WATER, (-2, 4.4), (-2, 0, 2, 4), 0),
+            ("(i) Combined rule, carbon", "combined rule, change in carbon emissions, %", CARBON, (-3.5, 6.8), (-3, 0, 3, 6), 0)]
+
+
+def all_tests() -> None:
+    """The nine main findings in every test of Tables D.1 to D.3."""
+    d = table("10h_all_tests")
+    lead = d[d["measure"].isin(["ratios leave, carbon, %", "both totals leave, carbon, %"])].pivot_table(index=["tests of the", "group", "test", "region"], columns="measure", values="value", dropna=False, observed=True)
+    lead = (lead["ratios leave, carbon, %"] - lead["both totals leave, carbon, %"]).dropna().rename("value").reset_index().assign(measure="lead")
+    high, wide = 60, 103
+    fig, box = page(3 * (12 + high) + 2 * 14 + 12)
+    rng, values = np.random.default_rng(5), []
+    for n, (title, measure, colour, lim, ticks, turn) in enumerate(FINDINGS):
+        ax = box(24 + (n % 3) * (wide + 28), 12 + (n // 3) * (12 + high + 14), wide, high)
+        x = lead if measure is None else d[d["measure"] == measure]
+        if turn is not None:
+            ax.axhline(turn, **DASH)
+        for i, region in enumerate(("India", "US")):
+            y = x[x["region"] == region]
+            tests, main = y[y["test"] != "Main run"]["value"], y[y["test"] == "Main run"]["value"].iloc[0]
+            ax.scatter(i + rng.uniform(-0.24, 0.24, len(tests)), tests, s=9, color=GREY, alpha=0.55, linewidth=0, zorder=2)
+            ax.plot([i - 0.34, i + 0.34], [main, main], color=colour, linewidth=2.2, solid_capstyle="butt", zorder=4)
+        ax.set(xlim=(-0.6, 1.6), ylim=lim, xticks=[0, 1], xticklabels=["India", "US"], yticks=ticks, ylabel="")
+        ax.set_title(title, fontsize=8)
+        if lim[0] < 0 and lim[1] < 50:
+            ax.yaxis.set_major_formatter(SIGNED)
+        values.append(x.assign(finding=title))
+    save(fig, "all_tests", pd.concat(values)[["finding", "region", "test", "value"]])
+
+
+def what_matters() -> None:
+    """The tests that move three results for India most, as bars from the main run. Of tests of one kind (say on the utilisation) only the strongest."""
+    d = table("10h_all_tests").query("region == 'India'")
+    kind = lambda s: " ".join(s.split()[:2]) if s.split()[0] in ("empty", "factors", "one", "random", "other", "reports") else s.split()[0] if s.split()[0] in ("utilisation", "grid") else s
+    row, label, left_out = 10.5, 142, ("random", "one operator", "other grids", "three changes")
+    show = (("(a) Scarce water of the account (million m³-eq)", "scarce water, million m3-eq", WATER, WATER_LIGHT, "{:.0f}"), ("(b) Uncertainty about scarce water that both totals leave (%)", "both totals leave, scarce water, %", WATER, WATER_LIGHT, "{:.0f}"),
+            ("(c) Change in carbon emissions by the combined rule (%)", "combined rule, change in carbon emissions, %", CARBON, CARBON_LIGHT, "{:+.1f}"))
+    fig, box = page(3 * (12 + 6 * row + 14) - 2)
+    values = []
+    for n, (title, measure, more, less, form) in enumerate(show):
+        x = d[d["measure"] == measure]
+        main = x[x["test"] == "Main run"]["value"].iloc[0]
+        x = x[(x["test"] != "Main run") & ~x["test"].str.startswith(left_out)]
+        x = x.assign(change=x["value"] - main, kind=x["test"].map(kind)).sort_values("change", key=np.abs, ascending=False).drop_duplicates("kind").head(6)
+        ax = box(label, 12 + n * (12 + 6 * row + 14), WIDTH - label - 1, 6 * row)
+        ax.barh(range(6), x["change"], left=main, color=[more if c > 0 else less for c in x["change"]], height=0.66, linewidth=0)
+        ax.axvline(main, color=INK, linewidth=0.9)
+        lo, hi = min(main, x["value"].min()), max(main, x["value"].max())
+        for y, v in enumerate(x["value"]):
+            ax.text(v + (0.012 if v > main else -0.012) * (hi - lo), y, "0.0" if n == 2 and v == 0 else form.format(v).replace("-", "\u2212"), ha="left" if v > main else "right", va="center", fontsize=7)
+        ax.set(xlim=(lo - 0.12 * (hi - lo), hi + 0.12 * (hi - lo)), ylim=(5.6, -0.6), yticks=range(6), yticklabels=x["test"].str.replace(" of their power", ""), xlabel="")
+        ax.set_title(title, x=-label / (WIDTH - label - 1) + 0.004)
+        if n == 2:
+            ax.xaxis.set_major_formatter(SIGNED)
+        ax.tick_params(axis="y", length=0)
+        values.append(x.assign(result=title, main=main)[["result", "test", "main", "value"]])
+    save(fig, "what_matters", pd.concat(values))
+
+
+FIGURES = {"sites": sites_map, "burden": burden, "remaining": remaining, "tradeoff": tradeoff, "months": months,
+           "states_and_months": states_and_months, "how_it_works": how_it_works, "use_known": use_known, "sites_found": sites_found, "size_limits": size_limits,
+           "by_supply": by_supply, "states": states_map, "planners": planners, "measures": measures, "all_tests": all_tests, "what_matters": what_matters}
 
 if __name__ == "__main__":
     plt.rcParams.update(LOOK)
