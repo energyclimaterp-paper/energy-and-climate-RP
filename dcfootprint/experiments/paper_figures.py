@@ -397,11 +397,11 @@ def burden() -> None:
     c.set(xlim=(-0.5, 3.5), ylim=(0, 4.6), yticks=range(5), xticks=range(4), xticklabels=[n for _, n, *_ in rows], xlabel="", ylabel="estimate / report", title="(c) Two operators")
     for x, what in ((0.5, "electricity"), (2.5, "on-site water")):
         c.text(x, -0.115, what, transform=c.get_xaxis_transform(), ha="center", va="top", fontsize=7.5)
-    c.legend(handles=[(Patch(color=POWER), Patch(color=WATER)), (Patch(color=POWER_LIGHT), Patch(color=WATER_LIGHT))], labels=["usual values", "our values"], loc="upper left",
+    c.legend(handles=[(Patch(color=POWER), Patch(color=WATER)), (Patch(color=POWER_LIGHT), Patch(color=WATER_LIGHT))], labels=["earlier studies", "this study"], loc="upper left",
              handler_map={tuple: HandlerTuple(ndivide=None, pad=0.0)}, handlelength=1.6)
     long = lambda d, panel: d.stack().rename("value").reset_index().set_axis(["row", "column", "value"], axis=1).assign(panel=panel)
     save(fig, "burden", pd.concat([long(r[["scarce_Leq_per_kWh", "plants"]], "a"), long(g, "b"),
-                                   pd.DataFrame([(f"{n.replace('STT', 'STT GDC')}, {w}", k, v) for w, n, u, m in rows for k, v in (("usual values", u), ("our values", m))], columns=["row", "column", "value"]).assign(panel="c")]))
+                                   pd.DataFrame([(f"{n.replace('STT', 'STT GDC')}, {w}", k, v) for w, n, u, m in rows for k, v in (("earlier studies", u), ("this study", m))], columns=["row", "column", "value"]).assign(panel="c")]))
 
 
 REPORTS = {"nothing": "no\nreport", "ratios": "PUE and\nWUE", "on-site water": "on-site\nwater", "electricity": "electricity", "both totals": "both\ntotals"}
@@ -482,7 +482,7 @@ def tradeoff() -> None:
         ax.xaxis.set_major_formatter(SIGNED); ax.yaxis.set_major_formatter(SIGNED)
         if n:
             ax.set_yticklabels([])
-        ax.legend(handles=[circle(38, CARBON, "carbon alone"), circle(38, WATER, "combined rule"), Line2D([], [], ls="", marker="s", ms=5, mfc=POWER, mec=INK, mew=0.6, label="five other ways")], loc="upper right", handletextpad=0.2)
+        ax.legend(handles=[circle(38, CARBON, "carbon alone"), circle(38, WATER, "combined rule"), Line2D([], [], ls="", marker="s", ms=5, mfc=POWER, mec=INK, mew=0.6, label="five other rules")], loc="upper right", handletextpad=0.2)
         values.append(pd.concat([m.add_suffix(", mean"), lo.add_suffix(", 5%"), hi.add_suffix(", 95%")], axis=1).reset_index().assign(region=region))
     save(fig, "tradeoff", pd.concat(values))
 

@@ -13,11 +13,11 @@ south,electricity,29.891,b
 south,scarce water,34.7374,b
 east,electricity,3.83821,b
 east,scarce water,2.61559,b
-"CtrlS, electricity",usual values,1.4121,c
-"CtrlS, electricity",our values,1.03554,c
-"STT GDC, electricity",usual values,1.18854,c
-"STT GDC, electricity",our values,0.871594,c
-"CtrlS, on-site water",usual values,1.28495,c
-"CtrlS, on-site water",our values,0.574801,c
-"STT GDC, on-site water",usual values,3.22861,c
-"STT GDC, on-site water",our values,1.44427,c
+"CtrlS, electricity",earlier studies,1.4121,c
+"CtrlS, electricity",this study,1.03554,c
+"STT GDC, electricity",earlier studies,1.18854,c
+"STT GDC, electricity",this study,0.871594,c
+"CtrlS, on-site water",earlier studies,1.28495,c
+"CtrlS, on-site water",this study,0.574801,c
+"STT GDC, on-site water",earlier studies,3.22861,c
+"STT GDC, on-site water",this study,1.44427,c
