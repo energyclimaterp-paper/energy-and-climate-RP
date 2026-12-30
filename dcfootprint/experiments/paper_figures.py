@@ -45,7 +45,7 @@ TEALS = LinearSegmentedColormap.from_list("teals", [(0, "#f7fbfa"), (0.33, "#d3e
 LOOK = {"font.family": "Arial", "font.size": 8, "axes.titlesize": 8.5, "axes.titleweight": "bold", "axes.titlelocation": "left", "axes.titlepad": 3.5,
         "axes.labelsize": 8, "axes.labelpad": 2.5, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "axes.linewidth": 0.8, "xtick.major.width": 0.8,
         "ytick.major.width": 0.8, "xtick.major.size": 2.5, "ytick.major.size": 2.5, "xtick.major.pad": 2, "ytick.major.pad": 2, "legend.fontsize": 7.5,
-        "legend.frameon": True, "legend.framealpha": 0.92, "legend.edgecolor": "#cccccc", "legend.borderpad": 0.35, "legend.handlelength": 1.0, "legend.handleheight": 0.8,
+        "legend.frameon": True, "legend.framealpha": 0.92, "hatch.linewidth": 0.6, "legend.edgecolor": "#cccccc", "legend.borderpad": 0.35, "legend.handlelength": 1.0, "legend.handleheight": 0.8,
         "legend.handletextpad": 0.4, "legend.columnspacing": 0.9, "legend.labelspacing": 0.3, "legend.borderaxespad": 0.35, "patch.linewidth": 0.6,
         "text.color": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "axes.edgecolor": INK, "mathtext.default": "regular", "pdf.fonttype": 42}
 SIGNED = FuncFormatter(lambda x, _: "0" if abs(x) < 1e-9 else f"{x:+g}".replace("-", "\u2212"))
@@ -515,6 +515,62 @@ def months() -> None:
     save(fig, "months", v.reset_index().melt("city", var_name="month", value_name="L-eq per kWh").assign(goes=lambda d: d["city"].replace("Delhi", "Noida") == d["month"].map(most)))
 
 
+STEPS = ["Chennai", "Mumbai", "Noida"]                                 # three of the nine cities of STT GDC, the example of the paper's text
+HATCH = {"color": "white", "edgecolor": "#b8902f", "hatch": "//////", "linewidth": 0.7}
+
+
+def shifting() -> None:
+    """The three steps of load shifting at the sites of STT GDC in May: what may move, what one kWh costs, and what each city has then."""
+    from dcfootprint import shifting as M
+    share, may = 0.1, 4
+    a = pd.read_parquet(RESULTS / "account_india.parquet")
+    f, one = M.fleet(a), a.drop_duplicates("facility_id").set_index("facility_id")
+    after = M.fill(M.cost(f), f["computing"], f["limit"], share, M.own_sites(f))
+    own = one.loc[f["sites"], "operator"].eq("STT GDC India").to_numpy()
+    part = {"scarce water": M.scarce(f), "carbon emissions": f["carbon"]}
+    d = pd.DataFrame({"city": one.loc[f["sites"], "city"].to_numpy(), "GWh": f["computing"][:, may], "GWh after the move": after[:, may], "GWh at 90% of the IT power": f["limit"][:, may],
+                      **{k: v[:, may] / v.mean() * f["computing"][:, may] for k, v in part.items()}})[own].groupby("city").sum()
+    d[list(part)] = d[list(part)].div(d["GWh"], axis=0)                  # the two parts of the burden, averaged over the computing of a city
+    d.iloc[:, :3] /= 1000
+    d["burden"] = d[list(part)].sum(axis=1)
+    d = d.sort_values("burden")
+    x, stays = d.loc[STEPS], (1 - share) * d.loc[STEPS, "GWh"]
+    if d.index[0] != STEPS[0] or not np.allclose(x["GWh after the move"].iloc[1:], stays.iloc[1:]):
+        raise ValueError("the example of the text doesn't hold any more: Chennai lowest, the others left with nine tenths")
+
+    high, wide = 112, 98
+    fig, box = page(12 + high + 16)
+    a, b, c = (box(left, 12, wide, high) for left in (30, 30 + wide + 32, WIDTH - wide - 1))
+    for ax in (a, c):
+        sns.barplot(x=STEPS, y=stays, ax=ax, color=POWER, saturation=1, width=0.6, linewidth=0)
+        ax.set(ylim=(0, 19.5), yticks=range(0, 16, 5), xlabel="", ylabel="computing (GWh)")
+    label = lambda ax, y, values, digits=1: [ax.text(i, h, number(v, digits), ha="center", va="bottom", fontsize=7) for i, (h, v) in enumerate(zip(y, values))]
+    a.bar(range(3), share * x["GWh"], bottom=stays, width=0.6, **HATCH)
+    label(a, x["GWh"] + 0.35, x["GWh"])
+    a.plot([0.32, 0.45], [x["GWh"].iloc[0] - 0.63] * 2, color=INK, linewidth=0.6)
+    a.text(0.5, x["GWh"].iloc[0] - 0.63, "a tenth", va="center", fontsize=7)
+    a.set_title("(a) A part may move")
+
+    sns.barplot(x=STEPS, y=x["burden"], ax=b, color=WATER, saturation=1, width=0.6, linewidth=0)
+    sns.barplot(x=STEPS, y=x["carbon emissions"], ax=b, color=CARBON, saturation=1, width=0.6, linewidth=0)
+    label(b, x["burden"] + 0.1, x["burden"])
+    b.set(ylim=(0, 7.4), yticks=range(0, 7, 2), xlabel="", ylabel="burden of one kWh", title="(b) Sites are ranked")
+    b.legend(handles=[Patch(color=WATER, label="scarce water"), Patch(color=CARBON, label="carbon")], loc="upper left")
+
+    then = x["GWh after the move"]
+    c.bar([0], [then.iloc[0] - stays.iloc[0]], bottom=[stays.iloc[0]], width=0.6, **HATCH)
+    c.bar([1, 2], share * x["GWh"].iloc[1:], bottom=stays.iloc[1:], width=0.6, color="none", edgecolor=HATCH["edgecolor"], linewidth=0.7, linestyle=(0, (2.5, 1.5)))
+    label(c, np.maximum(then, x["GWh"]) + 0.35, then)
+    for i, start in ((1, 5.4), (2, 11.6)):
+        c.annotate("", (0.33, 13.4), (i, start), arrowprops={"arrowstyle": "-|>", "mutation_scale": 6, "color": INK, "linewidth": 0.8, "shrinkA": 0, "shrinkB": 0, "connectionstyle": "angle,angleA=90,angleB=0,rad=0"})
+    c.annotate("", (0.33, 15.4), (2.42, 15.4), arrowprops={"arrowstyle": "-|>", "mutation_scale": 6, "color": INK, "linewidth": 0.8, "linestyle": (0, (3, 1.5)), "shrinkA": 0, "shrinkB": 0})
+    c.text(1.42, 16.0, "six other cities", ha="center", va="bottom", fontsize=7)
+    c.set_title("(c) Lowest fills first")
+    for ax in (a, b, c):
+        ax.set_xlim(-0.5, 2.5)
+    save(fig, "shifting", d.reset_index())
+
+
 # =========================================================================== the charts of the appendix
 DASH = {"color": INK, "linewidth": 0.8, "linestyle": (0, (4, 2)), "zorder": 1}
 US_TONE = "#8fb0b9"                                                    # beside SITE for India
@@ -801,7 +857,7 @@ def what_matters() -> None:
     save(fig, "what_matters", pd.concat(values))
 
 
-FIGURES = {"sites": sites_map, "burden": burden, "remaining": remaining, "tradeoff": tradeoff, "months": months,
+FIGURES = {"sites": sites_map, "burden": burden, "remaining": remaining, "tradeoff": tradeoff, "months": months, "shifting": shifting,
            "states_and_months": states_and_months, "how_it_works": how_it_works, "use_known": use_known, "sites_found": sites_found, "size_limits": size_limits,
            "by_supply": by_supply, "states": states_map, "planners": planners, "measures": measures, "all_tests": all_tests, "what_matters": what_matters}
 
