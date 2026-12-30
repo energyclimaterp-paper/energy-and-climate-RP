@@ -548,13 +548,13 @@ def shifting() -> None:
     a.bar(range(3), share * x["GWh"], bottom=stays, width=0.6, **HATCH)
     label(a, x["GWh"] + 0.35, x["GWh"])
     a.plot([0.32, 0.45], [x["GWh"].iloc[0] - 0.63] * 2, color=INK, linewidth=0.6)
-    a.text(0.5, x["GWh"].iloc[0] - 0.63, "a tenth", va="center", fontsize=7)
-    a.set_title("(a) A part may move")
+    a.text(0.49, x["GWh"].iloc[0] - 0.63, "10% can move", va="center", fontsize=7)
+    a.set_title("(a) Before shifting")
 
     sns.barplot(x=STEPS, y=x["burden"], ax=b, color=WATER, saturation=1, width=0.6, linewidth=0)
     sns.barplot(x=STEPS, y=x["carbon emissions"], ax=b, color=CARBON, saturation=1, width=0.6, linewidth=0)
     label(b, x["burden"] + 0.1, x["burden"])
-    b.set(ylim=(0, 7.4), yticks=range(0, 7, 2), xlabel="", ylabel="burden of one kWh", title="(b) Sites are ranked")
+    b.set(ylim=(0, 7.4), yticks=range(0, 7, 2), xlabel="", ylabel="burden", title="(b) Burden per kWh")
     b.legend(handles=[Patch(color=WATER, label="scarce water"), Patch(color=CARBON, label="carbon")], loc="upper left")
 
     then = x["GWh after the move"]
@@ -565,7 +565,7 @@ def shifting() -> None:
         c.annotate("", (0.33, 13.4), (i, start), arrowprops={"arrowstyle": "-|>", "mutation_scale": 6, "color": INK, "linewidth": 0.8, "shrinkA": 0, "shrinkB": 0, "connectionstyle": "angle,angleA=90,angleB=0,rad=0"})
     c.annotate("", (0.33, 15.4), (2.42, 15.4), arrowprops={"arrowstyle": "-|>", "mutation_scale": 6, "color": INK, "linewidth": 0.8, "linestyle": (0, (3, 1.5)), "shrinkA": 0, "shrinkB": 0})
     c.text(1.42, 16.0, "six other cities", ha="center", va="bottom", fontsize=7)
-    c.set_title("(c) Lowest fills first")
+    c.set_title("(c) After shifting")
     for ax in (a, b, c):
         ax.set_xlim(-0.5, 2.5)
     save(fig, "shifting", d.reset_index())
