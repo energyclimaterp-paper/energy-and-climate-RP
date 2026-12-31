@@ -1,0 +1,4 @@
+India                              lists, 5th percentile  lists, 95th percentile  lists in which it rises, %  one operator left out, lowest  one operator left out, highest
+combined rule: scarce water                 -4.606                  -3.408                         0.0                         -4.499                          -3.970
+combined rule: carbon                       -0.944                  -0.569                         0.0                         -0.995                          -0.838
+carbon alone: scarce water                   0.631                   2.358                       100.0                          1.250                           1.884
