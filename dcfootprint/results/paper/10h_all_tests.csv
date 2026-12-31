@@ -505,12 +505,12 @@ load shifting,Power plants,only coal and gas plants respond,India,"carbon alone,
 load shifting,Power plants,only coal and gas plants respond,US,"combined rule, change in scarce water, %",-4.7
 load shifting,Power plants,only coal and gas plants respond,US,"combined rule, change in carbon emissions, %",-1.1
 load shifting,Power plants,only coal and gas plants respond,US,"carbon alone, change in scarce water, %",1.1
-load shifting,Power plants,planned on last year's grid,India,"combined rule, change in scarce water, %",-4.7
-load shifting,Power plants,planned on last year's grid,India,"combined rule, change in carbon emissions, %",-0.9
-load shifting,Power plants,planned on last year's grid,India,"carbon alone, change in scarce water, %",2.6
-load shifting,Power plants,planned on last year's grid,US,"combined rule, change in scarce water, %",-4.9
-load shifting,Power plants,planned on last year's grid,US,"combined rule, change in carbon emissions, %",-1.3
-load shifting,Power plants,planned on last year's grid,US,"carbon alone, change in scarce water, %",1.9
+load shifting,Power plants,grid of 2023,India,"combined rule, change in scarce water, %",-4.7
+load shifting,Power plants,grid of 2023,India,"combined rule, change in carbon emissions, %",-0.9
+load shifting,Power plants,grid of 2023,India,"carbon alone, change in scarce water, %",2.6
+load shifting,Power plants,grid of 2023,US,"combined rule, change in scarce water, %",-4.9
+load shifting,Power plants,grid of 2023,US,"combined rule, change in carbon emissions, %",-1.3
+load shifting,Power plants,grid of 2023,US,"carbon alone, change in scarce water, %",1.9
 load shifting,Power plants,no evaporation from reservoirs,India,"combined rule, change in scarce water, %",-4.3
 load shifting,Power plants,no evaporation from reservoirs,India,"combined rule, change in carbon emissions, %",-1.0
 load shifting,Power plants,no evaporation from reservoirs,India,"carbon alone, change in scarce water, %",0.9

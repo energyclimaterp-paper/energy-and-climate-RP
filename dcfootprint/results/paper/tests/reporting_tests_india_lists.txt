@@ -1,0 +1,6 @@
+India                                            all sites  lists, 5th percentile  95th  one operator left out, lowest  highest
+scarce water, silent, both totals               66.9                   63.6  70.3                           66.1     67.6
+scarce water, reservoir rule, nothing           69.8                   66.5  72.9                           69.3     70.5
+scarce water, reservoir rule, both totals        5.5                    5.3   5.7                            5.5      5.6
+carbon, silent, both totals                     25.7                   23.2  28.5                           24.7     26.2
+carbon, silent, ratios                          94.9                   94.6  95.2                           94.8     94.9

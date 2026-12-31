@@ -202,8 +202,8 @@ finding,region,test,value
 "(e) Combined rule, water",India,none above over-used groundwater,-4.2
 "(e) Combined rule, water",India,only coal and gas plants respond,-4.8
 "(e) Combined rule, water",US,only coal and gas plants respond,-4.7
-"(e) Combined rule, water",India,planned on last year's grid,-4.7
-"(e) Combined rule, water",US,planned on last year's grid,-4.9
+"(e) Combined rule, water",India,grid of 2023,-4.7
+"(e) Combined rule, water",US,grid of 2023,-4.9
 "(e) Combined rule, water",India,no evaporation from reservoirs,-4.3
 "(e) Combined rule, water",US,no evaporation from reservoirs,-4.5
 "(e) Combined rule, water",India,coal plants at the US water use,-4.4
@@ -343,8 +343,8 @@ finding,region,test,value
 "(h) Carbon alone, water",US,Main run,2.4
 "(h) Carbon alone, water",India,only coal and gas plants respond,-0.8
 "(h) Carbon alone, water",US,only coal and gas plants respond,1.1
-"(h) Carbon alone, water",India,planned on last year's grid,2.6
-"(h) Carbon alone, water",US,planned on last year's grid,1.9
+"(h) Carbon alone, water",India,grid of 2023,2.6
+"(h) Carbon alone, water",US,grid of 2023,1.9
 "(h) Carbon alone, water",India,no evaporation from reservoirs,0.9
 "(h) Carbon alone, water",US,no evaporation from reservoirs,1.5
 "(h) Carbon alone, water",India,coal plants at the US water use,1.8
@@ -389,8 +389,8 @@ finding,region,test,value
 "(i) Combined rule, carbon",India,none above over-used groundwater,-0.8
 "(i) Combined rule, carbon",India,only coal and gas plants respond,-0.7
 "(i) Combined rule, carbon",US,only coal and gas plants respond,-1.1
-"(i) Combined rule, carbon",India,planned on last year's grid,-0.9
-"(i) Combined rule, carbon",US,planned on last year's grid,-1.3
+"(i) Combined rule, carbon",India,grid of 2023,-0.9
+"(i) Combined rule, carbon",US,grid of 2023,-1.3
 "(i) Combined rule, carbon",India,no evaporation from reservoirs,-1
 "(i) Combined rule, carbon",US,no evaporation from reservoirs,-1.2
 "(i) Combined rule, carbon",India,coal plants at the US water use,-0.9

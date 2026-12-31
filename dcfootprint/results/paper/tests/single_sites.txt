@@ -1,0 +1,3 @@
+own state      total 541 million m3-eq | per kWh by site 21 to 259 L-eq, 12.3 times | ten sites: 35% of the scarce water with 20% of the electricity
+regional grid  total 692 million m3-eq | per kWh by site 42 to 293 L-eq, 7.0 times | ten sites: 36% of the scarce water with 22% of the electricity
+national grid  total 760 million m3-eq | per kWh by site 106 to 187 L-eq, 1.8 times | ten sites: 31% of the scarce water with 31% of the electricity

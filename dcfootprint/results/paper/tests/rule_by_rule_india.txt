@@ -1,0 +1,11 @@
+India 600 versions
+                                                       water, %  carbon, %  ours saves more water in % of versions  water rises in %  carbon rises in %  both fall in %
+scarce water and carbon (the paper's rule)              -4.343     -0.953                                     0.0             0.000              0.000         100.000
+carbon                                                   1.596     -2.003                                   100.0            66.333              0.000          33.667
+litres and carbon                                       -0.066     -1.640                                   100.0            46.833              0.000          53.167
+cooling water in litres (WUE)                           -0.190     -0.055                                   100.0            32.333             45.833          34.667
+litres                                                  -0.411     -1.298                                   100.0            35.667              0.000          64.333
+litres by the site's own yearly scarcity, and carbon    -1.081     -0.640                                   100.0            12.667             22.000          65.500
+the power plants' scarce water and carbon, 29 to 71     -1.726     -1.730                                   100.0             3.833              0.000          96.167
+closest rule with the weights and averages of Eq. 6     -3.147     -1.235                                   100.0             0.667              0.000          99.333
+closest: the power plants' scarce water and carbo | ours over it: 2.517 times | lead 2.62 points, of which the weights 54%, the cooling water 46%
