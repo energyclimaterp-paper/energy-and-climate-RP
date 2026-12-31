@@ -355,6 +355,11 @@ def states_map() -> None:
 
 
 # =========================================================================== the charts
+def key_below(fig, handles: list, labels: list[str]) -> None:
+    """One key for all boxes of a figure, in a row below them. A pair of handles stands for both colours."""
+    fig.legend(handles, labels, handler_map={tuple: HandlerTuple(ndivide=None, pad=0)}, loc="lower center", ncols=len(handles), frameon=False, borderpad=0, borderaxespad=0.1, columnspacing=1.6)
+
+
 def on_bars(ax, y: float = 1.0, digits: int = 0, **more) -> None:
     """The value of each bar above it."""
     for bar in ax.patches:
@@ -409,8 +414,8 @@ REPORTS = {"nothing": "no\nreport", "ratios": "PUE and\nWUE", "on-site water": "
 
 def remaining() -> None:
     """What each report leaves of the uncertainty, and what would still be left if the grid side were known."""
-    high, wide = 150, 176
-    fig, box = page(12 + high + 21)
+    high, wide = 140, 176
+    fig, box = page(12 + high + 21 + 14)
     values = []
     for n, (region, file) in enumerate((("India", "04_what_each_number_reveals_india"), ("United States", "04b_what_each_number_reveals_us"))):
         ax = box(28 + n * (wide + 8), 12, wide, high)
@@ -420,14 +425,13 @@ def remaining() -> None:
             sns.barplot(d, x="report", y=column, hue="outcome", order=list(REPORTS), ax=ax, palette=colours, saturation=1, width=0.8, edgecolor="white", linewidth=0.6, legend=False)
             if column == "left":
                 on_bars(ax, 1.2, fontsize=7.5)
-        ax.set(ylim=(0, 128), yticks=range(0, 101, 25), xlabel="", ylabel="uncertainty left (%)" if n == 0 else "", title=f"({'ab'[n]}) {region}")
+        ax.set(ylim=(0, 114), yticks=range(0, 101, 25), xlabel="", ylabel="uncertainty left (%)" if n == 0 else "", title=f"({'ab'[n]}) {region}")
         ax.set_xticks(range(5), REPORTS.values())
         if n:
             ax.set_yticklabels([])
-            ax.legend(handles=[Patch(color=GREY, label="left if the grid side is known"), Patch(color=GREY_LIGHT, label="settled by it")], loc="upper right", ncols=2)
-        else:
-            ax.legend(handles=[Patch(color=CARBON, label="carbon emissions"), Patch(color=WATER, label="scarce water")], loc="upper right", ncols=2)
         values.append(d.assign(region=region))
+    key_below(fig, [Patch(color=CARBON), Patch(color=WATER), (Patch(color=CARBON), Patch(color=WATER)), (Patch(color=CARBON_LIGHT), Patch(color=WATER_LIGHT))],
+              ["carbon emissions", "scarce water", "left if the grid side is known", "settled by it"])
     save(fig, "remaining", pd.concat(values)[["report", "left", "left, grid side known", "region", "outcome"]])
 
 
@@ -652,19 +656,20 @@ def use_known() -> None:
     wide_open = table("10h_all_tests").query("test == 'utilisation 10 to 70%'").set_index(["region", "measure"])["value"] / 100
     first = pd.DataFrame([{"region": r, "known": "10\u201370"} | {f"{a}, {o}": wide_open[r, f"{a} leave, {o}, %"] for a in ("ratios", "both totals") for o in ("carbon", "scarce water")} for r in ("India", "US")])
     d = pd.concat([first, d.drop(columns="use level known to lie at")])
-    high, wide = 128, 176
-    fig, box = page(12 + high + 23)
+    high, wide = 118, 176
+    fig, box = page(12 + high + 23 + 14)
     for n, (outcome, title, colour) in enumerate((("carbon", "(a) Carbon emissions", CARBON), ("scarce water", "(b) Scarce water", WATER))):
         ax = box(28 + n * (wide + 8), 12, wide, high)
         for region, line, face in (("India", "-", None), ("US", (0, (3, 1.6)), "white")):
             for what, c in (("ratios", GREY), ("both totals", colour)):
                 x = d[d["region"] == region]
                 ax.plot(x["known"], 100 * x[f"{what}, {outcome}"], color=c, linestyle=line, linewidth=1.3, marker="o", markersize=4, markerfacecolor=face or c, markeredgecolor=c)
-        ax.set(xlim=(-0.4, 5.4), ylim=(0, 126), yticks=range(0, 101, 25), xlabel="utilisation known to lie at (%)", ylabel="uncertainty left (%)" if n == 0 else "", title=title)
-        ax.legend(handles=[Line2D([], [], color=GREY, linewidth=1.8, label="PUE and WUE"), Line2D([], [], color=colour, linewidth=1.8, label="both totals")] if n == 0 else
-                  [Line2D([], [], color=INK, marker="o", markersize=4, linewidth=1.3, label="India"), Line2D([], [], color=INK, linestyle=(0, (3, 1.6)), marker="o", markersize=4, markerfacecolor="white", linewidth=1.3, label="US")], loc="upper right", ncols=2, handlelength=2.0)
+        ax.set(xlim=(-0.4, 5.4), ylim=(0, 106), yticks=range(0, 101, 25), xlabel="utilisation known to lie at (%)", ylabel="uncertainty left (%)" if n == 0 else "", title=title)
         if n:
             ax.set_yticklabels([])
+    line = lambda c, **more: Line2D([], [], color=c, linewidth=1.8, **more)
+    key_below(fig, [line(GREY), (line(CARBON), line(WATER)), Line2D([], [], color=INK, marker="o", markersize=4, linewidth=1.3), Line2D([], [], color=INK, linestyle=(0, (3, 1.6)), marker="o", markersize=4, markerfacecolor="white", linewidth=1.3)],
+              ["PUE and WUE", "both totals", "India", "US"])
     save(fig, "use_known", d)
 
 
