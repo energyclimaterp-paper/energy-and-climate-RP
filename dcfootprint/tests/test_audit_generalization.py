@@ -12,7 +12,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 CGWB = ROOT / "data" / "cgwb"
-R7_INDIA = ROOT / "dcfootprint" / "results" / "round7_fixes" / "india" / "account_india.parquet"
+R7_INDIA = ROOT / "dcfootprint" / "tests" / "fixtures" / "run_2026_11" / "india" / "account_india.parquet"
 ROUTING_DATA = [ROOT / "data" / "ember" / "india_monthly_full_release_long_format.csv",
                 ROOT / "data" / "aware" / "AWARE20_Intermediate_Variables.xlsx"]
 

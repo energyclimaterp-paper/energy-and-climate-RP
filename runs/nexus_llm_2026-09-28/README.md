@@ -1,5 +1,7 @@
 # Real (LLM) Nexus — Kaggle GPU run (2026-09-28), scored 2026-10-12
 
+*Exploratory work from the start of the project. No result of the study rests on it.*
+
 The multi-agent Nexus forecaster (gemma4:26b via Ollama, the pipeline in preliminary-experiment `src/nexus_ollama.py`) run for
 real for the first time on the full benchmark grid. Until now the cache's "Nexus" column was Chronos-2 in the Nexus
 slot; this is the LLM version.

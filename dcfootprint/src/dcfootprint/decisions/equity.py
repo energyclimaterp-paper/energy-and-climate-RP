@@ -230,8 +230,7 @@ def equity_overlay(account: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
 if __name__ == "__main__":
     root = _repo_root()
     acct = None
-    for p in [root / "dcfootprint" / "results" / "round5_final" / "outputs" / "account_facility_month.parquet",
-              root / "dcfootprint" / "outputs" / "account_facility_month.parquet"]:
+    for p in [root / "dcfootprint" / "outputs" / "account_facility_month.parquet"]:
         if p.exists():
             acct = pd.read_parquet(p); break
     df, s = equity_overlay(acct)

@@ -70,5 +70,4 @@ simulated variants, and "grid side known" or "settled" means that the power plan
 | 4.5 | the US sites with the values for colocation | `tests/us_colocation_values.txt` |
 | B.3 | what the totals leave in each case of India's grid | `tests/grid_cases.txt` |
 
-`run_manifest.json` holds the settings, their SHA-256, the commit and the package versions behind the tables. The files of the project's earlier phase are
-described in [`earlier_rounds.md`](earlier_rounds.md).
+`run_manifest.json` holds the settings, their SHA-256, the commit and the package versions behind the tables.

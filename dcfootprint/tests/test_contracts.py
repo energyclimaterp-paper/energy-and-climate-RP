@@ -9,7 +9,7 @@ import pytest
 
 from dcfootprint.validation import schemas
 
-R3 = Path(__file__).resolve().parents[2] / "dcfootprint" / "results" / "round5_final"
+R3 = Path(__file__).resolve().parents[2] / "dcfootprint" / "tests" / "fixtures" / "run_2026_10"
 
 
 def _raises(schema, df):

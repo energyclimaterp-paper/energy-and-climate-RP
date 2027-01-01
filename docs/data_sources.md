@@ -42,7 +42,7 @@ Central Ground Water Board's assessment of 2024 (below), for a plan in which sit
 
 ## Only in the project's earlier phase
 
-The controller for load shifting, siting for 2030 and 2050, forecasting and the groundwater overlay (rounds 5 to 7) also used these:
+The controller for load shifting and the modules that the study doesn't use (siting, forecasts) also read these:
 
 | Dataset | Used for | Source |
 |---|---|---|

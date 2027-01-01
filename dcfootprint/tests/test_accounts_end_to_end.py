@@ -70,7 +70,7 @@ def test_round_7_settings_still_give_round_7(monkeypatch, tmp_path):
     p["region_config"]["India"] |= {"facility_list": "datasets/india_dc_facilities/India_DC_Facilities_v0.xlsx", "atlas_city_points": True, "tower_share": None,
                                      "net_per_gross": None, "ewif_coeff_L_per_MWh": None}
     a = india(monkeypatch, tmp_path, p)
-    r7 = pd.read_parquet(_repo_root() / "dcfootprint" / "results" / "round7_fixes" / "india" / "account_india.parquet")
+    r7 = pd.read_parquet(_repo_root() / "dcfootprint" / "tests" / "fixtures" / "run_2026_11" / "india" / "account_india.parquet")
     for c in ("carbon_tco2", "water_onsite_l", "water_grid_l", "water_scarcity_l_eq"):
         assert np.isclose(a[c].sum(), r7[c].sum(), rtol=1e-12), c
 

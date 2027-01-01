@@ -1,8 +1,8 @@
 # experiments/
 
-Scripts outside the main pipeline: verification checks, tables for the paper and the forecasting benchmark.
+The scripts behind the study's tables, figures and tests, checks of the data, and the forecasting benchmark.
 The paper needs `paper_tables.py`, `paper_figures.py` and the tests in `paper_tests/`. Run them from the repository root, for example
-`PYTHONPATH=dcfootprint/src python dcfootprint/experiments/method_rerank.py`.
+`python dcfootprint/experiments/paper_tables.py`.
 
 ## The paper's results
 
@@ -37,21 +37,15 @@ They use the functions of the package and of `paper_tables.py`, whose results th
 | `spotcheck_trace.py "<site>" --month 4` | works out one Indian site by hand from the raw files, step by step, without the project's functions, then all sites against the paper's account (under a minute) |
 | `compare_results.py <dir_a> <dir_b>` | compares two results folders file by file, CSVs numerically |
 | `gadm_gem_state_check.py` | checks GEM power-plant state labels against GADM boundaries |
-| `robustness_round6.py` | validation against operator reports, US on eGRID + EIA, routing Monte Carlo, forecast value for routing, climate WUE, location sensitivity → `results/round6_robustness/` |
-| `robustness_round7.py` | round-7 fixes (capacity basis, ZLD physics, cold-weather WUE, siting carbon basis, Sobol, groundwater scope, status-quo baseline) and consistency checks → `results/round7_fixes/` |
-| `audit_ablations.py` | one factor at a time on the frozen round-7 accounts (utilisation, WUE, cooling technology, carbon basis, renewable-mandate credit, decision rule, dry-cooling penalty, routing structure, US capacity basis and facility type, AWARE cap, hydro and EWIF, Q2 cut-offs, ZLD physics, routing MC bands, geocode radius, groundwater placement): what each factor moves → `results/audit_ablations/` |
-| `routing_ci_timing.py --out DIR` | Matched India and US routing replays with alternative carbon decision prices |
-| `india_timing_structure.py DIR` | India forecast timing crossed with utilization and flexible load |
 | `epoch_crosscheck.py` | US coverage of the Epoch AI frontier datacenter list (`us/epoch_crosscheck.md`) |
 
-## Tables and inputs of the earlier phase
+## Inputs
 
 | Script | What it does |
 |---|---|
-| `method_rerank.py` | physical vs scarcity-weighted ranking (paper Table 5) → `tables/method_rerank.csv` |
 | `extract_eu_tables.py` | rebuilds `config/eu_member_state_2023.csv` from the EED report PDF and checks it against the report's totals |
 
-## Forecasting benchmark (earlier phase)
+## Forecasting benchmark (exploratory, not used by the study)
 
 | Script | What it does |
 |---|---|
@@ -59,7 +53,7 @@ They use the functions of the package and of `paper_tables.py`, whose results th
 | `forecast_benchmark.py` | runs every model on one grid and one set of windows → `runs/forecast_benchmark_2026-09-28/` |
 | `score_nexus_llm.py` | scores the LLM forecaster's runs → `runs/nexus_llm_2026-09-28/` |
 | `forecast_exhibit.py` | builds `results/forecast_simple_vs_complex.{md,csv}` from the benchmark run |
-| `forecast_significance.py` | scale-free skill (geometric mean of relative RMSE) and Holm-corrected Wilcoxon tests across series, with the SARIMA naive fallback → `results/round7_fixes/forecast_significance.{md,csv}` |
+| `forecast_significance.py` | scale-free skill (geometric mean of relative RMSE) and Holm-corrected Wilcoxon tests across series, with the SARIMA naive fallback → `runs/forecast_benchmark_2026-09-28/metrics/forecast_significance.{md,csv}` |
 
 The benchmark needs a Python environment with torch, chronos-forecasting and timesfm, and reads its input series
 from the preliminary experiment's series file (`DCF_GAT_DIR`), which is not part of this release. The scored

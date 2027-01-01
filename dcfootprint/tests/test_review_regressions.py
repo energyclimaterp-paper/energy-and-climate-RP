@@ -125,7 +125,7 @@ def test_routing_contract_accepts_round7_archives(region):
     from pathlib import Path
 
     here = Path(__file__).resolve().parents[1]
-    path = here / "results" / "round7_fixes" / region / "routing_comparison.csv"
+    path = here / "tests" / "fixtures" / "run_2026_11" / region / "routing_comparison.csv"
     saved = pd.read_csv(path)
     assert "status_quo" in set(saved["policy"])
     RoutingComparison.validate(saved)
