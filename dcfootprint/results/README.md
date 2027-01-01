@@ -1,18 +1,9 @@
-# results/
+# Results
 
-| Folder | What it is |
+| Folder | Content |
 |---|---|
-| [`paper/`](paper/) | **The paper's results**, on the checked data (December 2026): one CSV per table, `RESULTS.md`, the three accounts (`experiments/paper_tables.py`). Rewritten by each run until it is frozen for the submission |
-| [`round5_final/`](round5_final/) | The earlier phase's snapshot, India, US and EU. Frozen: never edited |
-| [`round6_robustness/`](round6_robustness/) | Robustness run: validation against operator reports, US on eGRID + EIA plant data, routing Monte Carlo, forecast value for routing, climate WUE, location sensitivity (`experiments/robustness_round6.py`) |
-| [`round7_fixes/`](round7_fixes/) | Round-7 bug fixes and consistency checks: capacity basis, ZLD physics, cold-weather WUE, siting carbon basis, Sobol, groundwater scope, status-quo routing baseline (`experiments/robustness_round7.py`) |
-| [`audit_ablations/`](audit_ablations/) | One-factor ablations on the round-7 accounts: what each assumption moves and what it does not (`experiments/audit_ablations.py`; summary in `docs/methodology.md`) |
-| [`generation_basis_check/`](generation_basis_check/) | India rerun with carbon on the generation basis (Ember) instead of the consumption basis, used for the carbon-basis sensitivity |
-| [`routing_timing_sensitivity/`](routing_timing_sensitivity/) | Retrospective forecast timing and India utilization/flexible-load interaction on frozen Round 7 accounts |
+| [`paper/`](paper/) | one CSV per table, all tables in [`RESULTS.md`](paper/RESULTS.md), and the estimates of every site (`account_*.parquet`), written by `experiments/paper_tables.py` |
+| [`paper/figures/`](paper/figures/) | charts and maps with the values that they show, drawn by `experiments/paper_figures.py` |
+| [`paper/tests/`](paper/tests/) | printed results of the longer tests in `experiments/paper_tests/` |
 
-A new run of the pipeline writes its outputs directly into `results/` (India), `results/us/` and `results/eu/`.
-It does not touch the frozen folders. To compare a new run with the snapshot, use
-`experiments/compare_results.py`.
-
-The paper's tables, figures and numbers are mapped to these files in
-[`docs/results_guide.md`](../../docs/results_guide.md).
+[`docs/results_guide.md`](../../docs/results_guide.md) names the file behind each table, figure and number. Results are written by the code and never edited by hand.

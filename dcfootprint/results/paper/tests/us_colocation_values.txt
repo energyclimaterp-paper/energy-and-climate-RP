@@ -1,0 +1,10 @@
+electricity, TWh                                  16.22     16.94
+carbon emissions, million t                        4.85      5.06
+scarce water, million m3-eq                      745.98    800.30
+power plants' share of it, %                      87.01     84.84
+carbon left after ratios, %                       94.31     94.18
+carbon left after both totals, %                   9.88      9.86
+scarce water left after ratios, %                 93.92     94.08
+scarce water left after both totals, %            53.02     52.69
+combined rule, change in scarce water, %          -4.76     -4.75
+carbon alone, change in scarce water, %            2.41      2.43

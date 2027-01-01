@@ -1,5 +1,7 @@
 # Fresh forecasting run — benchmark grid (2026-09-28)
 
+*Exploratory work from the start of the project. No result of the study rests on it.*
+
 Every forecasting model run fresh on **one grid, one set of windows, one metric set**, with prediction
 intervals, so the models can be compared like for like. This is the grid the real (LLM) Nexus runs on
 (Kaggle); its scored results are in [`../nexus_llm_2026-09-28/`](../nexus_llm_2026-09-28/). Numbers: [`report/RUN_SUMMARY.md`](report/RUN_SUMMARY.md).

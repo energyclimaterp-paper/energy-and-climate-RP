@@ -12,9 +12,9 @@ energy:
   utilisation:            # IT load factor (no per-facility data -> modeled, by type)
     by_facility_type:
       # Measured levels (fixed 2026-12-23, before the run that uses them). Colocation, IT energy over IT capacity in
-      # service: the 770 EU data centres that report by law 0.32 (0.14-0.54 across the 13 countries with 10 MW or more;
+      # service: the EU's 770 reporting data centres 0.32 (0.14-0.54 across the 13 countries with 10 MW or more;
       # EU first technical report 2025, Tables 24-25); CtrlS 0.34 (259 GWh on 87 MW, FY2023-24; capacity from ICRA);
-      # STT GDC India 0.36 (515 GWh on 165 MW, FY2024-25). Rounded to a third. Hyperscale: Meta's two mature sites,
+      # STT GDC India 0.35 (515 GWh on 165.6 MW, FY2024-25). Rounded to a third. Hyperscale: Meta's two mature sites,
       # 0.48 and 0.46 (Environmental Data Index 2025). Was 0.45 and 0.70 (round 7, assumed).
       hyperscale: {default: 0.47, band: [0.30, 0.70]}
       colocation: {default: 0.33, band: [0.15, 0.55]}
@@ -29,8 +29,9 @@ energy:
   pue:
     by_facility_type:
       hyperscale: {default: 1.2, band: [1.1, 1.4]}
-      # Uptime Institute 2024 survey: Asia-Pacific 1.61, world 1.56. India's two operators that publish the energy of
-      # both sides: 1.64 together. Lower end: EU sites above 10 MW report 1.21.
+      # Uptime Institute 2024 survey: world 1.56 (p. 8), Asia-Pacific 1.61. India's two operators that publish the energy
+      # of both sides: 1.64 together. Range: EU sites above 10 MW report 1.21, and the EU's most common class is 1.6 to 1.9
+      # (first technical report 2025, Table 23 and p. 37).
       colocation: {default: 1.6, band: [1.2, 1.9]}
       enterprise: {default: 1.7, band: [1.5, 2.0]}
       ai_campus:  {default: 1.3, band: [1.1, 1.5]}
@@ -198,7 +199,9 @@ scarcity:
   # R9: AWARE CF = 100 is the CAP (maximum scarcity / arid-undefined), not a measured value. The account
   # multiplies it as given; validation/diagnostics.scarcity_cap_diagnostics counts the facility-months
   # and the share of scarcity-weighted water at the cap (reported with every account; India round 7:
-  # 373 of 852 facility-months). Alternative treatments are tested in the audit ablations.
+  # 373 of 852 facility-months). Alternative treatments are tested in the audit ablations. AWARE's authors also
+  # considered a cap of 10 and found it too influential (Boulay et al. 2018, Int J LCA 23:368-378): a lower number here caps
+  # every factor, on site and at the power plants (tables 10c, 10d and 08j).
   cap: 100
   cap_semantics: "100 = capped max scarcity; counted and reported by validation/diagnostics.scarcity_cap_diagnostics"
   drought_caveat: "AWARE = 12-month CLIMATOLOGY (no year) -> misses drought-year events (R10)"
@@ -278,7 +281,7 @@ regions:
 routing:
   solver: price_decomposition   # price_decomposition (agents, routing/agents.py) | central_lp (verification)
   flexible_share: 0.3       # fraction of load that can move between facilities
-  max_util: 0.90            # a facility can run up to this utilisation
+  max_util: 0.90            # a facility can run up to this utilisation: the upper limit of Zheng et al. 2020 (Joule), who take 65 to 90 %
   V: 1.0                    # drift-plus-penalty weight (swept in v_sweep)
   v_sweep: [0.1, 1.0, 10.0]
   lambda: 1.0               # scarcity water vs carbon weight (both normalised to mean 1)
@@ -394,7 +397,7 @@ region_config:
     # (CEA, net) over generated (Ember), fiscal 2023-25; hydro: CEA's standard 0.5 % own use.
     net_per_gross: {Coal: 0.925, Gas: 0.965, Nuclear: 0.895, Hydro: 0.995}
     ewif_coeff_L_per_MWh:
-      # NTPC, a quarter of India's coal power: 1,073.79 million m3 of fresh water for 376.3 TWh from coal in FY2022-23
+      # NTPC, about 30 % of India's coal power: 1,073.79 million m3 of fresh water for 376.3 TWh from coal in FY2022-23
       # (Sustainability Data Trend 2024) = 2.85 L per kWh generated, / 0.925 = 3.08 per kWh sent out.
       Coal: 3080
   US:

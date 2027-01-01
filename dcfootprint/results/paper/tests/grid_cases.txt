@@ -1,0 +1,4 @@
+own state      {'carbon, ratios': np.float64(94.3), 'carbon, both totals': np.float64(9.8), 'scarce water, ratios': np.float64(89.7), 'scarce water, both totals': np.float64(34.3)}
+regional grid  {'carbon, ratios': np.float64(94.3), 'carbon, both totals': np.float64(9.8), 'scarce water, ratios': np.float64(93.0), 'scarce water, both totals': np.float64(47.2)}
+national grid  {'carbon, ratios': np.float64(94.3), 'carbon, both totals': np.float64(9.8), 'scarce water, ratios': np.float64(93.6), 'scarce water, both totals': np.float64(45.5)}
+average error, weighted by the burden as in table 06b: 26.3 %

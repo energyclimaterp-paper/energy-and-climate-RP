@@ -1,0 +1,41 @@
+region,changed,scarce water saved %,carbon saved %,litres saved %,"scarce water saved, million m3-eq","highest water debt of a basin, m3"
+India,as in the table above,5.07396,0.0364285,-0.265114,35.127,
+India,power really from the own state,5.82837,-0.300674,0.25793,31.5482,
+India,power really from the national grid,1.22174,0,-0.0250487,9.28397,
+India,the extra power comes from coal and gas plants alone,4.44765,-0.0208848,0.0699187,25.2646,
+India,planned on last year's grid,4.78493,0.250158,-0.865285,33.1261,
+India,moving costs 15% more computing,4.67257,-0.851068,-1.23516,32.3482,
+India,every job that moves is computed twice,2.39804,-5.88022,-6.73209,16.6017,
+India,every site runs at 15%,5.0755,0.0603994,-0.369039,15.9717,
+India,every site runs at 55%,4.95695,-0.0236213,-0.16687,57.195,
+India,sites may fill up to 65%,5.04351,0.0198525,-0.211946,34.9163,
+India,sites may fill up to 80%,5.07076,0.0344409,-0.241105,35.1049,
+India,sites may fill up to 100%,5.07721,0.0381473,-0.289336,35.1496,
+India,no site takes more than 50% on top of its own,4.91133,-0.0421779,-0.133769,34.0011,
+India,no site takes more than 25% on top of its own,4.73395,-0.143388,0.0799491,32.7731,
+India,no site takes more than 10% on top of its own,4.34616,-0.316033,0.407971,30.0885,
+India,the 26 sites above over-used groundwater take none,4.93635,-0.11063,-0.353524,34.1743,
+India,the 45 sites above groundwater that is 70% used or more take none,4.93788,-0.389806,0.626449,34.185,
+India,"all sites, the simple rule",6.57,0.5,,,312612
+India,"all sites, the Lyapunov controller, V = 0.01",6.4,0.48,,,312612
+India,"all sites, the Lyapunov controller, V = 1",6.4,0.48,,,312612
+India,"all sites, the Lyapunov controller, V = 100",6.43,0.6,,,312612
+India,"all sites, a perfect plan",6.57,0.5,,,312612
+US,as in the table above,5.01916,0.864861,1.27086,37.4422,
+US,the extra power comes from coal and gas plants alone,4.19615,0.780436,0.640944,24.6586,
+US,planned on last year's grid,5.01078,0.809364,1.10602,37.3797,
+US,moving costs 15% more computing,4.85362,0.142489,0.608144,36.2073,
+US,every job that moves is computed twice,3.91555,-3.95095,-3.14722,29.2094,
+US,every site runs at 15%,5.05352,0.942922,1.2393,17.1357,
+US,every site runs at 55%,4.99543,0.720811,1.33511,62.1086,
+US,sites may fill up to 65%,5.00207,0.791685,1.32445,37.3147,
+US,sites may fill up to 80%,5.01242,0.835565,1.29188,37.3919,
+US,sites may fill up to 100%,5.02661,0.891968,1.25401,37.4977,
+US,no site takes more than 50% on top of its own,4.99848,0.658625,1.3845,37.2879,
+US,no site takes more than 25% on top of its own,4.6891,0.478928,1.54618,34.9799,
+US,no site takes more than 10% on top of its own,3.84577,0.20452,1.1924,28.6889,
+US,"all sites, the simple rule",9.27,2.39,,,314402
+US,"all sites, the Lyapunov controller, V = 0.01",9.27,2.39,,,314402
+US,"all sites, the Lyapunov controller, V = 1",9.27,2.39,,,314402
+US,"all sites, the Lyapunov controller, V = 100",9.27,2.39,,,314402
+US,"all sites, a perfect plan",9.27,2.39,,,314402

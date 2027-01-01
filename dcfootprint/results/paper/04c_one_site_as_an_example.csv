@@ -1,0 +1,9 @@
+site,it_mw,it reports,"carbon, kt, from","carbon, kt, to","carbon, kt, range left","on-site water, million L, from","on-site water, million L, to","on-site water, million L, range left","scarce water, million m3-eq, from","scarce water, million m3-eq, to","scarce water, million m3-eq, range left"
+in-nxtra-kolkata-kol1,10,nothing,23.101,60.2882,1,7.5613,47.16,1,1.57338,5.50576,1
+in-nxtra-kolkata-kol1,10,ratios,24.1344,60.4019,0.975271,17.3746,40.1628,0.575479,1.64451,5.55053,0.993295
+in-nxtra-kolkata-kol1,10,electricity,32.4572,44.0746,0.312403,8.16823,42.3347,0.862819,1.98168,4.7809,0.71184
+in-nxtra-kolkata-kol1,10,electricity and PUE,32.4606,44.0914,0.312764,7.9922,40.3799,0.817897,1.98097,4.78088,0.712014
+in-nxtra-kolkata-kol1,10,on-site water,25.5996,57.8266,0.866616,26.1919,28.4887,0.0580016,1.70736,5.30769,0.91556
+in-nxtra-kolkata-kol1,10,both totals,32.4662,44.0785,0.312267,26.2041,28.4982,0.0579334,1.98423,4.78273,0.711655
+in-nxtra-kolkata-kol1,10,"both totals, and which plants supply it",40.5786,44.0992,0.0946725,26.2041,28.4982,0.0579334,2.65136,3.79005,0.28957
+in-nxtra-kolkata-kol1,10,"both totals, and the whole grid side",40.5786,44.0992,0.0946725,26.2041,28.4982,0.0579334,3.00211,3.25974,0.0655167

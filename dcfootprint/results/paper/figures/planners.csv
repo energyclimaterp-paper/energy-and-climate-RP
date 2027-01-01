@@ -1,0 +1,9 @@
+region,plan,scarcity_saving_pct_vs_status_quo,carbon_saving_pct_vs_status_quo,debt
+India,no moving,0,0,347.347
+India,combined method,6.57,0.5,312.612
+India,controller,6.4,0.48,312.612
+India,perfect plan,6.57,0.5,312.612
+US,no moving,0,0,349.335
+US,combined method,9.27,2.39,314.402
+US,controller,9.27,2.39,314.402
+US,perfect plan,9.27,2.39,314.402

@@ -1,0 +1,15 @@
+                                               carbon, authority carbon, public scarce, authority scarce, public    published
+Karnataka's incentives 2026-31                             94.87          100.0             95.38          100.0      nothing
+NITI Aayog framework, if a state adopts it                 25.75          100.0             66.91          100.0      nothing
+India's electricity statistics (Central Electr              25.8          100.0             73.24          100.0      nothing
+India's environmental statement (Environment R             86.81          100.0             82.99          100.0      nothing
+India, both returns side by side                           25.79          100.0             66.91          100.0      nothing
+California AB 1577                                         33.01          100.0             76.17          100.0      nothing
+California AB 2619                                         86.81          100.0             82.99          100.0      nothing
+California, both laws                                       31.7          100.0             68.82          100.0      nothing
+EU Regulation 2024/1364                                    25.84          94.88             66.94          95.38       ratios
+Germany, Energy Efficiency Act 2023                        25.76          25.76             66.91          66.91  both totals
+New Jersey P.L. 2026, c. 75                                25.75          25.75             66.91          66.91  both totals
+Both totals, published, from 5 MW                           31.5           31.5             70.44          70.44  both totals
+Both totals, published, from 10 MW                         37.84          37.84             73.17          73.17  both totals
+equal to table 09: True True True

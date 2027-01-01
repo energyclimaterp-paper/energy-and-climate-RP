@@ -1,0 +1,18 @@
+India 
+                                         scarce water, %  carbon, %  rises in, %
+rule                     grid                                                  
+carbon                   national grid           -0.845     -1.117          2.0
+cooling water in litres  national grid           -0.911     -0.009          0.0
+scarce water and carbon  national grid           -2.035     -0.902          0.0
+carbon                   own state                1.448     -3.060         97.0
+cooling water in litres  own state                0.272      0.005         51.5
+scarce water and carbon  own state               -6.177     -1.141          0.0
+carbon                   the account              4.185     -1.832        100.0
+cooling water in litres  the account              0.068     -0.162         45.5
+scarce water and carbon  the account             -4.817     -0.817          0.0
+                          scarce water, %  carbon, %
+rule                                                
+carbon                               1.60      -2.00
+cooling water in litres             -0.19      -0.06
+scarce water and carbon             -4.34      -0.95
+planner, scarce water saved, % of the best plan: {'public data': np.float64(89.1), 'ratios': np.float64(94.3), 'both totals': np.float64(92.1), 'grid side': np.float64(92.4), 'all of it': np.float64(100.0)}

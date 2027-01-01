@@ -17,7 +17,7 @@ Answers three reviewer questions about Table 8 (experiments/forecast_exhibit.py)
 
 xLSTM: the squared error of each point is averaged over its five seeds (the expected loss of one
 trained network). Reads runs/forecast_benchmark_2026-09-28/forecasts; writes
-dcfootprint/results/round7_fixes/forecast_significance.{csv,md}.
+runs/forecast_benchmark_2026-09-28/metrics/forecast_significance.{csv,md}.
 
     PYTHONPATH=dcfootprint/src python dcfootprint/experiments/forecast_significance.py
 """
@@ -35,7 +35,7 @@ from forecast_exhibit import KEY, load
 
 from dcfootprint.io.facilities import _repo_root
 
-OUT = _repo_root() / "dcfootprint" / "results" / "round7_fixes"
+OUT = _repo_root() / "runs" / "forecast_benchmark_2026-09-28" / "metrics"
 SERIES = ["resource", "window", "zone_id"]
 
 

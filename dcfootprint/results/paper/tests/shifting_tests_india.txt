@@ -1,0 +1,33 @@
+region                                                              test  scarce water  carbon  scarce water rises in, % of the versions  carbon rises in
+ India                                      as in Table 6: combined rule        -4.343  -0.953                                     0.000            0.000
+ India                                       as in Table 6: carbon alone         1.596  -2.003                                    66.333            0.000
+ India                  as in Table 6: combined rule, 15% more computing        -3.825  -0.043                                     0.000           47.333
+ India            as in Table 6: combined rule, every job computed twice        -0.891   5.116                                    33.333          100.000
+ India as in Table 6: combined rule, 10% of the electricity stays behind        -3.563  -0.251                                     0.000            7.500
+ India as in Table 6: combined rule, 20% of the electricity stays behind        -2.784   0.451                                     0.000           97.833
+ India as in Table 6: combined rule, 30% of the electricity stays behind        -2.004   1.153                                    26.333          100.000
+ India   as in Table 6: combined rule, 10% of the weight on scarce water        -1.232  -1.885                                    10.167            0.000
+ India   as in Table 6: combined rule, 90% of the weight on scarce water        -4.708  -0.168                                     0.000           54.500
+ India                as in Table 6: combined rule, sites fill up to 65%        -4.246  -0.830                                     0.000            0.000
+ India  as in Table 6: combined rule, no site takes more than 10% on top        -3.389  -0.185                                     0.000           17.000
+ India    as in Table 6: combined rule, none above over-used groundwater        -4.163  -0.762                                     0.000            0.000
+ India                           coal and gas plants only: combined rule        -4.819  -0.705                                     0.000            0.000
+ India                            coal and gas plants only: carbon alone        -0.776  -1.127                                    25.333            0.000
+ India                                   last year's grid: combined rule        -4.683  -0.878                                     0.000            0.000
+ India                                    last year's grid: carbon alone         2.631  -1.844                                    99.667            0.000
+ India                     no site uses water for cooling: combined rule        -3.895  -1.235                                     0.000            0.000
+ India                      no site uses water for cooling: carbon alone         1.317  -2.003                                    55.833            0.000
+ India                       cooling towers at every site: combined rule        -4.471  -0.925                                     0.000            0.000
+ India                        cooling towers at every site: carbon alone         1.644  -2.003                                    67.667            0.000
+ India                   no reservoir evaporation counted: combined rule        -4.346  -1.017                                     0.000            0.000
+ India                    no reservoir evaporation counted: carbon alone         0.945  -2.003                                    64.167            0.000
+ India                    coal plants at the US water use: combined rule        -4.449  -0.927                                     0.000            0.000
+ India                     coal plants at the US water use: carbon alone         1.758  -2.003                                    67.833            0.000
+ India        coastal plants counted as fresh-water users: combined rule        -4.130  -0.913                                     0.000            0.000
+ India         coastal plants counted as fresh-water users: carbon alone         1.415  -2.003                                    64.667            0.000
+ India                    plants of today instead of 2024: combined rule        -4.369  -0.970                                     0.000            0.000
+ India                     plants of today instead of 2024: carbon alone         1.594  -2.003                                    65.833            0.000
+ India          electricity generated instead of sent out: combined rule        -4.352  -0.934                                     0.000            0.000
+ India           electricity generated instead of sent out: carbon alone         1.550  -1.963                                    66.000            0.000
+ India          highest scarcity factor 10 instead of 100: combined rule        -2.539  -1.181                                     0.000            0.000
+ India           highest scarcity factor 10 instead of 100: carbon alone         0.231  -2.003                                    52.000            0.000

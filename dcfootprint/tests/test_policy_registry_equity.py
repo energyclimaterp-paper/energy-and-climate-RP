@@ -118,9 +118,9 @@ def test_equity_overlay_shares_on_a_synthetic_account(monkeypatch):
 @pytest.mark.skipif(not (ROOT / "data" / "cgwb").exists(), reason="CGWB files not on disk (data/cgwb/)")
 def test_committed_equity_exhibit_reproduces():
     from dcfootprint.decisions import equity
-    acct = pd.read_parquet(ROOT / "dcfootprint" / "results" / "round5_final" / "outputs" / "account_facility_month.parquet")
+    acct = pd.read_parquet(ROOT / "dcfootprint" / "tests" / "fixtures" / "run_2026_10" / "outputs" / "account_facility_month.parquet")
     df, _ = equity.equity_overlay(acct)
-    ref = pd.read_csv(ROOT / "dcfootprint" / "results" / "round5_final" / "q2_equity_groundwater.csv")
+    ref = pd.read_csv(ROOT / "dcfootprint" / "tests" / "fixtures" / "run_2026_10" / "q2_equity_groundwater.csv")
     assert np.isclose(df["scarcity_m3eq_yr"].sum(), ref["scarcity_m3eq_yr"].sum(), rtol=1e-9)
 
 

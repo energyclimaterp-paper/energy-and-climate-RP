@@ -39,18 +39,19 @@ def load_params() -> dict:
 
 
 @lru_cache(maxsize=8)
-def grid_tables(zone: str, year: int, region: str = "India", water_zone: str | None = None) -> dict:
+def grid_tables(zone: str, year: int, region: str = "India", water_zone: str | None = None, only: tuple | None = None) -> dict:
     """Zone-month grid inputs shared by the account, routing and siting:
     ci [zone_id, month, ci_gco2_per_kwh, ci_source], grid_water [zone_id, month, ewif...,
     sewif...], plants (GEM operating, with basin_id), fuel_cf. For India, water_zone 'region' (grid.water_zone)
-    takes the water of the whole regional grid a state belongs to, the grid its carbon intensity already uses."""
+    takes the water of the whole regional grid a state belongs to, the grid its carbon intensity already uses. `only`: the
+    power comes from plants of these fuels alone, in the proportions they have in the zone (shifting.py)."""
     from dcfootprint.geo import generation_basins as gb
     from dcfootprint.geo import join as gj
     params = load_params()
     raw = ember.load_raw(region)
     ci = ember.zone_month_ci(raw, year, zone)
     net = params["region_config"][region].get("net_per_gross")
-    shares = ember.net_shares(ember.zone_month_fuel_shares(raw, year, zone), net)
+    shares = _only(ember.net_shares(ember.zone_month_fuel_shares(raw, year, zone), net), only)
     basins = gj.load_aware_basins()
     cf = gj.basin_monthly_cf(basins)
     plants = gb.plant_basins(gem.region_plants(region), basins, shore=bool(params["water_grid"].get("sea_cooled_within_km")))
@@ -60,7 +61,7 @@ def grid_tables(zone: str, year: int, region: str = "India", water_zone: str | N
     if region == "India" and zone == "state" and (water_zone or params["grid"].get("water_zone", "zone")) == "region":
         from dcfootprint.io.electricitymaps import STATE_TO_EM
         pool = lambda s: s.map(lambda x: STATE_TO_EM.get(x, x))            # a state outside the five grids keeps its own
-        rs = ember.net_shares(ember.zone_month_fuel_shares(raw.assign(State=pool(raw["State"])), year, zone), net)
+        rs = _only(ember.net_shares(ember.zone_month_fuel_shares(raw.assign(State=pool(raw["State"])), year, zone), net), only)
         where = pool(plants["state"].fillna(plants["gadm_state"]))         # a plant between two states of one grid counts
         rf = gb.fuel_basin_cf(plants.assign(state=where), cf, params["grid"]["gem_type_to_fuel"], zone)
         rw = gb.zone_month_grid_water(rs, rf, ewif_coefficients(region, params), zone).rename(columns={"zone_id": "_grid"})
@@ -76,6 +77,15 @@ def grid_tables(zone: str, year: int, region: str = "India", water_zone: str | N
     schemas.GridWater.validate(gw)
     schemas.GemPlants.validate(plants)
     return {"ci": ci, "shares": shares, "grid_water": gw, "plants": plants, "fuel_cf": fuel_cf, "basin_cf": cf}
+
+
+def _only(shares: pd.DataFrame, fuels: tuple | None) -> pd.DataFrame:
+    """Fuel shares of a zone and month limited to `fuels`, adding up to 1 again. A zone without any of them drops out."""
+    if fuels is None:
+        return shares
+    s = shares[shares["fuel"].isin(fuels) & (shares["share"] > 0)].copy()
+    s["share"] /= s.groupby(["zone_id", "month"])["share"].transform("sum")
+    return s
 
 
 def measured_ci(mix: pd.DataFrame, year: int, zone: str = "state") -> pd.DataFrame:

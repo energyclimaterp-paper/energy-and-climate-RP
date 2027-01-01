@@ -1,0 +1,12 @@
+US 
+                                       scarce water, %  carbon, %  rises in, %
+rule                     grid                                                
+carbon                   the account            2.414     -2.251         99.5
+cooling water in litres  the account            0.525      0.041         56.5
+scarce water and carbon  the account           -4.755     -1.153          0.0
+                          scarce water, %  carbon, %
+rule                                                
+carbon                               2.41      -2.25
+cooling water in litres              0.52       0.04
+scarce water and carbon             -4.76      -1.15
+planner, scarce water saved, % of the best plan: {'public data': np.float64(99.3), 'ratios': np.float64(99.9), 'both totals': np.float64(99.3), 'grid side': np.float64(99.0), 'all of it': np.float64(100.0)}

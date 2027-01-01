@@ -1,0 +1,29 @@
+report,value,side,panel
+"no
+report",6.249,without power plant data,a
+"PUE and
+WUE",6.3835,without power plant data,a
+electricity,7.21683,without power plant data,a
+"both
+totals",7.47483,without power plant data,a
+"no
+report",7.67517,with power plant data,a
+"PUE and
+WUE",7.8475,with power plant data,a
+electricity,9.11417,with power plant data,a
+"both
+totals",10,with power plant data,a
+"no
+report",86.3903,without power plant data,b
+"PUE and
+WUE",87.3404,without power plant data,b
+electricity,91.3454,without power plant data,b
+"both
+totals",92.0101,without power plant data,b
+"no
+report",95.0743,with power plant data,b
+"PUE and
+WUE",95.8684,with power plant data,b
+electricity,99.344,with power plant data,b
+"both
+totals",100,with power plant data,b

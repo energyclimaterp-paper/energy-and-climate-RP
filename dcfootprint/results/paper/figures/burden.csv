@@ -1,0 +1,23 @@
+row,column,value,panel
+India,scarce_Leq_per_kWh,118.079,a
+India,plants,93.9389,a
+US,scarce_Leq_per_kWh,45.9928,a
+US,plants,40.0206,a
+EU,scarce_Leq_per_kWh,9.12701,a
+EU,plants,7.40009,a
+north,electricity,17.1031,b
+north,scarce water,37.7994,b
+west,electricity,49.1677,b
+west,scarce water,24.8477,b
+south,electricity,29.891,b
+south,scarce water,34.7374,b
+east,electricity,3.83821,b
+east,scarce water,2.61559,b
+"CtrlS, electricity",earlier studies,1.4121,c
+"CtrlS, electricity",this study,1.03554,c
+"STT GDC, electricity",earlier studies,1.18854,c
+"STT GDC, electricity",this study,0.871594,c
+"CtrlS, on-site water",earlier studies,1.28495,c
+"CtrlS, on-site water",this study,0.574801,c
+"STT GDC, on-site water",earlier studies,3.22861,c
+"STT GDC, on-site water",this study,1.44427,c

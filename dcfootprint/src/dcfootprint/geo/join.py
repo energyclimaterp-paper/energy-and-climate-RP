@@ -11,6 +11,7 @@ import geopandas as gpd
 import pandas as pd
 
 from dcfootprint.io.facilities import _repo_root
+from dcfootprint.settings import params as _cfg_params
 
 AWARE_LAYER = "AWARE20_Native_CFs_geospatial"
 _CF_MONTHS = ["CF_Jan", "CF_Feb", "CF_Mar", "CF_Apr", "CF_May", "CF_Jun",
@@ -30,11 +31,12 @@ def load_aware_basins(path: str | Path | None = None) -> gpd.GeoDataFrame:
 
 
 def basin_monthly_cf(basins: gpd.GeoDataFrame) -> pd.DataFrame:
-    """Long CF table [basin_id, month(1-12), cf] from the wide CF_Jan..CF_Dec cols."""
+    """Long CF table [basin_id, month(1-12), cf] from the wide CF_Jan..CF_Dec cols, no factor above scarcity.cap."""
     long = basins.drop(columns="geometry").melt(
         id_vars="basin_id", value_vars=_CF_MONTHS, var_name="cf_month", value_name="cf")
     long["month"] = long["cf_month"].map({m: i + 1 for i, m in enumerate(_CF_MONTHS)})
     long = long.dropna(subset=["cf"])              # ocean / undefined basins have no CF
+    long["cf"] = long["cf"].clip(upper=float(_cfg_params()["scarcity"]["cap"]))
     from dcfootprint.validation import schemas
     return schemas.BasinMonthlyCF.validate(
         long[["basin_id", "month", "cf"]].sort_values(["basin_id", "month"]).reset_index(drop=True))

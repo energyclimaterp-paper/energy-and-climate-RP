@@ -1,0 +1,21 @@
+report,left,left with power plant data,region,outcome
+nothing,100,94.5632,India,carbon
+nothing,100,69.8284,India,scarce water
+ratios,94.8745,89.1739,India,carbon
+ratios,95.3754,63.4879,India,scarce water
+on-site water,86.8087,80.4214,India,carbon
+on-site water,82.9871,45.1532,India,scarce water
+electricity,25.7565,9.40249,India,carbon
+electricity,73.2271,23.9918,India,scarce water
+both totals,25.7489,9.38299,India,carbon
+both totals,66.9052,5.51501,India,scarce water
+nothing,100,100,United States,carbon
+nothing,100,81.4525,United States,scarce water
+ratios,94.3141,94.3141,United States,carbon
+ratios,93.9198,74.1458,United States,scarce water
+on-site water,88.6716,88.6716,United States,carbon
+on-site water,80.4681,56.9647,United States,scarce water
+electricity,9.89748,9.89748,United States,carbon
+electricity,61.0424,26.7095,United States,scarce water
+both totals,9.87656,9.87656,United States,carbon
+both totals,53.0199,6.5969,United States,scarce water

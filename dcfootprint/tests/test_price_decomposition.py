@@ -17,7 +17,7 @@ from dcfootprint.routing import lyapunov
 from dcfootprint.routing.agents import clear_market
 
 ROOT = Path(__file__).resolve().parents[2]
-ACCOUNT = ROOT / "dcfootprint" / "results" / "round5_final" / "outputs" / "account_facility_month.parquet"
+ACCOUNT = ROOT / "dcfootprint" / "tests" / "fixtures" / "run_2026_10" / "outputs" / "account_facility_month.parquet"
 RTOL = 1e-9
 
 

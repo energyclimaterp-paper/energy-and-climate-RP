@@ -1,0 +1,70 @@
+US, 0% of the electricity stays behind: scarce water -5.02%, carbon -0.86%
+US, 10% of the electricity stays behind: scarce water -4.41%, carbon -0.30%
+US, 30% of the electricity stays behind: scarce water -3.18%, carbon +0.84%
+US, 50% of the electricity stays behind: scarce water -1.96%, carbon +1.98%
+US: 32 operators with more than one site; scarce water rises for 6, carbon for 7, both for 0
+                                     sites      MW  burden_share  scarce  carbon
+operator                                                                        
+Cogent Communications                    3    6.38          0.28   -9.82   -1.73
+Digital Realty                           2   17.10          0.40   -9.43   -0.06
+Digital Fortress                         2    3.90          0.05   -9.35    0.15
+EdgeConneX                               4   11.75          0.46   -9.30   -0.21
+NTT Global Data Centers                  9  231.20          6.79   -9.21   -1.80
+Sabey Data Centers                       2   45.62          0.84   -9.02    2.40
+Flexential                              16  210.98          6.76   -8.90    0.04
+Prime Data Centers                       2   41.00          1.70   -8.86    3.35
+DataBank                                24  117.97          3.88   -8.80   -6.05
+Iron Mountain                            6  102.40          0.80   -8.73   -0.60
+Serverfarm                               2   38.80          0.81   -8.46    0.37
+Aligned Data Centers                     4  216.00          1.82   -8.43   -1.06
+STACK Infrastructure                     9  405.00          6.53   -8.32   -1.58
+QTS Data Centers                         8  237.50          2.70   -8.28   -1.31
+Cologix                                  4   28.60          0.52   -8.14   -0.50
+CyrusOne                                 8  263.00          1.18   -7.71   -1.94
+H5 Data Centers                          3   60.80          5.42   -7.38    0.73
+Ark Data Centers (formerly Involta)      3    2.06          0.01   -6.74   -0.09
+Vantage Data Centers                     4  280.00         12.98   -5.85    0.91
+Novva Data Centers                       3  205.00         12.94   -5.39   -0.84
+Centersquare (Cyxtera/Evoque)            3   22.80          1.69   -4.17   -0.68
+Data Holdings LLC                        2    7.25          0.02   -3.47   -0.22
+Expedient                                8   21.10          0.03   -2.04   -2.79
+Csquare                                  4   40.80          2.16    0.00    0.00
+Lumen                                    2    9.00          0.26    0.00    0.00
+US Signal                                2    6.15          0.01    0.00    0.00
+Evocative                                2   10.00          0.01    0.29   -0.99
+365 Data Centers                         4   26.85          0.02    0.85   -2.36
+Skybox Datacenters                       2   44.75          0.18    0.91   -0.64
+Stream Data Centers                      2   62.38          0.23    1.92   -0.72
+DartPoints                               3    5.00          0.01    2.44   -0.82
+Element Critical                         3   17.00          0.06    7.40   -1.24
+                                                                                                              carbon, ratios  carbon, totals  scarce, ratios  scarce, totals  scarce, grid side alone  scarce, grid side and totals
+changed                                                                                                                                                                                                                            
+range: as in the paper                                                                                                  94.3             9.9            93.9            53.0                     81.5                           6.6
+range: perfect reports                                                                                                  93.9             0.0            93.7            52.6                     81.5                           0.0
+range: reports off by 10%                                                                                               95.7            19.3            94.6            54.4                     81.5                          13.0
+range: round 7's assumed ranges                                                                                         94.5            15.1            95.9            66.0                     69.9                           8.8
+range: wider use level (10-70%)                                                                                         96.9             7.4            96.1            44.1                     87.0                           5.4
+range: every value in the ranges equally likely                                                                         89.8             7.3            92.0            44.8                     86.3                           5.2
+range: busy sites much more efficient                                                                                   83.0            14.1            84.0            61.0                     75.0                           7.7
+range: three things against us at once: use level 24-44%, busy sites much more efficient, reports off by 10%            97.5            56.2            87.9            80.7                     56.2                          17.8
+use: 15 to 55 % (the paper's range)                                                                                     94.3             9.9            93.9            53.0                     81.5                           6.6
+use: 24 to 44 %                                                                                                         82.3            16.5            87.6            68.3                     68.8                           8.8
+use: 28 to 38 %                                                                                                         60.7            22.5            82.4            75.9                     60.7                           9.9
+use: 31 to 35 %                                                                                                         37.2            25.6            80.1            78.5                     57.2                          10.2
+use: 32 to 34 %                                                                                                         30.3            26.0            79.7            78.3                     56.7                          10.2
+bent: scarcity factors off by up to 25%, separate errors                                                                94.3             9.9            94.5            61.1                     82.9                          29.8
+bent: scarcity factors off by up to 25%, one error for all                                                              94.3             9.9            95.1            65.9                     84.4                          38.4
+bent: reservoirs, 0 to 68 L/kWh                                                                                         94.3             9.9            97.2            72.1                     63.5                           5.6
+data: the account                                                                                                       94.3             9.9            93.9            53.0                     81.5                           6.6
+data: sizes of unclear kind read as total power                                                                         94.3             9.9            93.9            53.0                     81.5                           6.6
+data: the list as published, without our corrections                                                                    94.3             9.9            93.3            50.4                     83.5                           6.7
+data: salt water and impossible reports counted                                                                         94.3             9.9            94.0            52.5                     82.0                           6.7
+data: no reservoir evaporation counted                                                                                  94.3             9.9            88.2            29.1                     95.7                           7.1
+data: highest scarcity factor 10 instead of 100                                                                         94.3             9.9            95.0            62.2                     73.0                           5.9
+                              lowest                                                                                                          with  highest                                                                                                         with 
+carbon, ratios                  30.3                                                                                               use: 32 to 34 %     97.5  range: three things against us at once: use level 24-44%, busy sites much more efficient, reports off by 10%
+carbon, totals                   0.0                                                                                        range: perfect reports     56.2  range: three things against us at once: use level 24-44%, busy sites much more efficient, reports off by 10%
+scarce, ratios                  79.7                                                                                               use: 32 to 34 %     97.2                                                                               bent: reservoirs, 0 to 68 L/kWh
+scarce, totals                  29.1                                                                        data: no reservoir evaporation counted     80.7  range: three things against us at once: use level 24-44%, busy sites much more efficient, reports off by 10%
+scarce, grid side alone         56.2  range: three things against us at once: use level 24-44%, busy sites much more efficient, reports off by 10%     95.7                                                                        data: no reservoir evaporation counted
+scarce, grid side and totals     0.0                                                                                        range: perfect reports     38.4                                                    bent: scarcity factors off by up to 25%, one error for all

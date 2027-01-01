@@ -1,0 +1,4 @@
+US                              lists, 5th percentile  lists, 95th percentile  lists in which it rises, %  one operator left out, lowest  one operator left out, highest
+combined rule: scarce water                 -5.349                  -2.869                         0.0                         -5.290                          -4.410
+combined rule: carbon                       -1.194                  -0.535                         0.0                         -1.210                          -0.986
+carbon alone: scarce water                   0.202                   3.438                        96.9                          1.417                           2.883

@@ -1,0 +1,54 @@
+India, 0% of the electricity stays behind: scarce water -5.07%, carbon -0.04%
+India, 10% of the electricity stays behind: scarce water -4.30%, carbon +0.56%
+India, 30% of the electricity stays behind: scarce water -2.75%, carbon +1.75%
+India, 50% of the electricity stays behind: scarce water -1.20%, carbon +2.94%
+India: 9 operators with more than one site; scarce water rises for 0, carbon for 2, both for 0
+                 sites      MW  burden_share  scarce  carbon
+operator                                                    
+STT GDC India       22  194.80         18.86   -7.08    0.51
+Nxtra by Airtel     15  114.20          8.86   -6.59   -0.07
+Yotta                3   83.00          6.79   -6.47    0.39
+AdaniConneX          4   94.60          8.29   -6.04   -0.02
+Sify                13  136.00         11.49   -6.03   -0.30
+CtrlS               14  162.01         11.97   -5.86   -0.42
+Iron Mountain        7   13.31          0.88   -5.63   -0.50
+NTT GDC India       17  239.70         16.04   -4.64   -0.25
+Anant Raj            2   28.00          4.91   -0.52    0.00
+                                                                                                              carbon, ratios  carbon, totals  scarce, ratios  scarce, totals  scarce, grid side alone  scarce, grid side and totals
+changed                                                                                                                                                                                                                            
+range: as in the paper                                                                                                  94.9            25.7            95.4            66.9                     69.8                           5.5
+range: perfect reports                                                                                                  94.5            19.8            95.2            66.7                     69.8                           0.0
+range: reports off by 10%                                                                                               96.1            32.2            95.9            67.6                     69.8                          10.8
+range: only two grid readings                                                                                           94.9            19.1            93.7            54.5                     82.2                           6.4
+range: round 7's assumed ranges                                                                                         95.5            36.2            97.3            80.5                     55.3                           6.8
+range: wider use level (10-70%)                                                                                         97.0            20.1            97.1            57.7                     77.3                           4.7
+range: every value in the ranges equally likely                                                                         91.9            19.7            94.1            57.3                     76.4                           4.5
+range: busy sites much more efficient                                                                                   85.7            34.2            88.2            73.7                     62.2                           6.1
+range: sizes as uncertain as in our first list                                                                          97.7            16.6            98.1            51.9                     83.6                           4.1
+range: three things against us at once: use level 24-44%, busy sites much more efficient, reports off by 10%            98.5            73.4            91.4            87.7                     43.0                          12.8
+use: 15 to 55 % (the paper's range)                                                                                     94.9            25.7            95.4            66.9                     69.8                           5.5
+use: 24 to 44 %                                                                                                         86.0            38.8            91.6            80.5                     54.8                           6.8
+use: 28 to 38 %                                                                                                         72.4            48.1            89.3            86.0                     46.4                           7.3
+use: 31 to 35 %                                                                                                         59.1            52.5            88.3            87.4                     43.0                           7.4
+use: 32 to 34 %                                                                                                         55.5            52.8            88.2            86.8                     42.4                           7.4
+bent: scarcity factors off by up to 25%, separate errors                                                                94.9            25.7            95.8            70.5                     71.8                          25.6
+bent: scarcity factors off by up to 25%, one error for all                                                              94.9            25.7            96.2            74.6                     73.6                          33.5
+bent: reservoirs, 0 to 68 L/kWh                                                                                         94.9            25.7            98.4            86.4                     48.5                           4.1
+data: the account                                                                                                       94.9            25.7            95.4            66.9                     69.8                           5.5
+data: no site uses water for cooling                                                                                    95.2            26.0            98.0            76.2                     61.9                           6.2
+data: cooling towers at every site                                                                                      94.9            25.7            94.9            65.0                     71.4                           5.4
+data: every company at the average water use                                                                            94.9            25.7            95.4            66.9                     69.8                           5.5
+data: no reservoir evaporation counted                                                                                  94.9            25.7            93.5            60.2                     72.7                           5.4
+data: coal plants at the US water use                                                                                   94.9            25.7            95.1            68.1                     69.8                           5.4
+data: coastal plants counted as fresh-water users                                                                       94.9            25.7            96.4            70.2                     68.1                           5.6
+data: plants of today instead of 2024                                                                                   94.9            25.7            95.4            66.6                     70.2                           5.6
+data: electricity generated instead of sent out                                                                         94.8            25.2            95.3            66.1                     70.2                           5.5
+data: carbon from Electricity Maps                                                                                      94.8            24.6            95.4            66.9                     69.8                           5.5
+data: highest scarcity factor 10 instead of 100                                                                         94.9            25.7            95.2            58.4                     82.0                           6.8
+                              lowest                                            with  highest                                                                                                         with 
+carbon, ratios                  55.5                                 use: 32 to 34 %     98.5  range: three things against us at once: use level 24-44%, busy sites much more efficient, reports off by 10%
+carbon, totals                  16.6  range: sizes as uncertain as in our first list     73.4  range: three things against us at once: use level 24-44%, busy sites much more efficient, reports off by 10%
+scarce, ratios                  88.2           range: busy sites much more efficient     98.4                                                                               bent: reservoirs, 0 to 68 L/kWh
+scarce, totals                  51.9  range: sizes as uncertain as in our first list     87.7  range: three things against us at once: use level 24-44%, busy sites much more efficient, reports off by 10%
+scarce, grid side alone         42.4                                 use: 32 to 34 %     83.6                                                                range: sizes as uncertain as in our first list
+scarce, grid side and totals     0.0                          range: perfect reports     33.5                                                    bent: scarcity factors off by up to 25%, one error for all
