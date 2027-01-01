@@ -91,7 +91,7 @@ The tests run without any download. Those that need the raw data are skipped.
 2. Run the scripts from the main folder:
 
 ```bash
-python dcfootprint/experiments/paper_tables.py     # estimates of every site and all tables, about a minute
+python dcfootprint/experiments/paper_tables.py     # estimates of every site and all tables, one to five minutes
 python dcfootprint/experiments/paper_figures.py    # charts and maps, about five minutes
 ```
 

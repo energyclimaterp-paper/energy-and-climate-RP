@@ -8,7 +8,7 @@ The paper needs `paper_tables.py`, `paper_figures.py` and the tests in `paper_te
 
 | Script | What it does |
 |---|---|
-| `paper_tables.py` | builds the three accounts from the raw data and writes every results table → `results/paper/` (about a minute) |
+| `paper_tables.py` | builds the three accounts from the raw data and writes every results table → `results/paper/` (one to five minutes) |
 | `paper_figures.py [names]` | draws the paper's charts (Matplotlib, Seaborn) and maps (Cartopy, GeoPandas) from these tables and the input data, each as PDF and PNG with the values it shows as CSV → `results/paper/figures/` (about three minutes, and two more the first time for the 600 versions of the load-shifting test, which are kept). `10h_all_tests.csv` gathers every test of the paper's Tables D.3 to D.5 |
 
 ## The paper's longer tests: `paper_tests/`
