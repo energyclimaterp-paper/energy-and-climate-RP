@@ -8,7 +8,7 @@ It is the site list behind the India account.
 | `india_dc_facilities_v1.csv` | **the list the account uses**: 198 rows, checked on 23 December 2026 |
 | `geocodes.csv` | one point per running site, at its locality, each with its source |
 | `operator_totals.csv` | the running capacity six operators publish, which their sites have to add up to |
-| `India_DC_Facilities_v0.xlsx`, `india_dc_facilities.psv` | the first version (194 rows), kept because rounds 5 to 7 used it |
+| `India_DC_Facilities_v0.xlsx`, `india_dc_facilities.psv` | the first version (194 rows), kept so that every correction can be traced |
 
 ## What was checked
 

@@ -1,151 +1,162 @@
-# Carbon emissions and water-scarcity impacts of data centres in India and the United States
+# Carbon emissions and water scarcity: data centres in India and the United States
 
-Code, data and results behind the paper **"Reporting and reducing the carbon emissions and water-scarcity impacts of data centres: A site-level analysis
-of India and the United States"**, written for the special issue on computing and digitalization of *Energy and Climate Change*.
+[![tests](https://github.com/energyclimaterp-paper/energy-and-climate-RP/actions/workflows/tests.yml/badge.svg)](https://github.com/energyclimaterp-paper/energy-and-climate-RP/actions/workflows/tests.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-2A9D8F)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-E9C46A)](LICENSE-DATA.md)
 
-The paper asks what data centres need to report for their carbon emissions and their use of scarce water to be assessed. Its three parts are three steps
-in the code:
+**What do data centres have to report before anyone can know their real carbon and water burden, and how can this burden be reduced?**
 
-1. **Account.** The electricity, carbon emissions and water of every site in every month. Each litre, at the site and at the power plants behind its
-   electricity, is weighted by the water scarcity of its river basin and month (AWARE 2.0).
-2. **Reporting test.** How much of the uncertainty about a site is left once it reports a given figure, and under nine existing reporting rules.
-3. **Load shifting.** What happens when a part of the computing moves between an operator's own sites, steered by scarce water, carbon emissions or both.
+This repository holds the code, the data and the results of a study of 309 colocation data centres, 105 in India and 204 in the United States. It includes an
+open, checked list of data centres in India. The paper itself is not part of it.
 
-| Region | Unit | Coverage | Year |
-|---|---|---|---|
-| India | Site | 105 colocation sites (from the list released here) | 2024 |
-| United States | Site | 204 colocation sites (Compute Atlas, sizes checked) | 2024 |
-| European Union | Country | 21 reporting member states (Energy Efficiency Directive reports) | 2023 |
+![How the study works: from the input data to the estimates of every site, the reporting test and load shifting](docs/images/architecture.png)
 
-## Results
+**Contents:** [What is in here](#what-is-in-here) · [Main results](#main-results) · [How to use it](#how-to-use-it) · [Folders](#folders) ·
+[Data made for this study](#data-made-for-this-study) · [Notebooks](#notebooks) · [Checks](#how-the-results-are-checked) · [Limits](#limits) ·
+[Licence](#licence-and-citation)
 
-The tables are in [`dcfootprint/results/paper/`](dcfootprint/results/paper/), all of them in one file in
-[`RESULTS.md`](dcfootprint/results/paper/RESULTS.md). [`docs/results_guide.md`](docs/results_guide.md) names the file behind each table, figure and number
-of the paper, and [`docs/methodology.md`](docs/methodology.md) describes the method.
+## What is in here
 
-## Layout
+| Part | Question | Code |
+|---|---|---|
+| **1. Estimates of every site** | How much electricity, carbon and water does a site cause in each month, at the site and at the power plants behind it? Each litre is weighted by the water scarcity of its river basin (AWARE 2.0). | [`account/`](dcfootprint/src/dcfootprint/account/) |
+| **2. Reporting test** | How much better is a site known once it reports PUE and WUE, or its yearly electricity and on-site water? What do nine existing reporting rules achieve? | [`reporting.py`](dcfootprint/src/dcfootprint/reporting.py) |
+| **3. Load shifting** | How much scarce water and carbon is saved when a part of the computing moves between an operator's own sites? | [`shifting.py`](dcfootprint/src/dcfootprint/shifting.py) |
+
+## Main results
+
+| | India | United States |
+|---|---|---|
+| Sites | 105 | 204 |
+| Electricity a year | 5.9 TWh | 16 TWh |
+| Scarce water a year (litres weighted by scarcity) | 692 million m³-eq | 746 million m³-eq |
+| Share of the scarce water that is used at power plants | 80% | 87% |
+| Uncertainty left by PUE and WUE (carbon / scarce water) | 95% / 95% | 94% / 94% |
+| Uncertainty left by yearly electricity and on-site water (carbon / scarce water) | 26% / 67% | 10% / 53% |
+| Moving 10% of the computing by scarce water and carbon | scarce water −4.3%, carbon −1.0% | scarce water −4.8%, carbon −1.2% |
+| Moving 10% of the computing by carbon alone | scarce water **+1.6%**, carbon −2.0% | scarce water **+2.4%**, carbon −2.3% |
+
+<p align="center">
+  <img src="dcfootprint/results/paper/figures/remaining.png" width="49%" alt="Uncertainty that remains after each report, in India and the US">
+  <img src="dcfootprint/results/paper/figures/tradeoff.png" width="49%" alt="Change in scarce water and carbon emissions when computing moves">
+</p>
+
+*Left: how much uncertainty each report leaves. Right: what happens when 10% of the computing moves.* All tables are in
+[`RESULTS.md`](dcfootprint/results/paper/RESULTS.md), all charts and maps in [`figures/`](dcfootprint/results/paper/figures/), and
+[`docs/results_guide.md`](docs/results_guide.md) names the file behind each number.
+
+## How to use it
+
+### Only look at the results
+
+Nothing to install: open [`RESULTS.md`](dcfootprint/results/paper/RESULTS.md) or any CSV file in
+[`dcfootprint/results/paper/`](dcfootprint/results/paper/).
+
+### Use the list of Indian data centres
+
+```python
+import pandas as pd
+
+sites = pd.read_csv("datasets/india_dc_facilities/india_dc_facilities_v1.csv")
+running = sites[(sites["status"] == "Operational") & sites["capacity_mw"].notna()]
+print(len(running))  # 105
+```
+
+The [README of the list](datasets/india_dc_facilities/README.md) explains every column. The estimates of each site are in
+[`01b_burden_by_site.csv`](dcfootprint/results/paper/01b_burden_by_site.csv).
+
+### Install the code and run the tests
+
+You need Python 3.11 or newer and Git.
+
+```bash
+git clone https://github.com/energyclimaterp-paper/energy-and-climate-RP.git
+cd energy-and-climate-RP
+python -m venv .venv
+```
+
+Activate the environment, on Windows with `.venv\Scripts\activate`, on macOS and Linux with `source .venv/bin/activate`. Then:
+
+```bash
+pip install -e "dcfootprint[test]"
+python -m pytest dcfootprint/tests -q
+```
+
+The tests run without any download. Those that need the raw data are skipped.
+
+### Rebuild all results
+
+1. Download the raw data, about 1.2 GB, as described in [`data/README.md`](data/README.md). Most sources are open, and a few ask for a free account.
+2. Run the scripts from the main folder:
+
+```bash
+python dcfootprint/experiments/paper_tables.py     # estimates of every site and all tables, about a minute
+python dcfootprint/experiments/paper_figures.py    # charts and maps, about five minutes
+```
+
+3. The longer tests are in [`paper_tests/`](dcfootprint/experiments/paper_tests/), and the
+   [README of the scripts](dcfootprint/experiments/README.md) says what each one tests and how long it takes.
+
+### Try another assumption
+
+Every assumed value, such as the average use of the servers or the PUE, stands in [`parameters.yaml`](dcfootprint/config/parameters.yaml) with its source and
+its range. Change it there and run `paper_tables.py` again.
+
+## Folders
 
 ```text
 .
-├── README.md                         # This file
-├── LICENSE                           # MIT licence (code)
-├── LICENSE-DATA.md                   # CC BY 4.0 (India list, results, figures)
-├── docs/
-│   ├── methodology.md                # Pipeline layers and equations
-│   ├── data_sources.md               # Input datasets, versions, and licence notes
-│   ├── results_guide.md              # Each table, figure and number of the paper -> its file
-│   ├── earlier_rounds.md             # The project's earlier phase, kept as a record
-│   └── architecture_flow.svg         # Architecture diagram
-├── data/                             # Raw third-party inputs (not included)
-│   └── README.md                     # Data acquisition instructions
-├── datasets/
-│   └── india_dc_facilities/          # Open India datacenter list
-├── dcfootprint/                      # Python package
-│   ├── pyproject.toml                # Dependencies and project configuration
-│   ├── config/                       # Assumptions, parameters, legal limits, policy sources
-│   ├── src/dcfootprint/              # Pipeline implementation, layers L0-L9
-│   ├── tests/                        # pytest suite
-│   ├── experiments/                  # paper_tables.py, paper_figures.py, paper_tests/ and earlier checks
-│   └── results/
-│       ├── paper/                    # The paper's results: tables, figures/ and tests/
-│       ├── round5_final/             # Frozen snapshot of the earlier phase
-│       ├── round7_fixes/             # Round-7 bug fixes and consistency checks
-│       ├── audit_ablations/          # One-factor ablations on the round-7 accounts
-│       └── generation_basis_check/   # India generation-carbon-basis sensitivity
-├── runs/
-│   ├── forecast_benchmark_2026-09-28/
-│   │                                   # Seven models, 66 account-zone series
-│   └── nexus_llm_2026-09-28/
-│                                       # LLM multi-agent forecaster (Appendix C)
-├── figures/                          # Figures of the earlier phase and their scripts
-└── tables/                           # Tables of the earlier phase
+├── dcfootprint/             the Python package
+│   ├── src/dcfootprint/     the code: account/, reporting.py, shifting.py and their helpers
+│   ├── config/              assumptions, reporting rules, corrections of the US list
+│   ├── experiments/         scripts for the tables, the figures and the longer tests
+│   ├── results/paper/       all results: tables, charts, maps, printed tests
+│   └── tests/               automatic tests
+├── datasets/                the open list of data centres in India
+├── data/                    place for the raw data (not included, with instructions)
+├── docs/                    method, data sources, guide to the results, diagram
+├── notebooks/               Jupyter notebooks with forecasting experiments
+└── runs/                    saved forecasts behind the notebooks
 ```
 
-## Quick start
+[`docs/methodology.md`](docs/methodology.md) explains every step with its equations and the module behind it.
 
-### Requirements
+## Data made for this study
 
-- Python 3.11
-- Git
-- Raw input datasets, downloaded separately as described in [`data/README.md`](data/README.md)
+| File | What it is |
+|---|---|
+| [`india_dc_facilities_v1.csv`](datasets/india_dc_facilities/india_dc_facilities_v1.csv) | 198 data centres in India, 105 of them running with a known size. Every running site was checked by hand, with its source |
+| [`geocodes.csv`](datasets/india_dc_facilities/geocodes.csv) | the place of each running site, with its source |
+| [`us_site_checks.csv`](dcfootprint/config/us_site_checks.csv) | corrections and confirmations of the sizes in the US list (Compute Atlas) |
+| [`laws.csv`](dcfootprint/config/laws.csv) | the reporting rules that are compared, read from their official texts |
+| [`reported_footprints.csv`](dcfootprint/config/reported_footprints.csv) | what operators publish about their own sites, with the page |
 
-### 1. Create a virtual environment
+All other inputs belong to their providers. [`docs/data_sources.md`](docs/data_sources.md) lists them with version and licence.
 
-**Windows (PowerShell):**
+## Notebooks
 
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -e "dcfootprint[dev]"
-```
-
-**macOS/Linux:**
-
-```bash
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -e "dcfootprint[dev]"
-```
-
-### 2. Run the tests
-
-The default checks run without raw inputs; tests that need external data are skipped with a reason.
-GitHub Actions runs the offline suite and Ruff on Python 3.11 and 3.12.
-
-**Windows (PowerShell):**
-
-```powershell
-.venv\Scripts\python -m pytest dcfootprint/tests -q
-```
-
-**macOS/Linux:**
-
-```bash
-.venv/bin/python -m pytest dcfootprint/tests -q
-```
-
-### 3. Download the raw data
-
-Follow the instructions in [`data/README.md`](data/README.md) and place the required input files in `data/`.
-
-### 4. Build the paper's results
-
-```bash
-PYTHONPATH=dcfootprint/src .venv/bin/python dcfootprint/experiments/paper_tables.py      # the accounts and all tables, about a minute
-PYTHONPATH=dcfootprint/src .venv/bin/python dcfootprint/experiments/paper_figures.py     # the charts and maps, about five minutes
-```
-
-The longer tests behind Sections 4.2 to 4.5 and Appendices B to D are in
-[`dcfootprint/experiments/paper_tests/`](dcfootprint/experiments/paper_tests/), each with its usage at the top of the file. On Windows, use
-`.venv\Scripts\python` instead of `.venv/bin/python`.
+The [notebooks](notebooks/README.md) hold forecasting experiments with SARIMA, xLSTM, TimesFM and language models for electricity, carbon intensity and
+groundwater. They come from the start of the project, and the results above don't rest on them.
 
 ## How the results are checked
 
-- **Test suite:** about 250 tests of the calculations and of the input data. Those that need the raw data are
-  skipped without them.
-- **One site by hand:** `spotcheck_trace.py` works out a site from the raw files, step by step and without the project's functions, and compares all sites
-  with the account.
-- **Operators' reports:** the estimates are set against the figures that three Indian operators publish (`02`, `02c`), and the reporting test is repeated
-  with two real reports (`tests/real_reports.csv`). These reports also inform the averages of the account, so this is no independent validation.
-- **Other assumptions:** `10h_all_tests.csv` lists every robustness test, also those in which a finding gets weaker or turns.
-- **Run manifest:** `run_manifest.json` holds the settings, the commit and the package versions behind the tables.
+- **Automatic tests:** about 250 tests of the calculations and the input data.
+- **One site by hand:** `spotcheck_trace.py` works out a site from the raw files without the project's functions and compares it with the estimates.
+- **Operators' reports:** the estimates are set against what Indian operators publish. These reports also inform the averages, so this is a consistency
+  check and no independent validation.
+- **Other assumptions:** [`10h_all_tests.csv`](dcfootprint/results/paper/10h_all_tests.csv) lists every robustness check, also those in which a finding gets
+  weaker.
+- **Same input, same output:** `run_manifest.json` holds the settings, the commit and the package versions behind the tables.
 
-## Scope
+## Limits
 
-- The sites are colocation sites, for which operators rent out space and power. India's list covers the sites with a published size.
-- Sizes, locations and grids are data. Utilisation, PUE and WUE are averages, as operators rarely publish them for single sites, so the values for single
-  sites are estimates.
-- Carbon emissions in India and the US count the burning of fuel. The EU's figures cover the whole life cycle of its power plants, so the two can't be
-  compared.
+- Only colocation sites are covered, where operators rent out space and power. Sites without a published size are left out.
+- The use of the servers, PUE and WUE are averages, as operators rarely publish them. The values for single sites are estimates and no measurements.
 - Load shifting uses the average carbon and water of each grid, month by month.
-
-## The project's earlier phase
-
-The folders `results/round5_final/` to `results/round7_fixes/`, `figures/`, `tables/` and `runs/` belong to an earlier question of the project. They are
-kept as a record and described in [`docs/earlier_rounds.md`](docs/earlier_rounds.md). The paper's results don't rest on them.
+- The EU is included for comparison, by country and for water only.
 
 ## Licence and citation
 
-- **Code:** MIT licence. See [`LICENSE`](LICENSE).
-- **India facility list, result tables, figures, and benchmark outputs:** CC BY 4.0. See [`LICENSE-DATA.md`](LICENSE-DATA.md).
-- **Third-party datasets:** Retain their respective licences; restrictions may also apply to derived values. See [`docs/data_sources.md`](docs/data_sources.md).
-
-Citation details will be added upon publication.
+The code is under the [MIT licence](LICENSE). The list of Indian data centres, the results and the figures are under [CC BY 4.0](LICENSE-DATA.md). Data of
+third parties keep their own licences. Until the paper is published, please cite this repository.
