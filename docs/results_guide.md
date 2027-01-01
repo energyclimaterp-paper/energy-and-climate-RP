@@ -8,6 +8,9 @@ Every table, figure and number of the paper, with the file it comes from and the
 - `paper_figures.py` draws the figures into `figures/`. A CSV file beside each figure holds the values that it shows.
 - `10h_all_tests.csv` gathers all robustness tests, from the tables `10` to `10g`, `08g`, `08j` and `08k` and from `tests/`.
 
+The code and the result files use some working names: "combined rule" is the paper's combined method, "main run" its main analysis, "versions" are its
+simulated variants, and "grid side known" or "settled" means that the power plant data are known.
+
 ## Tables
 
 | Table | Content | File |

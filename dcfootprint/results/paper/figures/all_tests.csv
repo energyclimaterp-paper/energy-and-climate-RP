@@ -32,39 +32,39 @@ finding,region,test,value
 (a) Power plants,US,"one operator left out, highest",87
 (a) Power plants,India,highest factor 10 instead of 100,83
 (a) Power plants,US,highest factor 10 instead of 100,88
-(b) Sites from 5 MW,India,Main run,89
-(b) Sites from 5 MW,US,Main run,96
-(b) Sites from 5 MW,India,plants of the own state,89
-(b) Sites from 5 MW,India,one national grid,91
-(b) Sites from 5 MW,India,grid of 2022,89
-(b) Sites from 5 MW,India,grid of 2023,90
-(b) Sites from 5 MW,US,grid of 2023,96
-(b) Sites from 5 MW,India,power plants use 35% more water,90
-(b) Sites from 5 MW,India,no evaporation from reservoirs,90
-(b) Sites from 5 MW,US,no evaporation from reservoirs,97
-(b) Sites from 5 MW,India,coal plants at the US water use,89
-(b) Sites from 5 MW,India,sea water counted as fresh water,90
-(b) Sites from 5 MW,US,sea water counted as fresh water,96
-(b) Sites from 5 MW,India,plants of today instead of 2024,89
-(b) Sites from 5 MW,India,generated instead of sent out,90
-(b) Sites from 5 MW,India,power lost in the wires counted,89
-(b) Sites from 5 MW,India,carbon from Electricity Maps,89
-(b) Sites from 5 MW,India,no site uses water for cooling,89
-(b) Sites from 5 MW,India,cooling towers at every site,90
-(b) Sites from 5 MW,India,average water use for all sites,89
-(b) Sites from 5 MW,India,sites without a known size added,93
-(b) Sites from 5 MW,US,unclear sizes read as total power,95
-(b) Sites from 5 MW,US,list without our corrections,98
-(b) Sites from 5 MW,India,"random samples, 5th percentile",85
-(b) Sites from 5 MW,US,"random samples, 5th percentile",94
-(b) Sites from 5 MW,India,"random samples, 95th percentile",93
-(b) Sites from 5 MW,US,"random samples, 95th percentile",98
-(b) Sites from 5 MW,India,"one operator left out, lowest",89
-(b) Sites from 5 MW,US,"one operator left out, lowest",95
-(b) Sites from 5 MW,India,"one operator left out, highest",91
-(b) Sites from 5 MW,US,"one operator left out, highest",97
-(b) Sites from 5 MW,India,highest factor 10 instead of 100,90
-(b) Sites from 5 MW,US,highest factor 10 instead of 100,96
+(b) Sites of at least 5 MW,India,Main run,89
+(b) Sites of at least 5 MW,US,Main run,96
+(b) Sites of at least 5 MW,India,plants of the own state,89
+(b) Sites of at least 5 MW,India,one national grid,91
+(b) Sites of at least 5 MW,India,grid of 2022,89
+(b) Sites of at least 5 MW,India,grid of 2023,90
+(b) Sites of at least 5 MW,US,grid of 2023,96
+(b) Sites of at least 5 MW,India,power plants use 35% more water,90
+(b) Sites of at least 5 MW,India,no evaporation from reservoirs,90
+(b) Sites of at least 5 MW,US,no evaporation from reservoirs,97
+(b) Sites of at least 5 MW,India,coal plants at the US water use,89
+(b) Sites of at least 5 MW,India,sea water counted as fresh water,90
+(b) Sites of at least 5 MW,US,sea water counted as fresh water,96
+(b) Sites of at least 5 MW,India,plants of today instead of 2024,89
+(b) Sites of at least 5 MW,India,generated instead of sent out,90
+(b) Sites of at least 5 MW,India,power lost in the wires counted,89
+(b) Sites of at least 5 MW,India,carbon from Electricity Maps,89
+(b) Sites of at least 5 MW,India,no site uses water for cooling,89
+(b) Sites of at least 5 MW,India,cooling towers at every site,90
+(b) Sites of at least 5 MW,India,average water use for all sites,89
+(b) Sites of at least 5 MW,India,sites without a known size added,93
+(b) Sites of at least 5 MW,US,unclear sizes read as total power,95
+(b) Sites of at least 5 MW,US,list without our corrections,98
+(b) Sites of at least 5 MW,India,"random samples, 5th percentile",85
+(b) Sites of at least 5 MW,US,"random samples, 5th percentile",94
+(b) Sites of at least 5 MW,India,"random samples, 95th percentile",93
+(b) Sites of at least 5 MW,US,"random samples, 95th percentile",98
+(b) Sites of at least 5 MW,India,"one operator left out, lowest",89
+(b) Sites of at least 5 MW,US,"one operator left out, lowest",95
+(b) Sites of at least 5 MW,India,"one operator left out, highest",91
+(b) Sites of at least 5 MW,US,"one operator left out, highest",97
+(b) Sites of at least 5 MW,India,highest factor 10 instead of 100,90
+(b) Sites of at least 5 MW,US,highest factor 10 instead of 100,96
 (c) Left by both totals,India,Main run,67
 (c) Left by both totals,US,Main run,53
 (c) Left by both totals,India,utilisation 10 to 70%,58
@@ -124,107 +124,107 @@ finding,region,test,value
 (c) Left by both totals,US,"one operator left out, lowest",51
 (c) Left by both totals,India,"one operator left out, highest",68
 (c) Left by both totals,US,"one operator left out, highest",55
-(d) Left by the grid side,India,Main run,70
-(d) Left by the grid side,US,Main run,81
-(d) Left by the grid side,India,utilisation 10 to 70%,77
-(d) Left by the grid side,US,utilisation 10 to 70%,87
-(d) Left by the grid side,India,utilisation 24 to 44%,55
-(d) Left by the grid side,US,utilisation 24 to 44%,69
-(d) Left by the grid side,India,utilisation 28 to 38%,46
-(d) Left by the grid side,US,utilisation 28 to 38%,61
-(d) Left by the grid side,India,utilisation 31 to 35%,43
-(d) Left by the grid side,US,utilisation 31 to 35%,57
-(d) Left by the grid side,India,utilisation 32 to 34%,42
-(d) Left by the grid side,US,utilisation 32 to 34%,57
-(d) Left by the grid side,India,narrower ranges for all values,55
-(d) Left by the grid side,US,narrower ranges for all values,70
-(d) Left by the grid side,India,all values equally likely,76
-(d) Left by the grid side,US,all values equally likely,86
-(d) Left by the grid side,India,busy sites far more efficient,62
-(d) Left by the grid side,US,busy sites far more efficient,75
-(d) Left by the grid side,India,published sizes uncertain,84
-(d) Left by the grid side,India,no site uses water for cooling,62
-(d) Left by the grid side,India,cooling towers at every site,71
-(d) Left by the grid side,India,average water use for all sites,70
-(d) Left by the grid side,India,reports without any error,70
-(d) Left by the grid side,US,reports without any error,81
-(d) Left by the grid side,India,reports off by 10%,70
-(d) Left by the grid side,US,reports off by 10%,81
-(d) Left by the grid side,India,three changes together,43
-(d) Left by the grid side,US,three changes together,56
-(d) Left by the grid side,India,only own state and region,82
-(d) Left by the grid side,India,no evaporation from reservoirs,73
-(d) Left by the grid side,US,no evaporation from reservoirs,96
-(d) Left by the grid side,India,reservoirs up to 68 L per kWh,49
-(d) Left by the grid side,US,reservoirs up to 68 L per kWh,64
-(d) Left by the grid side,India,coal plants at the US water use,70
-(d) Left by the grid side,India,sea water counted as fresh water,68
-(d) Left by the grid side,US,sea water counted as fresh water,82
-(d) Left by the grid side,India,plants of today instead of 2024,70
-(d) Left by the grid side,India,generated instead of sent out,70
-(d) Left by the grid side,India,carbon from Electricity Maps,70
-(d) Left by the grid side,India,"factors off by 25%, separately",72
-(d) Left by the grid side,US,"factors off by 25%, separately",83
-(d) Left by the grid side,India,"factors off by 25%, all alike",74
-(d) Left by the grid side,US,"factors off by 25%, all alike",84
-(d) Left by the grid side,India,highest factor 10 instead of 100,82
-(d) Left by the grid side,US,highest factor 10 instead of 100,73
-(d) Left by the grid side,US,unclear sizes read as total power,81
-(d) Left by the grid side,US,list without our corrections,83
-(d) Left by the grid side,India,"random samples, 5th percentile",67
-(d) Left by the grid side,US,"random samples, 5th percentile",78
-(d) Left by the grid side,India,"random samples, 95th percentile",73
-(d) Left by the grid side,US,"random samples, 95th percentile",85
-(d) Left by the grid side,India,"one operator left out, lowest",69
-(d) Left by the grid side,US,"one operator left out, lowest",80
-(d) Left by the grid side,India,"one operator left out, highest",71
-(d) Left by the grid side,US,"one operator left out, highest",83
-"(e) Combined rule, water",India,Main run,-4.3
-"(e) Combined rule, water",US,Main run,-4.8
-"(e) Combined rule, water",India,moved jobs need 15% more computing,-3.8
-"(e) Combined rule, water",US,moved jobs need 15% more computing,-4.5
-"(e) Combined rule, water",India,every moved job runs twice,-0.9
-"(e) Combined rule, water",US,every moved job runs twice,-3.4
-"(e) Combined rule, water",India,empty servers still draw 10% of their power,-3.6
-"(e) Combined rule, water",US,empty servers still draw 10% of their power,-4.1
-"(e) Combined rule, water",India,empty servers still draw 20% of their power,-2.8
-"(e) Combined rule, water",US,empty servers still draw 20% of their power,-3.5
-"(e) Combined rule, water",India,empty servers still draw 30% of their power,-2
-"(e) Combined rule, water",US,empty servers still draw 30% of their power,-2.9
-"(e) Combined rule, water",India,10% of the weight on scarce water,-1.2
-"(e) Combined rule, water",US,10% of the weight on scarce water,-2.4
-"(e) Combined rule, water",India,90% of the weight on scarce water,-4.7
-"(e) Combined rule, water",US,90% of the weight on scarce water,-5
-"(e) Combined rule, water",India,sites fill up to 65%,-4.2
-"(e) Combined rule, water",US,sites fill up to 65%,-4.7
-"(e) Combined rule, water",India,at most 10% more at any site,-3.4
-"(e) Combined rule, water",US,at most 10% more at any site,-3.8
-"(e) Combined rule, water",India,none above over-used groundwater,-4.2
-"(e) Combined rule, water",India,only coal and gas plants respond,-4.8
-"(e) Combined rule, water",US,only coal and gas plants respond,-4.7
-"(e) Combined rule, water",India,grid of 2023,-4.7
-"(e) Combined rule, water",US,grid of 2023,-4.9
-"(e) Combined rule, water",India,no evaporation from reservoirs,-4.3
-"(e) Combined rule, water",US,no evaporation from reservoirs,-4.5
-"(e) Combined rule, water",India,coal plants at the US water use,-4.4
-"(e) Combined rule, water",India,sea water counted as fresh water,-4.1
-"(e) Combined rule, water",US,sea water counted as fresh water,-4.8
-"(e) Combined rule, water",India,plants of today instead of 2024,-4.4
-"(e) Combined rule, water",India,generated instead of sent out,-4.4
-"(e) Combined rule, water",India,highest factor 10 instead of 100,-2.5
-"(e) Combined rule, water",US,highest factor 10 instead of 100,-3.7
-"(e) Combined rule, water",India,no site uses water for cooling,-3.9
-"(e) Combined rule, water",India,cooling towers at every site,-4.5
-"(e) Combined rule, water",US,unclear sizes read as total power,-4.6
-"(e) Combined rule, water",US,list without our corrections,-4
-"(e) Combined rule, water",India,"random samples, 5th percentile",-4.6
-"(e) Combined rule, water",US,"random samples, 5th percentile",-5.3
-"(e) Combined rule, water",India,"random samples, 95th percentile",-3.4
-"(e) Combined rule, water",US,"random samples, 95th percentile",-2.9
-"(e) Combined rule, water",India,"one operator left out, lowest",-4.5
-"(e) Combined rule, water",US,"one operator left out, lowest",-5.3
-"(e) Combined rule, water",India,"one operator left out, highest",-4
-"(e) Combined rule, water",US,"one operator left out, highest",-4.4
+(d) With power plant data,India,Main run,70
+(d) With power plant data,US,Main run,81
+(d) With power plant data,India,utilisation 10 to 70%,77
+(d) With power plant data,US,utilisation 10 to 70%,87
+(d) With power plant data,India,utilisation 24 to 44%,55
+(d) With power plant data,US,utilisation 24 to 44%,69
+(d) With power plant data,India,utilisation 28 to 38%,46
+(d) With power plant data,US,utilisation 28 to 38%,61
+(d) With power plant data,India,utilisation 31 to 35%,43
+(d) With power plant data,US,utilisation 31 to 35%,57
+(d) With power plant data,India,utilisation 32 to 34%,42
+(d) With power plant data,US,utilisation 32 to 34%,57
+(d) With power plant data,India,narrower ranges for all values,55
+(d) With power plant data,US,narrower ranges for all values,70
+(d) With power plant data,India,all values equally likely,76
+(d) With power plant data,US,all values equally likely,86
+(d) With power plant data,India,busy sites far more efficient,62
+(d) With power plant data,US,busy sites far more efficient,75
+(d) With power plant data,India,published sizes uncertain,84
+(d) With power plant data,India,no site uses water for cooling,62
+(d) With power plant data,India,cooling towers at every site,71
+(d) With power plant data,India,average water use for all sites,70
+(d) With power plant data,India,reports without any error,70
+(d) With power plant data,US,reports without any error,81
+(d) With power plant data,India,reports off by 10%,70
+(d) With power plant data,US,reports off by 10%,81
+(d) With power plant data,India,three changes together,43
+(d) With power plant data,US,three changes together,56
+(d) With power plant data,India,only own state and region,82
+(d) With power plant data,India,no evaporation from reservoirs,73
+(d) With power plant data,US,no evaporation from reservoirs,96
+(d) With power plant data,India,reservoirs up to 68 L per kWh,49
+(d) With power plant data,US,reservoirs up to 68 L per kWh,64
+(d) With power plant data,India,coal plants at the US water use,70
+(d) With power plant data,India,sea water counted as fresh water,68
+(d) With power plant data,US,sea water counted as fresh water,82
+(d) With power plant data,India,plants of today instead of 2024,70
+(d) With power plant data,India,generated instead of sent out,70
+(d) With power plant data,India,carbon from Electricity Maps,70
+(d) With power plant data,India,"factors off by 25%, separately",72
+(d) With power plant data,US,"factors off by 25%, separately",83
+(d) With power plant data,India,"factors off by 25%, all alike",74
+(d) With power plant data,US,"factors off by 25%, all alike",84
+(d) With power plant data,India,highest factor 10 instead of 100,82
+(d) With power plant data,US,highest factor 10 instead of 100,73
+(d) With power plant data,US,unclear sizes read as total power,81
+(d) With power plant data,US,list without our corrections,83
+(d) With power plant data,India,"random samples, 5th percentile",67
+(d) With power plant data,US,"random samples, 5th percentile",78
+(d) With power plant data,India,"random samples, 95th percentile",73
+(d) With power plant data,US,"random samples, 95th percentile",85
+(d) With power plant data,India,"one operator left out, lowest",69
+(d) With power plant data,US,"one operator left out, lowest",80
+(d) With power plant data,India,"one operator left out, highest",71
+(d) With power plant data,US,"one operator left out, highest",83
+"(e) Combined, water",India,Main run,-4.3
+"(e) Combined, water",US,Main run,-4.8
+"(e) Combined, water",India,moved jobs need 15% more computing,-3.8
+"(e) Combined, water",US,moved jobs need 15% more computing,-4.5
+"(e) Combined, water",India,every moved job runs twice,-0.9
+"(e) Combined, water",US,every moved job runs twice,-3.4
+"(e) Combined, water",India,empty servers still draw 10% of their power,-3.6
+"(e) Combined, water",US,empty servers still draw 10% of their power,-4.1
+"(e) Combined, water",India,empty servers still draw 20% of their power,-2.8
+"(e) Combined, water",US,empty servers still draw 20% of their power,-3.5
+"(e) Combined, water",India,empty servers still draw 30% of their power,-2
+"(e) Combined, water",US,empty servers still draw 30% of their power,-2.9
+"(e) Combined, water",India,10% of the weight on scarce water,-1.2
+"(e) Combined, water",US,10% of the weight on scarce water,-2.4
+"(e) Combined, water",India,90% of the weight on scarce water,-4.7
+"(e) Combined, water",US,90% of the weight on scarce water,-5
+"(e) Combined, water",India,sites fill up to 65%,-4.2
+"(e) Combined, water",US,sites fill up to 65%,-4.7
+"(e) Combined, water",India,at most 10% more at any site,-3.4
+"(e) Combined, water",US,at most 10% more at any site,-3.8
+"(e) Combined, water",India,none above over-used groundwater,-4.2
+"(e) Combined, water",India,only coal and gas plants respond,-4.8
+"(e) Combined, water",US,only coal and gas plants respond,-4.7
+"(e) Combined, water",India,grid of 2023,-4.7
+"(e) Combined, water",US,grid of 2023,-4.9
+"(e) Combined, water",India,no evaporation from reservoirs,-4.3
+"(e) Combined, water",US,no evaporation from reservoirs,-4.5
+"(e) Combined, water",India,coal plants at the US water use,-4.4
+"(e) Combined, water",India,sea water counted as fresh water,-4.1
+"(e) Combined, water",US,sea water counted as fresh water,-4.8
+"(e) Combined, water",India,plants of today instead of 2024,-4.4
+"(e) Combined, water",India,generated instead of sent out,-4.4
+"(e) Combined, water",India,highest factor 10 instead of 100,-2.5
+"(e) Combined, water",US,highest factor 10 instead of 100,-3.7
+"(e) Combined, water",India,no site uses water for cooling,-3.9
+"(e) Combined, water",India,cooling towers at every site,-4.5
+"(e) Combined, water",US,unclear sizes read as total power,-4.6
+"(e) Combined, water",US,list without our corrections,-4
+"(e) Combined, water",India,"random samples, 5th percentile",-4.6
+"(e) Combined, water",US,"random samples, 5th percentile",-5.3
+"(e) Combined, water",India,"random samples, 95th percentile",-3.4
+"(e) Combined, water",US,"random samples, 95th percentile",-2.9
+"(e) Combined, water",India,"one operator left out, lowest",-4.5
+"(e) Combined, water",US,"one operator left out, lowest",-5.3
+"(e) Combined, water",India,"one operator left out, highest",-4
+"(e) Combined, water",US,"one operator left out, highest",-4.4
 (f) Lead of the totals,India,carbon from Electricity Maps,70
 (f) Lead of the totals,India,coal plants at the US water use,69
 (f) Lead of the totals,India,generated instead of sent out,70
@@ -366,49 +366,49 @@ finding,region,test,value
 "(h) Carbon alone, water",US,"one operator left out, lowest",1.4
 "(h) Carbon alone, water",India,"one operator left out, highest",1.9
 "(h) Carbon alone, water",US,"one operator left out, highest",2.9
-"(i) Combined rule, carbon",India,Main run,-1
-"(i) Combined rule, carbon",US,Main run,-1.2
-"(i) Combined rule, carbon",India,moved jobs need 15% more computing,0
-"(i) Combined rule, carbon",US,moved jobs need 15% more computing,-0.4
-"(i) Combined rule, carbon",India,every moved job runs twice,5.1
-"(i) Combined rule, carbon",US,every moved job runs twice,3.8
-"(i) Combined rule, carbon",India,empty servers still draw 10% of their power,-0.3
-"(i) Combined rule, carbon",US,empty servers still draw 10% of their power,-0.5
-"(i) Combined rule, carbon",India,empty servers still draw 20% of their power,0.5
-"(i) Combined rule, carbon",US,empty servers still draw 20% of their power,0.1
-"(i) Combined rule, carbon",India,empty servers still draw 30% of their power,1.2
-"(i) Combined rule, carbon",US,empty servers still draw 30% of their power,0.7
-"(i) Combined rule, carbon",India,10% of the weight on scarce water,-1.9
-"(i) Combined rule, carbon",US,10% of the weight on scarce water,-2
-"(i) Combined rule, carbon",India,90% of the weight on scarce water,-0.2
-"(i) Combined rule, carbon",US,90% of the weight on scarce water,-0.4
-"(i) Combined rule, carbon",India,sites fill up to 65%,-0.8
-"(i) Combined rule, carbon",US,sites fill up to 65%,-1.1
-"(i) Combined rule, carbon",India,at most 10% more at any site,-0.2
-"(i) Combined rule, carbon",US,at most 10% more at any site,-0.4
-"(i) Combined rule, carbon",India,none above over-used groundwater,-0.8
-"(i) Combined rule, carbon",India,only coal and gas plants respond,-0.7
-"(i) Combined rule, carbon",US,only coal and gas plants respond,-1.1
-"(i) Combined rule, carbon",India,grid of 2023,-0.9
-"(i) Combined rule, carbon",US,grid of 2023,-1.3
-"(i) Combined rule, carbon",India,no evaporation from reservoirs,-1
-"(i) Combined rule, carbon",US,no evaporation from reservoirs,-1.2
-"(i) Combined rule, carbon",India,coal plants at the US water use,-0.9
-"(i) Combined rule, carbon",India,sea water counted as fresh water,-0.9
-"(i) Combined rule, carbon",US,sea water counted as fresh water,-1.1
-"(i) Combined rule, carbon",India,plants of today instead of 2024,-1
-"(i) Combined rule, carbon",India,generated instead of sent out,-0.9
-"(i) Combined rule, carbon",India,highest factor 10 instead of 100,-1.2
-"(i) Combined rule, carbon",US,highest factor 10 instead of 100,-0.9
-"(i) Combined rule, carbon",India,no site uses water for cooling,-1.2
-"(i) Combined rule, carbon",India,cooling towers at every site,-0.9
-"(i) Combined rule, carbon",US,unclear sizes read as total power,-1.2
-"(i) Combined rule, carbon",US,list without our corrections,-1
-"(i) Combined rule, carbon",India,"random samples, 5th percentile",-0.9
-"(i) Combined rule, carbon",US,"random samples, 5th percentile",-1.2
-"(i) Combined rule, carbon",India,"random samples, 95th percentile",-0.6
-"(i) Combined rule, carbon",US,"random samples, 95th percentile",-0.5
-"(i) Combined rule, carbon",India,"one operator left out, lowest",-1
-"(i) Combined rule, carbon",US,"one operator left out, lowest",-1.2
-"(i) Combined rule, carbon",India,"one operator left out, highest",-0.8
-"(i) Combined rule, carbon",US,"one operator left out, highest",-1
+"(i) Combined, carbon",India,Main run,-1
+"(i) Combined, carbon",US,Main run,-1.2
+"(i) Combined, carbon",India,moved jobs need 15% more computing,0
+"(i) Combined, carbon",US,moved jobs need 15% more computing,-0.4
+"(i) Combined, carbon",India,every moved job runs twice,5.1
+"(i) Combined, carbon",US,every moved job runs twice,3.8
+"(i) Combined, carbon",India,empty servers still draw 10% of their power,-0.3
+"(i) Combined, carbon",US,empty servers still draw 10% of their power,-0.5
+"(i) Combined, carbon",India,empty servers still draw 20% of their power,0.5
+"(i) Combined, carbon",US,empty servers still draw 20% of their power,0.1
+"(i) Combined, carbon",India,empty servers still draw 30% of their power,1.2
+"(i) Combined, carbon",US,empty servers still draw 30% of their power,0.7
+"(i) Combined, carbon",India,10% of the weight on scarce water,-1.9
+"(i) Combined, carbon",US,10% of the weight on scarce water,-2
+"(i) Combined, carbon",India,90% of the weight on scarce water,-0.2
+"(i) Combined, carbon",US,90% of the weight on scarce water,-0.4
+"(i) Combined, carbon",India,sites fill up to 65%,-0.8
+"(i) Combined, carbon",US,sites fill up to 65%,-1.1
+"(i) Combined, carbon",India,at most 10% more at any site,-0.2
+"(i) Combined, carbon",US,at most 10% more at any site,-0.4
+"(i) Combined, carbon",India,none above over-used groundwater,-0.8
+"(i) Combined, carbon",India,only coal and gas plants respond,-0.7
+"(i) Combined, carbon",US,only coal and gas plants respond,-1.1
+"(i) Combined, carbon",India,grid of 2023,-0.9
+"(i) Combined, carbon",US,grid of 2023,-1.3
+"(i) Combined, carbon",India,no evaporation from reservoirs,-1
+"(i) Combined, carbon",US,no evaporation from reservoirs,-1.2
+"(i) Combined, carbon",India,coal plants at the US water use,-0.9
+"(i) Combined, carbon",India,sea water counted as fresh water,-0.9
+"(i) Combined, carbon",US,sea water counted as fresh water,-1.1
+"(i) Combined, carbon",India,plants of today instead of 2024,-1
+"(i) Combined, carbon",India,generated instead of sent out,-0.9
+"(i) Combined, carbon",India,highest factor 10 instead of 100,-1.2
+"(i) Combined, carbon",US,highest factor 10 instead of 100,-0.9
+"(i) Combined, carbon",India,no site uses water for cooling,-1.2
+"(i) Combined, carbon",India,cooling towers at every site,-0.9
+"(i) Combined, carbon",US,unclear sizes read as total power,-1.2
+"(i) Combined, carbon",US,list without our corrections,-1
+"(i) Combined, carbon",India,"random samples, 5th percentile",-0.9
+"(i) Combined, carbon",US,"random samples, 5th percentile",-1.2
+"(i) Combined, carbon",India,"random samples, 95th percentile",-0.6
+"(i) Combined, carbon",US,"random samples, 95th percentile",-0.5
+"(i) Combined, carbon",India,"one operator left out, lowest",-1
+"(i) Combined, carbon",US,"one operator left out, lowest",-1.2
+"(i) Combined, carbon",India,"one operator left out, highest",-0.8
+"(i) Combined, carbon",US,"one operator left out, highest",-1

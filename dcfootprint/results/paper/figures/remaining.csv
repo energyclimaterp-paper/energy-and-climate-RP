@@ -1,4 +1,4 @@
-report,left,"left, grid side known",region,outcome
+report,left,left with power plant data,region,outcome
 nothing,100,94.5632,India,carbon
 nothing,100,69.8284,India,scarce water
 ratios,94.8745,89.1739,India,carbon
